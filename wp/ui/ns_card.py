@@ -1,5 +1,5 @@
 """The card of the new main screen (package 94 B.10; the drawing ergo_card_damage_hidden.html): a small window beside what it
-belongs to, as large as its content, never remembered; one at a time (win.card); a press beside it or Esc closes it.
+belongs to, as large as its content (ns_width.py), never remembered; one at a time (win.card); a press beside it or Esc closes it.
 
 Card = the frame with its parts: head(name, total), row(name, value), rule(), note(text), button(text, do), pair(...), field(...).
 A button that DOES something closes the card first (keep=True: it stays and is filled again). at(widget) shows it.
@@ -11,9 +11,12 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLineEdit, QScrollArea, QVBox
 import shiboken6
 
 from wp.i18n import i18n
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import hover_card as hc
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
+from wp.ui import ns_width as nw
 
 SHARE = 0.6                            # at most this part of the window is the height of the list (the drawing: 60 %)
 SIDES = ("below", "right", "left", "above")
@@ -21,12 +24,12 @@ SCROLL_AIR = 4                         # px between the rows and the scroll bar
 
 
 class Card(QFrame):
-    def __init__(self, win, fill, width="card"):
+    def __init__(self, win, fill):
         super().__init__(win, Qt.Popup | Qt.FramelessWindowHint)
         self.setObjectName("number_card")
         self.win, self.filler, self.anchor = win, fill, None
-        self.scale = float(win.session.setting("ui_scale"))
-        self.wide = nk.px(self.scale, width)
+        self.scale = asc.number(win.session)
+        self.wide, self.least = nk.px(self.scale, "card"), 0       # package 94B R13: as wide as its widest row (ns_width.py)
         self.setAttribute(Qt.WA_DeleteOnClose, not win.quiet)
         self.outer = QVBoxLayout(self)
         nk.margins(self.outer, self.scale)
@@ -57,7 +60,7 @@ class Card(QFrame):
     def head(self, name, total="", tone=""):
         line = QHBoxLayout()
         line.setSpacing(nk.px(self.scale, "between_x"))
-        self.name = nk.Elided(name, "value", Qt.ElideMiddle)
+        self.name = nk.Elided(name, "value")
         self.total = nk.label(total, "value", Qt.AlignRight)
         nk.paint(self.total, "tone", tone)
         line.addWidget(self.name, 1)
@@ -88,8 +91,9 @@ class Card(QFrame):
         lay = QHBoxLayout(w)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(nk.px(self.scale, "between_x"))
-        a = nk.Elided(name, "word" if muted else "line", Qt.ElideMiddle)
+        a = nk.Elided(name, "word" if muted else "line")
         lay.addWidget(a, 1)
+        lay.addSpacing(nk.px(self.scale, "between_x"))
         b = nk.label(str(value), "word" if muted else "line", Qt.AlignRight)
         if value != "":
             lay.addWidget(b)
@@ -104,7 +108,6 @@ class Card(QFrame):
     def note(self, text, ns="word"):
         w = nk.label(text, ns)
         w.setWordWrap(True)
-        w.setMaximumWidth(self.wide - 2 * nk.px(self.scale, "pad_x"))
         self._rows().addWidget(w)
         self.notes.append(text)
         return w
@@ -117,6 +120,7 @@ class Card(QFrame):
         b.setToolTip(tip)
         b.setEnabled(bool(enabled))
         if checked is not None:
+            b.dress(lk.LAMP)
             b.setCheckable(True)
             b.setChecked(bool(checked))
         b.clicked.connect(lambda _=False: self.press(do, keep))
@@ -145,12 +149,29 @@ class Card(QFrame):
         self.fields[key] = f
         return f
 
+    def choices(self, made):
+        """Many buttons: up to 12 in one column, up to 24 in two (filled downwards), more with a field to find one."""
+        self.many = made
+        n = len(made)
+        g = nk.Grid(1 if n <= nw.ONE or n > nw.TWO else 2)
+        g.set_scale(self.scale)
+        g.lay.setVerticalSpacing(max(1, round(4 * self.scale)))
+        rows = -(-n // g.columns)
+        for i, b in enumerate(made):
+            g.lay.addWidget(b, i % rows, i // rows)
+            g.things.append(b)
+        if n > nw.TWO:
+            find = self.field("find", "", hint=self.win.tr("ns.find"))
+            find.textChanged.connect(lambda text: [b.setVisible(text.strip().lower() in b.text().lower()) for b in made])
+            self.outer.insertWidget(self.outer.count() - (self.area is not None), find)
+        self._rows().addWidget(g)
+        return g
+
     def named(self, word, widget):
         """"How much [field]"."""
         lay = QHBoxLayout()
         lay.setSpacing(nk.px(self.scale, "between_x"))
         w = nk.label(word, "line")
-        w.setFixedWidth(self.wide // 4)
         lay.addWidget(w)
         lay.addWidget(widget, 1)
         self.outer.addLayout(lay)
@@ -181,9 +202,10 @@ class Card(QFrame):
 
     # ------------------------------------------------------------ its size and place
     def fit(self):
-        self.setFixedWidth(self.wide)
         for w in self.findChildren(QWidget):
             w.ensurePolished()
+        self.wide = nw.wide(self, self.least)
+        self.setFixedWidth(self.wide)
         if self.inner is not None:
             self.list.activate()
             most = int(self.win.height() * SHARE)
@@ -201,6 +223,10 @@ class Card(QFrame):
 
     def place(self, widget):
         self.anchor = widget
+        if widget is not None and shiboken6.isValid(widget) and not self.least and isinstance(widget, nk.Button):
+            self.least = widget.width()
+            self.fit()
+            nk.paint(widget, "shown", True)
         if widget is None or not shiboken6.isValid(widget):
             return
         screen = (widget.screen() or QGuiApplication.primaryScreen()).availableGeometry()
@@ -208,9 +234,20 @@ class Card(QFrame):
 
     def closeEvent(self, event):
         self.closed = True
+        if self.anchor is not None and shiboken6.isValid(self.anchor):
+            nk.paint(self.anchor, "shown", None)
+            self.anchor.update()
         if getattr(self.win, "card", None) is self:
             self.win.card = None
         super().closeEvent(event)
+
+    def keyPressEvent(self, event):
+        """In a list of choices a digit takes its row (0 = the first one)."""
+        many, key = getattr(self, "many", ()), event.text()
+        if key.isdigit() and int(key) < len(many) and not any(f.hasFocus() for f in self.fields.values()) and many[int(key)].isEnabled():
+            many[int(key)].click()
+            return
+        super().keyPressEvent(event)
 
     def changeEvent(self, event):
         super().changeEvent(event)
@@ -218,12 +255,12 @@ class Card(QFrame):
             QTimer.singleShot(0, self, self.fit)
 
 
-def show(win, fill, widget=None, width="card"):
+def show(win, fill, widget=None):
     """One card at a time; a quiet window (the tests) gets it without a popup."""
     old = getattr(win, "card", None)
     if old is not None and shiboken6.isValid(old):
         old.close()
-    win.card = card = Card(win, fill, width)
+    win.card = card = Card(win, fill)
     if not win.quiet:
         card.place(widget if widget is not None else win)
         card.show()
@@ -238,8 +275,11 @@ def actions(win, widget, title, entries, words=""):
         card.head(title)
         if words:
             card.note(words)
-        for key, text, do in entries:
-            card.button(key, text, do)
+        if len(entries) > nw.ONE:
+            card.choices([card._button(key, text, do) for key, text, do in entries])
+        else:
+            for key, text, do in entries:
+                card.button(key, text, do)
     return show(win, fill, widget)
 
 
@@ -261,12 +301,12 @@ def of_menu(win, widget, title, menu, before=None):
                 continue
             text = a.text().replace("&&", "&")
             if a.menu() is not None:
-                card.button("menu:%d" % i, text + " " + nk.PLAY, lambda m=a.menu(): state.update(menu=m), keep=True)
+                card.button("menu:%d" % i, text, lambda m=a.menu(): state.update(menu=m), keep=True).dress(lk.OPEN, lk.RIGHT)
             else:
                 card.button("act:%d" % i, text, lambda a=a: a.trigger(), enabled=a.isEnabled(), tip="" if a.toolTip() == a.text() else a.toolTip(),
                             checked=a.isChecked() if a.isCheckable() else None)
         if now is not menu:
-            card.button("back", nk.LEFT + " " + win.tr("card.back"), lambda: state.update(menu=menu), keep=True)
+            card.button("back", win.tr("card.back"), lambda: state.update(menu=menu), keep=True).dress(lk.OPEN, lk.LEFT)
     card = show(win, fill, widget)
     menu.setParent(card)                   # it lives as long as the card
     card.menu = menu

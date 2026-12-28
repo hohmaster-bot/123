@@ -8,6 +8,7 @@ from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
 from wp.app import creation_gifts as gifts
 from wp.i18n import i18n
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
@@ -30,7 +31,7 @@ class TrainingPage(cw.Page):
         self.boxes = {}
 
     def scale(self):
-        return float(self.win.main.session.setting("ui_scale"))
+        return asc.number(self.win.main.session)
 
     def layout_now(self):
         wide = self.win.width() >= RECEIPT_FROM * self.scale()

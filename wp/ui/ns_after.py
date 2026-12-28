@@ -1,0 +1,73 @@
+"""The buttons beside a weapon that come only when there is something to press (package 94 B.7): reload, both hands, what comes after a hit,
+which of several strikes hit; and the row of a last attack that was no weapon of the list. A part of the block of the attacks."""
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QHBoxLayout
+
+from wp.app import number_cards as nc
+from wp.app import strikes as st
+from wp.ui import attack_list as al
+from wp.ui import hover_card as hc
+from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
+from wp.ui import ns_techniques as nt
+from wp.ui import roll_copy as rc
+from wp.ui import spell_damage_ui as spd
+from wp.ui import weapon_ask
+
+COL, HIT, EXTRA = "col", "hit", "extra"
+
+
+class AfterStrike:
+    """Needs of the block: _tr, session, moment, run, win, lay, scaled, widgets, _size."""
+
+    def _extras(self, r, off, rid):
+        """Small buttons in the row of their weapon, only when there is something to press."""
+        tr, out = self._tr, {}
+        small = lambda w: nk.paint(w, "ns", "small")
+        if r["reload"] and self.session.character.in_combat:
+            out["reload"] = small(weapon_ask.reload_button(tr, self.run, r))
+        if r["twf"] is not None and not off:
+            b = out["twf"] = nk.Button(tr("ns.both"), "small", look=lk.LAMP)
+            b.setCheckable(True)
+            b.setChecked(r["twf"])
+            b.setToolTip("\n".join(x for x in (al.pair_words(tr, r), tr("attack.twf_tip")) if x))
+            b.clicked.connect(lambda on: self.run("set_twf", rid=rid, on=bool(on)))
+        if self.moment is not None and not off and self.moment.record in (rid, "") and self.moment.kind in ("attack", "maneuver") \
+                and (self.moment.kind == "maneuver" or self.moment.oid == rid):
+            out.update(self._after())
+        return out
+
+    def _after(self):
+        """The buttons under the last attack: what comes after a hit, and which of several strikes hit."""
+        tr, session, moment, out = self._tr, self.session, self.moment, {}
+        for a in st.after_buttons(session, moment):
+            b = out["after:" + a["aid"]] = nk.Button(a["name"], "small")
+            b.setEnabled(not a["done"])
+            b.setToolTip(a["name"] + "\n" + tr("after.done" if a["done"] else "after.tip"))
+            b.clicked.connect(lambda _=False, x=a: rc.after_press(self.win, self.run, moment, x))
+        if len(moment.hits) > 1:
+            missed = st.state(session, moment)["missed"]
+            n = len(moment.hits)
+            b = out["hits"] = nk.Button(tr("ns.hits", n=n - len(missed), of=n), "small", look=lk.OPEN)
+            b.setToolTip(tr("strike.hits_tip"))
+            b.clicked.connect(lambda _=False: nt.hits_card(self, moment, b))
+        return out
+
+    def _other_moment(self):
+        """The last attack was no weapon of the list (a spell, an ability): its name and its damage in a row of its own."""
+        tr, moment = self._tr, self.moment
+        line = QHBoxLayout()
+        line.setSpacing(nk.px(self.scaled, "between_x"))
+        name = self._size(nk.Elided(moment.name, "title", Qt.ElideMiddle), COL)
+        said = st.named(tr, moment, st.button_text(tr, self.session, moment))
+        b = self._size(nk.Button(said, "b", "primary"), COL)
+        hc.attach(b, nc.of_moment(tr, self.session, moment), sides=hc.UNDER)
+        b.clicked.connect(lambda _=False: rc.throw_damage(self.win, self.run, moment))
+        for w in (name, self._size(nk.label(""), HIT), b):
+            line.addWidget(w)
+        more = dict(spd.others(self.win, self.run, moment), **self._after())
+        for w in more.values():
+            line.addWidget(self._size(nk.paint(w, "ns", "small"), EXTRA))
+        line.addStretch(1)
+        self.lay.addLayout(line)
+        self.widgets[("strip", "")] = dict({"title": name, "damage": b}, **more)

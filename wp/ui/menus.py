@@ -12,6 +12,7 @@ from PySide6.QtGui import QAction, QActionGroup, QDesktopServices
 
 from wp.app import key_table, paths
 from wp.app import rule_links as rl
+from wp.ui import auto_scale as asc
 from wp.ui import rule_links_ui as rlu
 from wp.ui import screen_pick as sp
 from wp.ui.key_edit import to_qt
@@ -70,6 +71,7 @@ def build(win):
         group.addAction(a)
     win.menus["scale"] = v.addMenu("")
     group = QActionGroup(win)
+    group.addAction(_act(win, win.menus["scale"], "scale.auto", lambda _=False: win.session_settings("settings_reset", key=asc.KEY), True))
     for s in win.shell["scales"]:
         a = _act(win, win.menus["scale"], "scale.%s" % s, lambda _=False, sc=s: win.set_setting("ui_scale", sc), True)
         a.setText("%d %%" % round(s * PERCENT))
@@ -170,9 +172,11 @@ def retranslate(win, tr):
     for lg in LANGS:
         win.actions["lang." + lg].setText(tr("lang." + lg))
         win.actions["lang." + lg].setChecked(lg == lang)
-    scale = float(win.session.setting("ui_scale"))
+    scale, auto = asc.number(win.session), asc.is_auto(win.session)
+    win.actions["scale.auto"].setText(tr("scale.auto", n=round(scale * PERCENT)) if auto else tr("scale.auto_word"))
+    win.actions["scale.auto"].setChecked(auto)
     for s in win.shell["scales"]:
-        win.actions["scale.%s" % s].setChecked(float(s) == scale)   # the setting holds one of these values
+        win.actions["scale.%s" % s].setChecked(not auto and float(s) == scale)
     update_enabled(win)
     _theme_menu(win, tr)
 

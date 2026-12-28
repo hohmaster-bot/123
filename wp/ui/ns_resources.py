@@ -6,121 +6,31 @@ of 24 px each: the name, an arrow, the number, an arrow.
 A press on a number = the card of the resource: a field with Spend / Give back / Set (HP: Damage / Heal / Set), what the former
 buttons did (temporary HP, overload, the actions and the rules of a class resource, the own quick buttons), the sources of the
 maximum. The commands and the messages are those of wp/ui/resources_block.py."""
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
+from wp.app import class_row as cr
 from wp.app import gear_data as gd
 from wp.app import main_facts as mf
 from wp.app import number_tips as nt
 from wp.app import pool_texts as pt
+from wp.app import quick_cells as qc
 from wp.i18n import numbers as num
 from wp.ui import account_block as ab
 from wp.ui import ns_card as nc
+from wp.ui import hero_memory as hm
 from wp.ui import ns_kit as nk
+from wp.ui import ns_left as nl
+from wp.ui import ns_parts as np
+from wp.ui import run_action
 from wp.ui import tube_logic as tl
+from wp.ui.ns_res_rows import ResRow, SupplyRow
 from wp.ui.resource_row import BALANCE, HP, MANA, OVERLOAD, POOL, RES
 from wp.ui.resources_block import MAX_OF, STEP, ResourcesBlock
-from wp.ui.tube import Tube, color
 
-BP, ENERGY = "bp", "energy"
+BP, ENERGY, COMFORT, TRAINING = "bp", "energy", "comfort", "training"
 FIELD_MOST = RES["damage_max"]
+LEAST_COLUMN = 330                     # px at 100 %: the bars, some counters and the buttons at the bottom
 LEAST_LOW = 60                         # px at 100 % of the scrolling part that is always there
-
-
-class Press(QWidget):
-    """A strip that hears both buttons of the mouse."""
-
-    def __init__(self, press):
-        super().__init__()
-        self.press = press
-        self.setCursor(Qt.PointingHandCursor)
-
-    def mouseReleaseEvent(self, event):
-        if event.button() in (Qt.LeftButton, Qt.RightButton) and self.rect().contains(event.position().toPoint()):
-            self.press()
-        super().mouseReleaseEvent(event)
-
-
-class ResRow(QWidget):
-    """One resource: the row of 22 px and the bar of 12 px."""
-
-    def __init__(self, block, rid, kind, name=""):
-        super().__init__()
-        self.block, self.rid, self.kind, self.own, self.data = block, rid, kind, name, {"current": 0, "max": 0}
-        lay = self.lay = QVBoxLayout(self)
-        lay.setContentsMargins(0, 0, 0, 0)
-        lay.setSpacing(1)
-        self.head = Press(lambda: block.open_card(rid, self.head))
-        row = self.line = QHBoxLayout(self.head)
-        row.setContentsMargins(0, 0, 0, 0)
-        self.sign = QFrame()
-        self.name, self.mark = nk.Elided("", "line"), nk.label("", "word")
-        self.stepper = nk.Stepper(lambda n: block.press(rid, "plus" if n > 0 else "minus"), "line")
-        self.stepper.value.setAlignment(Qt.AlignCenter)
-        for w, stretch in ((self.sign, 0), (self.name, 1), (self.mark, 0), (self.stepper.minus, 0), (self.stepper.plus, 0),
-                           (self.stepper.value, 0)):
-            row.addWidget(w, stretch)
-        self.stepper.hide()
-        self.value = self.stepper.value
-        self.value.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
-        self.tube = Tube(rid, RES["tokens"].get(kind, POOL))
-        self.tube.clicked.connect(lambda _r: block.open_card(rid, self.head))
-        lay.addWidget(self.head)
-        lay.addWidget(self.tube)
-
-    def set_scale(self, scale):
-        self.head.setFixedHeight(nk.px(scale, "res_row"))
-        self.line.setSpacing(max(1, round(4 * scale)))
-        side = round(10 * scale)
-        self.sign.setFixedSize(side, side)
-        for b in (self.stepper.minus, self.stepper.plus):
-            b.setFixedSize(nk.px(scale, "arrow_w"), nk.px(scale, "arrow_h"))
-        self.value.setMinimumWidth(round(50 * scale))
-
-    def show_data(self, data, name, colors, scale, style, mark="", temp=0, step=0, temp_step=0):
-        self.data = dict(data)
-        cur, most = int(data["current"]), int(data["max"])
-        self.setEnabled(not data.get("idle"))
-        self.name.put(name)
-        self.value.setText(num.of(cur, most))
-        nk.paint(self.value, "tone", "danger" if cur < 0 else "warn" if tl.over_max(cur, most) else "")
-        self.mark.setText(mark)
-        self.mark.setVisible(bool(mark))
-        high = nk.px(scale, "res_bar")
-        self.tube.set_look(style, "big", dict(colors, target=high), 16777215, high)
-        self.tube.set_values(cur, most, temp, step, temp_step)
-        self.sign.setStyleSheet("background-color: %s; border-radius: %dpx;" % (
-            color(colors.get(self.tube.token)).name(), max(1, round(2 * scale))))
-
-
-class SupplyRow(QWidget):
-    """A thing that is counted: its name, an arrow, the number, an arrow."""
-
-    def __init__(self, key, press, step):
-        super().__init__()
-        self.key = key
-        lay = self.lay = QHBoxLayout(self)
-        lay.setContentsMargins(0, 0, 0, 0)
-        self.head = Press(press)
-        self.name = nk.Elided("", "line", Qt.ElideMiddle)
-        inner = QHBoxLayout(self.head)
-        inner.setContentsMargins(0, 0, 0, 0)
-        inner.addWidget(self.name)
-        self.stepper = nk.Stepper(step, "line")
-        lay.addWidget(self.head, 1)
-        lay.addWidget(self.stepper)
-
-    def show_data(self, name, text, scale, may=(True, True), tip=""):
-        self.setFixedHeight(nk.px(scale, "supply_row"))
-        self.lay.setSpacing(max(1, round(4 * scale)))
-        self.name.put(name)
-        self.stepper.set_scale(scale, least=46)
-        self.stepper.put(text)
-        for b, on in zip((self.stepper.minus, self.stepper.plus), may):
-            b.setEnabled(on)
-            b.setFixedHeight(nk.px(scale, "arrow_h"))
-        if tip:
-            self.head.setToolTip(tip)
 
 
 class NewResources(ResourcesBlock):
@@ -144,12 +54,96 @@ class NewResources(ResourcesBlock):
         self.under.setContentsMargins(0, 0, 0, 0)
         self.under.setSpacing(0)
         self.head = nk.label("", "title")
+        self.switch = np.Strip(self.pick_part, "small")
+        self.top_box = QWidget()
+        self.top_box.setObjectName("list_inner")
+        self.top_box.setLayout(self.top)
+        self.top.setContentsMargins(0, 0, 0, 0)
         self.box.addWidget(self.head)
-        self.box.addLayout(self.top)
+        self.box.addWidget(self.switch)
+        self.box.addWidget(self.top_box)
         self.rule = nk.line()
         self.box.addWidget(self.rule)
-        self.box.addWidget(self.scrolling(self.low, LEAST_LOW), 1)
+        self.box.addWidget(self.scrolling(self.low, LEAST_LOW))
+        self.log_rule, self.log = nk.line(), nl.FightLog(lambda: self.win.blocks["combat"].press("log"))
+        self.box.addWidget(self.log_rule)
+        self.box.addWidget(self.log, 1)
+        self.gap = QWidget()
+        self.gap.setObjectName("list_inner")
+        self.box.addWidget(self.gap, 1)
+        self.now = nl.NowPossible()
+        self.box.addWidget(self.now)
         self.box.addWidget(self.message)
+        self.reminders, self.kept = None, False        # kept = the row of the overload is there
+        self.switch.hide()
+        for w in (self.log_rule, self.log, self.now):
+            w.hide()
+
+    # ------------------------------------------------------------ the lower part (package 94B V5)
+    def take_reminders(self, block):
+        """"Now possible" stands at the bottom of this column; the block of the reminders stays its source."""
+        self.reminders = block
+        block.home = self
+
+    def show_now(self, entries, open_list):
+        self.now.fill(self._tr, entries, open_list)
+        self.now.set_scale(self.scale)
+        self.stale = True
+        self.share_room()
+
+    def pick_part(self, key):
+        hm.put(self.win, "screen_left", key)
+        self.share_room()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.share_room()
+
+    def arranged(self):
+        if self.in_header() != getattr(self, "comfort_away", None) and self._tr is not None and self.view is not None:
+            self._show()                       # the header got narrow or wide: the comfort moves
+        self.share_room()
+
+    def least_height(self, width):
+        return self.frame_height() + round(LEAST_COLUMN * self.scale)
+
+    def want_height(self, width):
+        return self.least_height(width)
+
+    def share_room(self):
+        """The bars, the counters, the log with what is left; under three lines the title is the switch "Resources / Log"."""
+        if self._tr is None or self.session is None or self.session.character is None or self.view is None:
+            return
+        gap, s = self.box.spacing(), self.session
+        fight = bool(s.character.in_combat and s.fight_lines())
+        now = self.now.sizeHint().height() + gap if self.now.buttons else 0
+        said = self.message.heightForWidth(self.room(self.width())) + gap if not self.message.isHidden() else 0
+        free = self.height() - self.frame_height() - now - said
+        rows = [r.sizeHint().height() for r in self.lines.values()] + [self.hits.sizeHint().height()]       # the hidden ones too: the switch must not undo itself
+        bars = sum(rows) + (len(rows) - 1) * max(0, self.top.spacing()) + gap
+        low = self.under.totalSizeHint().height() + gap * 2 + 1 if self.supply else 0
+        title = nk.px(self.scale, "title") + gap
+        line = nk.px(self.scale, "log_row")
+        room = free - title - bars - low - gap * 2 - 1 - self.log.head_height()
+        split = fight and room < nl.LEAST_LINES * line
+        pick = hm.get(s, "screen_left", "resources") if split else ""
+        self.switch.setVisible(split)
+        self.head.setVisible(not split)
+        self.head.setFixedHeight(nk.px(self.scale, "title"))
+        if split:
+            self.switch.put((("resources", self._tr("ns.left_resources")), ("log", self._tr("ns.left_log"))), pick)
+        for rid, r in self.lines.items():
+            r.setVisible(pick != "log" or rid == HP)
+        there = bool(self.supply) and pick != "log"
+        self.rule.setVisible(there)
+        self.area.setVisible(there)
+        shown = fight and pick != "resources"
+        self.log.setVisible(shown)
+        self.log_rule.setVisible(shown)
+        self.gap.setVisible(not shown)
+        if there:
+            most = free - title - bars - gap * 2 - 1 - (self.log.head_height() + nl.LEAST_LINES * line + gap * 2 + 1 if shown else 0)
+            self.area.setFixedHeight(max(1, min(self.under.totalSizeHint().height(), most)))
 
     def set_scale(self, scale, _tight=False):
         nk.margins(self.box, scale)
@@ -158,6 +152,8 @@ class NewResources(ResourcesBlock):
         self.hits_line.setSpacing(nk.px(scale, "between_x"))
         for r in self.lines.values():
             r.set_scale(scale)
+        for w in (self.switch, self.log, self.now):
+            w.set_scale(scale)
         self.stale = True
 
     def set_gap(self, _gap):
@@ -185,9 +181,15 @@ class NewResources(ResourcesBlock):
         self.take.setText(tr("resources.button.take_damage"))
         self.heal.setText(tr("resources.button.heal"))
         self._low(want, v)
+        self.log.show_data(tr, s)
         self.set_scale(scale)
+        self.share_room()
 
     def _rows(self, v):
+        self.comfort_away = self.in_header()
+        return self._rows_of(v)
+
+    def _rows_of(self, v):
         """((id, kind, name, data, in the lower part), ...): what the hero has. A maximum and a number of 0 = he has none."""
         tr, s, out = self._tr, self.session, []
         energy = bool(v.get("mechanics", {}).get(ENERGY))
@@ -196,16 +198,21 @@ class NewResources(ResourcesBlock):
             if rid == HP or int(d["max"]) or int(d["current"]):
                 out.append((rid, rid, tr("resource.energy") if rid == BALANCE and energy else tr("resource." + rid), d, False))
         info = v["pool_info"]
-        pools = [p for p in v.get("pools", ()) if int(p[2]["max"]) or int(p[2]["current"])]
+        in_row = cr.pools(s)                       # one thing, one place: the row of the class has them
+        pools = [p for p in v.get("pools", ()) if (int(p[2]["max"]) or int(p[2]["current"])) and p[0] not in in_row]
         mine = tuple(p for p in pools if info[p[0]]["where"] == pt.RESOURCES)
         big, small = tl.split_pools(mine, s.setting("pool_order"), s.setting("pools_large"), RES["large_pools"])
-        out += [(POOL + ":" + pid, POOL, name, d, False) for pid, name, d in big]
-        out += [(POOL + ":" + p[0], POOL, p[1], p[2], True) for p in tuple(small) + tuple(
+        out += [(POOL + ":" + p[0], POOL, p[1], p[2], True) for p in tuple(big) + tuple(small) + tuple(
             p for p in pools if info[p[0]]["where"] == pt.ACCOUNT)]
         for rid in RES["account"]:
-            if int(v[rid]["max"]) or int(v[rid]["current"]):
+            if (int(v[rid]["max"]) or int(v[rid]["current"])) and not (rid == COMFORT and self.in_header()):
                 out.append((rid, rid, tr("resource." + rid), v[rid], True))
         return out
+
+    def in_header(self):
+        """The comfort stands in the header; a narrow one has no room for it (V4)."""
+        head = self.win.blocks.get("identity") if self.win is not None else None
+        return head is not None and not getattr(head, "tight", True)
 
     def _make(self, want, ids):
         nk.clear(self.top, keep=(self.hits,))
@@ -223,16 +230,12 @@ class NewResources(ResourcesBlock):
         tr = self._tr
         if rid == HP and v.get("temp_hp"):
             return tr("mark.temp", n=v["temp_hp"])
-        if rid == MANA and v.get(OVERLOAD):
-            return tr("mark.overload", n=v[OVERLOAD])
         if rid == BALANCE and int(v[BP]["current"]):
             return tr("mark.bp", n=v[BP]["current"])
         return ""
 
     def _hover(self, rid, _kind, name, data, v):
         extra = []
-        if rid == MANA and v.get(OVERLOAD):
-            extra.append(self._tr("tip.overload", n=int(v[OVERLOAD])))
         if rid.startswith(POOL + ":"):
             extra += pt.hover_lines(self._tr, v["pool_info"][rid[len(POOL) + 1:]])
         row = self.lines[rid]
@@ -247,8 +250,12 @@ class NewResources(ResourcesBlock):
         rest = [(rid, name, int(d["current"]), int(d["max"])) for rid, _k, name, d, low in want if low]
         rolls = [("reroll:" + str(r[0]), tr("rerolls.resource", name=r[3]), r[4], r[5]) for r in self.reroll_data]
         own = [("count:" + str(cid), name, value, most) for cid, name, value, most in v["counters"]]
-        plain = [("number:" + k, tr("account.%s_word" % k), v["account"][k], None) for k in ab.NUMBERS if v["account"][k]]
-        parts = [(tr("supply.title"), rows), ("", rest + rolls + own + plain)]
+        place = cr.overload_place(self.session)
+        fight = bool(self.session.character.in_combat)
+        self.kept = bool(place == cr.LEFT or fight and self.kept and place != cr.ROW)         # nothing jumps before the end of the fight (V1.6)
+        over = [("overload:", tr("class.overload"), int(v[OVERLOAD]), None)] * self.kept
+        plain = [("number:" + k, tr("account.%s_word" % k), v["account"][k], None) for k in ab.NUMBERS if v["account"][k] and k != TRAINING]
+        parts = [("", over + rest + rolls + own + plain), (tr("supply.title"), rows)]
         ids = tuple((t, tuple(r[0] for r in rs)) for t, rs in parts)
         if getattr(self, "low_ids", None) != ids:
             self.low_ids, self.supply = ids, {}
@@ -269,17 +276,18 @@ class NewResources(ResourcesBlock):
         for _title, some in parts:
             for key, name, now, most in some:
                 kind = key.split(":")[0]
-                can = {"reroll": (now > 0, now < (most or 0)), "number": (False, False),
+                can = {"reroll": (now > 0, now < (most or 0)), "number": (False, False), "overload": (now > 0, True),
                        "item": (now > 0, most is None or now < most)}.get(kind, (True, True))
                 self.supply[key].show_data(name, now if most is None else num.of(now, most), scale, can)
-        self.rule.setVisible(bool(self.supply))
-        self.area.setVisible(bool(self.supply))
 
     # ------------------------------------------------------------ the lower rows
     def low_step(self, key, n):
         kind, _s, oid = key.partition(":")
         if kind == "item":
             return self.run("change_item_charges", iid=oid, delta=n)
+        if kind == "overload":
+            self.session.join_next("cell:overload")
+            return self.press(MANA, "overload_plus" if n > 0 else "overload_minus")
         if kind == "count":
             return self.run("change_counter", cid=oid, delta=n)
         if kind == "reroll":
@@ -292,6 +300,8 @@ class NewResources(ResourcesBlock):
     def low_card(self, key):
         kind, _s, oid = key.partition(":")
         at = self.supply[key]
+        if kind == "overload":
+            return self.win.blocks["combat"].attacks_block.overload_card(at)
         if kind == "count":
             return self.counter_card(oid, at)
         if kind == "item":
@@ -310,7 +320,6 @@ class NewResources(ResourcesBlock):
 
     def item_card(self, iid, at):
         """A thing that is counted: use it, set the number."""
-        from wp.ui import run_action
         tr, win = self._tr, self.win
 
         def fill(card):
@@ -374,11 +383,12 @@ class NewResources(ResourcesBlock):
     def press_value(self, rid):
         return self.open_card(rid)
 
-    def open_card(self, rid, at=None):
+    def open_card(self, rid, at=None, more=None):
+        """more(card) = what stands under the rest (the way of a cell of the class row)."""
         if self.win is None or self.session is None or self.session.character is None or rid not in self.rows:
             return None
         at = at or (self.lines[rid].head if rid in self.lines else self.supply.get(rid, self))
-        return nc.show(self.win, lambda card: self.fill_card(card, rid), at)
+        return nc.show(self.win, lambda card: (self.fill_card(card, rid), more(card) if more is not None else None), at)
 
     def fill_card(self, card, rid):
         tr, v = self._tr, self.session.view("resources")
@@ -418,6 +428,10 @@ class NewResources(ResourcesBlock):
         tr = self._tr
         for i, (a, back) in enumerate(ab.directions(info["actions"])):
             card.button("act:%d" % i, pt.label(tr, a, back), lambda a=a, b=back: ab.press_action(self, pid, a, b), tip=pt.action_line(tr, a, back))
+        for f, a in cr.in_card(self.session, pid):            # the other buttons of the mechanism (package 94B V1.9)
+            hover = qc.active_hover(self.session, f, a)
+            card.button("active:" + a.aid, a.name, lambda f=f, a=a, h=hover: run_action.use_active(self.win, self.run, f.fid, a.aid, h, a.name),
+                        enabled=not hover.get("refused"), tip=a.text)
         for cause, on in info["auto"]:
             card.button("rule:" + cause, tr("pool.auto." + cause), checked=on, keep=True,
                         do=lambda c=cause, v=on: self.run("set_pool_rule", pid=pid, rule=c, on=not v))

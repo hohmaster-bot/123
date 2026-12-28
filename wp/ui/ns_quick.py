@@ -3,6 +3,7 @@ The cells, their keys and what they hold are those of quick_panel.py; the first 
 from PySide6.QtWidgets import QHBoxLayout, QWidget
 
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
 from wp.ui.quick_block import QuickBlock
 
 ROW = 10
@@ -26,7 +27,7 @@ class NewQuick(QuickBlock):
         self.gear.setParent(None)
         self.line.addWidget(self.gear)
         self.high = "quick_h"
-        self.fold = nk.Button(nk.DOWN, "b")
+        self.fold = nk.Button("", "b", look=lk.OPEN)
         self.fold.clicked.connect(lambda _=False: self.toggle())
         self.line.addWidget(self.fold)
         self.box.addWidget(holder)
@@ -38,10 +39,20 @@ class NewQuick(QuickBlock):
         self.line.setSpacing(nk.px(scale, "between_x"))
         self.fold.setFixedWidth(nk.px(scale, "fold_w"))
         self.panel.gap = nk.px(scale, "between_x")
-        self.panel.box = (nk.px(scale, "quick_w"), nk.px(scale, self.high))
+        self.panel.box = (self.place_width(), nk.px(scale, self.high))
         self.panel.shown_rows = self.rows()
         self.panel.place()
         self.stale = True
+
+    def place_width(self):
+        """Ten equal places over the whole width: a digit never leaves its place."""
+        room = self.room(self.width()) - (self.fold.width() + self.line.spacing() if self.all_rows() > 1 else 0)
+        return max(nk.px(self.scaled, "quick_w") // 2, (room - (ROW - 1) * nk.px(self.scaled, "between_x")) // ROW)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.panel.box = (self.place_width(), nk.px(self.scaled, self.high))
+        self.panel.place()
 
     def set_gap(self, _gap):
         self.set_scale(self.scaled, self.high != "quick_h")
@@ -79,7 +90,7 @@ class NewQuick(QuickBlock):
 
     def arranged(self):
         """One row stands in its place; the opened rows grow upwards over the block above."""
-        self.fold.setText(nk.DOWN if not self.opened else nk.UP)
+        nk.paint(self.fold, "shown", self.opened)
         self.fold.setVisible(self.all_rows() > 1)
         if self.opened and self.parentWidget() is not None:
             low = self.geometry().bottom() + 1
@@ -97,4 +108,7 @@ class NewQuick(QuickBlock):
         self.gear.setVisible(bool(self.session.editor_mode))
         self.fold.setToolTip(self._tr("ns.quick_fold"))
         self.panel.shown_rows = self.rows()
+        first = next((i for i, c in enumerate(self.panel.data["layout"]) if not c), None)
+        for i, c in enumerate(self.panel.cells):
+            c.set_bare(not c.cell and i != first, i == first)
         self.set_scale(self.scaled, self.high != "quick_h")

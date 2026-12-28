@@ -7,6 +7,7 @@ the layout of before. "Fold" (and Esc) on a tab is remembered for that tab until
 expanded by hand stays as before. The setting big_tabs: "small" (default) / "always" / "never".
 Also: where the own window "Catalog" opens when the main window is small.
 """
+from wp.ui import auto_scale as asc
 from wp.ui.shell_data import SHELL
 
 DATA = SHELL["big_tabs"]
@@ -27,7 +28,7 @@ class BigTabs:
         return self.win.session.setting(SETTING)
 
     def narrow(self):
-        return self.win.width() / float(self.win.session.setting("ui_scale")) < DATA["width"]
+        return self.win.width() / asc.number(self.win.session) < DATA["width"]
 
     def small_enough(self):
         mode = self.mode()

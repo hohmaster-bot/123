@@ -3,6 +3,7 @@ Other; the squares of the actions and the reactions with "End the fight" far fro
 attack (wp/app/main_rows.py combat_row). Outside a fight: Start, Rest, weapons, Other; the line of the last fight in the place of the
 squares. What was a button of its own before and is pressed rarely stands in the card "Other". The commands and the menus are those
 of combat_tab.py; the attacks are a block of their own (ns_attacks.py, attacks_block)."""
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QWidget
 
 from wp.app import gear_data
@@ -16,6 +17,7 @@ from wp.ui import item_dialogs
 from wp.ui import moving_menu
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
 from wp.ui import quick_drag
 from wp.ui import rule_links_ui as rlu
 from wp.ui.combat_tab import COMBAT, HP, RESOURCES, CombatBlock
@@ -26,10 +28,32 @@ STEP = 1
 LAST = 3                               # the last of the four columns
 
 
+class Said(nk.Elided):
+    """The message line inside the row of the squares: one line, the end goes, the hover says it whole."""
+
+    def __init__(self):
+        super().__init__("", "said")
+        self.setObjectName("message")
+        self.setTextFormat(Qt.PlainText)
+
+    def setText(self, text):
+        self.put(text)
+
+    def text(self):
+        return self.full
+
+    def setVisible(self, on):
+        super().setVisible(True)                 # it keeps its place: nothing moves
+
+    def hide(self):
+        self.put("")
+
+
 class NewCombat(CombatBlock):
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
         self.message.setParent(None)
+        self.message = Said()
         self.old = nk.store(self)
         self.area = self.inner = None
         self.attacks_block = AttacksBlock(self)
@@ -39,7 +63,7 @@ class NewCombat(CombatBlock):
         self.line = QHBoxLayout(self.second)
         self.line.setContentsMargins(0, 0, 0, 0)
         self.scaled, self.main_buttons, self.main_rows = 1.0, {}, ()
-        for w in (self.first, self.second, self.third, self.message):
+        for w in (self.first, self.second, self.third):
             self.box.addWidget(w)
         self.box.addStretch(1)
 
@@ -56,6 +80,7 @@ class NewCombat(CombatBlock):
         for g in (self.first, self.third):
             g.set_scale(scale)
         side = nk.px(scale, "square")
+        self.second.setFixedHeight(nk.px(scale, "button"))
         for b in self.squares + self.reaction_squares:
             b.setFixedSize(side, side)
         drop = self.main_buttons.get("ways")
@@ -95,7 +120,7 @@ class NewCombat(CombatBlock):
         for g in (self.first, self.third):
             g.clear()
         cp.drop_focus(self.second)
-        nk.clear(self.line)
+        nk.clear(self.line, keep=(self.message,))
         self.main_buttons, self.squares, self.reaction_squares = {}, [], []
         if ch is None or self.win is None:
             return
@@ -107,13 +132,16 @@ class NewCombat(CombatBlock):
             self._second(tr, c)
         elif ch.fight_ot is not None:
             self.line.addWidget(nk.Elided(tr("journal.cmd.end_combat").replace("[", "").replace("]", "").format(
-                morale=num.signed(ch.fight_morale), ot=ch.fight_ot), "line"))
-        self.second.setVisible(self.line.count() > 0)
+                morale=num.signed(ch.fight_morale), ot=ch.fight_ot), "line"), 1)
+            self.line.addWidget(self.message, 1)
+        else:
+            self.line.addWidget(self.message, 1)
+        self.message.setVisible(bool(self.message.text()))
         self._third(tr, c)
         self.set_scale(self.scaled)
 
-    def _put(self, grid, key, text, do, tip="", kind="", ask=None, ns="b", **where):
-        b = self.main_buttons[key] = nk.Button(text, ns, kind)
+    def _put(self, grid, key, text, do, tip="", kind="", ask=None, ns="b", look=lk.ACT, **where):
+        b = self.main_buttons[key] = nk.Button(text, ns, kind, look)
         b.setToolTip(tip)
         b.clicked.connect(lambda _=False: do())
         if ask is not None:
@@ -136,14 +164,14 @@ class NewCombat(CombatBlock):
             pair.addWidget(self._put(None, "move", "%s: %d" % (tr("move.button"), ch.moves_round), lambda: self.press("move"), tip,
                                      ask=self.moves_card), 1)
             self.main_buttons["move"].short = "%s: %d" % (tr("move.short"), ch.moves_round)
-            pair.addWidget(self._put(None, "ways", nk.DOWN, self.moves_card, tr("moving.list_tip")))
+            pair.addWidget(self._put(None, "ways", "", self.moves_card, tr("moving.list_tip"), look=lk.OPEN))
             g.put(holder)
             self._put(g, "zero", tr("combat.zero"), lambda: self.press("zero"), tr("combat.zero_hint")).short = tr("combat.zero_short")
         else:
             self._put(g, "combat", tr("combat.start"), lambda: self.press("combat"), kind="primary")
-            self._put(g, "rest", tr("tab.rest") + " " + nk.DOWN, self.rest_card)
-        self._put(g, "arms", tr("arms.button") + " " + nk.DOWN, self.arms_card, tr("arms.tip")).short = tr("arms.short") + " " + nk.DOWN
-        self._put(g, "rare", tr("layout.act.rare"), self.other_card, tr("ns.other_tip"))
+            self._put(g, "rest", tr("tab.rest"), self.rest_card, look=lk.OPEN)
+        self._put(g, "arms", tr("arms.button"), self.arms_card, tr("arms.tip"), look=lk.OPEN).short = tr("arms.short")
+        self._put(g, "rare", tr("layout.act.rare").replace(nk.DOWN, "").strip(), self.other_card, tr("ns.other_tip"), look=lk.OPEN)
 
     def _second(self, tr, c):
         for kind, name, squares, spend, back in (
@@ -154,7 +182,7 @@ class NewCombat(CombatBlock):
             self.line.addWidget(nk.label(name, "word"))
             out = self.squares if kind == "action" else self.reaction_squares
             for n, spent in squares:
-                b = nk.Button(str(n), "square")
+                b = nk.Button(str(n), "square", look=lk.COUNT)
                 b.setObjectName("%s_spent" % kind if spent else "%s_square" % kind)
                 b.setProperty("spent", bool(spent))
                 b.setToolTip(tr("combat.square_return" if spent else "combat.square_spend"))
@@ -165,7 +193,8 @@ class NewCombat(CombatBlock):
                 out.append(b)
                 self.line.addWidget(b)
             self.line.addSpacing(max(1, round(8 * self.scaled)))
-        self.line.addStretch(1)
+        self.line.addWidget(self.message, 1)            # "copied: ..." has its place here: the block never grows (R8)
+        self.line.addStretch(0)
         self.line.addWidget(self._put(None, "end", tr("combat.end"), lambda: self.press("combat")))
 
     def _third(self, tr, c):
@@ -173,7 +202,7 @@ class NewCombat(CombatBlock):
         below = int(c.get("hp_current", 0)) < 0 and not c.get("dead")
         if below or c.get("dead"):
             words = self.defense_row.state.text() if c.get("dead") else "%s %s" % (tr("defense_row.negative"), self.defense_row.negative.currentText())
-            b = self._put(g, "negative", words + ("" if c.get("dead") else " " + nk.DOWN), self.negative_card, tr("defense_row.tip_negative"),
+            b = self._put(g, "negative", words, self.negative_card, tr("defense_row.tip_negative"),
                           kind="danger", span=nk.PX["grid"] // 2)
             b.setEnabled(below)
         self.main_rows = mr.combat_row(self.session, tr)
@@ -184,7 +213,7 @@ class NewCombat(CombatBlock):
             self.attacks_block.mech_button(m, g)
         rest = there[most:]
         if rest or away:
-            self._put(g, "more", tr("layout.block.more") + " " + nk.DOWN, lambda: self.more_card(rest, away), place=LAST)
+            self._put(g, "more", tr("layout.block.more"), lambda: self.more_card(rest, away), look=lk.OPEN, place=LAST)
         g.setVisible(bool(g.things))
 
     # ------------------------------------------------------------ the cards
@@ -211,7 +240,7 @@ class NewCombat(CombatBlock):
                                 tip=moving_rows.tip(tr, row))
             card.rule()
             card.button("set", tr("move.ask") + "\u2026", self.correct_moves)
-        return nc.show(self.win, fill, self._at("move"), "card_mid")
+        return nc.show(self.win, fill, self._at("move"))
 
     def rest_card(self):
         page = lambda key: self._rest_page().act(key)
@@ -272,7 +301,7 @@ class NewCombat(CombatBlock):
             links = rl.links_for(COMBAT)
             for link in links:
                 card.button("link:" + link.url, link.title, lambda u=link.url: rlu.open_url(u), tip=link.url)
-        return nc.show(win, fill, self._at("rare"), "card_mid")
+        return nc.show(win, fill, self._at("rare"))
 
     def _popup(self, menu, button):
         """The menus of the former block open beside a button that is on the screen."""

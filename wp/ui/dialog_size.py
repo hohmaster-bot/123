@@ -5,6 +5,7 @@ from the fitted one (window.set_setting: a settings command, D22). Pure numbers:
 import shiboken6
 from PySide6.QtGui import QGuiApplication
 
+from wp.ui import auto_scale as asc
 from wp.ui import dialog_logic as dl
 
 SETTING = "dialog_sizes"
@@ -47,7 +48,7 @@ class SizedDialog:
     def _least(self, size):
         if self.LEAST is None or self._size_win is None:
             return size
-        scale = float(self._size_win.session.setting("ui_scale"))
+        scale = asc.number(self._size_win.session)
         return tuple(max(a, round(b * scale)) for a, b in zip(size, self.LEAST))
 
     def remember(self):

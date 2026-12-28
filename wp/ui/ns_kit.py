@@ -2,24 +2,25 @@
 
 The grid: a button is as wide as its COLUMN, never as its word (Button: Ignored policy); a word that does not fit loses its middle
 and the hover says it whole. px(scale, name) = the sizes of layout_spec.json screen_new.px times the interface scale. The look of
-every part comes from the style sheet: the property ns = "b" (26 px), "small" (22), "arrow", "dash", "flat", "number" of a button,
+every part comes from the style sheet: the property look (ns_look.py) and ns = "b" (26 px), "small" (22), "arrow", "dash", "flat", "number" of a button,
 "cell" of a frame, "title" / "word" / "value" of a label."""
 import shiboken6
-from PySide6.QtCore import QEvent, QSize, Qt, Signal
-from PySide6.QtGui import QFontMetrics, QIcon
-from PySide6.QtWidgets import (QFrame, QGridLayout, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QStyle, QStyleOptionButton,
-                               QStylePainter, QToolTip, QVBoxLayout, QWidget)
+from PySide6.QtCore import QEvent, QSize, Qt
+from PySide6.QtGui import QFontMetrics
+from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 from wp.theme import qss
 from wp.ui import components as cp
+from wp.ui import ns_look as lk
 from wp.ui.hover_card import PROP
 from wp.ui.layout_spec import SPEC
+from wp.ui.ns_button import AIR, Button     # noqa: F401 - the button of the grid
 
 NEW = SPEC["screen_new"]
 PX = NEW["px"]
 DOWN, UP, LEFT, RIGHT, PLAY = "\u25be", "\u25b4", "\u25c0", "\u25b6", "\u25b8"
 DOT = " \u00b7 "
-AIR = 6                                # px of a button that its word never takes: the border and the smallest padding, both sides
+LINES = (14, 19)                       # px at 100 %: the word and the number of a cell
 REPEAT_AFTER, REPEAT = 400, 90         # ms: a held arrow
 
 
@@ -34,77 +35,6 @@ def paint(w, name, value):
         w.setProperty(name, value)
         cp.repolish(w)
     return w
-
-
-class Button(QPushButton):
-    """A button of the grid. asked = the right button of the mouse (the card)."""
-    asked = Signal()
-    wide, short = 0, ""
-
-    def __init__(self, text="", ns="b", kind=""):
-        super().__init__(text)
-        self.setProperty("ns", ns)
-        if kind:
-            cp.kind(self, kind)
-        self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
-
-    def setFixedWidth(self, w):
-        """A layout gives no width of its own to an Ignored thing, whatever its least width is."""
-        self.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
-        self.wide = w
-        super().setFixedWidth(w)
-
-    def setFixedSize(self, w, h):
-        self.setFixedWidth(w)
-        super().setFixedHeight(h)
-
-    def sizeHint(self):
-        """The style sheet takes the least width back when it dresses the button: the layout asks here."""
-        got = super().sizeHint()
-        return QSize(self.wide, got.height()) if self.wide else got
-
-    def room(self):
-        return self.contentsRect().width() - AIR - (self.iconSize().width() + AIR if self.pictured() else 0)
-
-    def pictured(self):
-        """The picture is drawn: it goes when the word (its short form) has no room beside it."""
-        if self.icon().isNull():
-            return False
-        words = QFontMetrics(self.font()).horizontalAdvance(self.short or self.text())
-        free = self.contentsRect().width() - AIR
-        return words <= free - self.iconSize().width() - AIR or words > free
-
-    def shown_text(self):
-        """The whole text, else its short form (short), else the middle goes."""
-        m, room = QFontMetrics(self.font()), self.room()
-        words = self.short if self.short and m.horizontalAdvance(self.text()) > room else self.text()
-        return m.elidedText(words, Qt.ElideMiddle, room)
-
-    def cut(self):
-        return self.shown_text() not in (self.text(), self.short)
-
-    def minimumSizeHint(self):
-        return QSize(self.wide or 1, super().minimumSizeHint().height())
-
-    def paintEvent(self, _event):
-        p, o = QStylePainter(self), QStyleOptionButton()
-        self.initStyleOption(o)
-        o.text = self.shown_text().replace("&", "&&")
-        if not self.pictured():
-            o.icon = QIcon()
-        p.drawControl(QStyle.CE_PushButton, o)
-
-    def event(self, event):
-        if event.type() == QEvent.ToolTip and self.shown_text() != self.text() and self.property(PROP) is None:
-            tip = self.toolTip()
-            QToolTip.showText(event.globalPos(), self.text() + ("\n" + tip if tip else ""), self)
-            return True
-        return super().event(event)
-
-    def mouseReleaseEvent(self, event):
-        super().mouseReleaseEvent(event)
-        if event.button() == Qt.RightButton and self.rect().contains(event.position().toPoint()):
-            self.asked.emit()
 
 
 class Elided(QLabel):
@@ -189,7 +119,8 @@ def line():
 
 def arrow(sign, slot, tip=""):
     """An arrow beside a number: a press = 1, held = again and again."""
-    b = Button(sign, "arrow")
+    b = Button("", "arrow", look=lk.COUNT)
+    b.sign = lk.LEFT if sign == LEFT else lk.RIGHT
     b.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
     b.setAutoRepeat(True)
     b.setAutoRepeatDelay(REPEAT_AFTER)
@@ -278,6 +209,12 @@ class Cell(QFrame):
 
     def minimumSizeHint(self):
         return QSize(1, super().minimumSizeHint().height())
+
+    def setFixedHeight(self, h):
+        """The two lines lie close: the thick lower edge of a key takes no part of a digit."""
+        super().setFixedHeight(h)
+        for w, line in ((self.word, LINES[0]), (self.value, LINES[1])):
+            w.setFixedHeight(lk.size(line))
 
     def put(self, word, value, tone=""):
         self.word.put(word)

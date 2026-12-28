@@ -130,9 +130,16 @@ def fallback_of(theme):
 
 def all_colors(theme, base):
     """Every colour: the own ones, then the derived ones (own colours too), then the fallback theme."""
-    own = dict(theme.get("colors", {}))
-    derived = {k: own[src] for k, src in _json(SCHEMA)["derived"].items() if k not in own and src in own}
-    return dict(dict(base["colors"]), **dict(derived, **own))
+    return dict(_derived(base["colors"]), **_derived(theme.get("colors", {})))
+
+
+def _derived(own):
+    """With the colours that come from other ones; a source may be derived itself (the order of the schema)."""
+    out = dict(own)
+    for k, src in _json(SCHEMA)["derived"].items():
+        if k not in out and src in out:
+            out[k] = out[src]
+    return out
 
 
 # ------------------------------------------------------------------ fonts
@@ -190,6 +197,11 @@ def _sizes(toks, shell, scale, density):
     for name, v in shell["grid"].items():         # package 94: the buttons and the cells of the new screen
         h = v * scale
         out[name], out[name + "_in"], out[name + "_focus"] = _px(h), _px(h - SIDES * border), _px(h - SIDES * ring)
+        out[name + "_key"] = _px(h - border - shell["key_edge_px"])         # package 94B: the thick lower edge of a key
+        out[name + "_part"] = _px(h - SIDES * (border + 1))                 # a part of a strip: its frame and its margin
+        out[name + "_part_on"] = _px(h - SIDES * (border + 1 + ring))
+        out[name + "_double"] = _px(h - SIDES * shell["key_edge_px"])
+    out["key_px"] = _px(shell["key_edge_px"])
     if "font_body" in toks:
         out["font_value"] = _px(float(toks["font_body"]) * shell["value_px"] / shell["icon_text_px"])
     pad = float(out["space_2"])
@@ -212,6 +224,7 @@ def _colours(toks, shell):
     side = "light" if ct.luminance(toks["background"]) > BRIGHT else "dark"
     on = "light" if ct.luminance(accent) > BRIGHT else "dark"
     out = {"accent_" + k: ct.mix(accent, away, share) for k, share in shell["accent_shift"].items()}
+    out["key_edge_main"] = toks.get("key_edge_main") or ct.mix(accent, ct.BLACK, shell["key_edge_shade"])      # always darker: the key stands out
     for name in shell["icons"]:
         out["icon_" + name] = os.path.join(ICONS, "%s_%s.svg" % (name, on if name == "check" else side)).replace(
             os.sep, "/")

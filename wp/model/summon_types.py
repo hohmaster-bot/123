@@ -76,6 +76,7 @@ class Creature:
     template: str = ""                 # the template id it was summoned from ("" = an own creature)
     module: str = ""                   # the module of its template ("" = none)
     hp_max: str = "0"
+    hit_dice: str = ""                 # package 94B: "3d8" ("" = not known): a beast throws them when it comes
     hp_current: int = 0                # may be 0 or below: flagged red, never removed
     ac: str = "10"                     # AC of every cell without its own value
     ac_cells: Dict[str, str] = field(default_factory=dict)   # AC cell id ("1".."9", not "5") -> its own value

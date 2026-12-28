@@ -1,5 +1,6 @@
 """The tab "Downtime" (packages 86 T2, 87A R, [OWNER]): everything between missions that costs attention, time points or
 comfort: rows with one clear button each (wp/ui/action_rows.py), the numbers of now on top. No rule of its own."""
+from wp.ui import auto_scale as asc
 from wp.theme import qss
 from wp.ui.action_rows import ActionRows
 from wp.ui.downtime_top import DowntimeTop
@@ -30,6 +31,6 @@ class DowntimePage(Page):
     def show_data(self, tr, s):
         ch, win = s.character, self.block.win
         theme = win.theme() if win is not None else s.theme()
-        self.top.show_data(tr, ch, s.view("training")["comfort"]["max"], float(s.setting("ui_scale")),
+        self.top.show_data(tr, ch, s.view("training")["comfort"]["max"], asc.number(s),
                            (s.setting("resource_style"), qss.all_colors(theme, qss.fallback_of(theme))))
         self.rows_table.show_data(tr, s)

@@ -21,6 +21,8 @@ from wp.i18n import i18n
 from wp.i18n import names
 from wp.i18n import numbers as num
 from wp.app import change_text, ui_data
+from wp.ui import auto_scale as asc
+from wp.ui import ns_look
 from wp.ui import big_tabs, creature_strip, hold_keys, look, menus, note_marks, press_ask, qt_words, roll20_ui
 from wp.ui import components as cp
 from wp.ui import screen_pick as sp
@@ -56,6 +58,10 @@ class MainWindow(QMainWindow):
         self.expanded = None               # a block expanded to the whole body (package 35 P4)
         self.big = big_tabs.BigTabs(self)  # package 79: big tabs take the whole window by themselves
         self.full_keys = None if preview else hold_keys.FullKeys(self)   # package 79: the radial menu keys
+        self.rescaling = QTimer(self)      # package 94B: the automatic scale is counted again after the last resize
+        self.rescaling.setSingleShot(True)
+        self.rescaling.setInterval(asc.rules()["wait_ms"])
+        self.rescaling.timeout.connect(self.rescale)
         self.adapting = False              # an adapt() is waiting for the next event
         self.page_windows = {}             # the own windows of the top menus Settings / Catalog (package 36 P1.3)
         self.hint = HintBar(self, SHELL["hint"])
@@ -104,6 +110,7 @@ class MainWindow(QMainWindow):
         old = self.scroll.takeWidget()     # deleted later: no widget dies inside the signal that rebuilt it
         self.hint.setParent(None)
         self._build()
+        self.session.auto_scale = asc.step(self.width(), self.height()) if sp.is_new(self) else asc.WHOLE
         if old is not None:
             old.hide()
             old.deleteLater()
@@ -132,7 +139,7 @@ class MainWindow(QMainWindow):
         return look.fonts(self, theme)
 
     def apply_settings(self):
-        colors, scale = self._style(), float(self.session.setting("ui_scale"))
+        colors, scale = self._style(), asc.number(self.session)
         self.board.set_look(int(colors[GAP]), scale)
         for b in self.blocks.values():
             b.scale = scale
@@ -141,6 +148,15 @@ class MainWindow(QMainWindow):
         self.refit()
         QTimer.singleShot(0, self, self.refit)       # the new style sheet is polished on the next event: measure again
 
+    def rescale(self, first=False):
+        """The step of the automatic scale for the size of now (only the new screen); True = it changed."""
+        s = self.session
+        fit = asc.step(self.width(), self.height(), None if first else s.auto_scale) if sp.is_new(self) else asc.WHOLE
+        changed, s.auto_scale = fit != s.auto_scale, fit
+        if changed and asc.is_auto(s):
+            self.apply_settings()
+        return changed
+
     def _style(self):
         theme, self.contrast_shown = self.theme(), look.system_contrast(self)
         qss = look.style(self, theme) + self.background(theme)
@@ -148,6 +164,8 @@ class MainWindow(QMainWindow):
             self.qss = qss
             self.setStyleSheet(qss)
         self.tokens = look.tokens(self, theme)
+        ns_look.dress(self.tokens, asc.number(self.session))
+        ns_look.words(self.tr)
         return self.tokens
 
     def refit(self):
@@ -159,6 +177,7 @@ class MainWindow(QMainWindow):
     def showEvent(self, event):
         self.gone = False
         super().showEvent(event)
+        self.rescale(first=True)
         QTimer.singleShot(0, self, self.refit)
 
     def background(self, theme):
@@ -197,6 +216,7 @@ class MainWindow(QMainWindow):
         super().resizeEvent(event)
         self.big.check()
         self.adapt()
+        self.rescaling.start()
 
     def keyPressEvent(self, event):
         if event.key() == Qt.Key_Escape and self.big.escape():       # package 79: Esc folds an expanded tab

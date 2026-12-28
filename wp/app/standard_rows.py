@@ -47,3 +47,13 @@ def text(tr, r, record=""):
         shown = "%s (%s)" % (shown, rt.clean(weapon))
     roll = "/r %s%s \\ %s: %s" % (rt.die(), "%+d" % number if number else "", shown, tr("std.check"))
     return roll + rt.NL + "%s: %s" % (rt.clean(r["name"]), rt.clean(r["text"])), number
+
+
+def with_weapon(session, r, record):
+    """The row with the number and its sources WITH the armed thing of the record ("" = without a weapon)."""
+    ch = session.character
+    if not record:
+        return r
+    with rd.using(ch):
+        arm = next(x for x in std.armed(ch) if x.rid == record)
+        return dict(r, number=std.number(ch, r["id"], arm), lines=ar.source_lines(ch, std.lines(ch, r["id"], arm)), **{"with": ()})

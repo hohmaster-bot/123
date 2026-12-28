@@ -228,9 +228,9 @@ class NumberCard:
             card.named(tr("card.field.kind"), kind)
             card.note(tr("card.kind_note"))
         card.rule()
-        card.line(("more", tr("card.more") + " " + (nk.UP if self.more else nk.DOWN), self.toggle_more, {"keep": True}),
+        card.line(("more", tr("card.more"), self.toggle_more, {"keep": True}),
                   ("save", tr("card.add"), self.add, {"keep": True, "kind": "primary"}))
-        card.button("back", nk.LEFT + " " + tr("card.back"), lambda: self.go(EDIT), keep=True)
+        card.button("back", tr("card.back"), lambda: self.go(EDIT), keep=True)
         if not self.win.quiet:
             amount.setFocus()
 

@@ -195,7 +195,14 @@
   ["mana", "tube_empty", "ui", "tube"],
   ["comfort", "tube_empty", "ui", "tube"],
   ["pool", "tube_empty", "ui", "tube"],
-  ["accent", "tube_empty", "ui", "tube"]
+  ["accent", "tube_empty", "ui", "tube"],
+  ["text", "trough", "caption", "strip"],
+  ["thumb_text", "thumb", "caption", "strip"],
+  ["lamp", "thumb", "ui", "lamp"],
+  ["accent", "trough", "ui", "strip"],
+  ["key_edge", "surface", "ui", "key"],
+  ["skill_adv_line", "surface", "ui", "skill"],
+  ["skill_spec_line", "surface", "ui", "skill"]
  ],
   "marks": {
     "hp": ["resource.hp", "●"], "balance": ["resource.balance", "▲"], "mana": ["resource.mana", "■"],
@@ -232,6 +239,8 @@
   "status_mechanics": "chip_neutral",
   "status_other": "chip_neutral",
   "status_basic": "chip_neutral",
-  "status_own": "chip_neutral"
+  "status_own": "chip_neutral",
+  "key_edge": "control_outline", "trough": "background", "thumb": "chip_neutral", "thumb_text": "text", "lamp": "accent",
+  "skill_adv_line": "tier_silver", "skill_adv_mark": "tier_silver", "skill_spec_line": "tier_gold", "skill_spec_text": "tier_gold"
  }
 }

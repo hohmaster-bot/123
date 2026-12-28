@@ -86,14 +86,14 @@ S.case("v-defaults-valid", "pkg 19: every default passes its own schema", [])(
 
 # ---------------------------------------------------------------- set / reset / view
 def _reset_group():
-    a = run(app(), ("settings_set", {"key": "font_size", "value": 14}), ("settings_set", {"key": "ui_scale", "value": 1.5}))
+    a = run(app(), ("settings_set", {"key": "font_size", "value": 15}), ("settings_set", {"key": "ui_scale", "value": 1.5}))
     v = sv.get(a, None, "font_size")
     b = run(a, ("settings_reset_group", {"group": "general"}))
     return v.value, v.changed, st.get(b, "font_size"), st.get(b, "ui_scale"), sv.get(b, None, "font_size").changed
 
 
-S.case("r-set-reset-group", "pkg 19: font 14 (changed) -> reset group general -> 13 (package 67) and 1.0, not changed",
-       (14, True, 13, 1.0, False))(_reset_group)
+S.case("r-set-reset-group", "pkg 19: font 14 (changed) -> reset group general -> 14 (package 94B) and 1.0, not changed",
+       (15, True, 14, 1.0, False))(_reset_group)
 S.case("r-reset-one", "pkg 19: settings_reset brings one key back to its default", "ru")(
     lambda: st.get(run(app(), ("settings_set", {"key": "language", "value": "en"}), ("settings_reset", {"key": "language"})),
                    "language"))
@@ -108,7 +108,7 @@ def _round_trip():
     return st.get(b, "language"), st.get(b, "font_size"), st.to_data(b) == st.to_data(a)
 
 
-S.case("f-round-trip", "pkg 19: empty folder -> defaults; set en, save, load -> en; the rest default", ("en", 13, True))(_round_trip)
+S.case("f-round-trip", "pkg 19: empty folder -> defaults; set en, save, load -> en; the rest default", ("en", 14, True))(_round_trip)
 
 
 def _unknown_kept():

@@ -5,8 +5,8 @@ knows (a new one) stands in the last group."""
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
 
-from wp.ui import components as cp
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
 from wp.ui.layout_spec import SPEC
 from wp.ui.work_tabs import TabsBlock
 
@@ -38,13 +38,14 @@ class NewTabs(TabsBlock):
         self.groups_row, self.pages_row = nk.Grid(len(GROUPS)), nk.Grid(PAGE_COLUMNS)
         self.group_buttons, self.page_buttons, self.last = {}, {}, {}
         for gid, _tabs in GROUPS:
-            b = self.group_buttons[gid] = cp.kind(nk.Button("", "b"), "segment")
+            b = self.group_buttons[gid] = nk.Button("", "b", look=lk.TAB)
             b.setCheckable(True)
             b.clicked.connect(lambda _=False, g=gid: self.open_group(g))
         self.pages_place = QHBoxLayout()
         self.pages_place.setContentsMargins(0, 0, 0, 0)
         self.pages_place.addWidget(self.pages_row, 1)
-        self.cross = nk.Button(CROSS, "b")
+        self.cross = nk.Button(CROSS, "b", look=lk.OPEN)
+        self.cross.sign = ""
         self.cross.clicked.connect(lambda _=False: self.close_panel())
         self.pages_place.addWidget(self.cross)
         self.cross.hide()
@@ -183,7 +184,7 @@ class NewTabs(TabsBlock):
             self.pages_row.clear()
             self.page_buttons = {}
             for t in tabs if len(tabs) > 1 else ():
-                b = self.page_buttons[t] = cp.kind(nk.Button("", "b"), "segment")
+                b = self.page_buttons[t] = nk.Button("", "b", look=lk.TAB)
                 b.setCheckable(True)
                 b.clicked.connect(lambda _=False, x=t: self.select(x))
                 self.pages_row.put(b)

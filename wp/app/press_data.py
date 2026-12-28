@@ -6,6 +6,7 @@ from wp.model import stance_price as stp
 from wp.model import standard as std
 from wp.model import start_strip as sst
 from wp.model import twf
+from wp.rules_data import rules as rd
 
 AIMED, AGGRESSIVE, DOUBLE, ONE = std.AIMED, std.AGGRESSIVE, std.DOUBLE, std.ONE
 aimed_number = std.aimed
@@ -39,3 +40,12 @@ def special_preset(ch, rid):
         return {"required_group": record.group, "required_tags": (record.group,)}
     item = next((x for x in ch.items if x.iid == record.item), None)
     return {"required_tags": ((item.wkind or record.group) if item is not None else record.group,)}
+
+
+LEAST_LUCKY = 2                        # a lucky attack never begins at a natural 1
+
+
+def aggressive_drop(ch):
+    """How much AC the aggressive attack takes for its round."""
+    with rd.using(ch):
+        return -int(rd.const("way.aggressive.ac", ch))

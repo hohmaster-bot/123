@@ -97,6 +97,7 @@ class Session(Steps, Designs):
         self._catalogs = {}
         self._forget_steps()           # undo / redo and the combat log (wp/app/steps.py)
         self.editor_mode = False       # package 34: the editor mode (UI state, not saved); gates EDITOR_ONLY
+        self.auto_scale = 1.0          # package 94B: the step that fits the window (wp/ui/auto_scale.py), not saved
         self.notes = ()                # package 34: one-shot reminders of command results, until dismissed
         self.ask_focus = None          # package 87C: a hit while a status needs concentration
         self.ask_typed = None          # package 73: the window's question "how many on 1d8"
@@ -376,6 +377,7 @@ class Session(Steps, Designs):
         info = self._ask(before, dict(result.info))
         if command not in NON_UNDOABLE:
             self._record(before, command, params, info.pop(GAUGE, ()))
+            self._join(before)
         return self._changed(topics, info)
 
     def _ask(self, before, info):              # the questions of a command, in its undo step

@@ -1,6 +1,6 @@
 {
  "format": 1,
- "note": "Package 94 B.7: the mark 'main mechanic': what a player of the class presses in almost every fight. switches = families of which one works at a time: ONE button with a dash (main.switch.<id>), its members are buttons of abilities, '<ability>:<button>'. presses = a button of an ability: 'attack' = row 1 of the attacks (it changes an attack), 'combat' = the third row of the actions. The extra damage of an attack (Status.strike) needs no mark: it always stands in row 1. OPEN_QUESTIONS Q678. names = a shorter word on the button (an i18n key) where the name of the ability is used twice on the screen or is too long.",
+ "note": "Package 94 B.7: the mark 'main mechanic': what a player of the class presses in almost every fight. switches = families of which one works at a time: ONE button with a dash (main.switch.<id>), its members are buttons of abilities, '<ability>:<button>'. presses = a button of an ability: 'attack' = row 1 of the attacks (it changes an attack), 'combat' = the third row of the actions. The extra damage of an attack (Status.strike) needs no mark: it always stands in row 1. OPEN_QUESTIONS Q678. names = a shorter word on the button (an i18n key) where the name of the ability is used twice on the screen or is too long. Package 94B (ux4 V1): class_row = the one row of the class mechanism in the block of the attacks, in this order; kind: overload / count (a pool) / mark (a switch: its statuses) / big (the one-shot ability of a school, grey without its mark) / press / family (one of several) / spend and card (a reminder of a pool) / beast; word = the short name. What stands there is not repeated on the left, in 'Possible now' and among the statuses. in_card = buttons that stand in the card of a pool; now = buttons that stand only in 'Possible now'.",
  "switches": [
   {
    "id": "foe",
@@ -63,5 +63,233 @@
   "skaut_pace:reaction": "main.name.reaction_ac",
   "skaut_haste:haste": "main.name.haste",
   "mekh_exo:exo": "main.name.exo"
- }
+ },
+ "overload_classes": [
+  "volshebnik"
+ ],
+ "class_row": [
+  {
+   "key": "overload",
+   "kind": "overload",
+   "word": "class.overload",
+   "tight": "class.overload.tight"
+  },
+  {
+   "key": "field",
+   "kind": "mark",
+   "of": [
+    "volsh_school_"
+   ],
+   "statuses": [
+    "volsh_field_mark_transmutation",
+    "volsh_field_mark"
+   ],
+   "word": "class.field",
+   "tight": "class.field.tight"
+  },
+  {
+   "key": "volsh_school_abjuration_2:drop_mark",
+   "kind": "big",
+   "mark": "field",
+   "before": ":"
+  },
+  {
+   "key": "volsh_school_conjuration_3:drop_mark",
+   "kind": "big",
+   "mark": "field",
+   "before": ":"
+  },
+  {
+   "key": "volsh_school_divination_2:drop_mark",
+   "kind": "big",
+   "mark": "field",
+   "before": ":"
+  },
+  {
+   "key": "volsh_school_enchantment_2:drop_mark",
+   "kind": "big",
+   "mark": "field",
+   "before": ":"
+  },
+  {
+   "key": "volsh_school_evocation_2:drop_mark",
+   "kind": "big",
+   "mark": "field",
+   "before": ":"
+  },
+  {
+   "key": "volsh_school_illusion_2:drop_mark",
+   "kind": "big",
+   "mark": "field",
+   "before": ":"
+  },
+  {
+   "key": "volsh_school_necromancy_3:drop_mark",
+   "kind": "big",
+   "mark": "field",
+   "before": ":"
+  },
+  {
+   "key": "volsh_school_transmutation_2:drop_mark",
+   "kind": "big",
+   "mark": "field",
+   "before": ":"
+  },
+  {
+   "key": "pool:eldri_hate",
+   "kind": "count",
+   "pool": "eldri_hate",
+   "word": "class.hate"
+  },
+  {
+   "key": "koldun_eldri_beast:beast",
+   "kind": "beast",
+   "of": [
+    "koldun_eldri_beast"
+   ],
+   "word": "class.beast"
+  },
+  {
+   "key": "pool:tauma_barrier",
+   "kind": "count",
+   "pool": "tauma_barrier",
+   "word": "class.barrier"
+  },
+  {
+   "key": "pool:exo_mana",
+   "kind": "count",
+   "pool": "exo_mana",
+   "word": "class.exo_mana"
+  },
+  {
+   "key": "pool:exo_echo",
+   "kind": "count",
+   "pool": "exo_echo",
+   "word": "class.echo"
+  },
+  {
+   "key": "koldun_cerano_front:front",
+   "kind": "press",
+   "word": "class.front"
+  },
+  {
+   "key": "koldun_cerano_cloud:cloud_bolt",
+   "kind": "press",
+   "word": "class.bolt"
+  },
+  {
+   "key": "pool:pyro_passion",
+   "kind": "count",
+   "pool": "pyro_passion",
+   "word": "class.passion"
+  },
+  {
+   "key": "pool:geo_armor",
+   "kind": "count",
+   "pool": "geo_armor",
+   "word": "class.geo"
+  },
+  {
+   "key": "koldun_geo_armor:self",
+   "kind": "press",
+   "word": "class.geo_self"
+  },
+  {
+   "key": "koldun_geo_armor:ally",
+   "kind": "press",
+   "word": "class.geo_ally"
+  },
+  {
+   "key": "pool:hydro_waves",
+   "kind": "count",
+   "pool": "hydro_waves",
+   "word": "class.waves"
+  },
+  {
+   "key": "spend:hydro_waves",
+   "kind": "spend",
+   "pool": "hydro_waves",
+   "n": 1,
+   "word": "class.wave_heal"
+  },
+  {
+   "key": "pool:thanato_harvest",
+   "kind": "count",
+   "pool": "thanato_harvest",
+   "word": "class.harvest"
+  },
+  {
+   "key": "card:thanato_harvest",
+   "kind": "card",
+   "pool": "thanato_harvest",
+   "word": "class.harvest_hit"
+  },
+  {
+   "key": "koldun_sacro_tears:tears",
+   "kind": "press",
+   "word": "class.tears"
+  },
+  {
+   "key": "koldun_sacro_tears:give",
+   "kind": "press",
+   "word": "class.tears_give"
+  },
+  {
+   "key": "pool:unstable",
+   "kind": "count",
+   "pool": "unstable",
+   "word": "class.unstable"
+  },
+  {
+   "key": "pool:mekh_fuel",
+   "kind": "count",
+   "pool": "mekh_fuel",
+   "word": "class.fuel"
+  },
+  {
+   "key": "mekh_exo:exo",
+   "kind": "press",
+   "word": "class.exo"
+  },
+  {
+   "key": "mekh_master_expert:expert",
+   "kind": "press",
+   "word": "class.constructs"
+  },
+  {
+   "key": "foe",
+   "kind": "family"
+  },
+  {
+   "key": "land",
+   "kind": "family"
+  },
+  {
+   "key": "task",
+   "kind": "family",
+   "word": "class.task"
+  },
+  {
+   "key": "pool:skaut_pace",
+   "kind": "count",
+   "pool": "skaut_pace",
+   "word": "class.pace"
+  },
+  {
+   "key": "skaut_pace:adapt",
+   "kind": "press",
+   "word": "class.adapt"
+  }
+ ],
+ "in_card": {
+  "skaut_pace": [
+   "skaut_pace:dash",
+   "skaut_pace:impulse",
+   "skaut_pace:reaction",
+   "skaut_haste:haste"
+  ]
+ },
+ "now": [
+  "otst_destab:pay"
+ ]
 }

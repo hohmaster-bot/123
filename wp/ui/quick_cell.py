@@ -12,7 +12,7 @@ from wp.ui import quick_drag
 from wp.ui import slot_icons as si
 from wp.ui import stamp
 
-CORNER, NAME = 12, 14                  # px at 100 %: the corners, the short name (UI sizes, not rules)
+CORNER, NAME = 13, 14                  # px at 100 %: the corners, the short name (UI sizes, not rules)
 PAD = 3
 ICON = 0.5                             # the part of the cell a line picture takes
 DIM = 0.38                             # the opacity of what cannot be used now
@@ -25,7 +25,7 @@ class QuickCell(QPushButton):
         self.setObjectName("quick_cell")
         self.setContextMenuPolicy(Qt.CustomContextMenu)
         self.setFocusPolicy(Qt.TabFocus)       # a click leaves no focus ring: it would look like "on"
-        self.state, self.cell, self.key = None, {}, ""
+        self.state, self.cell, self.key, self.plus = None, {}, "", False
         self.dropped = None                    # package 87B: what is done with a thing dragged here
         self.setAcceptDrops(True)
         self.colors, self.scale = {}, 1.0
@@ -37,6 +37,12 @@ class QuickCell(QPushButton):
         self.setAccessibleName(state.name if state is not None else tr("quick.empty"))
         for name, on in (("active", state is not None and state.active), ("empty", not cell)):
             cp._set(self, name, "true" if on else "")
+        self.update()
+
+    def set_bare(self, bare, first):
+        """Package 94B R10: an empty cell is only its digit, the frame comes under the mouse; the first empty one has "+"."""
+        cp._set(self, "bare", "true" if bare else "")
+        self.plus = bool(first)
         self.update()
 
     def set_look(self, colors, scale):
@@ -124,6 +130,12 @@ class QuickCell(QPushButton):
             if st.stamp:                   # package 84: the brand of the thing, lower left
                 box = QRectF(self.rect()).adjusted(PAD, PAD, -PAD, -PAD)
                 stamp.draw(p, stamp.corner_box(box, left=True), st.stamp, self.colors)
+        if self.plus and st is None:
+            f = QFont(self.font())
+            f.setPixelSize(max(CORNER, round(NAME * self.scale)) + PAD)
+            p.setFont(f)
+            p.setPen(self._color("text"))
+            p.drawText(self.rect(), Qt.AlignCenter, "+")
         p.setFont(self.corner_font())
         self._corner(p, self.key, Qt.AlignLeft | Qt.AlignTop, "muted")
         if st is not None:

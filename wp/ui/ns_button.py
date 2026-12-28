@@ -1,0 +1,204 @@
+"""The button of the new main screen (package 94B): the frame comes from the style sheet, the words, the lamp, the arrows and the numbers
+at the right edge are drawn here, so nothing is cut and no word moves when the state changes."""
+from PySide6.QtCore import QEvent, QRect, QSize, Qt, Signal
+from PySide6.QtGui import QFont, QFontMetrics, QIcon, QPalette
+from PySide6.QtWidgets import QPushButton, QSizePolicy, QStyle, QStyleOptionButton, QStylePainter, QToolTip
+
+from wp.ui import components as cp
+from wp.ui import ns_look as lk
+from wp.ui.hover_card import PROP
+
+AIR = 6                                # px of a button that its word never takes: the border and the smallest padding, both sides
+FLAT_NS = ("flat", "number", "dash", "arrow", "square")      # buttons without the thick edge of a key
+
+
+class Button(QPushButton):
+    """A button of the grid. asked = the right button of the mouse (the card). look = one of the six kinds (ns_look.py).
+
+    sign = the arrow in its own part at the right (open, or a lamp with a list); lead = a drawn sign before the word; mark = a drawn
+    sign at the right end; tail = words at the right edge (a number, a price): they are never cut, the name gives way first."""
+    asked = Signal()
+    wide, short, sign, lead, mark, tail, tail_strong, rank = 0, "", "", "", "", "", False, ""
+
+    def __init__(self, text="", ns="b", kind="", look=lk.ACT):
+        super().__init__(text)
+        self.setProperty("ns", ns)
+        self.setProperty("look", look)
+        if look == lk.OPEN:
+            self.sign = lk.DOWN
+        if kind:
+            cp.kind(self, kind)
+        self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+
+    def dress(self, look, sign=None):
+        lk.look(self, look)
+        self.sign = (lk.DOWN if look == lk.OPEN else "") if sign is None else sign
+        self.update()
+        return self
+
+    def setFixedWidth(self, w):
+        """A layout gives no width of its own to an Ignored thing, whatever its least width is."""
+        self.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+        self.wide = w
+        super().setFixedWidth(w)
+
+    def setFixedSize(self, w, h):
+        self.setFixedWidth(w)
+        super().setFixedHeight(h)
+
+    def sizeHint(self):
+        """The style sheet takes the least width back when it dresses the button: the layout asks here."""
+        got = super().sizeHint()
+        return QSize(self.wide, got.height()) if self.wide else got
+
+    # ------------------------------------------------------------ the places inside
+    def is_look(self, *names):
+        return self.property("look") in names
+
+    def left(self):
+        """Do the words begin at the left edge?"""
+        return self.is_look(lk.LAMP) or bool(self.tail) or self.property("left") is True
+
+    def face(self):
+        """The font of the words; the chosen one is bold, the room is always counted for the bold one: nothing jumps."""
+        f = QFont(self.font())
+        if self.is_look(lk.PICK, lk.TAB):
+            f.setWeight(QFont.DemiBold)
+        return f
+
+    def sides(self):
+        """(px before the words, px after them): what the lamp, the signs and the tail take."""
+        before = after = 0 if self.property("ns") == "plain" else AIR // 2 if not self.left() else lk.size(AIR)
+        if self.is_look(lk.LAMP):
+            before = lk.size(lk.LAMP_LEFT + lk.RADIO + lk.LAMP_GAP)
+        if self.lead:
+            before += lk.size(lk.BIG_SIGN + AIR)
+        if self.sign:
+            after = lk.size(lk.SIGN_PART) if self.text() else 0
+        if self.mark:
+            after += lk.size(lk.BIG_SIGN + lk.BIG_AIR)
+        if self.tail:
+            after += QFontMetrics(self.tail_font()).horizontalAdvance(self.tail) + lk.size(AIR)
+        return before, after
+
+    def tail_font(self):
+        f = QFont(self.font())
+        if self.tail_strong:
+            f.setWeight(QFont.DemiBold)
+        return f
+
+    def room(self):
+        before, after = self.sides()
+        return self.width() - before - after - (self.iconSize().width() + AIR if self.pictured() else 0)
+
+    def pictured(self):
+        """The picture is drawn: it goes when the word (its short form) has no room beside it."""
+        if self.icon().isNull():
+            return False
+        words = QFontMetrics(self.face()).horizontalAdvance(self.short or self.text())
+        free = self.width() - sum(self.sides())
+        return words <= free - self.iconSize().width() - AIR or words > free
+
+    def shown_text(self):
+        """The whole text, else its short form (short), else the end goes."""
+        m, room = QFontMetrics(self.face()), self.room()
+        words = self.short if self.short and m.horizontalAdvance(self.text()) > room else self.text()
+        return m.elidedText(words, Qt.ElideRight, room)
+
+    def cut(self):
+        return self.shown_text() not in (self.text(), self.short)
+
+    def minimumSizeHint(self):
+        return QSize(self.wide or 1, super().minimumSizeHint().height())
+
+    # ------------------------------------------------------------ how it looks
+    def ink(self):
+        if not self.isEnabled():
+            return lk.ink("disabled_text")
+        if self.isChecked() and self.is_look(lk.PICK, lk.LAMP):
+            return lk.ink("thumb_text")
+        return self.palette().color(QPalette.Active, QPalette.ButtonText)
+
+    def paintEvent(self, _event):
+        p, o = QStylePainter(self), QStyleOptionButton()
+        self.initStyleOption(o)
+        o.text, o.icon = "", QIcon()
+        p.drawControl(QStyle.CE_PushButton, o)
+        r, color = QRect(self.rect()), self.ink()
+        if self.is_look(lk.ACT) and self.property("ns") not in FLAT_NS:          # the face of a key stands over its thick edge
+            down = 2 if self.isDown() else 0
+            r = r.adjusted(0, 1 + down, 0, -3 + down)
+        if self.rank:
+            lk.rank(p, self.rect(), self.rank)
+        before, after = self.sides()
+        self._signs(p, r, color)
+        if self.is_look(lk.LAMP):
+            side = lk.size(lk.RADIO)
+            lk.lamp(p, QRect(lk.size(lk.LAMP_LEFT), r.y() + (r.height() - side) // 2, side, side), self.isChecked(), self.isEnabled())
+        words, f = self.shown_text(), self.face()
+        if self.is_look(lk.PICK, lk.TAB) and not self.isChecked():
+            f = QFont(self.font())
+        wide = QFontMetrics(f).horizontalAdvance(words)
+        picture = self.iconSize().width() + AIR if self.pictured() else 0
+        first = before - (lk.size(lk.BIG_SIGN + AIR) if self.lead else 0)
+        whole = wide + picture + before - first
+        x = first if self.left() else first + max(0, (self.width() - first - after - whole) // 2)
+        if self.lead:
+            side = lk.size(lk.BIG_SIGN)
+            lk.sign(p, QRect(x, r.y() + (r.height() - side) // 2, side, side), self.lead, color)
+            x += before - first
+        if picture:
+            side = self.iconSize()
+            self.icon().paint(p, x, r.y() + (r.height() - side.height()) // 2, side.width(), side.height(), Qt.AlignCenter,
+                              QIcon.Normal if self.isEnabled() else QIcon.Disabled)
+            x += picture
+        p.setFont(f)
+        p.setPen(color)
+        p.drawText(QRect(x, r.y(), wide + 2, r.height()), Qt.AlignVCenter | Qt.AlignLeft | Qt.TextSingleLine, words)
+
+    def _signs(self, p, r, color):
+        """What stands at the right end: the arrow in its part, the sign of the mode, the number or the price."""
+        right = self.width()
+        if self.sign:
+            part, side = lk.size(lk.SIGN_PART) if self.text() else self.width(), lk.size(lk.SIGN)
+            kind = lk.UP if self.property("shown") and self.sign == lk.DOWN else self.sign
+            lk.sign(p, QRect(right - part + (part - side) // 2, r.y() + (r.height() - side) // 2, side, side), kind, color)
+            right -= part
+            if self.text() and self.property("ns") != "plain":
+                p.fillRect(right, 1, 1, self.height() - 2, lk.ink("control_outline"))
+        if self.mark:
+            side = lk.size(lk.BIG_SIGN)
+            right -= side + lk.size(lk.BIG_AIR)
+            lk.sign(p, QRect(right, r.y() + (r.height() - side) // 2, side, side), self.mark, color)
+        if self.tail:
+            p.setFont(self.tail_font())
+            p.setPen(color if self.tail_strong or not self.isEnabled() else lk.ink("muted"))
+            if self.rank == lk.SPECIALISED and self.isEnabled():
+                p.setPen(lk.ink("skill_spec_text"))
+            p.drawText(QRect(0, r.y(), right - lk.size(AIR), r.height()), Qt.AlignVCenter | Qt.AlignRight, self.tail)
+
+    def event(self, event):
+        if event.type() == QEvent.ToolTip and self.shown_text() != self.text() and self.property(PROP) is None:
+            tip = self.toolTip()
+            QToolTip.showText(event.globalPos(), self.text() + ("\n" + tip if tip else ""), self)
+            return True
+        return super().event(event)
+
+    def mouseReleaseEvent(self, event):
+        super().mouseReleaseEvent(event)
+        if event.button() == Qt.RightButton and self.rect().contains(event.position().toPoint()):
+            self.asked.emit()
+
+    # ------------------------------------------------------------ what a reader of the screen says
+    def checkStateSet(self):
+        super().checkStateSet()
+        self.say()
+
+    def say(self):
+        """"Enemy: Undead, on"."""
+        if self.is_look(lk.LAMP):
+            self.setAccessibleName("%s, %s" % (self.text(), lk.INK["on" if self.isChecked() else "off"]))
+        elif self.is_look(lk.PICK) and self.isChecked():
+            self.setAccessibleName("%s, %s" % (self.text(), lk.INK["chosen"]))
+        elif self.is_look(lk.LAMP, lk.PICK):
+            self.setAccessibleName(self.text())

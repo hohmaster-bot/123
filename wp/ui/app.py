@@ -14,6 +14,7 @@ import traceback
 from wp.app import crash_trace, paths, report_log, upkeep
 from wp.app.session import Session
 from wp.i18n import i18n
+from wp.ui import auto_scale as asc
 from wp.ui import demo, roll20_ui
 from wp.ui.shell_data import SHELL
 
@@ -70,7 +71,7 @@ def facts(app, win):
         g = screen.geometry()
         out.append(("screen", "%d x %d, Windows scale %d %%" % (g.width(), g.height(),
                                                                 round(screen.devicePixelRatio() * 100))))
-    out.append(("program scale", str(win.session.setting("ui_scale"))))
+    out.append(("program scale", str(asc.number(win.session))))
     ch = win.session.character
     if ch is not None:
         out.append(("rule set", " ".join(x for x in (ch.mechanics.mid, ch.mechanics.name) if x) or "standard"))

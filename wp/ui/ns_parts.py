@@ -1,0 +1,172 @@
+"""Two parts of the new main screen made of several buttons (package 94B, ux5 K1): Strip = one of several, Counter = a number between
+two arrows with its name."""
+from PySide6.QtCore import QEvent, QSize, Qt
+from PySide6.QtGui import QPainter
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QSizePolicy
+
+from wp.ui import components as cp
+from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
+
+
+class Strip(QFrame):
+    """One of several, one is always on: a sunken strip, the parts touch one another (look "pick")."""
+
+    def __init__(self, on_pick, ns="b"):
+        super().__init__()
+        self.setProperty("look", lk.PICK)
+        self.on_pick, self.ns, self.parts, self.now = on_pick, ns, {}, None
+        self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+        self.lay = QHBoxLayout(self)
+        self.lay.setContentsMargins(2, 2, 2, 2)
+        self.lay.setSpacing(0)
+
+    def put(self, parts, now):
+        """parts = ((key, words), ...)."""
+        if tuple(k for k, _t in parts) != tuple(self.parts):
+            cp.drop_focus(self)
+            nk.clear(self.lay)
+            self.parts = {}
+            for key, _text in parts:
+                b = self.parts[key] = nk.Button("", self.ns, look=lk.PICK)
+                b.setCheckable(True)
+                b.clicked.connect(lambda _=False, k=key: self.press(k))
+                b.installEventFilter(self)
+                self.lay.addWidget(b, 1)
+        for i, (key, text) in enumerate(parts):
+            self.parts[key].setText(text)
+        self.choose(now)
+        return self
+
+    def choose(self, key):
+        self.now = key
+        for i, (k, b) in enumerate(self.parts.items()):
+            b.setChecked(k == key)
+            if k == key:
+                b.setAccessibleName("%s, %s, %d / %d" % (b.text(), lk.INK["chosen"], i + 1, len(self.parts)))
+        self.update()
+
+    def press(self, key):
+        """A press on the chosen part does nothing."""
+        same = key == self.now
+        self.choose(key)
+        if not same:
+            self.on_pick(key)
+
+    def set_scale(self, scale):
+        self.setFixedHeight(nk.px(scale, "series_h" if self.ns == "small" else "button"))
+
+    def eventFilter(self, w, event):
+        if event.type() == QEvent.KeyPress and event.key() in (Qt.Key_Left, Qt.Key_Right):
+            keys = [k for k, b in self.parts.items() if b.isEnabled() and not b.isHidden()]
+            at = next((i for i, k in enumerate(keys) if self.parts[k] is w), 0)
+            to = keys[max(0, min(len(keys) - 1, at + (1 if event.key() == Qt.Key_Right else -1)))]
+            self.parts[to].setFocus()
+            self.press(to)
+            return True
+        return super().eventFilter(w, event)
+
+    def paintEvent(self, event):
+        """A thin line between two parts that are not chosen."""
+        super().paintEvent(event)
+        there = [b for b in self.parts.values() if not b.isHidden()]
+        p, high = QPainter(self), lk.size(12)
+        for a, b in zip(there, there[1:]):
+            if not a.isChecked() and not b.isChecked():
+                p.fillRect(b.x(), (self.height() - high) // 2, 1, high, lk.ink("border"))
+        p.end()
+
+    def minimumSizeHint(self):
+        return QSize(1, super().minimumSizeHint().height())
+
+
+class Facts(nk.Elided):
+    """"20 x3 . 80 ft . lucky 18+": no room = first the distance goes, then the words of the mode; both stay in the hover."""
+
+    def __init__(self, crit, reach="", mode=""):
+        self.parts = [x for x in ((crit, False), (reach, False), (mode, True)) if x[0]]
+        self.crit, self.reach, self.said = crit, reach, mode
+        super().__init__(nk.DOT.join(t for t, _m in self.parts), "word")
+
+    def shown(self):
+        m, room = self.fontMetrics(), self.contentsRect().width()
+        for out in (self.parts, [x for x in self.parts if x[0] != self.reach], self.parts[:1]):
+            if m.horizontalAdvance(nk.DOT.join(t for t, _m in out)) <= room:
+                return out
+        return self.parts[:1]
+
+    def cut(self):
+        return self.fontMetrics().horizontalAdvance(self.crit) > self.contentsRect().width()
+
+    def _fit(self):
+        self.setToolTip(self.full if self.toolTip() == "" and len(self.parts) > 1 and self.shown() != self.parts else self.toolTip())
+        self.update()
+
+    def paintEvent(self, _event):
+        p, x, m = QPainter(self), 0, self.fontMetrics()
+        for i, (text, strong) in enumerate(self.shown()):
+            words = (nk.DOT if i else "") + text
+            if i:
+                p.setPen(lk.ink("muted"))
+                p.drawText(x, 0, self.width(), self.height(), Qt.AlignLeft | Qt.AlignVCenter, nk.DOT)
+                x += m.horizontalAdvance(nk.DOT)
+                words = text
+            p.setPen(lk.ink("text" if strong else "muted"))
+            p.drawText(x, 0, self.width() - x, self.height(), Qt.AlignLeft | Qt.AlignVCenter, words)
+            x += m.horizontalAdvance(words)
+        p.end()
+
+
+class Counter(QFrame):
+    """"Name | < 4 >": the name opens the card, the arrows and the wheel change the number (look "count")."""
+
+    def __init__(self, on_step, on_card):
+        super().__init__()
+        self.setProperty("look", lk.COUNT)
+        self.on_step, self.on_card = on_step, on_card
+        self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+        self.setCursor(Qt.PointingHandCursor)
+        self.lay = QHBoxLayout(self)
+        self.lay.setSpacing(0)
+        self.name = nk.Elided("", "line")
+        self.minus, self.plus = nk.arrow(nk.LEFT, lambda: on_step(-1)), nk.arrow(nk.RIGHT, lambda: on_step(1))
+        self.value = nk.label("", "count", Qt.AlignHCenter)
+        for b in (self.minus, self.plus):
+            b.setProperty("inside", True)
+        self.lay.addWidget(self.name, 1)
+        for w in (self.minus, self.value, self.plus):
+            self.lay.addWidget(w)
+
+    def put(self, name, value, least=True, most=False, on=None):
+        """least / most = the number stands at its end: that arrow is grey."""
+        self.name.put(name)
+        self.value.setText(str(value))
+        self.minus.setEnabled(not least)
+        self.plus.setEnabled(not most)
+        nk.paint(self, "on", bool(value) if on is None else bool(on))
+        self.setAccessibleName("%s %s" % (name, value))
+        return self
+
+    def text(self):
+        return "%s %s" % (self.name.full, self.value.text())
+
+    def set_scale(self, scale):
+        self.lay.setContentsMargins(max(1, round(6 * scale)), 1, 1, 1)
+        for b in (self.minus, self.plus):
+            b.setFixedSize(max(1, round(19 * scale)), nk.px(scale, "button") - 2)
+        self.value.setFixedSize(max(1, round(22 * scale)), nk.px(scale, "button") - 2)
+        self.setFixedHeight(nk.px(scale, "button"))
+
+    def wheelEvent(self, event):
+        up = event.angleDelta().y() > 0
+        if (self.plus if up else self.minus).isEnabled():
+            self.on_step(1 if up else -1)
+        event.accept()
+
+    def mouseReleaseEvent(self, event):
+        super().mouseReleaseEvent(event)
+        if self.rect().contains(event.position().toPoint()):
+            self.on_card(event.button())
+
+    def minimumSizeHint(self):
+        return QSize(1, super().minimumSizeHint().height())

@@ -3,6 +3,7 @@ off, "Open"; "Call..." (a template, the card of an ability), "New creature"; und
 from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import creature_view as cv
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creature_card as cc
 from wp.ui import creature_play as play
@@ -72,7 +73,7 @@ class SummonsPage(Page):
         frame.setObjectName("block")
         lay = QVBoxLayout(frame)
         box, row = cc.flow()
-        row.addWidget(cc.picture_label(s, b, int(ROW_PICTURE * float(s.setting("ui_scale")))))
+        row.addWidget(cc.picture_label(s, b, int(ROW_PICTURE * asc.number(s))))
         name = QLabel(h["name"])
         name.setObjectName("row_label")
         row.addWidget(name)

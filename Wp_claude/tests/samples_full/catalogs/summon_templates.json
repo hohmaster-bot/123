@@ -66,6 +66,10 @@
     "word"
    ],
    "rounds": 3,
+   "hit_dice": "word_hit_dice",
+   "stats": {
+    "ru": "word"
+   },
    "bab": "word",
    "inventory": [
     "word"

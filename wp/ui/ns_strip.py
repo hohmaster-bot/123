@@ -10,6 +10,7 @@ from wp.ui import creature_play as play
 from wp.ui import layout_spec as ls
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
 from wp.ui import tube_logic as tl
 from wp.ui.tube import color
 
@@ -24,12 +25,13 @@ class Portrait(QFrame):
         super().__init__()
         self.cid, self.hp, self.strip = cid, hp, strip
         self.setProperty("ns", "cell")
+        self.setProperty("look", lk.TAB)            # it changes only what is seen
         self.setCursor(Qt.PointingHandCursor)
         self.setFixedSize(strip.px(SPEC["px"]["creature_w"]), strip.px(SPEC["px"]["creature_h"]))
         self.bar = strip.px(SPEC["px"]["creature_bar"])
         lay = QHBoxLayout(self)
         lay.setContentsMargins(strip.px(6), 0, strip.px(6), self.bar + strip.px(1))
-        self.name, self.number = nk.Elided(name, "line", Qt.ElideMiddle), nk.label(tl_words(hp), "word", Qt.AlignRight)
+        self.name, self.number = nk.Elided(name, "line"), nk.label(tl_words(hp), "word", Qt.AlignRight)
         nk.paint(self.number, "tone", tone)
         lay.addWidget(self.name, 1)
         lay.addWidget(self.number)
@@ -81,19 +83,32 @@ def room(strip):
     return max(2, min(MOST, free // strip.px(px["creature_w"] + px["creature_gap"])))
 
 
+def short_names(names):
+    """Without the word of a sample before the name and the bracket after it; equal names get a number: "Wolf", "Wolf 2"."""
+    out, seen = [], {}
+    for name in names:
+        word = name.partition(": ")[2] if name.startswith(cv.SAMPLES) else name
+        word = word.partition(" (")[0].strip() or name
+        word = word[:1].upper() + word[1:]
+        seen[word] = seen.get(word, 0) + 1
+        out.append(word if seen[word] == 1 else "%s %d" % (word, seen[word]))
+    return out
+
+
 def fill_strip(strip, found, hero, now):
     """The hero, at most four cells, "More", "+"; no creature = nothing here."""
     tr, cells = strip.win.tr, []
     if not found:
         return
     strip.lay.setSpacing(strip.px(SPEC["px"]["creature_gap"]))
-    for block in (None,) + tuple(found):
+    names = short_names([b["head"]["name"] for b in found])
+    for at, block in enumerate((None,) + tuple(found)):
         if block is None:
             p = Portrait(strip, "", *hero)
             p.setToolTip(p.name.full)
         else:
             h = block["head"]
-            name = h["name"] + (" \u00d7%d" % h["count"] if h["count"] > 1 else "")
+            name = names[at - 1] + (" \u00d7%d" % h["count"] if h["count"] > 1 else "")
             p = Portrait(strip, h["id"], name, (h["hp"], h["hp_max"]), "danger" if h["down"] else "")
             p.setToolTip(cv.line(tr, block) + "\n" + tr("creature.strip_tip"))
         cells.append(p)
@@ -112,13 +127,14 @@ def fill_strip(strip, found, hero, now):
         p.setVisible(p in shown)
     rest = [c for c in cells if c not in shown]
     if rest:
-        more = strip.more = nk.Button(tr("creature.strip_more", n=len(rest)) + " " + nk.DOWN, "b")
+        more = strip.more = nk.Button(tr("creature.strip_more", n=len(rest)), "b", look=lk.OPEN)
         more.setFixedSize(strip.px(SPEC["px"]["creature_w"]), strip.px(SPEC["px"]["creature_h"]))
         more.clicked.connect(lambda _=False: nc.actions(strip.win, more, tr("ns.group_tab.creatures"), [
             (c.cid, c.text(), lambda k=c.cid: strip.pick(k)) for c in rest]))
         strip.lay.addWidget(more)
         more.show()
-    plus = strip.plus = nk.Button("+", "b")
+    plus = strip.plus = nk.Button("+", "b", look=lk.OPEN)
+    plus.sign = ""
     plus.setToolTip(tr("creature.strip_plus"))
     plus.setFixedSize(strip.px(SPEC["px"]["creature_h"]), strip.px(SPEC["px"]["creature_h"]))
     plus.clicked.connect(lambda _=False: add_card(strip.win, plus))

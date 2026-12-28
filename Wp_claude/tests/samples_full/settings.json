@@ -59,7 +59,7 @@
    "word"
   ],
   "ui_scale": 1.5,
-  "font_size": 14,
+  "font_size": 15,
   "density": "compact",
   "font_family": "word",
   "font_family_numbers": "word",
@@ -117,7 +117,19 @@
   "image_extensions": [
    "word"
   ],
-  "char_portrait": "word"
+  "char_portrait": "word",
+  "char_portrait_at": [
+   3
+  ],
+  "screen_left": "log",
+  "screen_skills": "knowledge",
+  "screen_more": [
+   "word"
+  ],
+  "screen_beast": "word",
+  "screen_unfolded": [
+   "word"
+  ]
  },
  "profiles": {
   "classic": [

@@ -154,7 +154,7 @@ def _files():
 
 
 S.case("a-files", "Save as takes the look and the cells, a rename keeps them, a new character starts with the shipped look (Q516)",
-       ((22, 5, ("undo",)), (22, 5, ("undo",)), (13, 8, ()), ("N", "Z")))(_files)
+       ((22, 5, ("undo",)), (22, 5, ("undo",)), (14, 8, ()), ("N", "Z")))(_files)
 
 
 def _broken():
@@ -166,7 +166,7 @@ def _broken():
 
 
 S.case("a-broken", "a damaged file: broken records dropped, the characters open with a whole profile",
-       (("a", "b"), "A", 13, ("A", "B")))(_broken)
+       (("a", "b"), "A", 14, ("A", "B")))(_broken)
 
 if __name__ == "__main__":
     sys.exit(S.run())

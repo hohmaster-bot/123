@@ -10,6 +10,7 @@ from wp.app import key_table as kt
 from wp.app import quick_cells as qc
 from wp.app import radial_data as rm
 from wp.app import radial_ways as rw
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import radial_window
 from wp.ui.flow_layout import FlowLayout
@@ -258,7 +259,7 @@ class RadialBox(QWidget):
             self.items_title.setText(tr("menus.items"))
             self._show_items(m)
             self.preview_title.setText(tr("menus.preview"))
-            scale = float(s.setting("ui_scale"))
+            scale = asc.number(s)
             self.preview.setPixmap(radial_window.preview(self.win, m, int(PREVIEW * scale)))
         finally:
             self._busy = False

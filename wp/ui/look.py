@@ -11,6 +11,7 @@ import ctypes
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QFontDatabase, QGuiApplication, QPalette
 
+from wp.ui import auto_scale as asc
 from wp.theme import qss
 from wp.theme import system_contrast as sysc
 
@@ -75,7 +76,7 @@ def fonts(win, shown, size=None):
 def _args(win, shown, size=None, scale=None):
     """scale: the one of the setting ui_scale, or the own one of the Lite mode (package 75)."""
     s = win.session
-    return dict(scale=float(scale or s.setting("ui_scale")), fonts=fonts(win, shown, size), density=s.setting("density"))
+    return dict(scale=float(scale or asc.number(s)), fonts=fonts(win, shown, size), density=s.setting("density"))
 
 
 def tokens(win, shown=None, size=None, scale=None):

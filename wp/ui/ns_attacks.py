@@ -1,12 +1,12 @@
-"""The attacks of the new main screen (package 94 B.7): what changes an attack (row 1: stance, enemy, terrain, extra damage), the common
-techniques (row 2: one at a time, back to "Attack" after a strike), then one row for each weapon: the button that throws the hit
-and the damage, the hit, the button of the damage alone, the crit; the arrow opens the techniques of this weapon (ns_techniques.py).
-The tabs "Techniques" and "Abilities" are filled by ns_abilities.py. Nothing is counted here: the rows are those of
-wp/app/attack_rows.py and wp/app/main_rows.py, the presses those of roll_copy.py."""
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
+"""The attacks of the new main screen (package 94 B.7, 94B: ux4 V1, ux5 K7): the row of the class mechanism (ns_class_row.py), a line, the
+row "how I strike" (the stance, the mode of the next attack, back to "Usual" after a strike), then one row for each weapon: the
+button that throws the hit and the damage, the hit, the button of the damage alone, the crit; the arrow unfolds the techniques of
+this weapon under it (ns_techniques.py). The tabs "Techniques" and "Abilities" are filled by ns_abilities.py. Nothing is counted here:
+the rows are those of wp/app/attack_rows.py, main_rows.py and class_row.py, the presses those of roll_copy.py."""
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from wp.app import attack_rows as ar
+from wp.app import class_row as cr
 from wp.app import icons as ic
 from wp.app import main_facts as mf
 from wp.app import main_rows as mr
@@ -23,22 +23,27 @@ from wp.ui import components as cp
 from wp.ui import hover_card as hc
 from wp.ui import icons as ui_icons
 from wp.ui import ns_abilities as nab
+from wp.ui import hero_memory as hm
+from wp.ui import ns_class_row as ncr
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
+from wp.ui import ns_parts as np
 from wp.ui import ns_techniques as nt
 from wp.ui import quick_drag
 from wp.ui import roll_copy as rc
 from wp.ui import run_action as act
-from wp.ui import spell_damage_ui as spd
 from wp.ui import stance_pick
-from wp.ui import weapon_ask
 from wp.ui.blocks import Block
+from wp.ui.ns_after import COL, EXTRA, HIT, AfterStrike
 
 ATTACKS, MANEUVERS, ABILITIES = TABS = ("attacks", "maneuvers", "abilities")
 PLAIN = "attack"                       # the common technique "Attack"
 WAYS = (pd.AIMED, pd.AGGRESSIVE)
 WAY, MECH = "way:", "mech:"
 LEAST_ROWS = 2
-COL, NAME, HIT, DROP, EXTRA = "col", "name", "hit", "drop", "extra"
+UNFOLDED = "screen_unfolded"            # the weapons whose techniques are open (hero_memory.py)
+NAME, HIT_ALONE, DROP = "name", "hit_alone", "drop"
+DRAWN = 274                            # px at 100 %: the height of the block in the drawing, until the board has placed it
 MOST_EXTRAS = 2                        # small buttons beside the crit; more = a line of their own
 
 
@@ -55,7 +60,7 @@ class Inner(QWidget):
         self.resized()
 
 
-class AttacksBlock(Block):
+class AttacksBlock(AfterStrike, Block):
     def __init__(self, combat):
         QFrame.__init__(self, combat)
         self.pid, self.combat, self.strip, self.win = "attacks", combat, False, None
@@ -65,19 +70,22 @@ class AttacksBlock(Block):
         self.tab, self.chosen, self.hidden_view = ATTACKS, PLAIN, False
         self.session = self._tr = self.moment = None
         self.rows, self.scaled, self.sized = (), 1.0, []
+        self.with_what = None                  # the weapon of the common maneuvers: the one that struck last
         self.head = QHBoxLayout()
         self.head.setContentsMargins(0, 0, 0, 0)
         self.tabs = {}
         for t in TABS:
-            b = self.tabs[t] = cp.kind(nk.Button("", "b"), "segment")
+            b = self.tabs[t] = nk.Button("", "b", look=lk.TAB)
             b.setCheckable(True)
             b.setSizePolicy(b.sizePolicy().Policy.Fixed, b.sizePolicy().Policy.Fixed)
             b.clicked.connect(lambda _=False, x=t: self.show_tab(x))
             self.head.addWidget(b)
         self.head.addStretch(1)
-        self.series_buttons = []
-        self.series = QHBoxLayout()
-        self.head.addLayout(self.series)
+        self.series_word = nk.label("", "word")
+        self.series = np.Strip(lambda n: self.run("set_iterative_count", n=n), "small")
+        self.series.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+        self.head.addWidget(self.series_word)
+        self.head.addWidget(self.series)
         self.box.addLayout(self.head)
         self.inner_widget = Inner(self._widths)
         self.lay = QVBoxLayout(self.inner_widget)
@@ -98,7 +106,7 @@ class AttacksBlock(Block):
         self.box.setSpacing(nk.px(scale, "between_y"))
         self.lay.setSpacing(nk.px(scale, "between_y"))
         self.head.setSpacing(max(1, round(4 * scale)))
-        self.series.setSpacing(max(1, round(4 * scale)))
+        self.series.set_scale(scale)
         for b, w in zip(self.tabs.values(), nk.px(scale, "tab")):
             b.setFixedWidth(w)
         self._series_width()
@@ -108,14 +116,14 @@ class AttacksBlock(Block):
         self.stale = True
 
     def _series_width(self):
-        """44 px each; a narrow block gives them what the tabs leave."""
-        n, gap = len(self.series_buttons), self.head.spacing()
+        """44 px each; a narrow block gives them what the tabs leave; the word goes first."""
+        n, gap = len(self.series.parts), self.head.spacing()
         if not n:
             return
-        left = self.width() - 2 * nk.px(self.scaled, "pad_x") - sum(b.width() + gap for b in self.tabs.values()) - (n - 1) * gap - 2
-        most = nk.px(self.scaled, "series_w")
-        for b in self.series_buttons:
-            b.setFixedWidth(max(1, min(most, left // n)) if self.width() > most * n else most)
+        left = self.width() - 2 * nk.px(self.scaled, "pad_x") - sum(b.width() + gap for b in self.tabs.values() if not b.isHidden()) - 2 * gap
+        want = n * nk.px(self.scaled, "series_w") + 2 * 6
+        self.series_word.setVisible(left >= want + self.series_word.sizeHint().width() + gap)
+        self.series.setFixedWidth(max(1, min(want, left)))
 
     def set_gap(self, _gap):
         self.set_scale(self.scaled)
@@ -126,9 +134,11 @@ class AttacksBlock(Block):
     def _widths(self):
         self._series_width()
         gap = nk.px(self.scaled, "between_x")
-        col = max(1, (self.inner_widget.width() - 3 * gap) // 4)
+        bar = self.area.verticalScrollBar()                    # the room of the block, not of the content: fixed widths would hold it open
+        room = self.room(self.width()) - (bar.sizeHint().width() if bar.isVisible() else 0)
+        col = max(1, (room - 3 * gap) // 4)
         drop, small = nk.px(self.scaled, "drop"), max(1, round(4 * self.scaled))
-        size = {COL: col, NAME: max(1, col - drop - small), DROP: drop, HIT: nk.px(self.scaled, "hit"), EXTRA: 2 * nk.px(self.scaled, "series_w") + small}
+        size = {COL: col, NAME: col, DROP: drop, HIT: nk.px(self.scaled, "hit"), HIT_ALONE: nk.px(self.scaled, "hit") + drop + gap, "modes3": 3 * col + 2 * gap, "modes2": 2 * col + gap, EXTRA: 2 * nk.px(self.scaled, "series_w") + small}
         for w, kind in self.sized:
             nk.fit(w, size[kind])
 
@@ -189,32 +199,24 @@ class AttacksBlock(Block):
         return g
 
     def _show_series(self):
-        nk.clear(self.series)
-        self.series_buttons = []
-        if not self.rows:
-            return
-        values, now = ar.series(self.session)
-        for i, value in enumerate(values):
-            b = cp.kind(nk.Button(mr.signed(value), "small"), "segment")
-            b.setSizePolicy(b.sizePolicy().Policy.Fixed, b.sizePolicy().Policy.Fixed)
-            b.setCheckable(True)
-            b.setChecked(i == now)
-            b.setToolTip(self.tr("attack.series_tip"))
-            b.clicked.connect(lambda _=False, n=i: self.run("set_iterative_count", n=n))
-            self.series.addWidget(b)
-            self.series_buttons.append(b)
+        self.series.setVisible(bool(self.rows))
+        self.series_word.setText(self.tr("way.series"))
+        if self.rows:
+            values, now = ar.series(self.session)
+            self.series.put([(i, mr.signed(v)) for i, v in enumerate(values)], now)
+            for b in self.series.parts.values():
+                b.setToolTip(self.tr("attack.series_tip"))
 
-    # ------------------------------------------------------------ row 1: what changes an attack
+    # ------------------------------------------------------------ the switches
     def mech_button(self, m, grid):
-        """One switch, one button of an ability or of the extra damage; the row of the actions uses it too."""
-        many = m.kind in (mr.STANCE, mr.FAMILY) and not nt.only(m)
-        b = cp.kind(nk.Button(m.name + (" " + nk.DOWN if many else ""), "b"), "segment")
-        b.setCheckable(True)
-        b.setChecked(m.on)
-        b.setEnabled(not m.why or m.on)
+        """A switch or a button of an ability in the row of the actions."""
+        b = ncr.lamp(m.name, m.on, m.why, lk.DOWN if m.kind in (mr.STANCE, mr.FAMILY) and not nt.only(m) else "")
         b.setToolTip("\n".join(x for x in (m.tip, m.why if m.why not in m.tip else "") if x))
         b.clicked.connect(lambda _=False: self.press_mech(m, b))
         b.asked.connect(lambda: nt.mech_card(self, m, b))
+        if m.kind == mr.PRESS and not m.sid:
+            b.setCheckable(False)
+            b.dress(lk.ACT)
         grid.put(b)
         self.mechs[m.key] = b
         return b
@@ -244,68 +246,73 @@ class AttacksBlock(Block):
             return self.run("switch_one", off=off) if off else None
         return self.run("switch_one", off=off, fid=option.fid, aid=option.aid)
 
-    # ------------------------------------------------------------ row 2: the common techniques
-    def common(self):
-        """The techniques without a weapon group that work with every weapon of the list: ((key, name, icon row, why), ...)."""
-        tr = self._tr
-        out = [(PLAIN, tr("ns.attack"), None)] + [(WAY + w, tr("way.%s.short" % w), None) for w in WAYS]
-        mine = {r["id"] for r in self.rows if r["kind"] == "attack"}
-        return out + [(m["id"], m["name"], m) for m in self.rows if self.is_common(m, mine)]
-
+    # ------------------------------------------------------------ the tab "Attacks"
     @staticmethod
     def is_common(m, mine):
+        """A technique of the player without a weapon group that works with every weapon: it stands on the tab "Techniques"."""
         return m["kind"] == "maneuver" and m["weapon"] and not m["of_group"] and bool(m["rows"]) and mine <= set(m["records"])
 
     def _attacks(self):
+        """From the top (ux5 K7): what is on around the hero, a line, how I strike, the weapons right under it."""
         tr, attacks = self._tr, [r for r in self.rows if r["kind"] in ("attack", "off")]
-        g = self.grid()
-        mechs, common = mr.attack_row(self.session, tr), self.common() if attacks else []
-        away = [m for m in mechs if self.hidden(MECH + m.key)]
-        gone = [c for c in common if self.hidden(c[0])]
+        modes = (PLAIN,) + tuple(WAY + w for w in WAYS)
+        away = ["mech:" + c.key for c in list(cr.cells(self.session, tr)) + ncr.extras(self) if self.hidden("mech:" + c.key)]
+        stance = mr.stance(self.session, tr)
+        away += ["mech:stance"] if stance is not None and self.hidden("mech:stance") else []
+        gone = [k for k in modes[1:] if self.hidden(k)]
         lost = [r for r in attacks if r["kind"] == "attack" and self.hidden(*self.key_of(r))]
         if self.hidden_view:
-            for m in away:
-                self.back_button(g, MECH + m.key, m.name)
-            for key, name, _r in gone:
-                self.back_button(g, key, name)
-            for r in lost:
-                self.back_button(g, self.key_of(r)[0], qm.attack_name(tr, r), self.key_of(r)[1])
-            self.back_cell(g)
-            return
-        for m in mechs:
-            if m not in away:
-                self.mech_button(m, g)
-        g.next_row()
-        if self.chosen not in [c[0] for c in common if c not in gone]:
+            return self._hidden_things(away, gone, lost)
+        g = self.grid()
+        if ncr.fill(self, g):
+            self.lay.addWidget(nk.line())
+        else:
+            g.hide()
+        if self.chosen not in modes or self.chosen in gone:
             self.chosen = PLAIN
-        for key, name, row in common:
-            if (key, name, row) in gone:
-                continue
-            why = nt.sr.reason_text(tr, row) if row is not None and not row["available"] else ""
-            b = self.techniques[key] = cp.kind(nk.Button(name, "b"), "segment")
-            b.setCheckable(True)
-            b.setChecked(key == self.chosen)
-            b.setEnabled(not why)
-            b.setToolTip(why or nt.does(self, key, row))
-            b.clicked.connect(lambda _=False, k=key: self.pick(k))
-            if key != PLAIN:
-                b.asked.connect(lambda k=key, x=row, n=name, at=b: nt.common_card(self, k, n, x, at))
-            g.put(b)
-        if away or gone or lost:
-            self.hidden_cell(g, len(away) + len(gone) + len(lost))
-        self.area_least = nk.high(g.rows() + min(LEAST_ROWS, len(attacks) - len(lost)))      # the weapons are never pushed out of sight
-        for i, r in enumerate(self.rows):
-            if r["kind"] == "attack" and r not in lost:
-                off = next((x for x in self.rows[i + 1:i + 2] if x["kind"] == "off"), None)
-                self._weapon(r)
-                if off is not None:
-                    self._weapon(off, r["id"])
+        if attacks:
+            self.lay.addWidget(ncr.strike_row(self, modes))
+        self.area_least = nk.high((2 if g.things else 1) + min(LEAST_ROWS, len(attacks) - len(lost))) + (nk.PX["between_y"] + 1 if g.things else 0)      # the weapons are never pushed out of sight
+        shown = [r for r in self.rows if r["kind"] == "attack" and r not in lost]
+        self.rows_left = self._rows_left(bool(g.things), len(attacks) - len(lost) + bool(away or gone or lost))
+        for r in shown:
+            i = self.rows.index(r)
+            off = next((x for x in self.rows[i + 1:i + 2] if x["kind"] == "off"), None)
+            self._weapon(r)
+            if off is not None:
+                self._weapon(off, r["id"])
         if self.moment is not None and not self.lit_row:
             self._other_moment()
+        if away or gone or lost:
+            self.hidden_cell(self.grid(), len(away) + len(gone) + len(lost))
+
+    def _rows_left(self, row, weapons):
+        """How many rows of unfolded techniques fit under the weapons."""
+        step = nk.px(self.scaled, "button") + nk.px(self.scaled, "between_y")
+        high = self.height() if self.height() > 4 * step else round(DRAWN * self.scaled)
+        self.high_used = high
+        return max(1, (high - 2 * nk.px(self.scaled, "pad_y")) // step - 2 - weapons - (1 if row else 0) - 1)
+
+    def arranged(self):
+        """The board gave the block its height: other numbers of rows fit now."""
+        if self.tab == ATTACKS and any("fold" in w for w in self.widgets.values()) and self.height() != getattr(self, "high_used", 0):
+            self.show_rows(self._tr, self.session)
+
+    def _hidden_things(self, away, gone, lost):
+        tr, g = self._tr, self.grid()
+        names = {"mech:" + c.key: c.name for c in list(cr.cells(self.session, tr)) + ncr.extras(self)}
+        for key in away:
+            self.back_button(g, key, names.get(key) or tr("main.switch." + key[len(MECH):]))
+        for key in gone:
+            self.back_button(g, key, tr("way.%s.short" % key[len(WAY):]))
+        for r in lost:
+            self.back_button(g, self.key_of(r)[0], qm.attack_name(tr, r), self.key_of(r)[1])
+        self.back_cell(g)
 
     def hidden_cell(self, g, n):
         """"Hidden . 2 >" in the last cell of the row."""
-        b = self.techniques["hidden"] = nk.Button(self.tr("ns.hidden", n=n) + " " + nk.PLAY, "dash")
+        b = self.techniques["hidden"] = nk.Button(self.tr("ns.hidden", n=n), "b", look=lk.OPEN)
+        b.sign = lk.RIGHT
         b.clicked.connect(lambda _=False: self.show_hidden(True))
         g.put(b, place=nk.PX["grid"] - 1)
         return b
@@ -317,9 +324,8 @@ class AttacksBlock(Block):
         g.put(b)
 
     def back_cell(self, g):
-        b = self.techniques["shown"] = cp.kind(nk.Button("\u25c2 " + self.tr("card.back"), "b"), "segment")
-        b.setCheckable(True)
-        b.setChecked(True)
+        b = self.techniques["shown"] = nk.Button(self.tr("card.back"), "b", look=lk.OPEN)
+        b.sign = lk.LEFT
         b.clicked.connect(lambda _=False: self.show_hidden(False))
         g.put(b, place=nk.PX["grid"] - 1)
 
@@ -344,23 +350,20 @@ class AttacksBlock(Block):
                 and not self.is_common(m, mine)]
 
     def shown_row(self, r):
-        """(the row with the numbers of the chosen technique, the technique or None)."""
-        if self.chosen == WAY + pd.AIMED:
-            return st.rows_of(self._tr, self.session, r["id"], way=pd.AIMED)[0], None
-        m = next((x for x in self.rows if x["kind"] == "maneuver" and x["id"] == self.chosen), None)
-        return (m["rows"][m["records"].index(r["id"])], m) if m is not None and r["id"] in m["records"] else (r, None)
+        """The row with the numbers of the chosen mode."""
+        return st.rows_of(self._tr, self.session, r["id"], way=pd.AIMED)[0] if self.chosen == WAY + pd.AIMED else r
 
     def _weapon(self, r, first=""):
         tr, off = self._tr, r["kind"] == "off"
         rid = first or r["id"]
-        shown, m = (r, None) if off else self.shown_row(r)
+        shown = r if off else self.shown_row(r)
         line = QHBoxLayout()
         line.setContentsMargins(0, 0, 0, 0)
         line.setSpacing(nk.px(self.scaled, "between_x"))
         self.lay.addLayout(line)
         mine = [] if off else self.own_techniques(rid)
         name = qm.attack_name(tr, r)
-        b = self._size(nk.Button(name, "b", "" if off else "primary"), NAME if mine else COL)
+        b = self._size(nk.Button(name, "b", "" if off else "primary"), NAME)
         nk.paint(b, "left", True).short = "" if r["name"] else tr("attack.unarmed_short")
         self._icon(b, ic.attack(self.session, r))
         b.setEnabled(r["available"] and not off)
@@ -368,46 +371,62 @@ class AttacksBlock(Block):
         reason = tr("card.missing", items=", ".join(r.get("missing") or ()) or "?") if not r["available"] else ""
         b.setToolTip("\n".join(x for x in (tr("ns.second_hand") if off else name, lack, reason) if x))
         line.addWidget(b)
-        out = {"button": b}
+        out, unfolded = {"button": b}, bool(mine) and self.unfolded(r)
         if mine:
-            line.setSpacing(0)
-            line.addSpacing(max(1, round(4 * self.scaled)))
-            d = out["drop"] = self._size(nk.Button(nk.DOWN, "b"), DROP)
+            d = out["drop"] = self._size(nk.Button("", "b", look=lk.OPEN), DROP)
+            d.sign = lk.UP if unfolded else lk.DOWN
             d.setToolTip(tr("ns.techniques_tip", n=len(mine)))
-            d.clicked.connect(lambda _=False: nt.open_list(self, r, b))
+            d.clicked.connect(lambda _=False: self.fold(r))
             line.addWidget(d)
-            line.addSpacing(nk.px(self.scaled, "between_x"))
-        hit = out["hit"] = self._size(nk.Number(al.signed(shown["to_hit"])), HIT)
+        hit = out["hit"] = self._size(nk.Number(al.signed(shown["to_hit"])), HIT if mine else HIT_ALONE)
+        nk.paint(hit, "tone", "bad" if shown["to_hit"] < r["to_hit"] else "")
         line.addWidget(hit)
-        line.addSpacing(nk.px(self.scaled, "between_x")) if mine else None
-        kind, oid = ("maneuver", m["id"]) if m is not None else ("attack", rid)
-        out["damage"] = self._damage(shown, kind, oid, rid if m is not None else "", 1 if off else None, m)
+        out["damage"] = self._damage(shown, "attack", rid, "", 1 if off else None)
         line.addWidget(out["damage"])
-        line.addSpacing(nk.px(self.scaled, "between_x")) if mine else None
-        crit = out["crit"] = nk.Elided(nt.crit_words(shown), "word")
+        b.mark, words = ("", "") if off else ncr.mode_words(self, self.chosen, shown)
+        crit = out["crit"] = np.Facts(nt.crit_words(shown), tr("card.feet", n=r["range_ft"]) if r.get("range_ft") else "", words)
+        if not off and nt.touches(self.session, r):
+            crit.parts.insert(1, (tr("class.touch"), False))
         line.addWidget(crit, 1)
         hc.attach(hit, nc.hit(tr, shown), sides=hc.UNDER)
         hc.attach(crit, nc.crit(tr, shown), sides=hc.UNDER)
         if not off:
             b.clicked.connect(lambda _=False: self.strike(rid))
             b.asked.connect(lambda: nt.weapon_card(self, r, b))
-            hit.press = lambda: nt.number_card(self, "hit", shown, m, hit)
+            hit.press = lambda: nt.number_card(self, "hit", shown, None, hit)
             quick_drag.source(self.win, b, lambda _pos: quick_drag.cells(self.win, "attack", rid))
-        out["damage"].asked.connect(lambda: nt.number_card(self, "damage", shown, m, out["damage"]))
-        extras = self._extras(r, off, rid)
-        for i, (key, w) in enumerate(extras.items()):
+        out["damage"].asked.connect(lambda: nt.number_card(self, "damage", shown, None, out["damage"]))
+        for i, (key, w) in enumerate(self._extras(r, off, rid).items()):
             if i == MOST_EXTRAS:
                 line = QHBoxLayout()
                 line.setSpacing(nk.px(self.scaled, "between_x"))
                 line.addStretch(1)
                 self.lay.addLayout(line)
-            elif mine and i < MOST_EXTRAS:
-                line.addSpacing(nk.px(self.scaled, "between_x"))
             out[key] = self._size(w, EXTRA)
             line.addWidget(w)
         self.widgets[(r["kind"], r["id"])] = out
-        if not off and st.is_row(self.moment, kind, oid, rid if m is not None else ""):
+        if not off and st.is_row(self.moment, "attack", rid, ""):
             self.lit_row = True
+        if unfolded:
+            out["fold"] = nt.inline(self, r, mine)
+            self.lay.addWidget(out["fold"])
+
+    def overload_card(self, at):
+        """The card of the overload from the left column."""
+        n = int(self.session.character.overload)
+        word = self._tr("class.overload")
+        return ncr.count_card(self, cr.Cell("overload", cr.COUNT, word, word, n, step=("adjust_value", {"resource": cr.OVERLOAD})), at)
+
+    # ------------------------------------------------------------ the techniques under their weapon
+    def unfolded(self, r):
+        return (r["weapon"] or r["id"]) in (hm.get(self.session, UNFOLDED, ()) or ())
+
+    def fold(self, r):
+        """Kept for each weapon of the hero; the block shows itself at once."""
+        got = hm.turned(self.win, UNFOLDED, r["weapon"] or r["id"], not self.unfolded(r))
+        self.show_rows(self._tr, self.session)
+        self.changed()
+        return got
 
     def _icon(self, button, code):
         toks, side = ui_icons.tokens(self.win, self.session)
@@ -434,66 +453,12 @@ class AttacksBlock(Block):
     def strike(self, rid):
         """The press of a weapon: the chosen technique with it; then "Attack" is chosen again, the switches stay."""
         key, was = self.chosen, self.chosen
-        self.chosen = PLAIN
+        self.chosen, self.with_what = PLAIN, rid
         if key == PLAIN:
             got = rc.press_attack(self.win, self.run, rid)
-        elif key.startswith(WAY):
-            got = rc.copy_attack(self.win, self.run, rid, key[len(WAY):])
         else:
-            got = rc.copy_maneuver(self.win, key, record=rid)
+            got = rc.copy_attack(self.win, self.run, rid, key[len(WAY):])
         if got is not None and hasattr(got, "ok") and not got.ok:
             self.chosen = was
         self.show_rows(self._tr, self.session)
         return got
-
-    def _extras(self, r, off, rid):
-        """Small buttons in the row of their weapon, only when there is something to press."""
-        tr, out = self._tr, {}
-        small = lambda w: nk.paint(w, "ns", "small")
-        if r["reload"] and self.session.character.in_combat:
-            out["reload"] = small(weapon_ask.reload_button(tr, self.run, r))
-        if r["twf"] is not None and not off:
-            b = out["twf"] = cp.kind(nk.Button(tr("ns.both"), "small"), "segment")
-            b.setCheckable(True)
-            b.setChecked(r["twf"])
-            b.setToolTip("\n".join(x for x in (al.pair_words(tr, r), tr("attack.twf_tip")) if x))
-            b.clicked.connect(lambda on: self.run("set_twf", rid=rid, on=bool(on)))
-        if self.moment is not None and not off and self.moment.record in (rid, "") and self.moment.kind in ("attack", "maneuver") \
-                and (self.moment.kind == "maneuver" or self.moment.oid == rid):
-            out.update(self._after())
-        return out
-
-    def _after(self):
-        """The buttons under the last attack: what comes after a hit, and which of several strikes hit."""
-        tr, session, moment, out = self._tr, self.session, self.moment, {}
-        for a in st.after_buttons(session, moment):
-            b = out["after:" + a["aid"]] = nk.Button(a["name"], "small")
-            b.setEnabled(not a["done"])
-            b.setToolTip(a["name"] + "\n" + tr("after.done" if a["done"] else "after.tip"))
-            b.clicked.connect(lambda _=False, x=a: rc.after_press(self.win, self.run, moment, x))
-        if len(moment.hits) > 1:
-            missed = st.state(session, moment)["missed"]
-            n = len(moment.hits)
-            b = out["hits"] = nk.Button(tr("ns.hits", n=n - len(missed), of=n) + " " + nk.DOWN, "small")
-            b.setToolTip(tr("strike.hits_tip"))
-            b.clicked.connect(lambda _=False: nt.hits_card(self, moment, b))
-        return out
-
-    def _other_moment(self):
-        """The last attack was no weapon of the list (a spell, an ability): its name and its damage in a row of its own."""
-        tr, moment = self._tr, self.moment
-        line = QHBoxLayout()
-        line.setSpacing(nk.px(self.scaled, "between_x"))
-        name = self._size(nk.Elided(moment.name, "title", Qt.ElideMiddle), COL)
-        said = st.named(tr, moment, st.button_text(tr, self.session, moment))
-        b = self._size(nk.Button(said, "b", "primary"), COL)
-        hc.attach(b, nc.of_moment(tr, self.session, moment), sides=hc.UNDER)
-        b.clicked.connect(lambda _=False: rc.throw_damage(self.win, self.run, moment))
-        for w in (name, self._size(nk.label(""), HIT), b):
-            line.addWidget(w)
-        more = dict(spd.others(self.win, self.run, moment), **self._after())
-        for w in more.values():
-            line.addWidget(self._size(nk.paint(w, "ns", "small"), EXTRA))
-        line.addStretch(1)
-        self.lay.addLayout(line)
-        self.widgets[("strip", "")] = dict({"title": name, "damage": b}, **more)

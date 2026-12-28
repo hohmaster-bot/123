@@ -15,7 +15,7 @@ from wp.ui import screen_pick as sp
 from wp.ui.board import CLASSIC, HEAD, Board, LivePlan
 from wp.ui.ns_head import NewHeader
 
-ATTACKS, FOOT = "attacks", ("quick", "reminders")
+ATTACKS, REMINDERS, HOME = "attacks", "reminders", "resources"
 TYPES = {"identity": ("wp.ui.ns_head", "NewIdentity"), "experience_strip": ("wp.ui.ns_head", "NewExperience"),
          "resources": ("wp.ui.ns_resources", "NewResources"), "ac_block": ("wp.ui.ns_cells", "NewAc"),
          "parameters": ("wp.ui.ns_cells", "NewParameters"), "statuses": ("wp.ui.ns_statuses", "NewStatuses"),
@@ -90,8 +90,12 @@ class NewBoard(Board):
                 continue
             sid = spec_id.get(iid, iid)
             self.spec["blocks"].setdefault(sid, {"min_w": 160, "pref_w": 320, "stretch": 1, "grow": 0, "title": "panel." + it["panel"]})
-            self.parts[sid] = b
             b.setParent(self)
+            if sid == REMINDERS and it.get("dock") not in lp.COLUMNS and self.parts.get(HOME) is not None:
+                self.parts[HOME].take_reminders(b)         # package 94B V5: they are the last part of the left column
+                b.hide()
+                continue
+            self.parts[sid] = b
         combat = self.parts.get(self.spec["attacks_part"]["of"])
         self.attacks = None
         if combat is not None:
@@ -118,7 +122,9 @@ class NewBoard(Board):
         for col in body["row"]:
             col["id"] = ids.get(col["id"], col["id"])
         gone = {b for b, c in found.items() if c.get("dock") in lp.COLUMNS}
-        foot = [b for b in bp["foot"] if b not in gone]
+        foot = [b for b in bp["foot"] if b not in gone and b in self.parts]
+        tail = [b for b in bp.get("tail", ()) if b not in gone and b in self.parts]
+        next(c for c in body["row"] if c["id"] == "center")["col"].extend(tail)
         return {"col": [body] + ([{"row": foot, "id": "foot"}] if foot else [])}
 
     # ------------------------------------------------------------ the rectangles

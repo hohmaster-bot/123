@@ -191,7 +191,7 @@ S.case("s-language", "D4: RU / EN switch live: the AC block title and the View m
 def _scale():
     s, w = started("scale")
     w.set_setting("ui_scale", 1.5)
-    return "font-size: 18px;" in w.qss, s.setting("ui_scale"), w.actions["scale.1.5"].isChecked()
+    return "font-size: 21px;" in w.qss, s.setting("ui_scale"), w.actions["scale.1.5"].isChecked()
 
 
 S.case("s-scale", "pkg 32: scale 150 %: dark base font 12 -> 18 px in the sheet; the setting saved; the menu item checked",

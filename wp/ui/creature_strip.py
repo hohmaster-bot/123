@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QScrollArea, QSt
 from wp.app import creature_view as cv
 from wp.app.forms import character_name
 from wp.app.session import SETTINGS_TOPICS
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creature_card as cc
 from wp.ui import creature_windows as cw
@@ -84,7 +85,7 @@ class Strip(QWidget):
         self.hide()
 
     def px(self, n):
-        return int(n * (self.scale() if self.scale else float(self.win.session.setting("ui_scale"))))
+        return int(n * (self.scale() if self.scale else asc.number(self.win.session)))
 
     def refresh(self, now):
         s, found = self.win.session, self.keeper.found()
@@ -242,7 +243,7 @@ class Creatures(QObject):
             return
         high = 0
         if sp.is_new(self.win) and not self.lite_on():       # 28 px and the air around them, with creatures or without
-            s = float(self.win.session.setting("ui_scale"))
+            s = asc.number(self.win.session)
             high = round((ns_strip.SPEC["px"]["creature_h"] + 8) * s)
             self.corner.layout().setContentsMargins(0, round(4 * s), round(8 * s), round(3 * s))
         else:

@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang=ru><meta charset=utf-8><title>Рамки навыков</title><style>*{box-sizing:border-box;margin:0;padding:0}
+.scr{position:relative;background:#1b1d21;color:#e6e6e6;font:14px/18px Inter,"Segoe UI",sans-serif;overflow:hidden;font-variant-numeric:tabular-nums}
+.scr .abs{position:absolute}
+.blk{position:absolute;background:#24272d;border:1px solid #3a3f47;border-radius:4px;padding:6px 8px}
+.t{font-size:15px;font-weight:600;line-height:20px;height:20px}
+.b{height:26px;line-height:24px;border:1px solid #707985;border-radius:4px;text-align:center;white-space:nowrap;overflow:hidden;min-width:0}
+.b.on{background:#3a3f47;border-color:#5b9bd5}
+.b.p{background:#5b9bd5;border-color:#5b9bd5;color:#0d0d0d}
+.b.l{text-align:left;padding:0 7px}
+.b.dash{border-style:dashed}
+.b.off{border-style:dashed;border-color:#4a4f57;color:#9298a1}
+.b.red{color:#ef6b63}
+.b.s{height:22px;line-height:20px;font-size:13px}
+.a{display:inline-block;width:18px;height:20px;line-height:18px;border:1px solid #707985;border-radius:4px;text-align:center;font-size:11px;flex:0 0 18px}
+.g{display:grid;gap:5px 6px}
+.c{border:1px solid #3a3f47;border-radius:4px;height:37px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;white-space:nowrap}
+.hd .c{height:46px}
+.c.th{border-color:#5b9bd5}
+.c span{font-size:13px;line-height:15px;color:#9298a1}
+.c b{font-size:17px;font-weight:600;line-height:19px}
+.w{font-size:13px;color:#9298a1}
+.v{font-size:17px;font-weight:600}
+.row{display:flex;align-items:center;gap:4px}
+.gr{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:14px;border:1px solid #707985;border-radius:4px;background:#14171b;overflow:hidden;position:relative}
+.bar i{display:block;height:100%}
+.bar u{position:absolute;top:0;bottom:0;width:1px;background:#00000080}
+.sq{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.ln{height:1px;background:#3a3f47}
+.k{display:inline-block;flex:0 0 18px;width:18px;height:18px;line-height:16px;text-align:center;font-size:12px;border:1px solid #9298a1;border-radius:3px}
+svg{display:block}
+body{margin:0;background:#f4f5f7;color:#16181c;font:15px/22px Inter,"Segoe UI",sans-serif;width:1960px;padding:20px}
+h1{font-size:24px;line-height:32px;margin-bottom:4px}h2{font-size:19px;line-height:28px;margin:22px 0 8px}
+.two{display:grid;grid-template-columns:1366px 1fr;gap:28px;align-items:start}
+ol{padding-left:22px}li{margin-bottom:9px}.sm{font-size:14px;color:#4a4f57}
+.dd{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}.dd p{font-size:14px;line-height:20px;margin-bottom:6px;color:#16181c}
+.pop{background:#24272d;border:1px solid #5b9bd5;border-radius:4px;padding:6px 8px;color:#e6e6e6;font:14px/18px Inter;font-variant-numeric:tabular-nums}
+.dd img,.bef{display:block}
+table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #c4c8cf;padding:3px 10px;text-align:right}td:first-child,th:first-child{text-align:left}</style><style>
+.b.act{border-bottom-width:3px;line-height:22px}
+.b.act.main{background:#5b9bd5;border-color:#5b9bd5;border-bottom-color:#2b608f;color:#0d0d0d}
+.b.act.danger{border:3px double #ef6b63;line-height:20px;color:#ef6b63}
+.b.act.h,.b.op.h,.b.lamp.h,.b.cnt.h{background:#3a3f47;border-color:#e6e6e6}.b.act.main.h{background:#76aede;border-color:#e6e6e6}
+.b.act.dn{border-bottom-width:1px;border-top-width:3px;background:#3a3f47}
+.c.th{border:1px solid #707985;border-bottom-width:3px}
+.a{border-bottom-width:2px;line-height:17px}
+.tb{height:26px;line-height:25px;border-bottom:1px solid #4a4f57;text-align:center;white-space:nowrap;color:#c3c7cd}
+.tb.on{border-bottom:3px solid #5b9bd5;font-weight:600;color:#e6e6e6}.tb.h{background:#3a3f47;color:#e6e6e6}.tb.no{color:#9298a1;border-bottom:1px dashed #4a4f57}
+.strip{display:grid;height:26px;border:1px solid #707985;border-radius:4px;background:#14171b;padding:1px}
+.strip>div{line-height:22px;height:22px;text-align:center;white-space:nowrap;border-radius:3px;color:#c3c7cd;position:relative}
+.strip>div+div:not(.on):not(.on+div)::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:1px;background:#4a4f57}
+.strip>.on{border:2px solid #5b9bd5;background:#3a3f47;line-height:18px;font-weight:600;color:#e6e6e6}
+.strip>.h{background:#3a3f47;color:#e6e6e6}.strip>.no{color:#9298a1;border:1px dashed #4a4f57;line-height:20px}
+.strip.s{height:22px;font-size:13px}.strip.s>div{height:18px;line-height:18px}.strip.s>.on{line-height:14px}
+.b.lamp{display:flex;align-items:center;gap:5px;padding:0 0 0 5px;text-align:left}.b.lamp u{flex:0 0 11px;height:11px;border:2px solid #9298a1;border-radius:50%}
+.b.lamp.on{border-color:#5b9bd5;background:#3a3f47}.b.lamp.on u{border-color:#5b9bd5;background:#5b9bd5;box-shadow:0 0 0 1px #24272d,0 0 0 2px #5b9bd5}.b.lamp.no,.b.op.no,.b.cnt.no{border-style:dashed;border-color:#4a4f57;color:#9298a1}
+.b.lamp i,.b.op i,.b.cnt i{font-style:normal;font-size:11px;flex:0 0 19px;height:24px;border-left:1px solid #4a4f57;text-align:center}
+.b.op{display:flex;padding-left:2px}.b.op i{flex-basis:17px}
+.b.cnt{display:flex;align-items:center;padding-left:6px;text-align:left}.b.cnt b{flex:0 0 22px;text-align:center;font-weight:600;border-left:1px solid #4a4f57;background:#14171b}.b.cnt.on{border-color:#5b9bd5}.b.cnt span{font-size:13px}
+.b.op.tall{padding-left:0}.b.op.tall i{height:100%;flex-basis:14px}
+.rail{border-left:2px solid #707985}
+.ms{display:inline-block;vertical-align:-2px;margin-right:5px;flex:0 0 14px}.main .ms{margin:0}
+em{font-style:normal;color:#e6e6e6}
+</style><style>body{width:1240px;padding:18px}
+.sk{width:auto;white-space:nowrap;position:relative;height:28px;border:1px solid #565b64;border-bottom-width:3px;border-radius:4px;display:flex;align-items:center;justify-content:space-between;padding:0 9px;background:#25272c;color:#e6e7ea;font-size:14px}
+.sk b{font-weight:600}
+.adv{border-color:#aebccd;background:linear-gradient(90deg,#aebccd22,#25272c 45%)}
+.adv::before,.adv::after{content:"";position:absolute;width:7px;height:7px;border:2px solid #d7e1ec}
+.adv::before{left:-2px;top:-2px;border-right:0;border-bottom:0;border-radius:4px 0 0 0}.adv::after{right:-2px;top:-2px;border-left:0;border-bottom:0;border-radius:0 4px 0 0}
+.spec{border:2px solid #d9ab4e;border-bottom-width:4px;background:linear-gradient(90deg,#d9ab4e33,#25272c 55%)}
+.spec b{color:#f6d58c}.adv b{color:#fff}
+.p{background:#1e1f23;border:1px solid #3a3d45;border-radius:5px;padding:14px 16px;color:#e6e7ea}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}h3{font-size:14px;margin:12px 0 7px;color:#e6e7ea}h3:first-child{margin-top:0}.cap{font-size:17px;font-weight:600;margin:0 0 8px}
+.leg{display:grid;grid-template-columns:190px 1fr;gap:10px 14px;align-items:center;font-size:14px}</style><div style="display:grid;grid-template-columns:440px 1fr;gap:26px"><div><p class=cap>Вкладка «Навыки»</p><div class=p style="width:440px;"><h3>Навык от характеристики</h3><div class=g2><div class="sk "><span>Сила</span><b>+1</b></div><div class="sk "><span>Интеллект</span><b>+2</b></div><div class="sk "><span>Ловкость</span><b>+4</b></div><div class="sk "><span>Мудрость</span><b>+1</b></div><div class="sk "><span>Выносливость</span><b>+1</b></div><div class="sk "><span>Харизма</span><b>+0</b></div></div><h3>Мои навыки · 10</h3><div class=g2><div class="sk spec"><span>Акробатика</span><b>+7</b></div><div class="sk spec"><span>Восприятие</span><b>+9</b></div><div class="sk spec"><span>Скрытность</span><b>+11</b></div><div class="sk adv"><span>Сноровка</span><b>+8</b></div><div class="sk adv"><span>Механика</span><b>+6</b></div><div class="sk adv"><span>Поиск</span><b>+7</b></div><div class="sk "><span>Блеф</span><b>+4</b></div><div class="sk "><span>Атлетика</span><b>+3</b></div><div class="sk "><span>Эмпатия</span><b>+2</b></div><div class="sk "><span>Ремесло: замки</span><b>+4</b></div></div></div></div><div><p class=cap>Как отличить</p><div class=p><div class=leg><div class="sk "><span>Блеф</span><b>+4</b></div><span><b>Обычный.</b> Простая рамка</span><div class="sk adv"><span>Сноровка</span><b>+8</b></div><span><b>Продвинутый.</b> Серебряная рамка с уголками</span><div class="sk spec"><span>Скрытность</span><b>+11</b></div><span><b>Специализированный.</b> Толстая золотая рамка</span></div></div><p class=cap style="margin-top:18px">Без цвета тоже видно</p><div class=p style="width:440px;filter:grayscale(1);zoom:.86"><h3>Навык от характеристики</h3><div class=g2><div class="sk "><span>Сила</span><b>+1</b></div><div class="sk "><span>Интеллект</span><b>+2</b></div><div class="sk "><span>Ловкость</span><b>+4</b></div><div class="sk "><span>Мудрость</span><b>+1</b></div><div class="sk "><span>Выносливость</span><b>+1</b></div><div class="sk "><span>Харизма</span><b>+0</b></div></div><h3>Мои навыки · 10</h3><div class=g2><div class="sk spec"><span>Акробатика</span><b>+7</b></div><div class="sk spec"><span>Восприятие</span><b>+9</b></div><div class="sk spec"><span>Скрытность</span><b>+11</b></div><div class="sk adv"><span>Сноровка</span><b>+8</b></div><div class="sk adv"><span>Механика</span><b>+6</b></div><div class="sk adv"><span>Поиск</span><b>+7</b></div><div class="sk "><span>Блеф</span><b>+4</b></div><div class="sk "><span>Атлетика</span><b>+3</b></div><div class="sk "><span>Эмпатия</span><b>+2</b></div><div class="sk "><span>Ремесло: замки</span><b>+4</b></div></div></div></div></div>

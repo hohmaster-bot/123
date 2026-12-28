@@ -59,3 +59,9 @@ def rounds_left(status):
 def using(ch):
     """The words and dice of the rule set of this hero."""
     return rd.using(ch)
+
+
+def first_touch(ch, rid):
+    """The first natural attack of the round goes against the touch AC: a status that says so is on and none was made yet."""
+    from wp.model import touch_first
+    return touch_first.now(ch, rid)

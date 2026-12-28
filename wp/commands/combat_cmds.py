@@ -462,8 +462,9 @@ def tick(ch, reductions=None):
         new = replace(new, combat_round=ch.combat_round + 1)   # the next round starts (journal, package 14 H)
     if ch.in_combat and rep.cap_hits:
         new = replace(new, balance_cap_hits=new.balance_cap_hits + rep.cap_hits)
-    from wp.commands import creature_cmds
+    from wp.commands import beast_cmds, creature_cmds
     from wp.model import summons
+    new = beast_cmds.turn(new)                                 # what comes by itself (package 94B)
     new = creature_cmds.round_over(new)                        # their statuses, actions, row of attacks (package 89A)
     new, ended = summons.tick(new)                             # summons lifetime (package 48, RULES/summons.md)
     from wp.model import actives

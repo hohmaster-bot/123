@@ -278,7 +278,7 @@ def _():
 
 
 @S.case("newer-settings", "package 80 0b.3: newer settings are read, then copied to <file>.newer-<date> before the first "
-        "write; a broken file gives the defaults and is kept too", (16, 1, True, 13, 1, True, ("app_settings.json",)))
+        "write; a broken file gives the defaults and is kept too", (16, 1, True, 14, 1, True, ("app_settings.json",)))
 def _():
     out = []
     for tag, text in (("set-new", json.dumps({"kind": "app_settings", "format": 1, "app": LATER, "wings": 1,

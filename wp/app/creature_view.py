@@ -6,6 +6,8 @@ from wp.app import small_card as sc
 from wp.i18n import numbers as num
 from wp.settings import images
 
+SAMPLES = ("\u041e\u0431\u0440\u0430\u0437\u0435\u0446: ", "Sample: ")      # how the samples of the catalogs begin
+
 COMPANION, REFERENCE = "companion", "reference"
 SEP = " \u00b7 "
 PLACE = "creature:"                    # app setting window_places: "creature:<name>", "creature_lite:<name>"

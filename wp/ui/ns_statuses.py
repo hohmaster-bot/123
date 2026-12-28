@@ -5,9 +5,11 @@ press of either button = the card of the status: what it does, the stacks 1 ... 
 "More" everything the former right click menu had."""
 from wp.app import main_facts as mf
 from wp.app import main_rows as mr
+from wp.app import state_facts as sf
 from wp.app import status_list as sl
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
 from wp.ui.status_list import StatusBox, StatusesBlock
 
 OFF = "off"
@@ -32,7 +34,7 @@ class NewStatuses(StatusesBlock):
         self.cells = {}
         self.grid = nk.Grid()
         self.words = nk.label("", "title")
-        self.plus = nk.Button("", "dash")
+        self.plus = nk.Button("", "b", look=lk.OPEN)
         self.plus.clicked.connect(lambda _=False: self.open_add())
         self.box.addWidget(self.scrolling(self.grid, nk.PX["button"]))
         self.box.addWidget(self.message)
@@ -81,19 +83,21 @@ class NewStatuses(StatusesBlock):
         self.plus.setText(tr("layout.status.add"))
         self.grid.put(self.words)
         in_attacks = mr.status_keys(self.session)
+        vulnerable = sf.status(self.session.character)          # it stands in the header (R5)
+        in_header = (vulnerable.sid,) if vulnerable is not None else ()
         on, off = sl.split(self.items, sl.ALL)
         for it in on:
-            if it.key in in_attacks:
+            if it.key in in_attacks or it.key in in_header:
                 continue
-            b = self.cells[it.key] = nk.Button(short(tr, it), "b")
+            b = self.cells[it.key] = nk.Button(short(tr, it), "b", look=lk.OPEN)
             b.setProperty("src", it.kind)
             b.setToolTip(self.tip(it))
             b.clicked.connect(lambda _=False, i=it: self.card(i))
             b.asked.connect(lambda i=it: self.card(i))
             self.grid.put(b)
         if off:                                    # the ones that wait switched off: one cell with their card
-            b = self.cells[OFF] = nk.Button(tr("statuses.off_line", n=len(off)) + " " + nk.DOWN, "b")
-            b.short = tr("statuses.off_short", n=len(off)) + " " + nk.DOWN
+            b = self.cells[OFF] = nk.Button(tr("statuses.off_line", n=len(off)), "b", look=lk.OPEN)
+            b.short = tr("statuses.off_short", n=len(off))
             b.clicked.connect(lambda _=False: self.off_card(b))
             self.grid.put(b)
         self.grid.put(self.plus)
@@ -110,13 +114,12 @@ class NewStatuses(StatusesBlock):
         def fill(card):
             card.head(tr("statuses.off_title"))
             off = sl.split(sl.items(self.session), sl.ALL)[1]
-            for kind in sorted({it.kind for it in off}, key=[it.kind for it in off].index):
-                card.note(tr("status_kind." + kind))
-                for it in off:
-                    if it.kind == kind:
-                        b = card._button(it.key, sl.title(tr, it), lambda k=it.key: self.toggle(k), tip=self.tip(it))
-                        card._rows().addWidget(b)
-                        card._rows().addSpacing(nk.px(card.scale, "between_y"))
+            kinds = [it.kind for it in off]
+            made = []
+            for it in sorted(off, key=lambda x: kinds.index(x.kind)):
+                b = card._button(it.key, sl.title(tr, it), lambda k=it.key: self.toggle(k), tip=tr("status_kind." + it.kind) + "\n" + self.tip(it))
+                made.append(nk.paint(b, "left", True))
+            card.choices(made)
         return nc.show(self.win, fill, at)
 
     def card(self, it, at=None):
@@ -159,7 +162,7 @@ class NewStatuses(StatusesBlock):
             card.button("more:" + k, a.text(), a.trigger, checked=a.isChecked() if a.isCheckable() else None)
         for k in [k for k in card.buttons if k.startswith("more:")]:
             card.buttons[k].hide()
-        card.button("more", tr("card.more") + " " + nk.DOWN, lambda: self.unfold(card), keep=True)
+        card.button("more", tr("card.more"), lambda: self.unfold(card), keep=True).dress(lk.OPEN)
         card.buttons["more"].clicked.disconnect()
         card.buttons["more"].clicked.connect(lambda _=False: self.unfold(card))
 

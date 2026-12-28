@@ -19,6 +19,7 @@ from wp.app import bar_sizes as bs
 from wp.app import quick_cells as qc
 from wp.app import ui_data
 from wp.i18n import i18n
+from wp.ui import auto_scale as asc
 from wp.ui import big_tabs
 from wp.ui import components as cp
 from wp.ui import tab_logic
@@ -40,6 +41,7 @@ FLASKS = bs.GROUPS
 W, H = range(2)
 SIZES = ("quick_cells", "quick_columns", "resource_size")      # locked outside the editor mode (package 74)
 PERCENT = 100
+AUTO = "auto"                          # package 94B: the scale by the size of the window
 SECTIONS = (
     ("look", ("theme", "density", "text_size", "ui_scale", "background", "designs")),
     ("modes", ("default_mode", "big_tabs")),
@@ -81,12 +83,16 @@ class SettingsPage(QWidget):
         outer.addWidget(self.sections)
         outer.addWidget(self.stack, 1)
 
+    def set_scale(self, value):
+        """A percent, or "auto" = no percent of the player."""
+        return self.block.win.session_settings("settings_reset", key=asc.KEY) if value == AUTO else self.set(asc.KEY, float(value))
+
     def _controls(self):
         w = self.w
         w["theme"] = self._combo((), self.choose_theme)
         w["density"] = self._combo(DENSITIES, lambda v: self.set("density", v))
         w["text_size"] = self._text_size()
-        w["ui_scale"] = self._combo(tuple(str(x) for x in SHELL["scales"]), lambda v: self.set("ui_scale", float(v)))
+        w["ui_scale"] = self._combo((AUTO,) + tuple(str(x) for x in SHELL["scales"]), self.set_scale)
         w["background"] = BackgroundBox(self.block.win)
         w["designs"] = self._button(self.open_designs)                    # package 75 A
         w["default_mode"] = self._combo((CLASSIC, LITE), lambda v: self.set("default_mode", v))
@@ -292,8 +298,8 @@ class SettingsPage(QWidget):
             for i in range(combo.count()):
                 combo.setItemText(i, tr(prefix + combo.itemData(i)))
         for i in range(self.w["ui_scale"].count()):
-            self.w["ui_scale"].setItemText(i, tr("settings_tab.percent", n=round(float(self.w["ui_scale"].itemData(i))
-                                                                                  * PERCENT)))
+            said = self.w["ui_scale"].itemData(i)
+            self.w["ui_scale"].setItemText(i, tr("scale.auto_word") if said == AUTO else tr("settings_tab.percent", n=round(float(said) * PERCENT)))
         for kind, lab in self.flask_names.items():
             lab.setText(tr(bs.LABELS[kind]))
         for (_kind, axis), spin in self.flasks.items():
@@ -319,13 +325,13 @@ class SettingsPage(QWidget):
             area.setMinimumWidth(area.widget().minimumSizeHint().width() + bar)
 
     def sizeHint(self):
-        scale = float(self.session.setting("ui_scale")) if self.session is not None else 1.0
+        scale = asc.number(self.session) if self.session is not None else 1.0
         return QSize(*(int(v * scale) for v in SHELL["settings_size"])).expandedTo(self.minimumSizeHint())
 
     def refresh(self, session):
         self.session = session
         self._show()
-        look = tuple(session.setting(k) for k in ("ui_scale", "font_size", "density"))
+        look = (asc.number(session),) + tuple(session.setting(k) for k in ("font_size", "density"))
         if look != self.measured and self._tr is not None:
             self.measured = look
             self.fit_content()
@@ -352,7 +358,7 @@ class SettingsPage(QWidget):
             for key in ("language", "font_family", "font_family_numbers", "journal_mode", "resource_style", "density",
                         "default_mode", "big_tabs"):
                 self._pick(w[key], s.setting(key))
-            self._pick(w["ui_scale"], str(float(s.setting("ui_scale"))))
+            self._pick(w["ui_scale"], AUTO if asc.is_auto(s) else str(asc.number(s)))
             for key in ("hints_off", "autosave"):
                 w[key].setChecked(bool(s.setting(key)))
             for key in ("font_size", "backups_count"):

@@ -4,6 +4,8 @@ Abilities = what is pressed, in groups that fold (favourites, the class, the rac
 below what always acts. What stands in a row of the main mechanics or goes with a cast is not repeated here."""
 from typing import Any, NamedTuple, Tuple
 
+from PySide6.QtWidgets import QHBoxLayout, QWidget
+
 from wp.app import favorite_names as fn
 from wp.app import main_facts as mf
 from wp.app import main_rows as mr
@@ -11,10 +13,11 @@ from wp.app import number_cards as nmc
 from wp.app import quick_cells as qc
 from wp.app import standard_rows as sdr
 from wp.app import throw_rows as tw
-from wp.ui import components as cp
 from wp.ui import hover_card as hc
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
+from wp.ui import ns_parts as np
 from wp.ui import ns_techniques as nt
 from wp.ui import quick_drag
 from wp.ui import roll_copy as rc
@@ -24,6 +27,7 @@ FAVORITES, ALWAYS = "favorites", "always"
 KINDS = (("class", ("class:",)), ("race", ("race:", "template:")), ("feats", ("",)))
 STD, ACTIVE, FEAT = "std:", "active:", "feat:"
 NL = "\n"
+BARE, COLUMNS = "", 3                  # "no weapon"; the columns of the maneuvers
 SHUT = {ALWAYS}                        # folded from the beginning
 MANA = "res:mana"
 
@@ -63,34 +67,67 @@ def groups(session, tr) -> Tuple:
 
 # ------------------------------------------------------------------ the maneuvers everybody has
 def maneuvers(block):
+    """"With" = everything the hero is armed with and "No weapon": the number at the right is the one WITH THIS WEAPON (R7 b)."""
     tr, session = block.tr, block.session
-    own = [m for m in block.rows if m["kind"] == "maneuver" and not m["weapon"]]
+    mine = {r["id"] for r in block.rows if r["kind"] == "attack"}
+    own = [m for m in block.rows if m["kind"] == "maneuver" and (not m["weapon"] or block.is_common(m, mine))]
     std = sdr.rows(session, tr)
     gone = [("own", m) for m in own if block.hidden(m["id"])] + [("std", r) for r in std if block.hidden(STD + r["id"])]
-    g = block.grid()
     if block.hidden_view:
+        g = block.grid()
         for kind, r in gone:
             block.back_button(g, r["id"] if kind == "own" else STD + r["id"], r["name"])
         return block.back_cell(g)
-    for m in own:
-        if ("own", m) not in gone:
-            _own(block, g, m)
+    arms = [(BARE, tr("ns.bare"))] + [(rid, name) for rid, name, _n in (std[0]["with"] if std else ())]
+    if len(arms) > 1:
+        block.lay.addWidget(_with(block, arms))
+        block.lay.addWidget(nk.line())
+    g = nk.Grid(COLUMNS)
+    g.set_scale(block.scaled)
+    block.lay.addWidget(g)
     for r in std:
         if ("std", r) not in gone:
             _standard(block, g, r)
+    for m in own:
+        if ("own", m) not in gone:
+            _own(block, g, m)
     if gone:
-        block.hidden_cell(g, len(gone))
+        block.hidden_cell(block.grid(), len(gone))
     return None
+
+
+def _with(block, arms):
+    """The weapon used last on "Attacks" is chosen already; the player's own press here wins until the next strike."""
+    tr, keys = block.tr, [k for k, _n in arms]
+    if block.with_what not in keys:
+        block.with_what = next((k for k in keys if k != BARE), BARE)
+    w = QWidget()
+    w.setObjectName("list_inner")
+    lay = QHBoxLayout(w)
+    lay.setContentsMargins(0, 0, 0, 0)
+    lay.setSpacing(nk.px(block.scaled, "between_x"))
+    word = nk.label(tr("ns.with"), "word")
+    word.setFixedWidth(nk.px(block.scaled, "hit"))
+    strip = block.strip_with = np.Strip(lambda k: (setattr(block, "with_what", k), block.show_rows(block._tr, block.session), block.changed()))
+    strip.put(arms, block.with_what)
+    strip.set_scale(block.scaled)
+    lay.addWidget(word)
+    lay.addWidget(strip, 1)
+    return w
 
 
 def _own(block, g, m):
     tr, win = block.tr, block.win
+    rid = block.with_what if block.with_what in m["records"] else ""
+    i = m["records"].index(rid) if rid else 0
     why = "" if m["available"] else nt.sr.reason_text(tr, m)
-    number = m["rows"] and (m["weapons"][0][3] if m["roll"] == "cmb" else m["rows"][0]["to_hit"])
-    b = nk.Button(m["name"] + (" %s" % mr.signed(number) if m["rows"] and m["roll"] != "none" else ""), "b")
+    number = m["rows"] and (m["weapons"][i][3] if m["roll"] == "cmb" else m["rows"][i]["to_hit"])
+    b = nk.Button(m["name"], "b")
+    b.tail, b.tail_strong = mr.signed(number) if m["rows"] and m["roll"] != "none" else "", True
+    nk.paint(b, "left", True)
     b.setEnabled(not why and bool(m["rows"]))
     b.setToolTip(why or nt.does(block, m["id"], m))
-    b.clicked.connect(lambda _=False: rc.copy_maneuver(win, m["id"]))
+    b.clicked.connect(lambda _=False: rc.copy_maneuver(win, m["id"], record=rid) if rid else rc.copy_maneuver(win, m["id"]))
     b.asked.connect(lambda: nt.common_card(block, m["id"], m["name"], m, b))
     g.put(b)
     block.techniques[m["id"]] = b
@@ -98,9 +135,13 @@ def _own(block, g, m):
 
 def _standard(block, g, r):
     tr, win, mid = block.tr, block.win, r["id"]
-    b = nk.Button("%s %s" % (r["name"], mr.signed(r["number"])), "b")
-    hc.attach(b, nmc.standard(tr, r), sides=hc.UNDER)
-    b.clicked.connect(lambda _=False: rc.copy_standard(win, mid))
+    record = block.with_what if any(x[0] == block.with_what for x in r["with"]) else ""
+    number = next((n for rid, _name, n in r["with"] if rid == record), r["number"])
+    b = nk.Button(r["name"], "b")
+    b.tail, b.tail_strong = mr.signed(number), True
+    nk.paint(b, "left", True)
+    hc.attach(b, nmc.standard(tr, sdr.with_weapon(block.session, r, record)), sides=hc.UNDER)
+    b.clicked.connect(lambda _=False: rc.copy_standard(win, mid, record) if record else rc.copy_standard(win, mid))
 
     def card():
         entries = [("throw", tr("card.throw"), lambda: rc.copy_standard(win, mid))]
@@ -131,7 +172,8 @@ def abilities(block):
         ones = [o for o in ones if o not in gone]
         if not ones:
             continue
-        head = cp.kind(nk.Button("%s %s" % (tr("ns.group." + group), nk.PLAY if group in shut else nk.DOWN), "flat"), "")
+        head = nk.Button(tr("ns.group." + group), "plain", look=lk.OPEN)
+        head.sign = lk.RIGHT if group in shut else lk.DOWN
         head.clicked.connect(lambda _=False, x=group: fold(block, x))
         block.lay.addWidget(head)
         block.techniques["group:" + group] = head
@@ -162,11 +204,10 @@ def _active(block, o):
     tr, win, session = block.tr, block.win, block.session
     f, a = tw.active(session, *o.data)
     h = qc.active_hover(session, f, a)
-    b = nk.Button(tr("actives.with_dc", name=o.name, dc=h["save"][1]) if h.get("save") else o.name, "b")
+    b = nk.Button(tr("actives.with_dc", name=o.name, dc=h["save"][1]) if h.get("save") else o.name, "b", look=lk.LAMP if a.add_status else lk.ACT)
     on = bool(a.add_status and mf.running(session.character, a.add_status))
-    b.setCheckable(True)
+    b.setCheckable(bool(a.add_status))
     b.setChecked(on)
-    cp.kind(b, "segment")
     b.setEnabled(not h.get("refused"))
     b.setToolTip(NL.join(x for x in (words_of(f, a), active_tip(tr, h)) if x))
 
@@ -197,7 +238,7 @@ def ability_card(block, o, f, a, at, press=None):
 
 def _text(block, o):
     f = next(x for x in block.session.character.feats if x.fid == o.data)
-    b = nk.Button(o.name, "b")
+    b = nk.Button(o.name, "b", look=lk.OPEN)
     b.setToolTip(words_of(f))
     b.clicked.connect(lambda _=False: ability_card(block, o, f, None, b))
     b.asked.connect(lambda: ability_card(block, o, f, None, b))

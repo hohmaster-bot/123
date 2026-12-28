@@ -37,6 +37,7 @@ class Option(NamedTuple):
     fid: str = ""
     aid: str = ""
     sid: str = ""                      # the status it switches on
+    gives: str = ""                    # the size of its bonus ("+4"), shown at the right of its name
 
 
 class Mech(NamedTuple):
@@ -60,7 +61,8 @@ def _have(ch):
     for f in ch.feats:
         for a in getattr(f, "actives", ()) or ():
             if stv.reached(ch, f):
-                out.setdefault("%s:%s" % (cv.base_id(f), a.aid), (f, a))
+                for fid in (f.fid, cv.base_id(f)):          # "..._2" may be an id of its own, not a second copy (package 94B)
+                    out.setdefault("%s:%s" % (fid, a.aid), (f, a))
     return out
 
 
@@ -85,13 +87,21 @@ def _stance(session, tr):
     return Mech("stance", STANCE, "%s: %s" % (tr("main.switch.stance"), now), bool(view.active), "", tr("defense_row.tip_stance"), tuple(options))
 
 
+def _gives(ch, f):
+    """The number "bonus" of an ability, with its sign."""
+    got = next((n for n in f.numbers if n.nid == "bonus"), None)
+    value = cv.formula_value(ch, got.formula) if got is not None else 0
+    return num.signed(int(value)) if value else ""
+
+
 def _family(session, tr, data, have):
     ch, options = session.character, []
     for m in data["members"]:
         if m in have:
             f, a = have[m]
             on = bool(ac.running(ch, a.add_status))
-            options.append(Option(m, f.choice or f.title or a.name, on, "" if on else refused(tr, ch, f, a), a.text or f.text.split("\n")[0], f.fid, a.aid, a.add_status))
+            options.append(Option(m, f.choice or f.title or a.name, on, "" if on else refused(tr, ch, f, a), a.text or f.text.split("\n")[0], f.fid, a.aid, a.add_status,
+                                  _gives(ch, f)))
     if not options:
         return None
     now = ", ".join(o.name for o in options if o.on) or DASH
@@ -141,24 +151,34 @@ def strikes(session, tr):
     return tuple(out)
 
 
-def _marked(session, tr, where):
+def _marked(session, tr, where, gone=frozenset()):
     ch = session.character
     have = _have(ch)
-    out = [m for m in (_family(session, tr, d, have) for d in SWITCHES if d["main"] == where) if m is not None]
+    out = [m for m in (_family(session, tr, d, have) for d in SWITCHES if d["main"] == where and not set(d["members"]) & gone) if m is not None]
     names = [m.name for m in ch.maneuvers]
-    mine = [k for k, w in PRESSES.items() if w == where and k in have]
+    mine = [k for k, w in PRESSES.items() if w == where and k in have and k not in gone]
     return out + [_press(session, tr, k, have, names) for k in mine]
 
 
+def _elsewhere(session):
+    """What stands in the row of the class (package 94B, class_row.py) or only in "Possible now"."""
+    from wp.app import class_row
+    return class_row.keys(session) | class_row.ONLY_NOW
+
+
+def stance(session, tr):
+    """The stance of now (package 94B K9: it belongs to the row of the modes), or None."""
+    return _stance(session, tr) if session.character is not None else None
+
+
 def attack_row(session, tr):
+    """What else changes an attack: the extra damage and the marked buttons that no class row holds."""
     ch = session.character
     if ch is None:
         return ()
-    stance = _stance(session, tr)
     with rd.using(ch):
-        marks = _marked(session, tr, ATTACK)
-    families = [m for m in marks if m.kind == FAMILY]
-    return tuple(([stance] if stance else []) + families + list(strikes(session, tr)) + [m for m in marks if m.kind != FAMILY])
+        marks = _marked(session, tr, ATTACK, _elsewhere(session))
+    return tuple(list(strikes(session, tr)) + marks)
 
 
 def combat_row(session, tr):
@@ -166,14 +186,15 @@ def combat_row(session, tr):
     if ch is None:
         return ()
     with rd.using(ch):
-        return tuple(_marked(session, tr, COMBAT))
+        return tuple(_marked(session, tr, COMBAT, _elsewhere(session)))
 
 
 def marked(session):
     ch = session.character
     if ch is None:
         return frozenset()
-    keys = set(PRESSES) | {m for d in SWITCHES for m in d["members"]}
+    from wp.app import class_row
+    keys = (set(PRESSES) | {m for d in SWITCHES for m in d["members"]}) - class_row.ONLY_NOW | class_row.keys(session)
     return frozenset((f.fid, a.aid) for k, (f, a) in _have(ch).items() if k in keys)
 
 
@@ -182,9 +203,10 @@ def status_keys(session):
     ch = session.character
     if ch is None:
         return frozenset()
-    keys = {k for k, w in PRESSES.items() if w == ATTACK} | {m for d in SWITCHES if d["main"] == ATTACK for m in d["members"]}
+    from wp.app import class_row
+    keys = {k for k, w in PRESSES.items() if w == ATTACK and k not in class_row.ONLY_NOW} | {m for d in SWITCHES if d["main"] == ATTACK for m in d["members"]}
     sids = {a.add_status for k, (_f, a) in _have(ch).items() if k in keys and a.add_status}
-    return frozenset(sids | {s.sid for s in ch.statuses if s.strike})
+    return frozenset(sids | class_row.status_ids(session) | {s.sid for s in ch.statuses if s.strike})
 
 
 def signed(n):

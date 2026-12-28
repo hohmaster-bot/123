@@ -19,6 +19,7 @@ from wp.rules_data import rules as rd
 GAUGE_LINE = "gauge"
 CANCEL, RETURN, ROLLBACK = "fight_cancel", "fight_return", "fight_rollback"
 PANEL = "quick_layout"
+JOIN_S = 1.5                           # seconds: presses of one control that are one step
 HITS = ("take_hit", "take_damage")
 OWN_FIELDS = ("log", "log_seq")        # a roll back keeps the journal of now
 
@@ -62,6 +63,36 @@ class Steps:
         self.strike_ticks = {}              # the crit and the strikes that missed, of one attack (app/strikes.py)
 
     cast_ticks = ()                     # package 87A2: what is ticked for the next cast ((feat id, active id), ...)
+
+    # -------------------------------------------------------------- presses that are one step (package 94B)
+    _join_key, _joined = "", None
+
+    def join_next(self, key):
+        """The next command belongs to the control `key`: with the one before of the same control, made not longer than JOIN_S ago, it
+        is one step of the undo and one line of the log."""
+        self._join_key = key
+
+    def _join(self, before):
+        """Called by dispatch after the step was recorded and before anybody is told."""
+        key, self._join_key = self._join_key, ""
+        was, now = self._joined, self.clock()
+        self._joined = (key, now, self.character) if key else None
+        if not key or was is None or was[0] != key or now - was[1] > JOIN_S or was[2] is not before or len(self._undo) < 2:
+            return
+        self._undo.pop()
+        first = self._undo[-1][0]
+        cut = [e for e in self.character.log if e.seq > before.log_seq]
+        kept = tuple(e for e in self.character.log if e.seq <= first.log_seq)
+        same = all(getattr(first, f) == getattr(self.character, f) for f in first.__dataclass_fields__ if f not in OWN_FIELDS)
+        self.character = replace(self.character, log=kept + (() if same else tuple(cut)))
+        if len(self._fight) > 1 and self.character.in_combat:
+            a, b = self._fight[-2], self._fight[-1]
+            self._fight = self._fight[:-2] + (() if same else (replace(b, lid=a.lid, before=a.before, after=self.character),))
+        if same:                                   # turned round to where it was: nothing was done
+            self._undo.pop()
+            self._joined = None
+        else:
+            self._joined = (key, now, self.character)
 
     def _push(self, before, command):
         """One undo step; the combat log as it is now goes with it."""

@@ -1,9 +1,11 @@
 """The cards of the attacks block (package 94 B.7, B.10): the list of the techniques of one weapon (the arrow beside its name), the card
 of a weapon, of a technique, of a switch, of the hit and the damage, "which strikes hit". Everything the right button did in the
 former list stands in these cards."""
+from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import QHBoxLayout, QWidget
 
 from wp.app import icons as ic
+from wp.app import main_facts as mf
 from wp.app import main_rows as mr
 from wp.app import number_cards as nmc
 from wp.app import quick_more as qm
@@ -13,12 +15,14 @@ from wp.ui import hover_card as hc
 from wp.ui import icons as ui_icons
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
 from wp.ui import quick_drag
 from wp.ui import roll_copy as rc
 from wp.ui.form_dialog import open_form
 from wp.ui.special_dialog import from_attack
 
 NL = "\n"
+FOLD_COLUMNS, FOLD_LEFT = 3, 16
 RETURN = " \u21a9"
 
 
@@ -51,30 +55,25 @@ def only(m):
     return one[0] if len(one) == 1 and (one[0].on or not one[0].why) else None
 
 
-def options_card(block, m, at):
-    """The members of a switch, one press each: "name .......... what it gives"."""
+def options_card(block, m, at, *more):
+    """The members of a switch, one press each: "name .......... what it gives"; more = entries under them."""
     tr, win = block.tr, block.win
 
     def fill(card):
         card.head(tr("main.switch." + m.key))
+        made = []
         for o in m.options:
-            w = QWidget()
-            w.setObjectName("card_inner")
-            lay = QHBoxLayout(w)
-            lay.setContentsMargins(0, 0, 0, 0)
-            lay.setSpacing(nk.px(card.scale, "between_x"))
-            b = card._button("option:" + o.key, o.name, lambda x=o: block.choose(m, x), "segment", enabled=not o.why or o.on, checked=o.on,
+            b = card._button("option:" + o.key, o.name, lambda x=o: block.choose(m, x), enabled=not o.why or o.on, checked=o.on,
                              tip=NL.join(x for x in (o.words, o.why) if x))
-            b.setSizePolicy(b.sizePolicy().Policy.Fixed, b.sizePolicy().Policy.Fixed)
-            b.setFixedWidth(card.wide * 2 // 5)
-            lay.addWidget(b)
-            lay.addWidget(nk.Elided(o.why or o.words, "word"), 1)
-            w.setFixedHeight(nk.px(card.scale, "card_row"))
-            card._rows().addWidget(w)
-    return nc.show(win, fill, at, "card_wide")
+            b.tail = o.gives
+            made.append(b)
+        card.choices(made)
+        for key, text, do in more:
+            card.button(key, text, do)
+    return nc.show(win, fill, at)
 
 
-def mech_card(block, m, at):
+def mech_card(block, m, at, *more):
     """The right button on a switch or a boost: what it does, put it away, to the quick cells."""
     from wp.ui.ns_attacks import MECH
     tr, win = block.tr, block.win
@@ -84,6 +83,7 @@ def mech_card(block, m, at):
                                                                 if c["id"].endswith(m.aid)]))
     if block.session.character.in_combat or m.kind == mr.STRIKE:
         entries += addon_entries(block, m)
+    entries += list(more)
     entries.append(("hide", tr("card.hide"), lambda: block.hide_it(MECH + m.key, "", True)))
     return nc.actions(win, at, m.name, entries, NL.join(x for x in (m.tip, m.why if m.why not in m.tip else "") if x))
 
@@ -164,7 +164,7 @@ def open_list(block, r, at):
                 card.button("back:" + m["id"], m["name"] + RETURN, lambda x=m: block.hide_it(x["id"], iid, False), keep=True, tip=tr("ns.bring_back"))
             if not gone:
                 state["hidden"] = False
-            card.button("shown", "\u25c2 " + tr("card.back"), lambda: state.update(hidden=False), keep=True)
+            card.button("shown", tr("card.back"), lambda: state.update(hidden=False), keep=True)
             if gone:
                 return
         style = [m for m in mine if m not in gone and m["stances"]]
@@ -175,9 +175,8 @@ def open_list(block, r, at):
             for m in part:
                 row(block, card, m, rid, iid, at)
         if gone:
-            card.button("hidden", tr("ns.hidden", n=len(gone)) + " " + nk.PLAY, lambda: state.update(hidden=True), keep=True)
-            nk.paint(card.buttons["hidden"], "ns", "dash")
-    card = nc.show(win, fill, at, "techniques")
+            card.button("hidden", tr("ns.hidden", n=len(gone)), lambda: state.update(hidden=True), keep=True).dress(lk.OPEN, lk.RIGHT)
+    card = nc.show(win, fill, at)
     card.rid = rid
     return card
 
@@ -225,6 +224,64 @@ def row(block, card, m, rid, iid, at):
     name.asked.connect(lambda: nc.actions(win, at, m["name"], entries, does(block, m["id"], m)))
     card._rows().addWidget(w)
     card.rows.append((m["name"], why or price.full))
+
+
+class Folded(nk.Grid):
+    """The techniques under their weapon: three columns, 16 px in, a line at the left from the first to the last row."""
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        p = QPainter(self)
+        p.fillRect(lk.size(6), 0, lk.size(2), self.height(), lk.ink("control_outline"))
+        p.end()
+
+
+def price_short(tr, m):
+    """"1 a . 2": the actions and what it costs; the whole price stands in the hover."""
+    costs = [tr("special.price.balance_all") if kind == "balance" and m["balance_all"] else str(need) for kind, need, _name, _have in m["prices"]]
+    return tr("ns.price", a=m["actions"], b="+".join(costs)) if costs else tr("ns.price_free", a=m["actions"])
+
+
+def touches(session, r):
+    """This attack goes against the touch AC now (the first natural attack of a round with the mark of the transmuter)."""
+    return mf.first_touch(session.character, r["id"])
+
+
+def inline(block, r, mine):
+    tr, win, rid = block.tr, block.win, r["id"]
+    iid = r["weapon"] if any(i.iid == r["weapon"] for i in block.session.character.items) else ""
+    shown = [m for m in mine if not block.hidden(m["id"], iid)]
+    most = FOLD_COLUMNS * block.rows_left
+    cut = len(shown) > most or len(shown) < len(mine)
+    g = Folded(FOLD_COLUMNS)
+    g.set_scale(block.scaled)
+    g.lay.setContentsMargins(lk.size(FOLD_LEFT), 0, 0, 0)
+    rows = shown[:most - 1] if cut and len(shown) >= most else shown
+    for m in rows:
+        i = m["records"].index(rid)
+        entry, why = m["rows"][i], sr.why_with(tr, m, rid)
+        b = block.techniques["%s@%s" % (m["id"], rid)] = nk.Button(m["name"].partition(" (")[0], "b")       # the weapon stands above it already
+        b.tail = price_short(tr, m)
+        b.setEnabled(not why)
+        b.clicked.connect(lambda _=False, x=m: rc.copy_maneuver(win, x["id"], record=rid))
+        throws = m["roll"] != "none"
+        hurts = hurt(block, entry, m) if m["damage_mode"] != "none" else None
+        card = nmc.hit(tr, entry, why)._replace(more=(hurts,) if hurts else ()) if throws else hurts or nmc.sc.Card(rows=nmc.why_rows(why))
+        words = NL.join(x for x in (m["name"] if b.cut() else "", sr.price_text(tr, m), sr.save_text(tr, m), m["text"], m["text_hit"]) if x)
+        hc.attach(b, card._replace(notes=card.notes + nmc.note(words)), sides=hc.UNDER)
+        entries = technique_entries(block, m, rid) + [("damage", tr("card.damage"), lambda x=m: rc.row_damage(win, block.run, "maneuver", x["id"], rid))] * bool(hurts)
+        entries.append(("hide", tr("card.hide"), lambda x=m: block.hide_it(x["id"], iid, True)))
+        b.asked.connect(lambda x=m, at=b, e=entries: nc.actions(win, at, x["name"], e, does(block, x["id"], x)))
+        g.put(b)
+        block.techniques.setdefault(m["id"], b)
+    if cut:
+        n = len(mine) - len(rows)
+        b = block.techniques["more@" + rid] = nk.Button(tr("ns.more_n", n=n), "b", look=lk.OPEN)
+        b.sign = lk.RIGHT
+        b.clicked.connect(lambda _=False: open_list(block, r, b))
+        g.put(b)
+    block.rows_left = max(1, block.rows_left - g.rows())
+    return g
 
 
 # ------------------------------------------------------------------ the numbers of an attack

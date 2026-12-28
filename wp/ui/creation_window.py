@@ -12,6 +12,7 @@ from wp.app import creation_view as cv
 from wp.app import module_view as mv
 from wp.i18n import names
 from wp.app.creation_session import DraftSession, numbers
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui import undo_keys
@@ -174,7 +175,7 @@ class CreationWindow(SizedDialog, QDialog):
             b.setText(text.rstrip() + ("\n" + extra if extra else ""))
             b.setToolTip(words)
             b.setChecked(i == self.step)
-        scale = float(self.main.session.setting("ui_scale"))
+        scale = asc.number(self.main.session)
         need = max([b.sizeHint().width() for b in self.buttons] + [self.create_button.sizeHint().width()])
         self.column.setFixedWidth(max(int(COLUMN * scale), need + self.column.layout().contentsMargins().left() * 2))
 

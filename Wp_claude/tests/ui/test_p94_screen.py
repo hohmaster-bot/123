@@ -12,7 +12,7 @@ from _runner import Suite  # noqa: E402
 from PySide6.QtCore import Qt  # noqa: E402
 
 from wp.app import hit_where as hw  # noqa: E402
-from wp.app import main_rows as mr  # noqa: E402
+from wp.app import class_row as cr  # noqa: E402
 from wp.app import throw_way as tw  # noqa: E402
 from wp.model import items as itm  # noqa: E402
 from wp.ui import damage_window as dw  # noqa: E402
@@ -78,7 +78,7 @@ def _():
     _s, _w, a = hero()
     r = next(r for r in a.rows if r["kind"] == "attack")
     a.pick("way:aimed")
-    return a.shown_row(r)[0]["to_hit"] != r["to_hit"]
+    return a.shown_row(r)["to_hit"] != r["to_hit"]
 
 
 @S.case("one-undo", "an attack, a hidden technique, an arrow of the header: one undo each", (1, 1, 1))
@@ -92,12 +92,14 @@ def _():
 @S.case("switch", "the enemy: one switch with a dash; another enemy = the first goes off", (True, 1))
 def _():
     s, _w, a = hero("rn_ranger")
-    m = next(x for x in mr.attack_row(s, a.tr) if x.key == "foe" or x.key.endswith(":foe"))
+    def foe():
+        return next(c.mech for c in cr.cells(s, a.tr) if c.key == "foe")
+    m = foe()
     dash = "\u2014" in m.name
     for o in [o for o in m.options if o.key][:2]:
-        a.choose(next(x for x in mr.attack_row(s, a.tr) if x.key == m.key), o)
+        a.choose(foe(), o)
         nsk.settle(3)
-    now = next(x for x in mr.attack_row(s, a.tr) if x.key == m.key)
+    now = foe()
     return dash, sum(1 for o in now.options if o.on and o.key)
 
 

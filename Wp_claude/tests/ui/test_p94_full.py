@@ -59,23 +59,27 @@ def _():
     return sorted(set(out))
 
 
-@S.case("one-choice", "a switch with one thing to choose from: one press on, one press off, one undo each; with two it opens the list",
+@S.case("one-choice", "a switch with one thing to choose from: one press on, one press off, one undo each; the right button opens the list",
         (True, 1, True, 1, True))
 def _():
     s, w = nsk.window("full_ranger", (1366, 768), 1.0, fight=True)
     a = w.blocks["combat"].attacks_block
+    for f in [f for f in s.character.feats if f.names_choice]:
+        assert s.dispatch("set_ability_choice", fid=f.fid, value=f.choice_options[len(f.fid) % 3]).ok
     def mechs():
-        from wp.app import main_rows as mr
-        return {m.key: m for m in mr.attack_row(s, w.tr)}
+        from wp.app import class_row as cr
+        return {c.key: c.mech for c in cr.cells(s, w.tr)}
     by = mechs()
     land, foe = by["land"], by["foe"]
     before, n = tuple(s.character.statuses), len(s._undo)
-    a.press_mech(land)
+    a.mechs["land"].click()
+    s._joined = None
     on, one = tuple(s.character.statuses) != before, len(s._undo) - n
-    a.press_mech(mechs()["land"])
+    a.mechs["land"].click()
+    s._joined = None
     off, two = tuple(x.sid for x in s.character.statuses) == tuple(x.sid for x in before), len(s._undo) - n - 1
     n = len(s._undo)
-    a.press_mech(foe)
+    a.mechs["foe"].asked.emit()
     return on, one, off, two, len(foe.options) > 1 and len(s._undo) == n
 
 

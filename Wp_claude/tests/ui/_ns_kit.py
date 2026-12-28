@@ -15,6 +15,7 @@ from PySide6.QtWidgets import QAbstractButton, QAbstractScrollArea, QLabel, QWid
 
 from wp.app.session import Session  # noqa: E402
 from wp.ui import ns_kit as nk  # noqa: E402
+from wp.ui import ns_techniques as nt  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
 TMP = tempfile.mkdtemp(prefix="wp_ns_")
@@ -23,6 +24,7 @@ SCALES = (1.0, 1.25)
 MOST = 4                               # "at most 4 widths and 4 left edges in a block"
 NEAR = 2                               # px: the same edge
 LEAST_TEXT = 12
+TITLES = ()                            # the statuses are names from the data: they may be cut
 settle = kit.settle
 
 
@@ -106,7 +108,8 @@ OWN = ("arrow", "small", "square")     # the arrows, the series, the squares hav
 def buttons(block):
     """The buttons that stand on the columns: without the tabs at the top (70 / 78 / 104 px of the drawing) and the small drop."""
     skip = list(getattr(block, "tabs", {}).values()) if isinstance(getattr(block, "tabs", None), dict) else []
-    return [b for b in shown(block, nk.Button) if b.property("ns") not in OWN and b not in skip and b.text() != nk.DOWN]
+    return [b for b in shown(block, nk.Button) if b.property("ns") not in OWN and b not in skip and b.text() and b.property("look") != "pick"
+            and not isinstance(b.parentWidget(), nt.Folded)]        # signs without a word, the parts of a strip, the unfolded techniques
 
 
 def grid(w):
@@ -133,7 +136,7 @@ def text(w):
 def cut(w):
     """The words that are cut, as (block, word)."""
     return [(bid, text(x)) for bid, b in list(w.board.parts.items()) + [("header", w.board.header)] if b.isVisibleTo(w.board)
-            for x in shown(b, QWidget) if isinstance(x, (nk.Button, nk.Elided)) and x.cut()]
+            for x in shown(b, QWidget) if isinstance(x, (nk.Button, nk.Elided)) and x.cut() and not (bid == "statuses" and x.text() not in TITLES)]
 
 
 def blocks_apart(w):

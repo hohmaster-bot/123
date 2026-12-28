@@ -73,8 +73,8 @@ def _child(**env):
 
 
 S.case("no-double-scale", "addendum 1 item 8: the program counts in logical px: Windows at 150 % (Qt's factor) or 144 dpi "
-       "leaves the text 13 logical px; only the program scale changes it: 13 x 1.5 = 19.5 -> 20",
-       ["GOT 1.0 [13, 20]", "GOT 1.5 [13, 20]", "GOT 1.5 [13, 20]"])(
+       "leaves the text 14 logical px; only the program scale changes it: 14 x 1.5 = 21",
+       ["GOT 1.0 [14, 21]", "GOT 1.5 [14, 21]", "GOT 1.5 [14, 21]"])(
     lambda: [_child(), _child(QT_SCALE_FACTOR="1.5"), _child(QT_FONT_DPI="144")])
 
 
@@ -351,7 +351,7 @@ def _():
 
 
 @S.case("text-size", "package 67 C: the slider 12-20: a drag shows the size in the preview only, let go = the window changes; "
-        "no text under 12 px", ([12, 20], 18, 13, 18, 18))
+        "no text under 12 px", ([12, 20], 18, 14, 18, 18))
 def _():
     w = win("warrior")
     page = open_page(w, "settings").page

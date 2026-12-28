@@ -51,6 +51,7 @@ class NewReminders(RemindersBlock):
         holder.setLayout(self.line)
         self.box.addWidget(holder)
         self.at, self.scaled, self.shown_strip = 0, 1.0, False
+        self.home = None                       # package 94B: the left column that shows "Now possible" (ns_resources.py)
 
     # ------------------------------------------------------------ the sizes
     def set_scale(self, scale, tight=False):
@@ -117,6 +118,11 @@ class NewReminders(RemindersBlock):
 
     def _line(self):
         tr, found = self._tr, self.entries()
+        if self.home is not None:
+            rows = [(tr("start_strip.short"), tr("start_strip.title"), None)] if self.striking() else []
+            rows += [((name or words) if do else words, words if do else "", do) for words, name, do in found]
+            self.home.show_now(rows, self.toggle)
+            return
         n = len(found)
         self.at = self.at % n if n else 0
         words, name, do = found[self.at] if n else (tr("start_strip.title") if self.striking() else "", "", None)
@@ -145,6 +151,12 @@ class NewReminders(RemindersBlock):
         self.opened = not self.opened
         self.place()
 
+    def _beside(self, board):
+        """The list of the left column opens beside it, its lower edge at the lower edge of the column."""
+        r = self.home.geometry()
+        gap = nk.px(self.scaled, "col_gap")
+        return r.right() + 1 + gap, min(nk.px(self.scaled, "techniques"), board.width() - r.right() - 2 * gap), r.bottom() + 1
+
     def _span(self, board):
         """Over the tabs, never over the actions; a narrow window has no wide column there."""
         tabs = (board.done or {"rects": {}})["rects"].get("tabs")
@@ -161,7 +173,7 @@ class NewReminders(RemindersBlock):
 
     def place(self):
         board = self.parentWidget()
-        on = bool(self.opened) and board is not None and not self.isHidden() and bool(self.count() or self.striking() or self.message.text())
+        on = bool(self.opened) and board is not None and not (self.home or self).isHidden() and bool(self.count() or self.striking() or self.message.text())
         if not on:
             self.over.hide()
             return
@@ -169,7 +181,7 @@ class NewReminders(RemindersBlock):
             self.over.setParent(board)
         self.over.ensurePolished()
         cp.drop_focus(self.over) if self.over.isHidden() else None
-        x, wide = self._span(board)
+        x, wide, low = self._beside(board) if self.home is not None else self._span(board) + (self.y(),)
         room = wide - 2 * nk.px(self.scaled, "pad_x") - self.area.verticalScrollBar().sizeHint().width()
         need = self.content_height(max(1, room)) + 2 * nk.px(self.scaled, "pad_y") + 2
         if self.message.text():
@@ -177,7 +189,7 @@ class NewReminders(RemindersBlock):
         self.area.setMinimumHeight(1)
         self.area.show()
         h = min(int(board.height() * LIST_SHARE), need)
-        self.over.setGeometry(x, max(0, self.y() - h), wide, h)
+        self.over.setGeometry(x, max(0, low - h), wide, h)
         self.over.show()
         self.over.raise_()
 

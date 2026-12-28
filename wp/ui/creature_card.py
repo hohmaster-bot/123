@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QBoxLayout, QFrame, QGridLayout, QHBoxLayout, QLa
 
 from wp.app import creature_view as cv
 from wp.i18n import numbers as num
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creature_dots as dots
 from wp.ui import creature_play as play
@@ -42,7 +43,7 @@ def picture_label(session, block, size):
 
 def bar(win, h, width=BAR_W, height=BAR_H):
     """The thin HP bar with the colours of the theme."""
-    scale = float(win.session.setting("ui_scale"))
+    scale = asc.number(win.session)
     t = Tube("hp", "hp")
     t.set_look(FLAT, THIN if width >= BAR_W else "big", win.tokens, int(width * scale), int(height * scale))
     t.set_values(h["hp"], h["hp_max"], h["temp_hp"])
@@ -100,7 +101,7 @@ class CreatureCard(QFrame):
         out.addLayout(lay, 1)
         head = self._head(b)
         if self.size_ == LARGE:                # the head on the left, the tabs on the right: the whole width is used
-            head.setFixedWidth(int(HEAD_W * float(self.session.setting("ui_scale"))))
+            head.setFixedWidth(int(HEAD_W * asc.number(self.session)))
         lay.addWidget(head, 0, Qt.AlignTop)
         lay.addWidget(self._tabs(b), 1)
         if not self.small:
@@ -123,7 +124,7 @@ class CreatureCard(QFrame):
         lay = QBoxLayout(QBoxLayout.TopToBottom if self.small else QBoxLayout.LeftToRight, box)
         lay.setContentsMargins(0, 0, 0, 0)
         size = {SMALL: PICTURE_SMALL, LARGE: PICTURE_LARGE}.get(self.size_, PICTURE)
-        self.picture = picture_label(self.session, b, int(size * float(self.session.setting("ui_scale"))))
+        self.picture = picture_label(self.session, b, int(size * asc.number(self.session)))
         self.picture.setToolTip(self.tr_("creature.picture_tip"))
         self.picture.setCursor(Qt.PointingHandCursor)
         self.picture.mouseReleaseEvent = lambda _e: play.pick_picture(self.win, self.run, self.cid)
@@ -261,7 +262,7 @@ class CreatureCard(QFrame):
     def _defence(self, b, lay):
         d, tr = b["defence"], self.tr_
         sides = QWidget()
-        sides.setMaximumWidth(int(GRID_W * float(self.session.setting("ui_scale"))))
+        sides.setMaximumWidth(int(GRID_W * asc.number(self.session)))
         grid = QGridLayout(sides)
         grid.setContentsMargins(0, 0, 0, 0)
         self.cells = {}

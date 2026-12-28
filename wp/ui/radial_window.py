@@ -21,6 +21,7 @@ from wp.app import radial as geo
 from wp.app import radial_data as rm
 from wp.app import quick_more as qm
 from wp.app import radial_ways as rw
+from wp.ui import auto_scale as asc
 from wp.ui import radial_ring as ring_ui
 from wp.ui import run_action
 from wp.ui.radial_paint import PAD, SIDE_MIN, Shown
@@ -140,7 +141,7 @@ class RadialMenu(Shown, QWidget):
         self.scroll = rw.scrolls(win.session)             # package 84: do the pages of the outer circle turn
         self.ringed = False
         theme, mode = win.theme(), self.mode
-        self.scale = mode.lite.scale if mode.on else float(win.session.setting("ui_scale"))
+        self.scale = mode.lite.scale if mode.on else asc.number(win.session)
         self.scale *= int(win.session.setting(SIZE)) / PCT           # package 87A: "Size of the wheel"
         self.again = self._repeated(items) if rm.repeats(m) else None
         self.on_again = False

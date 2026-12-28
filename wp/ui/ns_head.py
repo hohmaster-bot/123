@@ -3,12 +3,15 @@ of the experience, six abilities ("Str +2" over "14"), morale, pain, trauma with
 sheet. Its two blocks of the layout profile are those of the former header (their data and commands are used)."""
 from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QPainter, QPainterPath, QPen
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from wp.i18n import numbers as num
 from wp.ui import header_block as hb
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
+from wp.ui import vulnerable
+from wp.ui.ns_face import Face
 from wp.ui import state_line as sl
 from wp.ui import tube as tb
 from wp.ui import xp_window
@@ -17,8 +20,8 @@ from wp.ui.number_click import open_number
 from wp.ui.score_cell import tone
 from wp.ui.sources_dialog import open_sources
 
-MORALE, PAIN, OT = "morale", "pain", "ot"
-STEPS = (MORALE, PAIN, OT)
+MORALE, PAIN, OT, VULNERABLE, COMFORT = "morale", "pain", "ot", "vulnerability", "comfort"
+STEPS = (MORALE, PAIN, OT, VULNERABLE, COMFORT)
 PCT = 100.0
 MAX_XP = 9999
 
@@ -90,11 +93,13 @@ class StepCell(QFrame):
         lay.addWidget(self.stepper, 0, Qt.AlignHCenter)
         lay.addStretch(1)
 
-    def put(self, word, value, tone_, may, tip):
+    def put(self, word, value, tone_, may, tip, most=False):
         self.word.put(word)
         self.stepper.put(value, tone_)
         for b in (self.stepper.minus, self.stepper.plus):
             b.setEnabled(may)
+        if most:
+            self.stepper.plus.setEnabled(False)
         self.setToolTip(tip)
 
     def text(self):
@@ -116,8 +121,7 @@ class NewIdentity(hb.IdentityBlock):
         self.head = QWidget()
         self.lay = QHBoxLayout(self.head)
         self.lay.setContentsMargins(0, 0, 0, 0)
-        self.face = nk.label("", "word", Qt.AlignHCenter)
-        self.face.setObjectName("portrait")
+        self.face = Face(self)
         self.names = QWidget()
         self.col = QVBoxLayout(self.names)
         self.col.setContentsMargins(0, 0, 0, 0)
@@ -152,6 +156,10 @@ class NewIdentity(hb.IdentityBlock):
     def step(self, nid, n):
         if nid == MORALE:
             return self.run("set_morale", delta=n)
+        if nid == COMFORT:
+            return self.win.blocks["resources"].press(COMFORT, "plus" if n > 0 else "minus")
+        if nid == VULNERABLE:
+            return vulnerable.step(self, n)
         return self.run("change_state", resource=nid, delta=n)
 
     def press(self, nid, button=Qt.LeftButton):
@@ -161,6 +169,10 @@ class NewIdentity(hb.IdentityBlock):
             return open_number(self.win, OT)
         if nid == MORALE:
             return self.morale_card()
+        if nid == VULNERABLE:
+            return vulnerable.card(self, self.steps[nid])
+        if nid == COMFORT:
+            return self.win.blocks["resources"].open_card(COMFORT, self.steps[nid])
         return open_sources(self.win, nid, self.steps.get(nid, self.load))
 
     def morale_card(self):
@@ -188,7 +200,7 @@ class NewIdentity(hb.IdentityBlock):
         if self._tr is None or self._sheet is None or self.session is None or self.session.character is None:
             return
         tr, sh, s = self._tr, self._sheet, self.session
-        self.face.setToolTip(tr("identity.portrait"))
+        self.face.show_data(tr, s, sh.get("name", ""))
         self.hero.put(sh.get("name", ""))
         self.words.put(nk.DOT.join(x for x in (self.klass.text(), self.level.text(), self.race.text()) if x))
         table = sh.get("ability_table") or {}
@@ -200,7 +212,15 @@ class NewIdentity(hb.IdentityBlock):
             c.word._fit()
             c.setToolTip(old.toolTip())
         now, fight = sl.texts(tr, s), s.view("combat")
-        for nid, cell in self.steps.items():
+        n, comfort = vulnerable.count(s), s.view("resources")[COMFORT]
+        self.steps[VULNERABLE].word.short = tr("state.vulnerability.tight")
+        self.steps[VULNERABLE].put(tr("state.vulnerability"), n, "bad" if n else "", True, tr("state.vulnerability_tip"), n >= vulnerable.most(s))
+        self.steps[VULNERABLE].stepper.minus.setEnabled(n > 0)
+        self.steps[COMFORT].put(tr("resource.comfort"), int(comfort["current"]), "", True,
+                                tr("state.comfort_tip", now=int(comfort["current"]), max=int(comfort["max"])), comfort["current"] >= comfort["max"])
+        self.steps[COMFORT].stepper.minus.setEnabled(comfort["current"] > 0)
+        for nid in STEPS[:3]:
+            cell = self.steps[nid]
             text = now[nid][0]
             may = fight["morale"]["active"] if nid == MORALE else True
             cell.put(tr("state." + nid), text, tone(nid, text), may, sl.tip(tr, s, nid, text))
@@ -225,10 +245,25 @@ class NewIdentity(hb.IdentityBlock):
             c.setFixedHeight(high)
         for c in self.steps.values():
             c.stepper.set_scale(scale, least=20, near=self.tight)
+        self.steps[COMFORT].setVisible(not self.tight)
+        fixed = {self.load: "load_w", self.round: "round_w"} if not self.tight else {}
+        fixed.update({c: "step_w" for c in self.steps.values()} if not self.tight else {})
+        for w, name in fixed.items():
+            w.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+            w.setFixedWidth(nk.px(scale, name))
+        if self.tight:
+            for w in [self.load, self.round]:
+                w.setMinimumWidth(1)
+                w.setMaximumWidth(16777215)
+                w.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+            for w in self.steps.values():
+                w.setMinimumWidth(0)
+                w.setMaximumWidth(16777215)
+                w.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
         for i in range(self.lay.count()):
             w = self.lay.itemAt(i).widget()
-            still = (self.face, self.names) + (tuple(self.steps.values()) if self.tight else ())
-            self.lay.setStretch(i, 0 if w in still else 15 if w is self.load else 12 if w is self.round else 13 if w in self.steps.values() else 10)
+            still = (self.face, self.names) + tuple(fixed) + (tuple(self.steps.values()) if self.tight else ())
+            self.lay.setStretch(i, 0 if w in still else 15 if w is self.load else 12 if w is self.round else 10)
 
 
 class NewExperience(hb.ExperienceStrip):
@@ -236,7 +271,8 @@ class NewExperience(hb.ExperienceStrip):
         super().__init__(pid, item, shell)
         self.hidden_parts = nk.store(self)
         self.xp_bar = XpBar(self.open_xp)
-        self.sheet = nk.Button("", "b")
+        self.sheet = nk.Button("", "b", look=lk.OPEN)
+        self.sheet.sign = lk.RIGHT
         self.sheet.clicked.connect(self.open_sheet)
         self.box.addWidget(self.sheet)
 
@@ -313,8 +349,8 @@ class NewHeader(QFrame):
     def set_scale(self, scale):
         self.scale = scale
         nk.margins(self.row, scale, "pad_x", "row_gap")
-        x, y = nk.px(scale, "pad_x"), (nk.px(scale, "header") - nk.px(scale, "header_cell")) // 2 - 1
-        self.row.setContentsMargins(x, y, x, y)
+        x = nk.px(scale, "pad_x")
+        self.row.setContentsMargins(0, 0, x, 0)            # the portrait stands at the edge; the cells are lower than the row
         self.row.setSpacing(nk.px(scale, "between_x"))
         for b in (self.identity, self.xp):
             if b is not None:

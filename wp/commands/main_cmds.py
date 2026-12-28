@@ -4,6 +4,8 @@
   every one-time change (commands/changes.py).
 - switch_one(off, fid, aid, choice, label): one of several (B.7: the enemy, the terrain, the task): the statuses `off` go, then the
   button of the ability is pressed (use_active); without fid only `off` go. One command = one undo.
+- step_status(aid, delta): the arrows of a status with stacks that stands in the header (package 94B: Vulnerability): one more puts it
+  on, the last one off ends it; no price (the price of an action is shed_status).
 - hide_technique(oid, iid, on): what the player does not need is put away: at the thing it belongs to (iid: it stays while the thing
   is taken off and goes with it), without a thing at the hero. oid: a maneuver id, "way:aimed", "std:trip", "active:<ability>:<button>",
   "attack" (the attack of the thing itself) ... Only the look: a hidden thing works from every other place."""
@@ -12,6 +14,7 @@ from dataclasses import replace
 from wp.commands import changes
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
+from wp.rules_data import rules as rd
 
 STATES = ("ot", "pain")
 
@@ -58,3 +61,25 @@ def hide_technique(ch, oid="", iid="", on=True):
     else:
         new = replace(ch, hidden_techniques=_with(ch.hidden_techniques, oid, on))
     return commit(new, "hide_technique", "%s %s" % (oid, "hidden" if on else "shown"))
+
+
+def hanging(ch, aid):
+    """The status of the sheet with this id of the catalog that is on now, or None."""
+    return next((s for s in ch.statuses if ef.is_effective(s) and (s.sid == aid or s.sid.rpartition("_")[0] == aid or s.source == "catalog:" + aid)), None)
+
+
+@command
+def step_status(ch, aid="", delta=0):
+    have, most = hanging(ch, aid), int(rd.const("effect.status_stacks_max", ch))
+    now = max(1, have.stacks) if have is not None else 0
+    to = max(0, min(most, now + int(delta)))
+    if to == now:
+        raise CommandError("0 .. %d" % most, "out_of_range", values=(now + int(delta), 0, most), min=0, max=most, parameter="delta")
+    new = ch
+    if have is None:
+        from wp.commands.status_cmds import _shipped
+        r = REGISTRY["apply_status"](new, entry=_shipped(aid))
+        new, have = r.state, hanging(r.state, aid)
+    left = replace(have, stacks=to) if to else ef.deactivate(replace(have, stacks=1))
+    new = replace(new, statuses=tuple(left if s.sid == have.sid else s for s in new.statuses))
+    return commit(new, "step_status", "%s: %d" % (have.name, to), {"name": have.name, "value": to})

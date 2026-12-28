@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QScrollArea, QSizePolicy, QVB
 
 from wp.app import creature_view as cv
 from wp.i18n import numbers as num
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creature_card as cc
 from wp.ui import creature_dots as dots
@@ -14,8 +15,9 @@ from wp.ui import hover_card as hc
 from wp.ui import layout_spec as ls
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
 from wp.ui import tube
-from wp.ui.ns_resources import Press
+from wp.ui.ns_res_rows import Press
 from wp.ui.ns_strip import tl_words
 from wp.ui.screen_blocks import SB
 
@@ -45,10 +47,10 @@ class NewCreature(cc.CreatureCard):
 
     @property
     def scale(self):
-        return float(self.session.setting("ui_scale"))
+        return asc.number(self.session)
 
     def _button(self, key, text, do, tip="", kind=None):
-        b = nk.Button(text, "b", kind if kind in (cp.PRIMARY, cp.SEGMENT) else "")
+        b = nk.Button(text, "b", kind if kind == cp.PRIMARY else "")
         b.setToolTip(tip)
         b.clicked.connect(lambda _=False: do())
         self.buttons[key] = b
@@ -90,7 +92,9 @@ class NewCreature(cc.CreatureCard):
         for name, fill in (("ac", self._ac), ("params", self._params)):
             f = self._part(name, fill, b)
             f.setMinimumWidth(1)
-            cells.addWidget(f, 1)
+            if name == "ac" and not self.narrow:
+                f.setFixedWidth(nk.px(s, "ac_block"))
+            cells.addWidget(f, 0 if name == "ac" and not self.narrow else 1)
         col.addLayout(cells)
         col.addWidget(self._part("statuses", self._status_row, b))
         col.addWidget(self._part("attacks", self._attack_rows, b), 0 if self.narrow else 1)
@@ -222,7 +226,10 @@ class NewCreature(cc.CreatureCard):
     def _ac(self, b, lay):
         tr, d, s = self.tr_, b["defence"], self.scale
         lay.setSpacing(max(1, round(3 * s)))
-        self._title(lay, (tr("ac.short"), "title"), (cv.SEP.join(cv.ac_words(tr, b)[1:]), "word"))
+        self._title(lay, (tr("ac.short"), "title"))
+        pair, side = QHBoxLayout(), QVBoxLayout()
+        pair.setSpacing(nk.px(s, "ac_side_gap"))
+        side.setSpacing(nk.px(s, "between_y"))
         grid = nk.Grid(cc.SIDE)
         grid.set_scale(s)
         self.cells = {}
@@ -240,7 +247,15 @@ class NewCreature(cc.CreatureCard):
                 hc.attach(cell, cv.side_tip(tr, b, cid) if cid in d["ac_cells"] else None, grid)
             self.cells[cid] = cell
             grid.put(cell)
-        lay.addWidget(grid)
+        for key in ("flat_footed", "touch"):
+            c = nk.Cell()
+            c.put(tr("ac.cell." + key), num.plain(d[key]) if d[key] is not None else "\u2014")
+            c.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+            c.setFixedSize(nk.px(s, "ac_side"), nk.px(s, "ac_side_h"))
+            side.addWidget(c)
+        pair.addWidget(grid, 1)
+        pair.addLayout(side)
+        lay.addLayout(pair)
 
     def _params(self, b, lay):
         """The saves and CMB are thrown (left), the CMD and the speed are read."""
@@ -261,7 +276,7 @@ class NewCreature(cc.CreatureCard):
             cell = nk.Cell(do)
             cell.setFixedHeight(nk.px(s, "cell"))
             cell.put(word, value)
-            nk.paint(cell, "throw", do is not None)
+            nk.paint(cell, "look", lk.ACT if do is not None else None)
             cell.setToolTip(tr("creature.throw_tip") if do is not None else "")
             if key:
                 self.buttons[key] = cell
@@ -281,7 +296,7 @@ class NewCreature(cc.CreatureCard):
             grid.put(self._button("status:" + st["id"], text if st["active"] else tr("creature.status_off", name=text),
                                   lambda x=st: self.status_menu(x), st["note"]))
         plus = self._button("status_add", tr("layout.status.add"), self.add_status)
-        nk.paint(plus, "ns", "dash")
+        plus.dress(lk.OPEN)
         grid.put(plus)
         lay.addWidget(grid)
 

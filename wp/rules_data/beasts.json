@@ -1,0 +1,9 @@
+{
+ "format": "wipefinder.beasts",
+ "note": "Package 94B [OWNER 2026-12-28 16:35], RULES/classes_src/koldun.txt 331-340: a creature that comes by itself. pool = the tokens; turn / turn_low = what the start of the round gives, turn_low while the pressure is below 0; it comes when the tokens are more than the level and the pressure is below 0; circle = this much over the largest circle of the hero; rounds = how long it lives; pressure = the change of the pressure of a call; status = what it puts on the hero, its circle as this kind of bonus to these targets.",
+ "touch_first": ["volsh_field_mark_transmutation"],
+ "touch_first_note": "statuses with which the first natural attack of a round goes against the touch AC (volshebnik.txt, Inhuman power)",
+ "beasts": [
+  {"ability": "koldun_eldri_beast", "pool": "eldri_hate", "turn": 1, "turn_low": 2, "circle": 1, "rounds": 10, "pressure": -1, "status": "eldri_beast", "btype": "profane", "targets": ["ac", "attack", "damage"]}
+ ]
+}

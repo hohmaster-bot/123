@@ -3,6 +3,7 @@ text, a note, a number, the three kinds of buttons and a flask, drawn with the t
 slider is dragged it shows the new size at once (trial), the window follows when the handle is let go."""
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout
 
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import look
 from wp.ui.tube import Tube
@@ -52,6 +53,6 @@ class LookPreview(QFrame):
         gap = int(toks["space_2"])
         self.box.setContentsMargins(gap, gap, gap, gap)
         self.box.setSpacing(gap)
-        scale = float(session.setting("ui_scale"))
+        scale = asc.number(session)
         self.tube.set_look(session.setting("resource_style"), "big", toks, *(v * scale for v in TUBE))
         self.tube.set_values(SAMPLE, SAMPLE_MAX, 0, SAMPLE_STEP)

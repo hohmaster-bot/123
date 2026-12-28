@@ -348,7 +348,7 @@
    {"name": "saves", "type": "dict"}, {"name": "cmd", "type": "any"}, {"name": "cmb", "type": "any"},
    {"name": "speeds", "type": "dict"}, {"name": "attacks", "type": "list"}, {"name": "skills", "type": "list"},
    {"name": "defences", "type": "list"}, {"name": "offences", "type": "list"}, {"name": "abilities", "type": "list"},
-   {"name": "statuses", "type": "list"}, {"name": "rounds", "type": "int"}, {"name": "bab", "type": "any"},
+   {"name": "statuses", "type": "list"}, {"name": "rounds", "type": "int"}, {"name": "hit_dice", "type": "str"}, {"name": "stats", "type": "dict"}, {"name": "bab", "type": "any"},
    {"name": "inventory", "type": "list"}, {"name": "gear", "type": "bool"}, {"name": "proficiency", "type": "str"},
    {"name": "notes", "type": "str"}
   ]
