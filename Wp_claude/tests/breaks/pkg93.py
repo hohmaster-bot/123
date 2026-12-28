@@ -48,7 +48,7 @@ ENTRIES = [
     dict(id="p93-fight-ot", file="wp/commands/gear_cmds.py", old="fight_ot=ch.trauma - ch.combat_ot_start if known else None", new="fight_ot=ch.trauma if known else None",
          suites=("ui/test_p93_fight.py",), rule="4.3: only the OT of this fight"),
     # stage 5: the common shop of Ranniag
-    dict(id="p93-shop-price", file="wp/commands/catalog_take_cmds.py", old="dc.tidy(cost * NO_CHECK / 100)", new="cost",
+    dict(id="p93-shop-price", file="wp/commands/catalog_take_cmds.py", old="dc.tidy(cost * NO_CHECK / sw.PCT)", new="cost",
          suites=("model/test_p93_shop.py",), rule="5.6: 150 % without a check"),
     dict(id="p93-shop-food", file="wp/commands/catalog_take_cmds.py", old='food_count=ch.food_count + int(entry["food"])', new="food_count=ch.food_count",
          suites=("model/test_p93_shop.py",), rule="5.6: food goes into the line Food"),

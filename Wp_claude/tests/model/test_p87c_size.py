@@ -16,7 +16,7 @@ BIG = Status("big", sid="big", active=True, effects=(Effect("size", 1, note="lar
 
 def dice(ch, small, medium):
     with rd.using(ch):
-        return attack_rows._dice(ch, type("A", (), {"dice": (small, medium)})())[0]
+        return attack_rows._dice(ch, type("A", (), {"dice": (small, medium)})())
 
 
 @S.case("table", "one step up for each die of the table", ["1d6", "1d8", "2d6", "2d8", "3d6", "2d6", "3d6", "3d8"])
@@ -43,7 +43,8 @@ def _():
 def _():
     ch = replace(t.play(t.draft()).character, statuses=(BIG,))
     with rd.using(ch):
-        return attack_rows._dice(ch, type("A", (), {"dice": ("1d6", "1d8")})()), body_view.size_mod(ch), body_view.size_cmb(ch)
+        a = type("A", (), {"dice": ("1d6", "1d8")})()
+        return (attack_rows._dice(ch, a), attack_rows._usual(ch, a)), body_view.size_mod(ch), body_view.size_cmb(ch)
 
 
 if __name__ == "__main__":

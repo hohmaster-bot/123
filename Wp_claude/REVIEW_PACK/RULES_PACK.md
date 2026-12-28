@@ -202,20 +202,19 @@ Example, +1 of every type: 1-9 position, 10 size, 11 dodge, 12 insight, 13 moral
 - попал: "атака попала"
 
 #### The hover [OWNER 2026-12-23]
-No field and no click. The mouse over a side in «Класс доспеха» (the sheet window and Lite) shows, after the other
-hover lines, the ranges of the ENEMY's attack roll total against THIS side, one line each, low to high, short names only:
-- roll <= AC - 10 (constant ac.vulnerability_margin): «уязвимость у врага»;
-- above it, up to base - 1: «мимо»;
+No field and no click. The mouse over a side in «Класс доспеха» (the sheet window, Lite, the card of a creature) shows ONLY the
+ladder as a small table [OWNER 2026-12-26 20:25, package 93]: the side and its numbers, then a row for each step that exists, the
+ranges of the ENEMY's attack roll total against THIS side, low to high. The sources stand in the window of a click.
+- roll <= AC - 10 (constant ac.vulnerability_margin): «уязвимость врагу» («5−»); - above it, up to base - 1: «мимо»;
 - every layer that is not zero, by its short name (уклонение, щит, доспех, парирование, природная броня, удача ...);
-- roll == AC: «ровно: решает ведущий»; above: «попал».
-AC above 20: the vulnerability line overlaps the first layers; it stays its own first line and every other range keeps
-its full length. The line is ALWAYS there, also at 0 and below [OWNER 2026-12-23, package 83, Q532: an enemy with a
-fourth attack rolls low totals]: AC 10 «до 0 уязвимость у врага / 1–9 мимо / 10 ровно / 11 и больше попал», AC 8
-«до −2 ...», AC 5 «до −5 ...».
-A side with a second number (parry instead of armor) shows that list too, under a thin line «парирование».
-The flat-footed and touch numbers of the title line have their lists on its hover.
-Examples: AC 15 (dodge 3, shield 2): «до 5 уязвимость у врага / 6–9 мимо / 10–12 уклонение / 13–14 щит / 15 ровно /
-16 и больше попал». Dex 8, armor 4 (AC 13): «до 3 уязвимость / 4–8 мимо / 9–12 доспех / 13 ровно / 14+ попал».
+- roll == AC: «ровно, решает ГМ»; above: «попал» («16+», bold).
+AC above 20: the vulnerability row overlaps the first layers; every other range keeps its full length. The row is ALWAYS there, also
+at 0 and below [OWNER 2026-12-23, package 83, Q532: an enemy with a fourth attack rolls low totals]: AC 10 «уязвимость врагу 0−,
+мимо 1–9, ровно 10, попал 11+», AC 8 «до −2».
+A side with a second number (parry instead of armor): two columns «обычно» and «парирование» in the same rows, «—» where a step does
+not exist. The flat-footed and touch numbers have one column each. A situational bonus = one last line.
+Examples: AC 15 (dodge 3, shield 2): 5− / 6–9 / уклонение 10–12 / щит 13–14 / 15 / 16+. Dex 8, armor 4 (AC 13): 3− / 4–8 /
+доспех 9–12 / 13 / 14+.
 The program only shows: it never takes a roll and never puts the status on by itself.
 
 ## File: defense.md
@@ -508,7 +507,10 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
   not applied (the player types the number). If the balance would go below 0, the overflow goes to OT and gives
   +1 pain (like an ordinary overflow). In combat the balance cap drops by 1 if the balance really lost points.
   Examples: balance 6, damage 4 -> 2, HP unchanged; balance 2, damage 5 -> 0, OT +3, pain +1, HP unchanged.
-- [OWNER, package 78] A free hand gives no parry bonus. Parrying with a hand or with anything else = «Урон в баланс».
+- [OWNER, package 78] A free hand gives no parry bonus. Parrying with a hand = «Урон в баланс».
+- [OWNER 2026-12-26 20:40, package 93; changes package 78 "or with anything else"] Parried with a WEAPON: the damage goes into the weapon:
+  -1 HP of the thing for every full hardness (hardness 11: damage 12 = -1, damage 22 = -2; the command hit_item). In a combat: «Прочее» ->
+  «Парировал оружием: ...», or the tab «Инвентарь», the button «ХП» of the weapon. With the bare hand: «Урон в баланс».
 
 #### Unarmed [OWNER]
 - Unarmed combat is always available: the attack list always has the unarmed attack next to the weapons in hand.
@@ -791,11 +793,14 @@ same tick. A free attack by a maneuver is not built.
 - «Я переживу это»: a reaction and 6 spirit take back ONE hit of this round with everything it brought.
 - «от нежити: половина»: a tick of the window of the damage; half of the damage, rounded down, before the resistances (Q635).
 
-#### Loading [OWNER 2026-12-25, package 87D N5]
+#### Loading [OWNER 2026-12-25, package 87D N5; 2026-12-26, package 93]
+- EVERY crossbow of EVERY character is loaded by hand (Q643). The actions are data of the kind in its rule set
+  (`wp/rules_data/loading.json`): light 1 (Ranniag 2), hand 1, heavy 3. The number typed at the thing wins; a technique of its group
+  sets its own («Выверенные действия»: 1 or 2); the effect «Перезарядка, действий» (feat «Быстрая перезарядка»: -1) is added,
+  never below 0; 0 = it loads itself, nobody asks.
 - A crossbow is loaded or empty: an attack empties it, loading costs 1 action (hand, light) or 3 (heavy). Outside a combat it is free;
   a combat begins and ends with everything loaded. «Патронташ» (two hand crossbows, Специалист 2): one press loads both.
 - An attack with an empty one is asked about (load / anyway), never blocked. 0 in the settings of the weapon switches it off.
-- The light crossbow is loaded only by who has the group «Арбалеты» on the sheet (it is also a basic weapon, as before).
 
 #### After an attack [OWNER 2026-12-25, package 87D N9]
 - Buttons under the last attack say what the program cannot know: «Убит: +1 действие», «Обе попали: +1 мораль», «Промах: урон = Сила»,
@@ -2117,6 +2122,9 @@ Mechanism: ARCH/mechanisms.md#comfort-per-fight.
   (comfort.fight_cap / fight_minus / fight_max), so they are const: targets.
 - The comfort is never added silently: the combat end leaves a reminder with a button "take +N comfort"; the
   button is a command (journal, undo); the next combat start forgets an unaccepted gain.
+- The end of a combat says two numbers in the journal and in the combat log [OWNER, package 93]: «Бой окончен: мораль −2, ОТ за
+  бой 3»: the morale of that moment (scale + effects) and the OT now minus the OT when the combat began. The character keeps both
+  until the next combat begins. A combat begun by an older version: nothing is said.
 - [OWNER 2026-12-23] Mordon Banner of Blood (not Wall of Bones): 1 more off and at most 3 (2 -> 0, 5 -> 3); the buy-out
   brings the normal rule back.
 
@@ -2669,6 +2677,15 @@ Mechanism: ARCH/mechanisms.md#containers-and-requirements.
   (in the old unit of 10 balks: 200 and 300 balks, +10 for every point of the modifier).
 - An activation may cost less spirit («Артефактор» -3, never below 1), a consumable nothing.
 
+#### The common shop [OWNER 2026-12-27, package 93]
+An entry with the field `shop` (`rn_common`) has no organisation: it neither gives nor disturbs the bonus of a brand.
+- Price without a check (Appraise, Diplomacy, Knowledge (geography and economics)): 150 %. In the creation 100 %, no check.
+- Selling 20 % of the price, repair 10 % of the price for 1 HP: words only (the program has no way to sell or repair for money).
+- Class of access 1-5: 1 = may be bought anywhere, 5 = only from the makers, rare even there.
+- Armor and shields of this shop take at most 1 damage at a time (`durable`). The tower shield: -2 to attacks, proficient or not.
+- Food: a ration 0.25, food for a day 0.05; it goes into the line "Food".
+- A new hero of Ranniag has the fist of this shop: 1d3 / 1d4, B/P/S, Contact Amateur. Old sheets keep theirs.
+
 ## File: progression.md
 
 ### Progression
@@ -2985,6 +3002,25 @@ gauntlets). The thing says which line gave it. The mastery percent of the hardne
 A composite bow is made for a Str modifier X, asked when it is taken: price 4 x (X + 1) or 6 x (X + 1) gold. The own Str modifier goes
 to damage, at most X; own Str below X: -2 to hit. Example: Str +3 with X = 2: +2; X = 5: +3 and -2 to hit.
 «Стрелковая позиция»: +2 / +2 while one has not moved in this and the last round.
+
+#### The common shop of Ranniag [OWNER 2026-12-27, package 93; the document word for word: classes_src/weapons_ranniag_common.txt]
+Rule set Ranniag only. Twelve groups, difficulty 1, scale 3: Light blades, Thrown, Crossbows, Bows, Polearms, Spears, Contact (the common
+one), Axes, Heavy blades, Hammers and picks, Staves, Chains and flails (`weapon_groups__ranniag.json`, ids `rn_...`). Levels are read by the
+NAME: Novice 1, Pupil 2, Amateur 3, Experienced 4, Specialist 1 = 5, Specialist 2 = 6.
+- A thing of two groups needs its own level in each. Goods of other shops of the same kind are used with the new group through its list.
+- Crit of the table: "20+" = 20 x2, "19+" = 19-20 x2, "+4" = 20 x3, "+8" = 20 x4.
+- A thing used with the group Thrown is thrown.
+- Bows: a negative Str modifier counts to hit and to the damage (`weak_str`). The short bow at Novice: -2 instead of -4, range 20.
+- Crossbows: loading 2 (light), 3 (heavy). Measured actions: 1 (light, Pupil), 2 (heavy, Specialist 2). Distant shooting (Amateur): range 60 / 80.
+  Hold at gunpoint: 0 actions, 1 reaction, +2 to the next attack, adds up. Full draw (Experienced): the FIRST attack of the combat does
+  maximal damage; it is a switch, on by itself.
+- Harpoon (Experienced, 3 balance): attack and trip; the maneuver failed = -1 HP of the harpoon, a button.
+- Battle axe (Experienced, 4 balance): +2 damage; missed = 1 vulnerability, a button.
+- Longsword: hardness +3 against the damage of a parry. Pressing (Experienced): the row goes by -4.
+- Greatsword from Specialist 2: S and B. A masterwork spear, short spear, longspear: crit from 19.
+- Scythe: a failed check = -1 to its attacks till the end of the combat, adds up; at -4 it breaks (0 HP).
+- Staff: two ends, no penalty for the missing feat; with Hammers a one-handed club 1d4 / 1d6.
+- What the program cannot know (a check, a hit, a killed target) stands as words beside the throw.
 
 ## File: narrative.md
 
@@ -4118,12 +4154,17 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - Remove: editor mode only, like the other removals.
 
 #### Playing a creature (package 89A; readings marked with their question id)
-- Its own actions a round: the field `actions`; empty = 3 for a companion, 0 for a simple creature. 0 = the owner spends
-  his own actions for its attacks (Q611).
+- Actions [OWNER 2026-12-26 20:47, package 93, Q611 closed: "all creatures have actions like a player: 3 actions and 1 reaction"]:
+  every creature, a simple summoned one too, has its own 3 actions and 1 reaction a round. A number in its text or typed by the
+  player wins (the fields `actions`, `reactions`: Альфа 3, Боевая кукла 2, Рой 3). 0 actions = the text says the owner pays (the
+  scout drone, the doll of restraint): then its attacks take his. Its attacks never take his actions otherwise.
+- A free attack of the creature takes ITS reaction, has no penalty of its earlier attacks and no place in its row. Too few = said,
+  never refused. A button of the owner's mode that costs a reaction takes the creature's reaction.
+- A reference card shows its actions only when it has a number of its own or an attack that costs an action (the FPV drone).
 - Its own row of attacks: the first at 0, then the step and the factors of the character's rule (0 / -5 / -10 / -20). Out
   of combat nothing is spent.
 - The zero initiative of the owner is the creature's too: its statuses tick, the damage of a status burns it, its
-  actions and its row are back. The end of the combat and the long rest end what they end for the character.
+  actions, its reaction and its row are back. The end of the combat and the long rest end what they end for the character.
 - A status stands on the creature, never on the owner by it. A change of a score by a status counts only when the card
   names its scores (Q613).
 - Damage to a creature goes through its damage reduction; its HP may go below 0; the owner does not become unstable.
@@ -4202,7 +4243,8 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 | D1 "no migrations, ever" | files of a released version open in every later one: only add, upgrades in one place (ARCH/compat.md) |
 | one level below the required mastery: -2 | not qualified = -4 and no free attacks; nothing in between (weapons.md) |
 | catalog: weapon groups are not taken (greyed), "no weapon group mechanics" | weapon groups can be added and trained (weapons.md "Training any group"); classes: classes.md |
-| a free hand gives +1 parry (owner_docs/combat_inventory.txt) | no bonus; parrying with a hand or anything = «Урон в баланс» (combat.md "Empty-hand parry") |
+| a free hand gives +1 parry (owner_docs/combat_inventory.txt) | no bonus; parrying with a hand = «Урон в баланс» (combat.md "Empty-hand parry") |
+| parrying with a weapon = «Урон в баланс» (package 78) | the damage goes into the weapon: -1 HP of it for every full hardness (package 93, combat.md "Empty-hand parry") |
 | quick rings are not built (a record of package 76) | a mistake of the record: the radial menu IS wanted, package 79 |
 | "The UI is not built yet" (AC ladder) | built |
 | weight in litres or "L" | балк, «б» (gear.md "Weight", package 72); the numbers are the same |
@@ -4212,6 +4254,8 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 | the classes Mekhanik, Skaut, Rejndzher belong to Godbound | every class is offered in all three rule sets (package 93; classes.md) |
 | the Rejndzher casts with mana in every rule set | by its level 4 ability: mana in Godbound, slots in Klassik and Ranniag (package 93; classes.md) |
 | the general melee / ranged numbers have no size | the size counts there too (package 93, Q663; combat.md) |
+
+| the light crossbow, the dagger, the club, the staff, the fist of the common list in Ranniag | in Ranniag the goods of the common shop stand in their place (package 93, weapons.md "The common shop of Ranniag") |
 
 ## Appendix: ac_zones.md (DRAFT, not built; review optional)
 
@@ -4366,6 +4410,9 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | dice.d20_faces | 20 | faces | the d20 (crit base range 20+) |
 | weapons.bow_lack_attack | -2 | penalty | to hit with a bow made for more Str than one has (package 87D) |
 | weapons.keen_multiplier | 2 |  | keen multiplies the BASE crit range |
+| shop.no_check_percent | 150 | % | the price of a thing of a common shop bought without a check (package 93 5.6) |
+| shop.sell_percent | 20 | % | a common shop buys a thing for this part of its price (package 93 5.6) |
+| shop.repair_percent | 10 | % | a common shop repairs 1 HP for this part of the price (package 93 5.6) |
 | load.light_max_l | 59 | balk | light load up to this |
 | load.heavy_max_l | 109 | balk | heavy load up to this |
 | load.l_per_b | 10 | balk | the load thresholds shift by Str mod * this |
@@ -4630,6 +4677,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | proficient | the weapon counts as qualified: no penalty, no techniques (package 89B); a weapon limit counts; write 1 |
 | reactions | reactions per round |
 | regeneration | regeneration: HP healed at every zero-initiative tick (package 55; the sheet treats it like fast healing, Q398) |
+| reload | added to the actions of loading a weapon that is loaded by hand (package 93: -1 = one action less), never below 0; 0 = it loads itself; a weapon limit counts (a thing, a kind, a group) |
 | reminder: | a standing reminder (reminder:<key>, text reminder.<key>): shown while the sum of its effects is above 0 (package 38: the Mordon bleeding x2, removed by the buy-out -1) |
 | resist: | flat resistance to one damage type (resist:fire ...); never stacks, the larger wins |
 | round_actions | added to the actions every new round of a combat begins with (package 87C, a hymn: -1) |
