@@ -38,12 +38,13 @@ words = lambda b: b.text().replace("\xa0", " ")
 
 
 @S.case("two-prices", "the longsword: with the check 14, without it 21; each is one press and one undo; a brand has one button",
-        ("14", "21", True, 6, 20, -1, 20, False))
+        ("14", "21", True, True, 6, 20, -1, 20, False))
 def _():
     s, w, p = catalog("two")
     choose(p, "rn_longsword")
     buy, dear = p.buttons["buy"], p.buttons["buy_open"]
-    out = [words(buy).split()[1], words(dear).split()[-2], "\u0434\u0438\u043f\u043b\u043e\u043c\u0430\u0442\u0438\u044f" in dear.toolTip()]
+    out = [words(buy).split()[1], words(dear).split()[-2], "\u0434\u0438\u043f\u043b\u043e\u043c\u0430\u0442\u0438\u044f" in dear.toolTip(),
+           not dear.isHidden()]
     for key in ("buy", "buy_open"):
         choose(p, "rn_longsword")
         p.press(key)

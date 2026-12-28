@@ -25,8 +25,8 @@ HEROES = (
     dict(name="Skaut", rules="godbound", cls="skaut", family=("gb_alazar", "half"), order=None, weapon="gb_battle_axe"),
     dict(name="Ranger", rules="godbound", cls="reindzher", family=("gb_tilahun", "full"), order=("gb_vindicators", "knight"), weapon="gb_battle_axe"),
     dict(name="Mechanic", rules="godbound", cls="mekhanik", family=None, order=("gb_pavians", "squire"), weapon="gb_battle_axe"),
-    dict(name="Renegade", rules="ranniag", cls="otstupnik", family=None, order=None, weapon="club"),
-    dict(name="Witch", rules="ranniag", cls="koldun", family=None, order=None, weapon="dagger"),
+    dict(name="Renegade", rules="ranniag", cls="otstupnik", family=None, order=None, weapon="rn_short_sword"),
+    dict(name="Witch", rules="ranniag", cls="koldun", family=None, order=None, weapon="rn_dagger"),
 )
 SCORES = {"str": 16, "dex": 14, "con": 14, "int": 12, "wis": 10, "cha": 12}
 FOUND = []
@@ -67,8 +67,9 @@ def create(p, h):
     p.step(1)
     races = p82.cv.races(p.win.session)
     mine = [r for r in races if r[2]] or list(races)
-    p.press("race_" + mine[0][0])
-    print("   %s: race %s" % (h["name"], mine[0][0]))
+    if mine:                               # Classic has no races of its own: a hero without one
+        p.press("race_" + mine[0][0])
+    print("   %s: race %s" % (h["name"], mine[0][0] if mine else "-"))
     p.step(2)
     classes = [c[0] for c in p82.cv.classes(p.win.session)]
     if {"skaut", "reindzher", "mekhanik"} - set(classes):      # package 93: they are of every rule set
@@ -249,7 +250,7 @@ def play(p, h):
         FOUND.append((h["name"], "undo and redo give another hero", other))
     if before == now or not done:
         FOUND.append((h["name"], "nothing happened in the combat"))
-    for level in (2, 3):
+    for level in h.get("levels", (2, 3)):
         ok(p, h, "experience", s.dispatch("add_experience", amount=20000 if s.character.level == 1 else 3000))
         level_up(p, h, level)
         rest(p, h, "long")

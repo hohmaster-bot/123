@@ -16,19 +16,20 @@ from wp.catalog import maker_words
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "entry_changes.json")
 CATALOG = "catalog:"                   # Spell.source of a spell of the catalog
 KINDS = {"class": "class_abilities", "race": "race_abilities"}       # by the head of the source of a taken ability
+PARTS = ("spells", "things", "weapons", "classes")       # here a version names only the fields that changed
 OWN = ("fid", "source", "cost", "brought", "choice")       # of the character, never of the entry
 
 
 def _changes(app, kind="changes"):
-    """{entry id: the entry as it was} for a file of the version app; the oldest one wins. kind "spells": only the changed
-    fields of a spell."""
+    """{entry id: the entry as it was} for a file of the version app; the oldest one wins. A kind of
+    PARTS: field by field (one version changed one field, a later one another: a file older than both gets both)."""
     with io.open(PATH, encoding="utf-8") as f:
         data = maker_words.clean_tree(json.load(f)[kind])         # package 91: the file that is read was cleaned too
     out = {}
     for since in sorted(data, key=version.key):
         if version.key(app) < version.key(since):
             for eid, old in data[since].items():
-                out.setdefault(eid, old)
+                out[eid] = {**old, **out.get(eid, {})} if kind in PARTS else out.get(eid, old)
     return out
 
 

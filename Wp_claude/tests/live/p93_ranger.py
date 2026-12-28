@@ -60,6 +60,7 @@ def rules(p, mid, kind="mechanics"):
     p.main.answer = True
     key = next((k for k in ("buy", "add") if page.buttons[k].isVisibleTo(page.window()) and page.buttons[k].isEnabled()), "add")
     press(p, page, key)
+    page.tabs.setCurrentIndex(0)
     for w in list(p.main.page_windows.values()):
         w.close()
     p.main.set_editor_mode(False) if hasattr(p.main, "set_editor_mode") else p.session.set_editor_mode(False)
