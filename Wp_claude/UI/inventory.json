@@ -567,7 +567,7 @@
   {
    "id": "block:parameters/ParametersBlock.cells.cmb",
    "area": "block:parameters",
-   "label": "ББМ",
+   "label": "CMB",
    "kind": "click",
    "owner": "ParametersBlock",
    "file": "wp/ui/screen_blocks.py",
@@ -579,7 +579,7 @@
   {
    "id": "block:parameters/ParametersBlock.cells.cmd",
    "area": "block:parameters",
-   "label": "БЗМ",
+   "label": "CMD",
    "kind": "click",
    "owner": "ParametersBlock",
    "file": "wp/ui/screen_blocks.py",
@@ -1165,93 +1165,21 @@
    "note": ""
   },
   {
-   "id": "block:statuses/StatusesBlock.filters.all",
-   "area": "block:statuses",
-   "label": "Все",
-   "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_list.py",
-   "frequency": "rare",
-   "target": "statuses",
-   "duplicate": "",
-   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
-  },
-  {
-   "id": "block:statuses/StatusesBlock.filters.basic",
-   "area": "block:statuses",
-   "label": "Базовые",
-   "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_list.py",
-   "frequency": "rare",
-   "target": "statuses",
-   "duplicate": "",
-   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
-  },
-  {
-   "id": "block:statuses/StatusesBlock.filters.class",
-   "area": "block:statuses",
-   "label": "Класс",
-   "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_list.py",
-   "frequency": "rare",
-   "target": "statuses",
-   "duplicate": "",
-   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
-  },
-  {
-   "id": "block:statuses/StatusesBlock.filters.injury",
-   "area": "block:statuses",
-   "label": "Травмы",
-   "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_list.py",
-   "frequency": "rare",
-   "target": "statuses",
-   "duplicate": "",
-   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
-  },
-  {
-   "id": "block:statuses/StatusesBlock.filters.own",
-   "area": "block:statuses",
-   "label": "Свои",
-   "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_list.py",
-   "frequency": "rare",
-   "target": "statuses",
-   "duplicate": "",
-   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
-  },
-  {
-   "id": "block:statuses/StatusesBlock.filters.race",
-   "area": "block:statuses",
-   "label": "Раса",
-   "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_list.py",
-   "frequency": "rare",
-   "target": "statuses",
-   "duplicate": "",
-   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
-  },
-  {
-   "id": "block:statuses/StatusesBlock.filters.spells",
-   "area": "block:statuses",
-   "label": "Заклинания",
-   "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_list.py",
-   "frequency": "rare",
-   "target": "statuses",
-   "duplicate": "",
-   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
-  },
-  {
    "id": "block:statuses/StatusesBlock.off_line",
    "area": "block:statuses",
    "label": "Выключенные: N ▸",
+   "kind": "button",
+   "owner": "StatusesBlock",
+   "file": "wp/ui/status_list.py",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "block:statuses/StatusesBlock.pick",
+   "area": "block:statuses",
+   "label": "Все ▾",
    "kind": "button",
    "owner": "StatusesBlock",
    "file": "wp/ui/status_list.py",
@@ -4861,6 +4789,18 @@
    "note": "Меню статуса и меню фильтра (пакет 72)"
   },
   {
+   "id": "popup:statuses/Травмы",
+   "area": "popup:statuses",
+   "label": "Травмы",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
    "id": "popup:statuses/Убрать из избранного",
    "area": "popup:statuses",
    "label": "Убрать из избранного",
@@ -4921,6 +4861,18 @@
    "note": "Вкладки, которым не хватило места"
   },
   {
+   "id": "popup:tabs/Драйвы",
+   "area": "popup:tabs",
+   "label": "Драйвы",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладки, которым не хватило места"
+  },
+  {
    "id": "popup:tabs/Каталог",
    "area": "popup:tabs",
    "label": "Каталог",
@@ -4967,6 +4919,18 @@
    "target": "more",
    "duplicate": "",
    "note": "Вкладки, которым не хватило места"
+  },
+  {
+   "id": "popup:training/*",
+   "area": "popup:training",
+   "label": "Импровизированное оружие",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Виды оружия особой атаки (пакет 83)"
   },
   {
    "id": "question/wp/app/creation_rows.py:is_caster:info",
@@ -5337,6 +5301,18 @@
    "file": "wp/ui/note_marks.py",
    "frequency": "rare",
    "target": "header",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/ns_face.py:choose:ask_path",
+   "area": "question",
+   "label": "Картинка существа",
+   "kind": "ask_path",
+   "owner": "choose",
+   "file": "wp/ui/ns_face.py",
+   "frequency": "rare",
+   "target": "tabs",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -8977,6 +8953,18 @@
    "note": ""
   },
   {
+   "id": "tab:training/MasteryPanel.button[+ Особая атака]",
+   "area": "tab:training",
+   "label": "+ Особая атака",
+   "kind": "button",
+   "owner": "MasteryPanel",
+   "file": "wp/ui/mastery_panel.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:training/MasteryPanel.levels.contact",
    "area": "tab:training",
    "label": "Не изучено / Новичок / Ученик",
@@ -8990,6 +8978,18 @@
   },
   {
    "id": "tab:training/MasteryPanel.levels.unarmed_combat",
+   "area": "tab:training",
+   "label": "Не изучено / Новичок / Ученик",
+   "kind": "list",
+   "owner": "MasteryPanel",
+   "file": "wp/ui/mastery_panel.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/MasteryPanel.list[*]",
    "area": "tab:training",
    "label": "Не изучено / Новичок / Ученик",
    "kind": "list",
@@ -10491,7 +10491,7 @@
   {
    "id": "window:CreationWindow/ParametersBlock.cells.cmb",
    "area": "window:CreationWindow",
-   "label": "ББМ",
+   "label": "CMB",
    "kind": "click",
    "owner": "ParametersBlock",
    "file": "wp/ui/screen_blocks.py",
@@ -10503,7 +10503,7 @@
   {
    "id": "window:CreationWindow/ParametersBlock.cells.cmd",
    "area": "window:CreationWindow",
-   "label": "БЗМ",
+   "label": "CMD",
    "kind": "click",
    "owner": "ParametersBlock",
    "file": "wp/ui/screen_blocks.py",
@@ -16381,6 +16381,18 @@
    "note": "Плотность и ползунок размера текста"
   },
   {
+   "id": "window:PageWindow:settings/SettingsPage.w.abbreviations",
+   "area": "window:PageWindow:settings",
+   "label": "Сокращения",
+   "kind": "list",
+   "owner": "SettingsPage",
+   "file": "wp/ui/tab_settings.py",
+   "frequency": "setup",
+   "target": "settings.extra",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "window:PageWindow:settings/SettingsPage.w.autosave",
    "area": "window:PageWindow:settings",
    "label": "",
@@ -19827,6 +19839,7 @@
    "id": "activate_status",
    "files": [
     "wp/ui/ns_attacks.py",
+    "wp/ui/ns_class_row.py",
     "wp/ui/run_action.py",
     "wp/ui/status_window.py",
     "wp/ui/strike_strip.py",
@@ -19993,11 +20006,13 @@
    "id": "adjust_value",
    "files": [
     "wp/ui/combat_gauge.py",
+    "wp/ui/ns_attacks.py",
     "wp/ui/ns_resources.py",
     "wp/ui/pool_rows.py",
     "wp/ui/quick_run.py",
     "wp/ui/resources_block.py",
     "wp/ui/tube_logic.py",
+    "wp/app/class_row.py",
     "wp/ui/data/demo.json"
    ],
    "frequency": "combat",
@@ -20259,6 +20274,7 @@
   {
    "id": "buy_skill_rank",
    "files": [
+    "wp/ui/ns_number.py",
     "wp/ui/tab_pages2.py",
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
@@ -20305,6 +20321,15 @@
    "frequency": "rare",
    "target": "more",
    "note": "Тренировка и внимание"
+  },
+  {
+   "id": "call_beast",
+   "files": [
+    "wp/ui/ns_class_row.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Новый экран (пакет 94Б)"
   },
   {
    "id": "cast_spell",
@@ -20397,6 +20422,15 @@
    "frequency": "combat",
    "target": "actions",
    "note": "Новый экран (пакет 94)"
+  },
+  {
+   "id": "choose_beast",
+   "files": [
+    "wp/ui/ns_class_row.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Новый экран (пакет 94Б)"
   },
   {
    "id": "choose_template",
@@ -21591,7 +21625,9 @@
   },
   {
    "id": "set_char_setting",
-   "files": [],
+   "files": [
+    "wp/ui/hero_memory.py"
+   ],
    "frequency": "editor",
    "target": "settings.extra",
    "note": "Числа правил"
@@ -22110,7 +22146,7 @@
    "id": "set_twf",
    "files": [
     "wp/ui/attack_list.py",
-    "wp/ui/ns_attacks.py"
+    "wp/ui/ns_after.py"
    ],
    "frequency": "editor",
    "target": "editor",
@@ -22159,7 +22195,8 @@
   {
    "id": "shed_status",
    "files": [
-    "wp/ui/status_list.py"
+    "wp/ui/status_list.py",
+    "wp/ui/vulnerable.py"
    ],
    "frequency": "combat",
    "target": "statuses",
@@ -22287,7 +22324,9 @@
   },
   {
    "id": "spend_pool",
-   "files": [],
+   "files": [
+    "wp/app/class_row.py"
+   ],
    "frequency": "combat",
    "target": "resources",
    "note": "Ресурсы"
@@ -22347,6 +22386,15 @@
    "note": "Раунд и атаки"
   },
   {
+   "id": "step_status",
+   "files": [
+    "wp/ui/vulnerable.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Новый экран (пакет 94Б)"
+  },
+  {
    "id": "summon_from_template",
    "files": [
     "wp/ui/bond_block.py",
@@ -22378,7 +22426,8 @@
   {
    "id": "switch_one",
    "files": [
-    "wp/ui/ns_attacks.py"
+    "wp/ui/ns_attacks.py",
+    "wp/ui/ns_class_row.py"
    ],
    "frequency": "combat",
    "target": "actions",

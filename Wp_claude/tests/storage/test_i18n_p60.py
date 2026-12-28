@@ -21,6 +21,8 @@ PH = re.compile(r"\{[^{}]*\}")
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9_.]*")
 # Latin words a Russian text may hold, with the reason
 ALLOWED_LATIN = {
+    "CMB": "the default set of the abbreviations (package 94B)", "CMD": "the default set of the abbreviations (package 94B)",
+   
     "opera.exe": "a browser file", "chrome.exe": "a browser file", "msedge.exe": "a browser file", "firefox.exe": "a browser file",
     "GX": "the browser Opera GX (package 87A)",
     "L": "the weight unit of RULES (gear.md)", "N": "a number in a formula text", "X": "a number in a formula text",
@@ -261,7 +263,7 @@ S.case("p4-spells-english", "owner 2026-12-10: the spell catalog stays English (
        True)(lambda: any(not CYR.search(str(e.get("name", ""))) for e in cs.load_shipped("spells").entries))
 
 # P1 glossary (package 60 text): one term = one word everywhere; the old words are gone from ru.json
-GLOSSARY = {"param.cmb": "\u0411\u0411\u041c", "param.cmd": "\u0411\u0417\u041c", "number.cmb": "\u0411\u0411\u041c", "resource.hp": "\u0425\u041f", "resource.bp": "\u0411\u041f", "resource.ot": "\u041e\u0422", "resource.pain": "\u0411\u043e\u043b\u044c", "resource.balance": "\u0411\u0430\u043b\u0430\u043d\u0441", "resource.comfort": "\u041a\u043e\u043c\u0444\u043e\u0440\u0442", "param.fort": "\u0421\u0442\u043e\u0439\u043a\u043e\u0441\u0442\u044c", "param.ref": "\u0420\u0435\u0444\u043b\u0435\u043a\u0441", "param.will": "\u0412\u043e\u043b\u044f", "gear.place.bag": "\u0412\u0435\u0449\u043c\u0435\u0448\u043e\u043a"}
+GLOSSARY = {"param.cmb": "CMB", "param.cmd": "CMD", "number.cmb": "CMB", "resource.hp": "\u0425\u041f", "resource.bp": "\u0411\u041f", "resource.ot": "\u041e\u0422", "resource.pain": "\u0411\u043e\u043b\u044c", "resource.balance": "\u0411\u0430\u043b\u0430\u043d\u0441", "resource.comfort": "\u041a\u043e\u043c\u0444\u043e\u0440\u0442", "param.fort": "\u0421\u0442\u043e\u0439\u043a\u043e\u0441\u0442\u044c", "param.ref": "\u0420\u0435\u0444\u043b\u0435\u043a\u0441", "param.will": "\u0412\u043e\u043b\u044f", "gear.place.bag": "\u0412\u0435\u0449\u043c\u0435\u0448\u043e\u043a"}
 OLD_WORDS = ("\u0411\u041c\u041d", "\u041a\u041c\u0411", "\u0417\u041c\u041d", "\u0417\u0411\u041c", "\u0411\u041c\u0410", "\u0421\u0443\u043c\u043a\u0430", "\u041a\u043b\u0430\u0441\u0441 \u0431\u0440\u043e\u043d\u0438", "\u043a\u043e\u0441\u0442\u044c \u0445\u0438\u0442\u043e\u0432")
 S.case("g-glossary", "P1: the glossary words of the package text (BBM, BZM, KhP, BP, OT, Bol, Balans, Komfort, saves, Veshmeshok)", GLOSSARY)(lambda: {k: names.fill(RU.get(k), "ru") for k in GLOSSARY})
 S.case("g-old-words", "P1: no ru text keeps an old word (BMN, KMB, ZMN, ZBM, BMA, Sumka, Klass broni, kost hitov)", [])(

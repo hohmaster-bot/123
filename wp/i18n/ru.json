@@ -6897,5 +6897,9 @@
  "settings.abbreviations.desc": "Как называть класс доспеха, базовый бонус атаки, класс сложности и боевые манёвры",
  "settings_tab.abbreviations": "Сокращения",
  "settings.screen_kinds": "Вид особой атаки",
- "settings.screen_kinds.desc": "Последний выбранный вид: запоминается для героя"
+ "settings.screen_kinds.desc": "Последний выбранный вид: запоминается для героя",
+ "rules.way.aimed.least": "Меткая атака: наименьшая счастливая",
+ "rules.way.aimed.least.desc": "Счастливая атака не начинается ниже этого числа",
+ "catalog.field.hit_dice": "Кубы хитов",
+ "catalog.field.stats": "Характеристики"
 }

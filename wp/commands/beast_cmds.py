@@ -10,13 +10,13 @@ from dataclasses import replace
 
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import dice as dc
+from wp.core.derived import ability_mod
 from wp.core import effects as ef
 from wp.core.frozen import FrozenDict
 from wp.core.triggers import TriggerNote
 from wp.model import beast as bs
 
 CHOSEN = "screen_beast"
-SCORE_BASE, SCORE_STEP = 10, 2         # the modifier of an ability score: (score - 10) / 2
 NAME, SAID, TURN = "beast.name", "beast.said", "beast.turn"
 
 
@@ -28,7 +28,7 @@ def chosen(ch):
 
 def con_mod(entry):
     con = str(dict(entry.get("stats") or {}).get("con", ""))
-    return (int(con) - SCORE_BASE) // SCORE_STEP if con.lstrip("-").isdigit() else 0
+    return ability_mod(int(con)) if con.lstrip("-").isdigit() else 0
 
 
 def hit_points(entry):

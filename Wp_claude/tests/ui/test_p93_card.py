@@ -1,4 +1,4 @@
-"""Package 93 3.3, 3.5: the small card of a number in the place of a tooltip: only the rows of the number, at most 260 px, after
+"""Package 93 3.3, 3.5: the small card of a number in the place of a tooltip: only the rows of the number, at most 472 px, after
 0.3 s, never over what it belongs to; the same card at a creature, a spell and in the plate of the wheel; "-3 / -7" of a pair of
 weapons stays inside its slice. Run: python Wp_claude/tests/ui/test_p93_card.py"""
 import os
@@ -20,7 +20,7 @@ from wp.ui import hover_card as hc  # noqa: E402
 from wp.ui import strike_paint as sp  # noqa: E402
 
 S = Suite("test_p93_card")
-MOST = 260
+MOST = 472                             # package 94B R13: rows with numbers
 
 
 def cards_of(w):
@@ -44,7 +44,7 @@ def _():
     return len(cards) > 12, bad, wrong
 
 
-@S.case("width", "every card is at most 260 px at 100 % and as high as its rows of 20 px; no letter of a number is cut", ([], []))
+@S.case("width", "every card is at most 472 px at 100 % and as high as its rows of 20 px; no letter of a number is cut", ([], []))
 def _():
     s, w, one, two = pk.fighter("width", techniques=2, boost=True)
     wide, cut = [], []

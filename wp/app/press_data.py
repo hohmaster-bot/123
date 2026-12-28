@@ -42,7 +42,10 @@ def special_preset(ch, rid):
     return {"required_tags": ((item.wkind or record.group) if item is not None else record.group,)}
 
 
-LEAST_LUCKY = 2                        # a lucky attack never begins at a natural 1
+def least_lucky(ch):
+    """A lucky attack never begins under this number."""
+    with rd.using(ch):
+        return int(rd.const("way.aimed.least", ch))
 
 
 def aggressive_drop(ch):

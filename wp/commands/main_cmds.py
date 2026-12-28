@@ -39,10 +39,14 @@ def switch_one(ch, off=(), fid="", aid="", choice="", label="", sid=""):
         raise CommandError("nothing is on", "status_not_active", values=("",))
     new = replace(ch, statuses=tuple(ef.deactivate(s) if s in gone else s for s in ch.statuses)) if gone else ch
     info = {"off": ", ".join(s.name for s in gone)}
+    if not fid and not sid:
+        info["name"] = "%s \u2014" % info["off"].partition(":")[0]             # "Enemy -": nothing is chosen
     if fid:
         r = REGISTRY["use_active"](new, fid=fid, aid=aid, **dict({"choice": choice, "label": label} if choice else {}))
         new = r.state
+        before = {s.sid for s in ch.statuses if s.active}
         info = dict(r.info, on=1, **info)
+        info["name"] = next((s.name for s in new.statuses if s.active and s.sid not in before), "") or info.get("name", "")      # "Enemy: Undead"
     if sid:
         new = REGISTRY["activate_status"](new, sid=sid).state
         info = dict(info, on=1, name=next(s.name for s in new.statuses if s.sid == sid))

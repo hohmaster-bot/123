@@ -272,7 +272,7 @@
    "status_add"
   ],
   [
-   "StatusesBlock\\.filters\\.",
+   "StatusesBlock\\.(filters\\.|pick$)",
    "Статусы: ряд показывает всё, вид виден по цвету; выключенные в карточке разделены по видам",
    "off_kinds"
   ],

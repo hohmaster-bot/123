@@ -359,7 +359,7 @@ def mode_words(block, chosen, shown):
     """What the row of a weapon says of the chosen mode: (the sign, the words)."""
     way = chosen.partition(":")[2]
     if way == pd.AIMED:
-        return lk.TARGET, block.tr("way.lucky", n=max(pd.LEAST_LUCKY, int(shown["lucky"])))
+        return lk.TARGET, block.tr("way.lucky", n=max(pd.least_lucky(block.session.character), int(shown["lucky"])))
     if way == pd.AGGRESSIVE:
         return lk.CHEVRONS, block.tr("way.ac", n=pd.aggressive_drop(block.session.character))
     return "", ""

@@ -313,7 +313,7 @@ def _():
     cmb = row["weapons"][0][3]
     return ("Trip (Saw): \u0430\u0442\u0430\u043a\u0430" in first and "/r 1d20cs>20+3 " in first
             and w.clipboard.text.split("\n")[0].startswith("/r 1d20%s \\ Trip (" % ("%+d" % cmb if cmb else ""))
-            and w.clipboard.text.endswith(": \u0411\u0411\u041c"))
+            and w.clipboard.text.endswith(": CMB"))
 
 
 @S.case("settings", "the box of Settings: the format, the button, the three ticks", (

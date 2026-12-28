@@ -78,7 +78,7 @@ def maneuvers(block):
         for kind, r in gone:
             block.back_button(g, r["id"] if kind == "own" else STD + r["id"], r["name"])
         return block.back_cell(g)
-    arms = [(BARE, tr("ns.bare"))] + [(rid, name) for rid, name, _n in (std[0]["with"] if std else ())]
+    arms = [(rid, name) for rid, name, _n in (std[0]["with"] if std else ())] + [(BARE, tr("ns.bare"))]
     if len(arms) > 1:
         block.lay.addWidget(_with(block, arms))
         block.lay.addWidget(nk.line())

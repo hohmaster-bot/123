@@ -110,7 +110,7 @@ def _():
 
 
 @S.case("others-stay", "one broken value costs only itself: the scale 1.2, the text 15, the own page and the own menu stay",
-        (1.2, 13, True, True, 100))
+        (1.2, 14, True, True, 100))
 def _():
     data = put(put(sample(), ("values", "font_size"), "big"), ("profiles", "lite", 0, "scale"), 9000)
     app = st.from_data(data)

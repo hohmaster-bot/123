@@ -282,12 +282,13 @@ class RemindersBlock(_Scroll):
             self.strip.deleteLater()
             self.strip = None
         _clear(self.list)
+        self.trigger_rows = {}                 # package 94B: their labels were just deleted, also when only the strip is built again
         striking = self.striking()
         if striking:
             self.strip = StartStrip(self)
             self.strip.fill(tr, self.session)
             self.list.addWidget(self.strip)
-        if striking and self.opened is False:  # folded: only the strip
+        if striking and self.opened is False and getattr(self, "home", None) is None:  # folded: only the strip; the left column needs the rows
             self.list.addStretch(1)
             self._fold()
             return

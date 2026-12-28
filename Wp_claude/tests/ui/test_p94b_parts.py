@@ -101,6 +101,19 @@ def _():
     return there, over, r.log.isVisible() and not r.area.isVisible() and r.lines["hp"].isVisible()
 
 
+@S.case("folded-strip", "found by the random mouse: the list of 'Now possible' opened and folded at the start of a fight, then a change: nothing dead is read", True)
+def _():
+    s, w = nsk.window("scout", fight=True)
+    r = w.blocks["reminders"]
+    for _i in range(3):
+        r.toggle()
+        nsk.settle(2)
+        for n in (1, -1):
+            s.dispatch("change_state", resource="pain", delta=n)
+            nsk.settle(2)
+    return isinstance(r.entries(), list)
+
+
 @S.case("names", "ux2 R12: the word of a sample and the bracket go; equal names get a number", ["\u0412\u043e\u043b\u043a", "\u0412\u043e\u043b\u043a 2", "Bear"])
 def _():
     from wp.ui.ns_strip import short_names
