@@ -59,7 +59,8 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
     if r is None or not r.ok or win is None:
         return o, r
     left = ui_data.cast_offer(session, circle=o["circle"]).get("cantrips")    # package 90: what is left AFTER this cast
-    lines = tl.cast_lines(tr, dict(o, cantrips=left)) + tick_lines(tr, session, r, ticks) + [tr("warning." + w) for w in dict(r.info).get("warnings", ()) if isinstance(w, str)]
+    lines = tl.cast_lines(tr, dict(o, cantrips=left)) + tick_lines(tr, session, r, ticks) + ui_data.warning_texts(
+        session, tr, dict(r.info).get("warnings", ()))
     win.info(tr("cast.title", name=name), NEWLINE.join(lines))
     if failed:
         r2 = run("resolve_spell_failure", failed=True)

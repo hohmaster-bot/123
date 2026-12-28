@@ -72,5 +72,26 @@ def _old():
 
 S.case("old file", "a combat begun by an older version says nothing more", ("\u0411\u043e\u0439 \u043e\u043a\u043e\u043d\u0447\u0435\u043d", None, None))(_old)
 
+
+def _warned():
+    """A6.1 (the random mouse): a hit below 0 HP inside the damage window; the same warning in every place that says a result."""
+    from wp.app.session import DispatchResult
+    s, w = strong("warned")
+    s.ask_negative_state = None
+    bar = w.blocks["resources"]
+    dlg = bar.open_damage()
+    dlg.amount.setText(str(s.character.hp_current + 1))
+    dlg.apply()
+    said, out = bar.message.text(), []
+    r = DispatchResult(True, info={"warnings": (("negative_state_default", 2),)})
+    for b in (bar, w.blocks["combat"], w.blocks["tabs"]):
+        b._result(r)
+        out.append("\u2212" + "2" in b.message.text())
+    return "\u2212" + "2" in said, out
+
+
+S.case("a warning with values", "a warning that carries numbers stands in the message line of every block, and the hit is done",
+       (True, [True, True, True]))(_warned)
+
 if __name__ == "__main__":
     sys.exit(S.run())

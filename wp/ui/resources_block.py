@@ -18,6 +18,7 @@ from wp.app import bar_sizes as bs
 from wp.app import hit_data as hd
 from wp.app import number_tips as nt
 from wp.app import pool_texts as pt
+from wp.app import ui_data
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.theme import qss
@@ -237,7 +238,7 @@ class ResourcesBlock(Block):
             return r
         info = dict(r.info or {})
         lines = [self.tr(k, values=tuple(vals)) for k, vals in info.get("reminders", ())]
-        lines += [self.tr("warning." + w) for w in info.get("warnings", ())]
+        lines += ui_data.warning_texts(self.session, self.tr, info.get("warnings", ()))
         self.say("; ".join(lines), cp.WARNING if info.get("warnings") else "")
         return r
 

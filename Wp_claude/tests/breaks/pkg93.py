@@ -64,4 +64,7 @@ ENTRIES = [
          suites=("model/test_p93_shop.py",), rule="5.5: the scythe breaks at -4"),
     dict(id="p93-two-prices", file="wp/ui/tab_catalogs.py", old="        both.setVisible(dear is not None)", new="        both.setVisible(False)",
          suites=("ui/test_p93_shop_ui.py",), rule="5.6: two prices, two buttons"),
+    dict(id="p93-warning-words", file="wp/ui/resources_block.py", old="ui_data.warning_texts(self.session, self.tr, info.get(\"warnings\", ()))",
+         new="[self.tr(\"warning.\" + w) for w in info.get(\"warnings\", ())]", suites=("ui/test_p93_fight.py",),
+         rule="A6.1: a warning with values in every message line"),
 ]
