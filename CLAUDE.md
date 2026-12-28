@@ -6,7 +6,13 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 93: all classes common, a class ability carries slot / mana tables (`Feat.magic`, `wp/model/classes.py`,
+Last package: 94: the new main screen (drawings `Wp_claude/UI/ergo/`, where everything went `Wp_claude/UI/SCREEN_PLACES.md`): blocks `wp/ui/ns_*.py` over
+data/layout_spec.json, which screen `wp/ui/screen_pick.py` (setting `screen`, profile field `panels_new`; the former arrangement stays), main mechanics
+`wp/app/data/main_mechanics.json`, the card of a number `ns_card.py` / `ns_number.py`, a hit into a thing `wp/app/hit_where.py` (a parry: `rc.thing_ways`),
+the setting of a throw `wp/app/throw_way.py`; ten repairs of 93: a shown card follows its number (`hover_card.renew`), a thing is thrown without the group
+(`weapon_props.uses`), prices `dc.price`. Quiet windows: WP_SCREEN=new. NO installer unless a task says so; `Посмотреть.bat` (not in git) runs the source with
+test heroes. Version 2026.12.28.3. Report `Wp_claude/tests/PACKAGE94_REPORT.md`; open Q678-Q681.
+Before it 93: all classes common, a class ability carries slot / mana tables (`Feat.magic`, `wp/model/classes.py`,
 `Character.slots_spent`), loading of every crossbow, the dice of this hero (one function for all places), the AC hover as a table, small cards of a hit and
 a damage (`wp/app/number_cards.py`), creatures with three actions and a reaction, a parry goes into the weapon (`hit_item`), the common shop of Ranniag
 (a script checks its document line by line), a file older than two changes of one entry gets both. Version 2026.12.28.2. Report
