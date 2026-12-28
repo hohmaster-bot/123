@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5416)
+## Лишние ключи (нигде не нужны) (5417)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -3956,6 +3956,7 @@
 - `roll_read.try`
 - `roll_read.try_tip`
 - `roll_read.unconfirmed`
+- `roll_read.undone`
 - `roll_read.unread`
 - `roll_read.wait`
 - `rule_links.tip`
