@@ -1,0 +1,56 @@
+# Rules of the work that do not fit into CLAUDE.md (package ENV 2.1)
+Every session reads CLAUDE.md, so it holds only what every task needs. Read here what your task touches.
+
+## Rules that stood in the block "Now" (its text word for word: the end of `ARCH/history.md`)
+| Rule | Package |
+|---|---|
+| A new stored field = `python Wp_claude/tools/make_full_samples.py` | 87B |
+| A shipped class / race ability or entry changed = `tools/make_entry_changes.py`: its old form goes into `wp/rules_data/entry_changes.json`, read by `wp/storage/entry_fill.py`; a file older than two changes of one entry gets both | 87A2, 91, 93 |
+| A reminder is given by its FULL i18n key | 87C |
+| A set of abilities to choose from in the creation needs its words `creation.group.<id>` | 92 |
+| A new button / window / command needs a row in `UI/inventory_rules.json` + `tools/make_ui_inventory.py` (test_p65a) | 65 |
+| A new library module in `wp/` makes the update installer refuse (`ARCH/build.md`) | 84 |
+| An ability works by one press and gives data, never code by its name | 87A2 |
+| An entry that pays = `actives.spend`, never a free trigger beside it | 90 |
+| Two of one name in a list to choose from = `quick_more.numbered` | 90 |
+| `wp/app/spell_throws.py` is the one place that knows the throws of a spell; its data: `tools/make_spell_damage.py` | 91 |
+| No words of the makers in a shown text (`wp/catalog/maker_words.py`) | 91 |
+| Settings are repaired in ONE place (`wp/settings/heal.py`), a sample per release in `tests/samples_settings/` | 87A2 |
+| Gifts of the GM ONLY in the creation; a ready hero is changed in the editor mode | 87B |
+| A group as a gift = ONE rule `wp/model/group_gift.py` | 87C |
+| ONE table of keys `wp/settings/keys.py`; the keys of the cells are Ctrl+Shift+digit (Ctrl+Alt = AltGr); NO keyboard hook | 76, 77, 79 |
+| A form never changes what it did not touch | 77 |
+| NO macros: a cast and its status are one record (RULES/buffs.md "How a status starts") | 75 |
+| A message line goes with the next change of the hero (`cp.outdated`) | 89B |
+| A page of the tabs keeps its scroll (`work_tabs.in_place`) | 88 |
+| In combat copying an attack IS the attack, out of combat only a copy | 79b |
+| Names a module uses: `tests/test_known_names.py` | 87B |
+| Never say «кольцо» about the menu or the outer circle of a wheel | 78, 83 |
+| The name of the release is «1.0 Демо» (`wp/legal/build.json`); no other version name, nothing else is called v1.0 | 81 |
+| No installer unless a task says so; `Посмотреть.bat` (not in git) runs the source with test heroes | 94 |
+| Quiet windows of the new screen: `WP_SCREEN=new` | 94 |
+| A block is placed by `layout_spec.json` and measures itself; `tools/ds_look_shots.py --check`: no text < 12 px, no control < 24, no cut word | 70 |
+| The look: `UI/DESIGN_SYSTEM.md` is the source of truth; where they differ these win: `UI/DESIGN_DECISIONS_2026-12-22b.md`, `_2026-12-22`, `_2026-12-21b`, `_2026-12-21`, `_2026-12-17b`, `_2026-12-17`, `_2026-12-15`, `UI/DESIGN_ADDENDUM_1.md` | 65-79 |
+| Stage 3 of the look (component gallery) is not started on its own | 65 |
+
+## Moved from CLAUDE.md word for word
+
+### Where to look
+| Task | Read |
+|---|---|
+| any engine mechanism | `Wp_claude/ARCH/mechanisms.md#<section>` first, then the RULES file it links |
+| which rule is in force | `Wp_claude/RULES/CURRENT.md` |
+| game rules | `Wp_claude/RULES/index.md` (Sections block) + one domain file (buffs, defense, combat, resources, rest, injuries, classes_magic, classes, gear, progression, training, skills, weapons, spells, stats, narrative, catalog, modules, summons, items_tabs, creation) |
+| adding a class | `Wp_claude/ARCH/class_playbook.md`, `Wp_claude/tools/class_check.py` |
+| UI | `Wp_claude/UI/DESIGN_SYSTEM.md` (by section) + `UI_WISHES.md` + `Wp_claude/ARCH/surfaces.md`; views: `ARCH/view_contract.md` (generated, by view) |
+| architecture | `Wp_claude/ARCH/decisions.md` (D1-D44) + topic file (app_layer, settings, constants, i18n, panels, themes, classes, doll_hands) |
+| open / closed questions | `Wp_claude/OPEN_QUESTIONS.md` / `ARCH/decision_log.md` (grep the id) |
+| plan / done packages | `Wp_claude/ROADMAP.md` / `ARCH/history.md` (grep the package) |
+| build, installer, where data is | `Wp_claude/ARCH/build.md`; saved files: `ARCH/compat.md` |
+| player walkthrough, gaps | `Wp_claude/tests/PLAYER_WALKTHROUGH.md`, `WALKTHROUGH_51.md`, `GAPS_50.md` |
+| legacy gaps | `Wp_claude/tests/BASELINE_REPORT.md` |
+
+### Break check
+- Break check: `python Wp_claude/tests/break_check.py [id-prefix ...]` (parallel, `--serial`; temp copies; the tree is never touched). FULL run only
+  in a package that adds or changes engine MECHANICS (owner 2026-12-07); otherwise the affected entries (id prefix +
+  every changed entry) and run_all; the report says which mode and why. A new rule gets a breaks/*.py entry.
