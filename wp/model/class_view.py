@@ -19,6 +19,8 @@ A repeatable option (Izuchenie magii, Zona pomeh) taken again gets the id <id>_2
 group; its needs / excludes compare the catalog ids (the copy suffix dropped).
 The class level is the character level (one class, no multiclass).
 """
+import functools
+
 from wp.catalog import class_catalog as ccat
 from wp.core import formula as fm
 from wp.model import classes as klass
@@ -96,8 +98,17 @@ def warnings(ch):
     return tuple(out)
 
 
+@functools.lru_cache(maxsize=1)
+def _entries():
+    from wp.catalog import store
+    return frozenset(e["id"] for e in store.load_shipped("class_abilities").entries)
+
+
 def base_id(f):
-    """The catalog id of a class ability (a repeated copy <id>_<n> -> <id>)."""
+    """The catalog id of a class ability (a repeated copy <id>_<n> -> <id>). Package 94B: "<id>_2" may be an entry of its own (42 of the
+    wizard are): the catalog says."""
+    if f.fid in _entries():
+        return f.fid
     head, _, tail = f.fid.rpartition("_")
     return head if f.source.startswith(ccat.SOURCE) and tail.isdigit() and head else f.fid
 

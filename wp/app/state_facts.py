@@ -1,4 +1,5 @@
 """The state "Vulnerability" for the header of the new main screen (package 94B), without Qt."""
+from wp.app import ui_data
 from wp.commands import action_cmds, main_cmds
 from wp.model import gauge
 from wp.rules_data import rules as rd
@@ -28,7 +29,7 @@ def can_shed(ch):
 
 
 def text(session):
-    return next(e for e in session.catalog("statuses").entries if e["id"] == VULNERABLE)["text"]
+    return ui_data.catalog_entry(session, "statuses", VULNERABLE)["text"]
 
 
 def picture(session, iid):

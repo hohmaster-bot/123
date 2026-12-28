@@ -205,7 +205,11 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
   no weapon group (no mastery, no qualification) and no penalty for several natural attacks (Dragon
   tail says so itself, RACES_SOURCE.md).
 - Dragon tail (Rahim): 1d8, the damage type is not given (Q517). The status of the tail (AC -2) stays a button of its own.
-- Transmutation (classes.md): its "+ overload" to natural attacks stays a situational bonus the player adds.
+- [OWNER 2026-12-28 16:27, package 94B] A blow without a weapon is NOT a weapon, but it IS a natural attack, for every hero: what is
+  given to natural attacks (to hit, damage, the touch AC of the first one of a round) is given to it; what asks for a weapon is not.
+  Brass knuckles and battle gloves are weapons. An effect names natural attacks with weapon "natural".
+- Transmutation (classes.md): "+ overload" to the damage of natural attacks is counted by the program (it was a situational bonus).
+  Test: the mark is on, overload 3 -> 4: the unarmed strike +1 to hit and +1 damage, a staff +1 to hit and no damage.
 - Tests: Str 16, Dragon tail -> +3 to hit, 1d8+3, crit 20 x2, available with a two-handed sword in the hands; used once -> the next
   one -5. Own claws with Dex 14: +2 to hit, 1d6+3 slashing, 1d4 fire beside, crit 19 x3.
 - Tests (package 77): Str 16, Dex 14: Dex to hit and to damage +2 / +2; no damage stat +3 / 0; Str x0.5 = 1, x1.5 = 4, x2 = 6; Str 6 x1.5
@@ -283,6 +287,9 @@ same tick. A free attack by a maneuver is not built.
   limited to this weapon; a weapon one is not qualified with: -4. An effect limited to a weapon counts only with it.
   Test: BAB 2, Str +2, medium: CMB 4; trip 4, with a sword (mastery +1) 5, a fist (qualified) 4, an axe without the
   qualification 0; +2 to CMB: 6 / 7 / 6 / 2; +2 to trip on the sword: sword 7, others unchanged; second attack -5.
+- [OWNER 2026-12-28 13:08 "partly", package 94B; the list as in PF1e] The enchantment +N of an ACTIVATED weapon counts for trip, disarm
+  and sunder made with it (type enhancement: it does not add up with another one); the other seven do not get it, a masterwork +1 is no
+  enchantment. Test: the sword above with +2, activated: trip 7, disarm 7, sunder 7, bull rush 5; not activated: trip 5.
 
 - [OWNER 2026-12-24, package 87A M7] A technique may have: its own step of the series (-4: 0/-4/-8/-16 for THIS press, the
   others keep -5); the first press of a round outside the series (no penalty, the count stands), by kind of weapon; "how many

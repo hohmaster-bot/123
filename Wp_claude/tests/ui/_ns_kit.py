@@ -19,7 +19,7 @@ from wp.ui import ns_techniques as nt  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
 TMP = tempfile.mkdtemp(prefix="wp_ns_")
-SIZES = ((1366, 768), (1024, 768), (1920, 1080))
+SIZES = ((1366, 768), (1024, 768), (1536, 800), (1920, 1080))
 SCALES = (1.0, 1.25)
 MOST = 4                               # "at most 4 widths and 4 left edges in a block"
 NEAR = 2                               # px: the same edge

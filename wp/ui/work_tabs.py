@@ -140,6 +140,8 @@ class TabFlow(QWidget):
 
 
 class TabsBlock(Block):
+    PAGES_OWN = {}                     # package 94B: a page the new main screen shows in the place of the common one
+
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
         self.title.hide()                        # the row of the tabs is its own title
@@ -247,7 +249,7 @@ class TabsBlock(Block):
     def show_tab(self, tab):
         self.tab = tab
         if tab not in self.pages:
-            mod, cls = PAGES[tab]
+            mod, cls = self.PAGES_OWN.get(tab) or PAGES[tab]
             page = self.pages[tab] = getattr(importlib.import_module(mod), cls)(self)
             area = self.areas[tab] = QScrollArea()
             area.setObjectName("list_area")

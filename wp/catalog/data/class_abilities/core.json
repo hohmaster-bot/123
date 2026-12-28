@@ -2156,7 +2156,7 @@
       {
        "target": "damage",
        "value": "overload",
-       "situational": "натуральные атаки: + заряд поля к урону",
+       "weapon": "natural",
        "note": "Нечеловеческая мощь"
       }
      ],

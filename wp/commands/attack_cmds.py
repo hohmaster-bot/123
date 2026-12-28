@@ -24,6 +24,7 @@ from wp.model import items as itm
 from wp.model import iterative as itv
 from wp.model import mastery as mst
 from wp.model import movement
+from wp.model import touch_first
 from wp.model import natural
 from wp.model import records as rec
 from wp.model import weapon_props
@@ -276,6 +277,7 @@ def use_attack(ch, rid="", way="", label="", sids=()):
             ch = _aggressive(ch, label or way)
         ch = shield_drop.after(ch, record)
         ch = movement.attacked(weapon_props.shot(ch, _shooting(held, rid)))
+        ch = touch_first.struck(ch, record)            # package 94B
     if sids:                           # package 87B: the damage is thrown by the same press, its switches are paid by it
         from wp.commands import strike_cmds
         ch = strike_cmds.take(ch, sids, info)

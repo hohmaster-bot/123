@@ -25,10 +25,12 @@ PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 
 def _load(path=PATH):
     with io.open(path, encoding="utf-8") as f:
-        return tuple((str(i), int(n)) for i, n in json.load(f)["maneuvers"])
+        return json.load(f)
 
 
-MANEUVERS = _load()
+_DATA = _load()
+MANEUVERS, ENCHANTED = tuple((str(i), int(n)) for i, n in _DATA["maneuvers"]), tuple(_DATA["enchanted"])
+MASTERWORK = "masterwork"              # the source of its +1: not an enchantment
 IDS = tuple(i for i, _n in MANEUVERS)
 ORDER = ("weapon", "shield", "natural", "unarmed")   # of what one is armed with
 
@@ -76,6 +78,8 @@ def _typed(ch, mid, record):
     ids = av.scope_ids(record, next((i for i in ch.items if i.iid == record.item), None)) if record is not None else frozenset()
     targets = (bo.CMB, bo.MANEUVER, PREFIX + mid, bo.ROLLS)
     found = [b for b in dv.all_bonuses(ch) if b.target in targets and (b.weapon is None or b.weapon in ids)]
+    if record is not None and mid in ENCHANTED:            # package 94B: the enchantment of the activated weapon, typed: it never adds up
+        found += [b for b in av.enchant_bonuses(ch, next((i for i in ch.items if i.iid == record.item), None)) if b.target == bo.ATTACK and b.source != MASTERWORK]
     return av.typed_lines(blk.unblocked(ch, [replace(b, weapon=None, target=bo.CMB) for b in found], bo.CMB), bo.CMB, frozenset())
 
 

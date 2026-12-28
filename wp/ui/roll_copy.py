@@ -5,6 +5,7 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QAbstractScrollArea, QMenu, QPushButton
 
+from wp.i18n import abbreviations as ab
 from wp.app import attack_rows as ar
 from wp.app import gear_data
 from wp.app import press_data as pd
@@ -43,6 +44,7 @@ def say(win, text, state=""):
 
 def put(win, text, what):
     """THE place of every copied roll; package 86 R: when the player chose it, the same text goes into Roll20."""
+    text = ab.shown(text)
     clipboard(win).setText(text)
     say(win, win.tr("roll.copied", what=what))
     roll20_ui.throw(win, text, what)

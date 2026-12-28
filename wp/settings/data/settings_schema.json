@@ -3,6 +3,7 @@
  "note": "Settings schema (package 19, D13, D22). Each key: id, domain (rules = Character.rules_settings, character = Character.char_settings, app = the global settings file), type (bool int float enum string color hotkey point rect list map), default, allowed / min / max, item (list items) or value (map values) type, group, label and description ids (i18n keys). design = a part of the design profile (package 75, wp/settings/designs.py). Unknown keys in a file are kept, never interpreted.",
  "keys": [
   {"id": "language", "domain": "app", "type": "enum", "default": "ru", "allowed": ["ru", "en"], "group": "general"},
+  {"id": "abbreviations", "domain": "app", "type": "enum", "default": "mixed", "allowed": ["mixed", "latin", "cyrillic"], "group": "general"},
   {"id": "theme", "domain": "app", "design": true, "type": "string", "default": "dark", "group": "general"},
   {"id": "theme_follow_system", "domain": "app", "design": true, "type": "bool", "default": false, "group": "general"},
   {"id": "theme_light", "domain": "app", "design": true, "type": "string", "default": "light", "group": "general"},
@@ -71,6 +72,7 @@
   {"id": "screen_left", "domain": "character", "type": "enum", "default": "resources", "allowed": ["resources", "log"], "group": "character"},
   {"id": "screen_skills", "domain": "character", "type": "enum", "default": "mine", "allowed": ["mine", "knowledge", "all"], "group": "character"},
   {"id": "screen_more", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
+  {"id": "screen_kinds", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_beast", "domain": "character", "type": "string", "default": "", "group": "character"},
   {"id": "screen_unfolded", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "ignore_pain", "domain": "rules", "type": "bool", "default": false, "group": "rules"},

@@ -85,8 +85,8 @@ def _():
             [len(natural(replace(ck.hero(), items=(replace(mask, equipped=e),)))) for e in (False, True)])
 
 
-@S.case("bonus", "a bonus to every attack reaches it (+1); a bonus of the group \"natural\" (+2) reaches it and not the unarmed attack; a "
-        "bonus of a weapon does not", ((6, 1), 3))
+@S.case("bonus", "a bonus to every attack reaches it (+1); a bonus of the group \"natural\" (+2) reaches it and the unarmed attack too "
+        "(+1 +2 = 3, the owner 2026-12-28, package 94B); a bonus of a weapon does not", ((6, 3), 3))
 def _():
     buff = Status("Buff", sid="b", effects=(Effect("attack", 1), Effect("attack", 2, weapon="natural"), Effect("attack", 9, weapon="sword")))
     ch = replace(ck.hero(stats={"str": 16}), statuses=(buff,), feats=(Feat("mine", natural_attacks=(NaturalAttack("bite", "Bite"),)),))

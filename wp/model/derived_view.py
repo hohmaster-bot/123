@@ -325,7 +325,11 @@ def craft_bonuses(ch, s):
 def skill_bonus(ch, name):
     """Package 63: the items part of the armor penalty goes to the skills that take it (armor_penalty_applies); the
     heavy load part to the Str / Dex skills (load_skill_penalty)."""
-    s = skill(ch, name)
+    return skill_value(ch, skill(ch, name))
+
+
+def skill_value(ch, s):
+    """The same number of any skill, also of one that is not on the sheet (untrained)."""
     return sk.roll_bonus(s, ch.level, ability_mod(ch, s.stat), total(ch, bo.SKILL, skill=s.name),
                          item_skill_penalty(ch)) + load_skill_penalty(ch, s) + sum(b.value for b in craft_bonuses(ch, s))
 

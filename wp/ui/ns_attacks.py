@@ -384,6 +384,7 @@ class AttacksBlock(AfterStrike, Block):
         out["damage"] = self._damage(shown, "attack", rid, "", 1 if off else None)
         line.addWidget(out["damage"])
         b.mark, words = ("", "") if off else ncr.mode_words(self, self.chosen, shown)
+        words = nk.DOT.join(x for x in (words, cr.kind_words(self.session)) if x)
         crit = out["crit"] = np.Facts(nt.crit_words(shown), tr("card.feet", n=r["range_ft"]) if r.get("range_ft") else "", words)
         if not off and nt.touches(self.session, r):
             crit.parts.insert(1, (tr("class.touch"), False))

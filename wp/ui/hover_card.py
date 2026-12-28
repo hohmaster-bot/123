@@ -1,5 +1,6 @@
 """The small card that a hover shows in the place of a tooltip (package 93 3.3, 3.5; the drawing of the usability designer): a table,
-the names at the left, the numbers at the right, as wide as its content and never wider than card_most px, a row of card_row px. It
+the names at the left, the numbers at the right, as wide as its words (package 94B R13: at most card_most px, a running text card_words px),
+a row of card_row px. It
 comes after DELAY ms and never lies over what it belongs to.
 
 attach(widget, card, avoid=None, sides=ASIDE): card = wp/app/small_card.Card or a function that gives one when it is shown;
@@ -14,6 +15,7 @@ from PySide6.QtWidgets import QFrame, QGridLayout, QLabel, QVBoxLayout
 import shiboken6
 
 from wp.app import small_card as sc
+from wp.i18n import abbreviations as ab
 from wp.theme import qss
 
 DELAY = 300                            # ms
@@ -25,7 +27,7 @@ EDGE, GAP, LEAST, SPAN, BORDER = 6, 8, 40, 3, 2      # px: the edge, between two
 
 
 def _label(text, name, right=False):
-    w = QLabel(text)
+    w = QLabel(ab.shown(text))
     w.setObjectName(name)
     w.setTextFormat(Qt.PlainText)
     w.setAlignment((Qt.AlignRight if right else Qt.AlignLeft) | Qt.AlignVCenter)
@@ -39,7 +41,7 @@ class HoverCard(QFrame):
         self.setAttribute(Qt.WA_ShowWithoutActivating)
         self.setAttribute(Qt.WA_TransparentForMouseEvents)
         self.setAttribute(Qt.WA_DeleteOnClose)
-        self.card, self.most, self.row = card, *(int(float((toks or SIZES).get(k, SIZES[k]))) for k in ("card_most", "card_row"))
+        self.card, self.most, self.words, self.row = card, *(int(float((toks or SIZES).get(k, SIZES[k]))) for k in ("card_most", "card_words", "card_row"))
         lay = QVBoxLayout(self)
         lay.setContentsMargins(EDGE, AIR, EDGE, AIR)
         lay.setSpacing(0)
@@ -92,7 +94,7 @@ class HoverCard(QFrame):
         for text in card.notes:
             w = _label(text, "card_note")
             w.setWordWrap(True)
-            w.setMaximumWidth(self.most - EDGE - EDGE)
+            w.setMaximumWidth(self.words - EDGE - EDGE)
             lay.addWidget(w)
 
 

@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QPushButton
 from wp.app import quick_cells as qc
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
+from wp.ui import ns_look as lk
 from wp.ui import quick_drag
 from wp.ui import slot_icons as si
 from wp.ui import stamp
@@ -124,6 +125,8 @@ class QuickCell(QPushButton):
         p.setRenderHint(QPainter.Antialiasing)
         st, side = self.state, min(self.width(), self.height())
         if st is not None:
+            if getattr(st, "rank", ""):                       # package 94B: the frame of a trained skill
+                lk.rank(p, self.rect(), st.rank)
             p.setOpacity(DIM if st.dim else 1.0)
             self._middle(p, st, side)
             p.setOpacity(1.0)

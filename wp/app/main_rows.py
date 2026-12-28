@@ -61,8 +61,7 @@ def _have(ch):
     for f in ch.feats:
         for a in getattr(f, "actives", ()) or ():
             if stv.reached(ch, f):
-                for fid in (f.fid, cv.base_id(f)):          # "..._2" may be an id of its own, not a second copy (package 94B)
-                    out.setdefault("%s:%s" % (fid, a.aid), (f, a))
+                out.setdefault("%s:%s" % (cv.base_id(f), a.aid), (f, a))
     return out
 
 

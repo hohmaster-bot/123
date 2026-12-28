@@ -19,6 +19,7 @@ from wp.app import bar_sizes as bs
 from wp.app import quick_cells as qc
 from wp.app import ui_data
 from wp.i18n import i18n
+from wp.i18n import abbreviations as abb
 from wp.ui import auto_scale as asc
 from wp.ui import big_tabs
 from wp.ui import components as cp
@@ -43,7 +44,7 @@ SIZES = ("quick_cells", "quick_columns", "resource_size")      # locked outside 
 PERCENT = 100
 AUTO = "auto"                          # package 94B: the scale by the size of the window
 SECTIONS = (
-    ("look", ("theme", "density", "text_size", "ui_scale", "background", "designs")),
+    ("look", ("theme", "density", "text_size", "ui_scale", "abbreviations", "background", "designs")),
     ("modes", ("default_mode", "big_tabs")),
     (QUICK, ()),                       # package 79: the radial menus
     ("lite", ()), (KEYS, ()),
@@ -93,6 +94,7 @@ class SettingsPage(QWidget):
         w["density"] = self._combo(DENSITIES, lambda v: self.set("density", v))
         w["text_size"] = self._text_size()
         w["ui_scale"] = self._combo((AUTO,) + tuple(str(x) for x in SHELL["scales"]), self.set_scale)
+        w["abbreviations"] = self._combo(abb.SETS, lambda v: self.set("abbreviations", v))      # package 94B
         w["background"] = BackgroundBox(self.block.win)
         w["designs"] = self._button(self.open_designs)                    # package 75 A
         w["default_mode"] = self._combo((CLASSIC, LITE), lambda v: self.set("default_mode", v))
@@ -297,6 +299,8 @@ class SettingsPage(QWidget):
             combo = self.w[key]
             for i in range(combo.count()):
                 combo.setItemText(i, tr(prefix + combo.itemData(i)))
+        for i, name in enumerate(abb.SETS):                    # the words themselves, whatever is chosen now
+            self.w["abbreviations"].setItemText(i, ", ".join(abb.words(name).values()))
         for i in range(self.w["ui_scale"].count()):
             said = self.w["ui_scale"].itemData(i)
             self.w["ui_scale"].setItemText(i, tr("scale.auto_word") if said == AUTO else tr("settings_tab.percent", n=round(float(said) * PERCENT)))
@@ -356,7 +360,7 @@ class SettingsPage(QWidget):
         try:
             self._show_theme(s)
             for key in ("language", "font_family", "font_family_numbers", "journal_mode", "resource_style", "density",
-                        "default_mode", "big_tabs"):
+                        "default_mode", "big_tabs", "abbreviations"):
                 self._pick(w[key], s.setting(key))
             self._pick(w["ui_scale"], AUTO if asc.is_auto(s) else str(asc.number(s)))
             for key in ("hints_off", "autosave"):

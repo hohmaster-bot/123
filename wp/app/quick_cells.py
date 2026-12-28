@@ -278,6 +278,7 @@ class State(NamedTuple):
     unknown: bool = False              # a kind or an id of a newer version (A7)
     mark: str = ""                     # package 79b: a small picture code (wp/app/icons.py), before `slot`
     stamp: tuple = ()                  # package 84: (form, colour) of the brand of the thing
+    rank: str = ""                     # package 94B: a skill: "advanced" / "specialised", the frame of its cell
 
 
 def short(name):
@@ -442,13 +443,17 @@ def _item(session, tr, lang, cell):
                  stamp=org_data.stamp(session, it.iid))
 
 
+RANKS = {"advanced": "advanced", "specialized": "specialised"}       # the tier of a skill -> the frame of its cell
+
+
 def _number(session, tr, lang, cell):
     n = _total(session, number(cell))
     if n is None:
         return None
     name = cell["name"] if cell["kind"] == SKILL else nt.number_title(tr, cell["id"])
     return State(name, num.signed(n) if n and cell["id"] not in PLAIN else str(n),
-                 text=NL.join(nt.breakdown(tr, session, session.view("sources", number=number(cell)))))
+                 text=NL.join(nt.breakdown(tr, session, session.view("sources", number=number(cell)))),
+                 rank=RANKS.get(next((s[1] for s in session.view("skills") if s[0] == cell["id"]), ""), "") if cell["kind"] == SKILL else "")
 
 
 _SHOW = {COMMAND: _command, MACRO: _macro, STATUS: _status, SPELL: _spell, ABILITY: _ability, ITEM: _item, SKILL: _number,

@@ -4,6 +4,7 @@ from PySide6.QtCore import QEvent, QRect, QSize, Qt, Signal
 from PySide6.QtGui import QFont, QFontMetrics, QIcon, QPalette
 from PySide6.QtWidgets import QPushButton, QSizePolicy, QStyle, QStyleOptionButton, QStylePainter, QToolTip
 
+from wp.i18n import abbreviations as ab
 from wp.ui import components as cp
 from wp.ui import ns_look as lk
 from wp.ui.hover_card import PROP
@@ -21,7 +22,7 @@ class Button(QPushButton):
     wide, short, sign, lead, mark, tail, tail_strong, rank = 0, "", "", "", "", "", False, ""
 
     def __init__(self, text="", ns="b", kind="", look=lk.ACT):
-        super().__init__(text)
+        super().__init__(ab.shown(text))
         self.setProperty("ns", ns)
         self.setProperty("look", look)
         if look == lk.OPEN:
@@ -29,6 +30,12 @@ class Button(QPushButton):
         if kind:
             cp.kind(self, kind)
         self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+
+    def setText(self, text):
+        super().setText(ab.shown(text))
+
+    def setToolTip(self, text):
+        super().setToolTip(ab.shown(text))
 
     def dress(self, look, sign=None):
         lk.look(self, look)

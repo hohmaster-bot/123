@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QHBoxLayout, QWidget
 from wp.app import class_row as cr
 from wp.app import main_rows as mr
 from wp.app import press_data as pd
+from wp.app import ui_data
 from wp.ui import hero_memory as hm
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
@@ -22,7 +23,9 @@ NL = "\n"
 # ------------------------------------------------------------------ which cells stand where
 def extras(block):
     """The extra damage and the marked buttons: lamps after the cells of the class."""
-    return [cr.Cell(m.key, cr.LAMP, m.name, m.name, on=m.on, why="" if m.on else m.why, tip=m.tip, mech=m) for m in mr.attack_row(block.session, block._tr)]
+    kinds = {s.sid for mine in cr.kind_statuses(block.session.character).values() for s in mine}
+    return [cr.Cell(m.key, cr.LAMP, m.name, m.name, on=m.on, why="" if m.on else m.why, tip=m.tip, mech=m) for m in mr.attack_row(block.session, block._tr)
+            if m.sid not in kinds]
 
 
 def split(block):
@@ -36,6 +39,10 @@ def split(block):
 
 def fill(block, grid):
     row, rest = split(block)
+    if any(c.kind == cr.KINDS for c in row):               # the switch and its strip fill the row, the others go behind "more"
+        c = next(c for c in row if c.kind == cr.KINDS)
+        _kinds(block, c, grid, [x for x in row if x is not c] + rest)
+        return True
     free = COLUMNS - len(row) - bool(rest)
     for c in row:
         wide = c.wide and free >= 1
@@ -83,6 +90,50 @@ def widget(block, c, card=None):
         made.pressed_in = card
     block.mechs[c.key] = made
     return made
+
+
+KIND_MEMORY = "screen_kinds"
+
+
+def _kinds(block, c, grid, others):
+    """"Sneak 3d6" (a lamp) and the strip of its kinds: a press on a kind switches it on, the lamp switches all off; the kind is remembered."""
+    kept = [x for x in hm.get(block.session, KIND_MEMORY, ()) or () if x in c.sids]
+    last = c.pool or (kept[0] if kept else c.sids[0])
+
+    def turn(sid):
+        off = tuple(s for s in c.sids if s != sid and any(x.sid == s and x.active for x in block.session.character.statuses))
+        if sid and list(hm.get(block.session, KIND_MEMORY, ()) or ()) != [sid]:
+            hm.put(block.win, KIND_MEMORY, [sid])
+        return block.run("switch_one", off=off, sid=sid) if sid else block.run("switch_one", off=off)
+    b = block.mechs[c.key] = lamp(c.short, c.on)
+    b.clicked.connect(lambda _=False: turn("" if c.on else last))
+    b.asked.connect(lambda: _card(block, c, b))
+    grid.put(b)
+    most = COLUMNS if not others and len(c.options) <= COLUMNS else COLUMNS - 1
+    shown = [o for o in c.options][:most]
+    if last not in [o[0] for o in shown]:
+        shown[-1] = next(o for o in c.options if o[0] == last)
+    strip = block.strip_kinds = np.Strip(turn)
+    strip.put([(sid, name) for sid, name, _w in shown], last)
+    for sid, name, words in shown:
+        strip.parts[sid].setToolTip(_tips(name, words))
+    strip.set_scale(block.scaled)
+    if most == COLUMNS:
+        grid.put(strip, COLUMNS - 1)
+        return
+    grid.put(strip, COLUMNS - 2)
+    more = block.mechs["more"] = nk.Button(block.tr("layout.block.more"), "b", look=lk.OPEN)
+
+    def fill_(card):
+        for sid, name, words in c.options:
+            if sid not in [o[0] for o in shown]:
+                card.button("kind:" + sid, name, lambda s=sid: turn(s), tip=words)
+        for x in others:
+            w = widget(block, x, card)
+            card.outer.addWidget(w)
+            card.buttons[x.key] = w
+    more.clicked.connect(lambda _=False: nc.show(block.win, fill_, more))
+    grid.put(more)
 
 
 def _tips(*words):
@@ -235,7 +286,7 @@ def _beast(block, c):
 
     def templates(call):
         tr, win = block.tr, block.win
-        rows = [(e["id"], e.get("name", e["id"]), e) for e in block.session.catalog("summon_templates").entries]
+        rows = [(e["id"], e.get("name", e["id"]), e) for e in ui_data.catalog_all(block.session, "summon_templates")]
 
         def pick(entry):
             r = block.run("choose_beast", entry=entry)
@@ -244,7 +295,7 @@ def _beast(block, c):
         def fill_(card):
             card.head(tr("class.beast_choose"))
             for eid, name, e in rows:
-                card._rows().addWidget(card._button("template:" + eid, name, lambda x=e: pick(dict(x))))
+                card._rows().addWidget(card._button("template:" + eid, name, lambda x=eid: pick(ui_data.catalog_entry(block.session, "summon_templates", x))))
             card.button("none", tr("class.beast_none"), lambda: pick({}))
             card.rule()
             card.button("now", tr("class.beast_now"), lambda: block.run("call_beast"))

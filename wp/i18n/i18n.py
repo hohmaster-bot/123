@@ -85,9 +85,15 @@ def raw(key, lang=BASE):
     return None
 
 
+def _said(text, lang):
+    """The abbreviations as the player is used to (package 94B: abbreviations.py)."""
+    from wp.i18n import abbreviations
+    return abbreviations.said(text) if lang == "ru" else text
+
+
 def t(key, lang=BASE, **params):
     text = raw(key, lang)
-    return key if text is None else _format(text, params)
+    return key if text is None else _said(_format(text, params), lang)
 
 
 def plural_form(n, lang=BASE):
@@ -106,7 +112,7 @@ def plural(key, n, lang=BASE, **params):
     text = raw("%s.%s" % (key, form), lang)
     if text is None:
         text = raw(key, lang)
-    return key if text is None else _format(text, dict(params, n=n))
+    return key if text is None else _said(_format(text, dict(params, n=n)), lang)
 
 
 # package 60 P3: an id inside a refusal (a resource, a stat, a slot, a field ...) is shown by its name, never raw

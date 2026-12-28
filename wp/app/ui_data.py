@@ -74,6 +74,11 @@ def module_name(mid):
     return cf.MODULE_NAMES.get(mid, mid)
 
 
+def catalog_all(session, kind):
+    """Every entry of a kind, the own ones too, as the catalog shows it."""
+    return tuple(e for e, _layer in cs.merged(session.catalog(kind)))
+
+
 def catalog_entry(session, kind, eid):
     """One catalog entry as a plain dict, or None."""
     for e, _layer in cs.merged(session.catalog(kind)):

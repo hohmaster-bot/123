@@ -16,6 +16,8 @@ A switch is a status of the sheet with `strike` (a mapping, all parts may be lef
   kinds (melee / ranged / thrown), groups, weapon_kinds, maneuvers       the attacks it fits; left out = every one
   condition          a condition of formula_vars; not met = it does nothing now
   text               said beside the throw
+  kind_of            package 94B: the kinds of one attack ("sneak"): one switch and a strip of its kinds on the screen, one at a time; the
+                     statuses are named "<attack>: <kind>"
 On = the next damage that it fits has it. One with a price or with uses pays when the damage is thrown and goes off; a free
 one stays on. It is one state: the tick under the attack, the quick panel and the list of statuses show the same."""
 from dataclasses import replace

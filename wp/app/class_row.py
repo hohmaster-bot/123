@@ -6,7 +6,8 @@ data: this module knows kinds, not classes. Cell.kind:
     lamp      a switch: a mark of statuses (sids), a button of an ability that switches a status (mech), one of several (mech, family);
     act       a button that happens at once (mech, or spend = (command, params)); idle = why it looks grey though a press asks;
     open      it opens the card of a pool;
-    beast     the button of a creature that comes by itself.
+    beast     the button of a creature that comes by itself;
+    kinds     an attack with kinds (V1.10): a switch and a joined strip of its kinds (options), one at a time; the data: Status.strike kind_of.
 overload_place(session) -> where the counter of the overload stands: "row", "left" or "" (ux4 V1.6). pools(session), statuses(session),
 buttons(session) = what stands in the row (or in the card of its counter) and is not repeated anywhere else."""
 from typing import Any, NamedTuple, Tuple
@@ -17,7 +18,7 @@ from wp.model import class_view as cv
 from wp.model import derived_view as dv
 from wp.rules_data import rules as rd
 
-COUNT, LAMP, ACT, OPEN, BEAST = "count", "lamp", "act", "open", "beast"
+COUNT, LAMP, ACT, OPEN, BEAST, KINDS = "count", "lamp", "act", "open", "beast", "kinds"
 ROW, LEFT = "row", "left"
 RULES, IN_CARD, ONLY_NOW = mr._DATA["class_row"], mr._DATA["in_card"], frozenset(mr._DATA["now"])
 WIDE = 2                               # columns of the main button when they are free
@@ -43,10 +44,11 @@ class Cell(NamedTuple):
     pool: str = ""
     wide: bool = False
     tight: str = ""                    # the word of a narrow window
+    options: Tuple[Any, ...] = ()      # the kinds: ((sid, name, words of the hover), ...)
 
 
 def _bases(ch):
-    return {x for f in ch.feats if mr_reached(ch, f) for x in (f.fid, cv.base_id(f))}
+    return {cv.base_id(f) for f in ch.feats if mr_reached(ch, f)}
 
 
 def mr_reached(ch, f):
@@ -117,6 +119,7 @@ def cells(session, tr):
         for r, got in _found(session):
             c = _cell(session, tr, r, got, have)
             out.append(c._replace(tight=tr(r["tight"])) if r.get("tight") else c)
+    out += _kinds(session, tr)
     wide = [c.key for c in out if c.kind in (ACT, BEAST)]
     if wide and COLUMNS - len(out) >= WIDE - 1 and len(wide) == 1:
         out = [c._replace(wide=c.key == wide[0]) for c in out]
@@ -160,6 +163,34 @@ def _cell(session, tr, r, got, have):
                     idle=tr("class.low", word=tr("class.overload"), n=int(ch.overload), need=need) if low else "", tip=m.tip, mech=m, wide=True)
     lamp = bool(a.add_status)
     return Cell(key, LAMP if lamp else ACT, a.name, word or m.name, on=m.on, why="" if m.on else m.why, tip=m.tip, mech=m)
+
+
+def kind_statuses(ch):
+    """{attack: (its statuses, ...)}: the kinds the hero has, in the order he took them."""
+    out = {}
+    for s in ch.statuses:
+        if s.strike and s.strike.get("kind_of"):
+            out.setdefault(s.strike["kind_of"], []).append(s)
+    return out
+
+
+def _kinds(session, tr):
+    from wp.app import strikes as st
+    out, ch = [], session.character
+    for group, mine in kind_statuses(ch).items():
+        now = next((s for s in mine if s.active), None)
+        word = mine[0].name.partition(": ")[0]
+        said = st.add_text(now or mine[0])
+        options = tuple((s.sid, s.name.partition(": ")[2] or s.name, st.describe(tr, ch, s)) for s in mine)
+        out.append(Cell("kinds:" + group, KINDS, word, word + (" " + said if said and said != "0" else ""), on=now is not None,
+                        sids=tuple(s.sid for s in mine), options=options, pool=now.sid if now is not None else ""))
+    return out
+
+
+def kind_words(session):
+    """What the kind that is on does to the target, in words ("no free attacks for 1 round")."""
+    ch = session.character
+    return ", ".join(str(s.strike.get("text", "")) for mine in kind_statuses(ch).values() for s in mine if s.active and s.strike.get("text"))
 
 
 def _beast(session, tr, r):

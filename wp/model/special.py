@@ -119,7 +119,9 @@ def blocked(ch, m):
 
 
 def natural_records(ch):
-    return tuple(natural.records(ch))
+    """The natural attacks and the blow without a weapon (package 94B: it is one of them)."""
+    from wp.model import records as rec
+    return tuple(natural.records(ch)) + tuple(r for r in rec.visible(ch) if r.item == rec.UNARMED or rec.is_unarmed(ch, r.item) and not natural.is_ref(r.item))
 
 
 def with_natural(m):

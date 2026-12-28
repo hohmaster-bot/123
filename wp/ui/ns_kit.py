@@ -9,6 +9,7 @@ from PySide6.QtCore import QEvent, QSize, Qt
 from PySide6.QtGui import QFontMetrics
 from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
+from wp.i18n import abbreviations as ab
 from wp.theme import qss
 from wp.ui import components as cp
 from wp.ui import ns_look as lk
@@ -54,7 +55,7 @@ class Elided(QLabel):
         super().setFixedWidth(w)
 
     def put(self, text):
-        self.full = str(text)
+        self.full = ab.shown(str(text))
         self._fit()
 
     def _fit(self):
@@ -83,7 +84,7 @@ class Elided(QLabel):
 
 
 def label(text="", ns="word", align=None):
-    w = QLabel(text)
+    w = QLabel(ab.shown(str(text)))
     w.setProperty("ns", ns)
     w.setTextFormat(Qt.PlainText)
     if align is not None:

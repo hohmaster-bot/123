@@ -1,0 +1,10 @@
+{
+ "note": "Package 94B [OWNER 2026-12-28 12:38 'as each is used to']: THE table of the abbreviations; the words of the last two stand nowhere else. sets = what the setting 'abbreviations' chooses, the first one is the default. Every Russian text that is shown goes through wp/i18n/abbreviations.py: any word of any set becomes the word of the chosen one.",
+ "ids": ["ac", "bab", "dc", "cmb", "cmd"],
+ "sets": {
+  "mixed": ["\u041a\u0414", "\u0411\u0411\u0410", "\u041a\u0421", "CMB", "CMD"],
+  "latin": ["AC", "BAB", "DC", "CMB", "CMD"],
+  "cyrillic": ["\u041a\u0414", "\u0411\u0411\u0410", "\u041a\u0421", "\u0411\u041c", "\u0411\u0417\u041c"]
+ },
+ "old": {"\u0411\u0411\u041c": "cmb"}
+}

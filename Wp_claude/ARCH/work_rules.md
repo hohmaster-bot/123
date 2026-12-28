@@ -29,6 +29,10 @@ Every session reads CLAUDE.md, so it holds only what every task needs. Read here
 | The name of the release is «1.0 Демо» (`wp/legal/build.json`); no other version name, nothing else is called v1.0 | 81 |
 | No installer unless a task says so; `Посмотреть.bat` (not in git) runs the source with test heroes | 94 |
 | Quiet windows of the new screen: `WP_SCREEN=new` | 94 |
+| A button of the new screen has ONE of six looks (`nk.Button(look=...)`, `wp/ui/ns_look.py`); signs are drawn, never letters | 94B |
+| What the screen remembers for a hero: `wp/ui/hero_memory.py` (char_settings), no step of the undo | 94B |
+| Abbreviations only from `wp/i18n/abbreviations.json`; a text of the catalog shown outside `nk` widgets goes through `abbreviations.shown` | 94B |
+| Presses of one control within 1.5 s are one step: `session.join_next(key)` before the command | 94B |
 | A block is placed by `layout_spec.json` and measures itself; `tools/ds_look_shots.py --check`: no text < 12 px, no control < 24, no cut word | 70 |
 | The look: `UI/DESIGN_SYSTEM.md` is the source of truth; where they differ these win: `UI/DESIGN_DECISIONS_2026-12-22b.md`, `_2026-12-22`, `_2026-12-21b`, `_2026-12-21`, `_2026-12-17b`, `_2026-12-17`, `_2026-12-15`, `UI/DESIGN_ADDENDUM_1.md` | 65-79 |
 | Stage 3 of the look (component gallery) is not started on its own | 65 |

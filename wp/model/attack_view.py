@@ -126,6 +126,8 @@ def scope_ids(record, item=None):
     ids = (record.item, record.group)
     if item is not None and item.wkind:
         ids += (item.wkind, "%s/%s" % (record.group, item.wkind))
+    if record.item == UNARMED or item is not None and itm.unarmed(item):       # package 94B: a blow without a weapon is a natural attack
+        ids += (natural.GROUP,)
     return frozenset(ids)
 
 

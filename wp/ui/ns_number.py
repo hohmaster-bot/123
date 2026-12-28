@@ -117,6 +117,8 @@ class NumberCard:
             card.button("throw", tr("card.throw"), lambda: throw(self.win, self.number, self.title()))
         for i, (text, do) in enumerate(self.quick()):
             card.button("quick:%d" % i, text, do)
+        if self.number.startswith(SKILL):              # package 94B: what stood under the table of the skills
+            card.button("rank_up", tr("tabs_page.skills.rank_up"), lambda: self.run("buy_skill_rank", name=self.number[len(SKILL):]), keep=True)
         if self.number.startswith(ABILITY):
             from wp.ui import tab_abilities as tab
             a, owner = self.number[len(ABILITY):], self.win.blocks["tabs"]

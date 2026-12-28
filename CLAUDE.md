@@ -6,8 +6,8 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 94, the new main screen (blocks `wp/ui/ns_*.py`; the former arrangement stays), version 2026.12.28.3. Report
-`Wp_claude/tests/PACKAGE94_REPORT.md`, open Q678-Q681. Running: package ENV, `Wp_claude/tests/PACKAGE_ENV_REPORT.md`.
+Last package: 94B, the main screen repaired (six kinds of buttons `wp/ui/ns_look.py`, the row of the class `wp/app/class_row.py`), version
+2026.12.28.4. Report `Wp_claude/tests/PACKAGE94B_REPORT.md`, open Q682-Q688. Next: the queue (`.claude/queue.md`).
 Older: `Wp_claude/ARCH/history.md` (grep the package). Here at most 5 lines; what is replaced goes there, a rule to work_rules.md.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)

@@ -32,9 +32,10 @@ def change_state(ch, resource="", delta=0):
 
 
 @command
-def switch_one(ch, off=(), fid="", aid="", choice="", label=""):
+def switch_one(ch, off=(), fid="", aid="", choice="", label="", sid=""):
+    """sid (package 94B) = the status that goes on in the place of the others: a kind of an attack."""
     gone = tuple(s for s in ch.statuses if s.sid in tuple(off) and s.active)
-    if not gone and not fid:
+    if not gone and not fid and not sid:
         raise CommandError("nothing is on", "status_not_active", values=("",))
     new = replace(ch, statuses=tuple(ef.deactivate(s) if s in gone else s for s in ch.statuses)) if gone else ch
     info = {"off": ", ".join(s.name for s in gone)}
@@ -42,7 +43,10 @@ def switch_one(ch, off=(), fid="", aid="", choice="", label=""):
         r = REGISTRY["use_active"](new, fid=fid, aid=aid, **dict({"choice": choice, "label": label} if choice else {}))
         new = r.state
         info = dict(r.info, on=1, **info)
-    return commit(new, "switch_one", "%s off, %s %s on" % (info["off"], fid, aid), info)
+    if sid:
+        new = REGISTRY["activate_status"](new, sid=sid).state
+        info = dict(info, on=1, name=next(s.name for s in new.statuses if s.sid == sid))
+    return commit(new, "switch_one", "%s off, %s %s on" % (info["off"], fid or sid, aid), info)
 
 
 def _with(have, oid, on):

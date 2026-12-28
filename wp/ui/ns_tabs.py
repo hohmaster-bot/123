@@ -27,6 +27,8 @@ class Panel(QFrame):
 
 
 class NewTabs(TabsBlock):
+    PAGES_OWN = {"skills": ("wp.ui.ns_skills", "NewSkills")}
+
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
         for w in (self.stack, self.message, self.pin_row):

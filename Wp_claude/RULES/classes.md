@@ -202,7 +202,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
 - Магическая школа (group volshebnik_school, pick 1): 8 schools (package 46: the school entry + its quoted abilities,
   a pack each); the mark "магического поля" is a status (an On button) of the school entry; "КС как 10 + интеллект +
   перегрузка" = number; Превращение «Нечеловеческая мощь»: its own mark button, the mark gives attack + overload and a
-  situational damage + overload (natural attacks; "заряд поля" read as the overload, Q340).
+  damage + overload of natural attacks, the unarmed strike too (package 94B; "заряд поля" read as the overload, Q340); the first
+  natural attack of a round goes against the touch AC: the row says so until it is made.
 - Professionalism BY NUMBER (package 49; package 46 had one option pack): packs "Профессионализм Волшебник N" (1 =
   Научное колдовство + Контроль поля (an active: overload 4, a cantrip) + the spell reminder; 2 = Магическая башня +
   the spell reminder; 3-6 = the spell reminder); Магическая башня "+2 слота базы за каждый вложенный профессионализм"

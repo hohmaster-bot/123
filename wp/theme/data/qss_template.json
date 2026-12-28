@@ -34,8 +34,8 @@
   "scaled": ["font_caption", "font_body", "font_label", "font_number", "font_number_big", "font_number_hero"],
   "spaces": {"space_1": 4, "space_2": 8, "space_3": 12, "space_4": 16, "space_6": 24, "space_8": 32},
   "density": {"compact": 0.75, "normal": 1.0, "roomy": 1.25},
-  "controls": {"control": 28, "control_main": 32}, "cards": {"card_head": 16, "card_row": 20, "card_most": 260, "card_gap": 8},
-  "grid": {"grid_button": 26, "grid_small": 22, "grid_arrow": 20, "grid_cell": 37},
+  "controls": {"control": 28, "control_main": 32}, "cards": {"card_head": 16, "card_row": 20, "card_most": 472, "card_words": 320, "card_gap": 8},
+  "grid": {"grid_button": 26, "grid_small": 22, "grid_tight": 23, "grid_arrow": 20, "grid_cell": 37},
   "icon_px": 16, "icon_text_px": 13, "value_px": 16,
   "min_target": 24,
   "focus_px": 2,
@@ -300,6 +300,8 @@
    {"selector": "QPushButton[ns=\"arrow\"][inside=\"true\"]:hover", "declarations": [["background-color", "{chip_neutral}"]]},
    {"selector": "QLabel[ns=\"count\"]", "declarations": [["background-color", "{trough}"], ["border-left", "1px solid {control_outline}"], ["font-size", "{font_body}px"], ["font-weight", "600"], ["font-family", "\"{font_numbers}\""]]},
    {"selector": "QPushButton[ns=\"plain\"][look=\"open\"]", "declarations": [["border", "none"], ["background-color", "transparent"], ["text-align", "left"], ["min-height", "20px"], ["max-height", "20px"], ["font-size", "{font_label}px"], ["font-weight", "600"]]},
+   {"selector": "QPushButton[ns=\"plain\"][quiet=\"true\"]", "declarations": [["font-size", "{font_caption}px"], ["font-weight", "400"], ["color", "{muted}"]]},
+   {"selector": "QPushButton[ns][tight=\"true\"]", "declarations": [["min-height", "{grid_tight_key}px"], ["max-height", "{grid_tight_key}px"]]},
    {"selector": "QFrame#ns_line", "declarations": [["background-color", "{border}"], ["border", "none"], ["min-height", "1px"], ["max-height", "1px"]]}
   ]
  }

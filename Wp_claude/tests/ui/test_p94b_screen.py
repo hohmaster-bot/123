@@ -1,5 +1,5 @@
-"""Package 94B: the repaired main screen: the six kinds of buttons, nothing jumps, the row of the class, the modes, the header, the left
-column, the scale "auto", the small windows. Expected numbers by hand from ux2 / ux4 / ux5. ASCII only.
+"""Package 94B: the repaired main screen: the six kinds of buttons, nothing jumps, the row of the class, the modes
+(the rest: test_p94b_parts.py). Expected numbers by hand from ux2 / ux4 / ux5. ASCII only.
 Run: python Wp_claude/tests/ui/test_p94b_screen.py"""
 import os
 import sys
@@ -11,7 +11,6 @@ import _ns_kit as nsk  # noqa: E402
 from _runner import Suite  # noqa: E402
 
 from wp.app import class_row as cr  # noqa: E402
-from wp.ui import auto_scale as asc  # noqa: E402
 from wp.ui import ns_kit as nk  # noqa: E402
 from wp.ui import ns_look as lk  # noqa: E402
 
@@ -191,6 +190,30 @@ def _():
     return kept == ["land"], gone, inside
 
 
+@S.case("kinds", "ux4 V1.10 (made up: no class has it yet): sneak 3d6: a lamp and a joined strip; on = the dice in every damage, 'gutting' to hit -2 with its words; one at a time, remembered, one undo",
+        ((True, 0), (1, True, -2, True), (1, 1), 0))
+def _():
+    from wp.core.effects import Status
+    s, _w, a = clem()
+    names = (("sn1", "Sneak: Plain", {}), ("sn2", "Sneak: Gutting", {"hit": -2, "text": "bleeds"}), ("sn3", "Sneak: Open", {}))
+    for sid, name, more in names:
+        assert s.dispatch("add_status", status=Status(name, sid=sid, strike=dict({"addon": True, "dice": "3d6", "kind_of": "sneak"}, **more))).ok
+    nsk.settle(3)
+    rid = next(r["id"] for r in a.rows if r["kind"] == "attack")
+    row = lambda: a.widgets[("attack", rid)]
+    on = lambda: [x.sid for x in s.character.statuses if x.active and x.sid.startswith("sn")]
+    hit = lambda: int(row()["hit"].text().replace("\u2212", "-"))
+    usual, first = hit(), ("kinds:sneak" in a.mechs, len(on()))
+    a.strip_kinds.parts["sn2"].click()
+    nsk.settle(2)
+    second = len(on()), "3d6" in row()["damage"].text(), hit() - usual, "bleeds" in row()["crit"].said
+    n = len(s._undo)
+    a.strip_kinds.parts["sn3"].click()
+    third = len(on()), len(s._undo) - n
+    a.mechs["kinds:sneak"].click()
+    return first, second, third, len(on())
+
+
 # ---------------------------------------------------------------- the modes and the weapons
 @S.case("aimed", "ux5 K8: level 1: to hit -1, lucky 20 - 1 = 19+; the sign on every weapon; after the strike it is usual again", ((-1, "target"), True, "attack", ""))
 def _():
@@ -238,106 +261,6 @@ def _():
     a.strike(rid)
     a.show_tab("maneuvers")
     return on_attacks, sum(1 for k in a.techniques if k.startswith("std:")), a.with_what == rid
-
-
-# ---------------------------------------------------------------- the header, the left column, the scale
-@S.case("vulnerable", "ux2 R5: up = the status, twice = 2; down in a fight = 1 action, without actions free; not among the statuses", ((1, 2), (1, -1), (0, 0), False))
-def _():
-    from wp.commands import action_cmds as ac
-    from wp.ui import vulnerable
-    s, w, _a = clem()
-    head = w.blocks["identity"]
-    ups = []
-    for _i in range(2):
-        head.step("vulnerability", 1)
-        ups.append(vulnerable.count(s))
-    have = ac.actions_current(s.character)
-    head.step("vulnerability", -1)
-    paid = vulnerable.count(s), ac.actions_current(s.character) - have
-    listed = any("vulnerability" in k for k in w.blocks["statuses"].cells)
-    s.dispatch("spend_actions", n=ac.actions_current(s.character))
-    head.step("vulnerability", -1)
-    return tuple(ups), paid, (vulnerable.count(s), ac.actions_current(s.character)), listed
-
-
-@S.case("steps", "ux2 R2: the step of the scale for the size of the window", (1.0, 1.1, 1.4, 1.4, 1.75))
-def _():
-    return tuple(asc.step(*x) for x in ((1366, 698), (1536, 800), (1920, 1009), (1920, 1080), (2560, 1400)))
-
-
-@S.case("auto", "ux2 R2: never chosen = auto; a percent switches it off; 'auto' brings it back", (True, 1.4, False, 1.1, 1.4))
-def _():
-    s, w = nsk.window("empty", (1920, 1080))
-    s.settings("settings_reset", key="ui_scale")
-    w.rescale(first=True)
-    one = asc.is_auto(s), asc.number(s)
-    w.actions["scale.1.1"].trigger()
-    two = asc.is_auto(s), asc.number(s)
-    w.actions["scale.auto"].trigger()
-    return one + two + (asc.number(s),)
-
-
-@S.case("text", "ux2 R1: the size of the text: 14, the small one 13; nothing under 13 at 100 %", (14, []))
-def _():
-    from PySide6.QtWidgets import QLabel
-    s, w = nsk.window("full_ranger", fight=True)
-    left = [x.text() for bid, b in w.board.parts.items() if bid != "tabs" for x in nsk.shown(b, QLabel) if x.text().strip() and x.fontInfo().pixelSize() < 13]
-    return s.setting("font_size"), left
-
-
-@S.case("left", "ux4 V5: two pools = everything is seen; the log fills with the fight; the comfort stands in the header", (False, True, False))
-def _():
-    s, w, a = clem()
-    a.mechs["overload"].plus.click()
-    nsk.settle(3)
-    r = w.blocks["resources"]
-    return r.switch.isVisible(), r.log.isVisible() and bool(r.log.lines.rows), "comfort" in r.supply
-
-
-@S.case("left-switch", "ux4 V5.3: seven counters more: the switch 'Resources / Log' is there, nothing lies over anything", (True, [], True))
-def _():
-    s, w, _a = clem()
-    for i in range(7):
-        assert s.dispatch("add_counter", name="C%d" % i, value=1).ok
-    nsk.settle(4)
-    r = w.blocks["resources"]
-    there = r.switch.isVisible()
-    over = nsk.grid(w)["resources"]["over"]
-    r.pick_part("log")
-    nsk.settle(3)
-    return there, over, r.log.isVisible() and not r.area.isVisible() and r.lines["hp"].isVisible()
-
-
-@S.case("names", "ux2 R12: the word of a sample and the bracket go; equal names get a number", ["\u0412\u043e\u043b\u043a", "\u0412\u043e\u043b\u043a 2", "Bear"])
-def _():
-    from wp.ui.ns_strip import short_names
-    wolf = "\u041e\u0431\u0440\u0430\u0437\u0435\u0446: \u0432\u043e\u043b\u043a (x)"
-    return short_names([wolf, wolf, "Bear"])
-
-
-# ---------------------------------------------------------------- the small windows
-@S.case("cards", "ux2 R13: no word is cut under the largest width, nothing is wider than its widest row + 24", [])
-def _():
-    from wp.ui import ns_width as nw
-    bad = []
-    for hero in ("full_ranger", "clementine", "scout"):
-        s, w = nsk.window(hero, fight=True)
-        a, res, st = w.blocks["combat"].attacks_block, w.blocks["resources"], w.blocks["statuses"]
-        opens = [(k, b.click) for k, b in st.cells.items()] + [("foe", lambda: a.mechs["foe"].asked.emit())] * ("foe" in a.mechs)
-        opens += [("res:" + r, lambda r=r: res.open_card(r)) for r in res.lines] + [("rare", w.blocks["combat"].other_card), ("moves", w.blocks["combat"].moves_card)]
-        for name, do in opens:
-            do()
-            c = w.card
-            c.resize(c.width(), c.height())
-            c.layout().activate()
-            need = nw.natural(c.outer, nw.WORDS)
-            most = max(nw.LIST, nw.NUMBERS if c.rows else 0)
-            if c.wide < most and [b.text() for b in c.findChildren(nk.Button) if not b.isHidden() and b.width() > 60 and b.cut()]:
-                bad.append((hero, name, "cut", c.wide))
-            if c.wide - need > nw.GAP and c.wide > max(nw.LEAST, c.least, nw.WORDS_LEAST):
-                bad.append((hero, name, "empty", c.wide, need))
-            c.close()
-    return bad
 
 
 if __name__ == "__main__":
