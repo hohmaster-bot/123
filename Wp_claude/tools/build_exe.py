@@ -22,6 +22,8 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(HERE, "..", "tests", "core"))
+import wp_tmp  # noqa: E402  the temporary folders and the caches of the build
 BUILD = os.path.join(ROOT, "build")
 VENV = os.path.join(BUILD, "venv")
 REQUIREMENTS = os.path.join(ROOT, "requirements.txt")
@@ -218,6 +220,7 @@ def installers(out, dist, version):
 
 def build(version="", dist=os.path.join(ROOT, "dist"), venv=True):
     version = version or current_version()
+    wp_tmp.caches()
     python = venv_python() if venv else sys.executable
     staged = stage(version)
     app_folder = os.path.join(staged, "app")

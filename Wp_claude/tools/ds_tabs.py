@@ -20,6 +20,9 @@ from wp.ui import gear_logic as gl
 from wp.ui import layout_facts, layout_need as need, layout_spec as ls
 from wp.ui import params_logic as pl
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "core"))
+import wp_tmp  # noqa: E402,F401  one place for the temporary folders
+
 TABS = ("inventory", "consumables_a", "consumables_b", "doll", "base")
 CASES = ("clementine", "warrior", "heavy")
 WIDE = {"inventory": CASES, "consumables_a": CASES[:1], "consumables_b": CASES[:1], "doll": CASES,

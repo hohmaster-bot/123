@@ -23,6 +23,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(HERE, "core"))
+import wp_tmp  # noqa: E402,F401  the temporary folders of every suite
 TAIL = 15
 QUIET = 3                              # the failed ones again: so few at once that the computer is not busy
 SLOW = ("test_fuzz.py", "test_topics.py", "test_cache_equal.py")   # minutes long: the pool starts with them

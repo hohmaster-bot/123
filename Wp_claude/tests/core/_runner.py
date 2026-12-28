@@ -10,6 +10,9 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
+    sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import wp_tmp  # noqa: E402,F401  one place for the temporary folders
 if hasattr(sys.stdout, "reconfigure"):     # package 67: the minus sign U+2212 is not in the code page of a Russian console
     sys.stdout.reconfigure(errors="backslashreplace")
 

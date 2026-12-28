@@ -24,6 +24,9 @@ from wp.theme import qss
 from wp.ui.resource_row import ClickLabel
 from wp.ui.window import MainWindow
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "core"))
+import wp_tmp  # noqa: E402,F401  one place for the temporary folders
+
 CASES = ("clementine", "warrior", "heavy")
 THEMES = ("dark", "light", "grey_blue")
 DENSITIES = ("compact", "normal", "roomy")

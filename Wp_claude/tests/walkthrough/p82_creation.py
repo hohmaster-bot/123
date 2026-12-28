@@ -8,6 +8,9 @@ import os
 import sys
 import tempfile
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "core"))
+import wp_tmp  # noqa: E402,F401  one place for the temporary folders
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 for p in (ROOT, os.path.join(ROOT, "Wp_claude", "tools"), os.path.join(ROOT, "Wp_claude", "tests", "characters")):

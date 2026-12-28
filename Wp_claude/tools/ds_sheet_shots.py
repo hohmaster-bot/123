@@ -13,6 +13,9 @@ from wp.app.session import Session
 from wp.ui.sheet_window import FRAME_W, MAX_W, open_sheet
 from wp.ui.window import MainWindow
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "core"))
+import wp_tmp  # noqa: E402,F401  one place for the temporary folders
+
 CASES = ("clementine", "warrior", "heavy")
 
 

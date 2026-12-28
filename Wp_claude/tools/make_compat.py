@@ -17,6 +17,9 @@ import tempfile
 import typing
 from dataclasses import MISSING, fields, replace
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "core"))
+import wp_tmp  # noqa: E402,F401  one place for the temporary folders
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 TESTS = os.path.join(ROOT, "Wp_claude", "tests")
