@@ -6,10 +6,11 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 93, PARTLY (owner's limit): all classes common, a class ability carries slot / mana tables (`Feat.magic`, `wp/model/classes.py`,
-`Character.slots_spent`), size in the general numbers, one word per bonus kind, Russian descriptions, `tests/test_break_fresh.py`. Build 2026.12.26.3
-= stage 1 only; branch 2026.12.26.4. NOT done: stage 2, 3.2, 3.3, 3.5, stages 4, 5, 6.2-6.4 (`package93_rules_ranniag_shop.md`, not in git). Report
-`Wp_claude/tests/PACKAGE93_REPORT.md`; open Q664-Q666.
+Last package: 93: all classes common, a class ability carries slot / mana tables (`Feat.magic`, `wp/model/classes.py`,
+`Character.slots_spent`), loading of every crossbow, the dice of this hero (one function for all places), the AC hover as a table, small cards of a hit and
+a damage (`wp/app/number_cards.py`), creatures with three actions and a reaction, a parry goes into the weapon (`hit_item`), the common shop of Ranniag
+(a script checks its document line by line), a file older than two changes of one entry gets both. Version 2026.12.28.2. Report
+`Wp_claude/tests/PACKAGE93_REPORT.md`; open Q667-Q677.
 Before it 92: the full test as a player, repairs only (version 2026.12.26.2): a held Ctrl+Z / Ctrl+Y makes every step and draws once
 (`wp/ui/undo_keys.py`, `undo(times)`); the creation offers the classes of the rule set; a set of abilities to choose from needs its words
 `creation.group.<id>`; `cw.pair` = a word with its field. Tools `tests/walkthrough/p92_five.py`, `tests/live/p92_mouse.py`, `tests/live/p92_heroes.py`. Report
