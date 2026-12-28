@@ -8,20 +8,20 @@
 
 ## Итоги
 
-Всего элементов: **1645**. Окон и диалогов открыто при съёмке: 81. Всего команд: 280.
+Всего элементов: **1651**. Окон и диалогов открыто при съёмке: 81. Всего команд: 285.
 
 ### По местам
 
 | Место | Элементов |
 |---|---|
 | Шапка | 24 |
-| Колонка ресурсов | 50 |
+| Колонка ресурсов | 53 |
 | КД | 11 |
 | Параметры | 11 |
 | Статусы (центр) | 75 |
 | Избранное (центр) | 1 |
 | Напоминания (центр) | 1 |
-| Область вкладок (закреплённые) | 547 |
+| Область вкладок (закреплённые) | 548 |
 | Вкладки в «Ещё» | 194 |
 | Панель быстрого доступа | 42 |
 | Панель действий боя | 55 |
@@ -29,7 +29,7 @@
 | Нижняя полоса | 3 |
 | Лист персонажа | 2 |
 | Лайт | 162 |
-| Меню сверху (как сейчас) | 214 |
+| Меню сверху (как сейчас) | 216 |
 | Настройки: Внешний вид | 22 |
 | Настройки: Режимы | 52 |
 | Настройки: Язык | 2 |
@@ -42,16 +42,16 @@
 
 | Частота | Элементов |
 |---|---|
-| в бою | 333 |
-| редко | 648 |
-| настройка | 489 |
+| в бою | 336 |
+| редко | 649 |
+| настройка | 491 |
 | редактор | 175 |
 
 ### По видам
 
 | Вид | Элементов |
 |---|---|
-| кнопка | 956 |
+| кнопка | 959 |
 | щелчок по числу | 106 |
 | таблица или список | 49 |
 | галочка | 61 |
@@ -59,13 +59,13 @@
 | поле текста | 114 |
 | поле числа | 56 |
 | ползунок | 2 |
-| пункт меню | 101 |
+| пункт меню | 103 |
 | форма | 29 |
 | вопрос | 15 |
 | вопрос с числом | 16 |
 | вопрос с текстом | 13 |
 | выбор файла | 11 |
-| сообщение | 16 |
+| сообщение | 17 |
 
 ## Нет места в документе (вопросы в OPEN_QUESTIONS.md)
 
@@ -191,7 +191,7 @@
 
 | Надпись | Где сейчас | Частота | Куда идёт (разделы 6 и 11) | Пометка |
 |---|---|---|---|---|
-| Понятно! | `HintBar.button` (window.py) | редко | Строка первой подсказки | Одна строка у нижнего края, уходит после «Понятно!» (ответ Q462) |
+| Понятно! | `HintBar.button` (hint_bar.py) | редко | Строка первой подсказки | Одна строка у нижнего края, уходит после «Понятно!» (ответ Q462) |
 
 ## Главное окно: блок «Персонаж»
 
@@ -864,6 +864,8 @@
 | Лайт (поверх других окон) | `lite` (menus.py) | редко | Меню сверху (как сейчас) | Переход в «Лайт»: полное окно прячется (пакет 75, D20); повтор |
 | Следующий спутник | `next_creature` (menus.py) | в бою | Меню сверху (как сейчас) | следующее существо (пакет 89А) |
 | Заметки «!»... | `notes` (menus.py) | настройка | Меню сверху (как сейчас) | Меню «Вид»; повтор |
+| Новая раскладка | `screen.new` (menus.py) | настройка | Меню сверху (как сейчас) | Новая и прежняя раскладка (пакет 94) |
+| Прежняя раскладка | `screen.old` (menus.py) | настройка | Меню сверху (как сейчас) | Новая и прежняя раскладка (пакет 94) |
 | Вторая полоса внизу | `second_strip` (menus.py) | настройка | Меню сверху (как сейчас) | Вторая полоса внизу (пакет 70) |
 | Редактор тем... | `theme_editor` (menus.py) | настройка | Настройки: Дополнительно | повтор |
 
@@ -1197,7 +1199,7 @@
 | + опыт | `ExperienceStrip.add_button` (header_block.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Лист персонажа | `ExperienceStrip.sheet_button` (header_block.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | вернуть | `Group.button[вернуть]` (combat_tab.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
-| Понятно! | `HintBar.button` (window.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
+| Понятно! | `HintBar.button` (hint_bar.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | врасплох N | `ModesLine.cells.flat_footed` (screen_blocks.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | касание N | `ModesLine.cells.touch` (screen_blocks.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Ближний бой | `ParametersBlock.cells.attack_melee` (screen_blocks.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
@@ -1375,6 +1377,9 @@
 | — /  / колющий | `DamageWindow.list[*]` (damage_window.py) | в бою | Панель действий боя | Окно урона 10.3 (пакет 73): простой и сложный удар; повтор |
 | Добавить строку | `DamageWindow.more` (damage_window.py) | в бою | Панель действий боя | Окно урона 10.3 (пакет 73): простой и сложный удар; повтор |
 | например: тень, яд, проклятие | `DamageWindow.note` (damage_window.py) | в бою | Панель действий боя | Окно урона 10.3 (пакет 73): простой и сложный удар; повтор |
+| Герой | `DamageWindow.places.` (damage_window.py) | в бою | Колонка ресурсов | Куда идёт урон (пакет 94) |
+| Энергия | `DamageWindow.places.balance` (damage_window.py) | в бою | Колонка ресурсов | Куда идёт урон (пакет 94) |
+| Палка | `DamageWindow.places.palka` (damage_window.py) | в бою | Колонка ресурсов | Куда идёт урон (пакет 94) |
 | N | `DamageWindow.text[*]` (damage_window.py) | в бою | Панель действий боя | Окно урона 10.3 (пакет 73): простой и сложный удар; повтор |
 
 ## Окно «Профили дизайна»
@@ -2362,6 +2367,7 @@
 | Своя картинка... | `press:ask_path` (item_dialogs.py) | редко | Область вкладок (закреплённые) | Вопрос программы |
 | Страницы Лайта | `press:ask_text` (lite_pages.py) | настройка | Настройки: Режимы | Имя страницы «Лайта» (пакет 76); повтор |
 | Заметки «!» | `open_text:info` (note_marks.py) | редко | Шапка | Вопрос программы |
+| сообщение | `fill:info` (ns_statuses.py) | редко | Область вкладок (закреплённые) | Вопрос программы |
 | ask_choice | `focus:ask_choice` (press_ask.py) | редко | Область вкладок (закреплённые) | Вопрос программы |
 | Свой бонус... | `own_bonus:ask_text` (prof_card.py) | редко | Область вкладок (закреплённые) | Вопрос программы |
 | сообщение | `save:info` (purchase_dialog.py) | редко | Вкладки в «Ещё» | Вопрос программы |
@@ -2446,17 +2452,17 @@
 
 ## Команды (всё, что меняет персонажа)
 
-Всего команд: 280, из них без прямого вызова из окна: 42. «Имя не встречается в коде окна»: команду вызывает общий код (каталог, редактор записей) или кнопки для неё нет вовсе.
+Всего команд: 285, из них без прямого вызова из окна: 42. «Имя не встречается в коде окна»: команду вызывает общий код (каталог, редактор записей) или кнопки для неё нет вовсе.
 
 | Команда | Что пишет в журнал | Частота | Куда идёт | Откуда вызывается |
 |---|---|---|---|---|
 | `activate_item` | Предмет включён | редко | Область вкладок (закреплённые). Инвентарь и кукла | run_action.py |
-| `activate_status` | Статус включён | в бою | Статусы (центр) | run_action.py, status_window.py, strike_strip.py, tab_class.py |
+| `activate_status` | Статус включён | в бою | Статусы (центр) | ns_attacks.py, run_action.py, status_window.py, strike_strip.py, tab_class.py |
 | `add_attack` | Добавлена атака | редактор | Только режим редактора. Пулы, атаки, приёмы | records_dialog.py |
-| `add_counter` | Добавлен счётчик | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
+| `add_counter` | Добавлен счётчик | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py, ns_combat.py |
 | `add_drive` | Добавлен драйв | редко | Вкладки в «Ещё». Драйвы | creation_history.py, tab_pages.py, creation.py |
 | `add_entry` | Добавлена запись | редактор | Только режим редактора. Записи листа | selftest.py, sheet_form.py |
-| `add_experience` | Опыт | редко | Шапка | xp_window.py, forms.json, demo.json |
+| `add_experience` | Опыт | редко | Шапка | ns_head.py, xp_window.py, forms.json, demo.json |
 | `add_feat` | Взята черта | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
 | `add_injury` | Травма | редко | Вкладки в «Ещё». Травмы | tab_pages.py |
 | `add_maneuver` | Добавлен приём | редактор | Только режим редактора. Пулы, атаки, приёмы | creation_specials.py, special_dialog.py, special_preview.py |
@@ -2468,7 +2474,7 @@
 | `add_skill` | Добавлен навык | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
 | `add_status` | Добавлен статус | в бою | Статусы (центр) | status_blocks.py, sharing.py |
 | `add_template` | Добавлен шаблон | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
-| `adjust_value` | Изменено | в бою | Колонка ресурсов. Ресурсы | combat_gauge.py, pool_rows.py, quick_run.py, resources_block.py, tube_logic.py, demo.json |
+| `adjust_value` | Изменено | в бою | Колонка ресурсов. Ресурсы | combat_gauge.py, ns_resources.py, pool_rows.py, quick_run.py, resources_block.py, tube_logic.py, demo.json |
 | `after_attack` | После атаки | в бою | Панель действий боя. Раунд и атаки | roll_copy.py, strike_after.py |
 | `apply_status` | Наложен статус | в бою | Статусы (центр) | run_action.py, status_add.py, status_window.py, status_add.py |
 | `arm` | Взято в руки | в бою | Панель действий боя. Кнопка «Сменить оружие» и наборы рук (пакет 87B) | run_action.py |
@@ -2498,10 +2504,11 @@
 | `cast_spell` | Произнесено заклинание | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py, radial_data.py, spell_self.py, strikes.py, ui_data.py |
 | `catalog_add` | Добавлено из каталога | редко | Вкладки в «Ещё». Каталог | creation_pick.py, share_ui.py, creation.py, creation_gifts.py, creation_offers.py, creation_rows.py, creation_session.py, creation_things.py, creation_view.py |
 | `catalog_buy` | Покупка | редко | Вкладки в «Ещё». Каталог | creation_pick.py, creation_things.py, creation.py, creation_gifts.py, creation_offers.py, creation_rows.py, creation_session.py |
-| `change_counter` | Счётчик | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
-| `change_item_charges` | Количество или заряды:, осталось | в бою | Область вкладок (закреплённые). Заряды расходника (пакет 69) | tab_gear.py |
+| `change_counter` | Счётчик | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py, ns_resources.py |
+| `change_item_charges` | Количество или заряды:, осталось | в бою | Область вкладок (закреплённые). Заряды расходника (пакет 69) | ns_resources.py, tab_gear.py |
 | `change_lens` | Линза | редко | Вкладки в «Ещё». Тренировка и внимание | tab_narrative.py |
 | `change_options` | Собрано заново | редко | Область вкладок (закреплённые) | options_dialog.py |
+| `change_state` |  | в бою | Панель действий боя. Новый экран (пакет 94) | ns_head.py |
 | `choose_template` | Выбор шаблона | редко | Область вкладок (закреплённые) | template_block.py, creation.py, creation_session.py |
 | `close_start_strip` | Полоса начала боя закрыта | в бою | Панель действий боя. Раунд и атаки | start_strip.py |
 | `convert_attention` | Внимание обменяно на ОВ | редко | Вкладки в «Ещё». Тренировка и внимание | purchases.json |
@@ -2512,13 +2519,13 @@
 | `creature_attack` | атака «» | в бою | Область вкладок (закреплённые) | creature_play.py, creature_rolls.py |
 | `creature_charge` | заряды = | в бою | Область вкладок (закреплённые) | creature_card.py |
 | `creature_count` | штук, осталось | в бою | Область вкладок (закреплённые) | creature_ref.py |
-| `creature_damage` | Урон существу | в бою | Область вкладок (закреплённые) | creature_card.py, creature_play.py |
+| `creature_damage` | Урон существу | в бою | Область вкладок (закреплённые) | creature_card.py, creature_play.py, ns_creature.py |
 | `creature_dismiss` | Убрано | в бою | Область вкладок (закреплённые) | creature_ref.py |
 | `creature_drop_status` | статус убран | в бою | Область вкладок (закреплённые) | creature_card.py |
 | `creature_end_status` | статус закончен | в бою | Область вкладок (закреплённые) | creature_card.py |
 | `creature_follow` | снова как в способности | в бою | Область вкладок (закреплённые) | creature_card.py |
 | `creature_give` | «» отдано | в бою | Область вкладок (закреплённые) | creature_play.py |
-| `creature_heal` | Лечение существа | в бою | Область вкладок (закреплённые) | creature_card.py |
+| `creature_heal` | Лечение существа | в бою | Область вкладок (закреплённые) | creature_card.py, ns_creature.py |
 | `creature_press` |  | в бою | Область вкладок (закреплённые) | creature_rolls.py |
 | `creature_start_status` | статус включён | в бою | Область вкладок (закреплённые) | creature_card.py |
 | `creature_status_rounds` | статус — осталось | в бою | Область вкладок (закреплённые) | creature_card.py |
@@ -2526,7 +2533,7 @@
 | `creature_throw` |  | в бою | Область вкладок (закреплённые) | creature_rolls.py |
 | `creature_toggle_active` | Существо | в бою | Область вкладок (закреплённые) | creature_card.py, tab_summons.py |
 | `damage_item` | Урон предмету | редко | Область вкладок (закреплённые). Инвентарь и кукла | item_dialogs.py |
-| `damage_to_balance` | Урон в энергию (парирование) | в бою | Панель действий боя. Урон | resource_row.py, resources_block.py |
+| `damage_to_balance` | Урон в энергию (парирование) | в бою | Панель действий боя. Урон | ns_combat.py, ns_resources.py, resource_row.py, resources_block.py, hit_where.py |
 | `deactivate_item` | Предмет выключен | редко | Область вкладок (закреплённые). Инвентарь и кукла | run_action.py |
 | `delete_status` | Статус удалён | редко | Статусы (центр) | status_list.py, status_window.py |
 | `delete_trigger_note` | Напоминание удалено | редко | Напоминания (центр) | status_blocks.py |
@@ -2549,7 +2556,7 @@
 | `effect_add` | Добавлен эффект | настройка | Область вкладок (закреплённые). Редактор эффектов | effect_editor.py |
 | `effect_change` | Изменён эффект | настройка | Область вкладок (закреплённые). Редактор эффектов | effect_editor.py |
 | `effect_remove` | Удалён эффект | настройка | Область вкладок (закреплённые). Редактор эффектов | effect_editor.py |
-| `end_combat` | Бой окончен | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, creature_strip.py, quick_run.py, strip_logic.py |
+| `end_combat` | Бой окончен | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, creature_strip.py, ns_creature.py, quick_run.py, strip_logic.py |
 | `end_cycle` | Конец цикла | редко | Панель действий боя | combat_tab.py, actions.py |
 | `end_mission` | Конец миссии | редко | Панель действий боя | action_table.py, combat_tab.py |
 | `equip_hands` | Взято в руки | в бою | Область вкладок (закреплённые). Можно положить в ячейку | creation_session.py, creation_things.py |
@@ -2562,7 +2569,8 @@
 | `free_attack` | Свободная атака | в бою | Панель действий боя. Раунд и атаки | roll_copy.py, strikes.py |
 | `gain_fight_comfort` | Комфорт за бой | редко | Панель действий боя | имя не встречается в коде окна |
 | `gain_pool` | Пул пополнен | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
-| `hit_item` | Удар по предмету | редко | Область вкладок (закреплённые). Инвентарь и кукла | item_dialogs.py |
+| `hide_technique` | Спрятано или возвращено | в бою | Панель действий боя. Новый экран (пакет 94) | ns_attacks.py |
+| `hit_item` | Удар по предмету | редко | Область вкладок (закреплённые). Инвентарь и кукла | item_dialogs.py, hit_where.py |
 | `journal_note` | Заметка | редко | Область вкладок (закреплённые). Журнал | tab_journal.py |
 | `keep_hands` | Запомнен набор | в бою | Панель действий боя. Кнопка «Сменить оружие» и наборы рук (пакет 87B) | arms_menu.py |
 | `learn_spell` | Выучено заклинание | редко | Вкладки в «Ещё». Тренировка и внимание | creation_add.py, prof_card.py, tab_training.py, creation_offers.py, purchases.json |
@@ -2572,8 +2580,8 @@
 | `make_language_native` | Язык стал родным | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_rows.py, purchases.json |
 | `mark_created` | Создан:,, уровень | настройка | Меню сверху (как сейчас). Кнопка «Создать» окна создания персонажа | creation.py |
 | `mark_start` | Начало боя: отмечено | в бою | Панель действий боя. Раунд и атаки | start_strip.py |
-| `move` | Движение | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, lite_blocks.py, moving_menu.py, notes_panel.py, creature_view.py, effect_text.py, moving_rows.py |
-| `move_counter` | Счётчик перемещён | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
+| `move` | Движение | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, lite_blocks.py, moving_menu.py, notes_panel.py, ns_combat.py, creature_view.py, effect_text.py, moving_rows.py |
+| `move_counter` | Счётчик перемещён | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py, ns_resources.py |
 | `move_hand_item` | Предмет в другую руку | в бою | Область вкладок (закреплённые). Можно положить в ячейку | creation_session.py |
 | `move_item` | Предмет перемещён | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_gear.py, creation_session.py, creation_things.py |
 | `org_press` | Бонус организации | редко | Вкладки в «Ещё» | org_boxes.py, org_cards.py |
@@ -2585,7 +2593,7 @@
 | `raise_heal_rating` | Рейтинг лечения травмы повышен | редко | Вкладки в «Ещё». Тренировка и внимание | actions.py, purchases.json |
 | `reload_weapon` | Перезарядка | в бою | Панель действий боя. Раунд и атаки | weapon_ask.py |
 | `remove_attack` | Атака удалена | редактор | Только режим редактора. Пулы, атаки, приёмы | records_dialog.py |
-| `remove_counter` | Счётчик удалён | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
+| `remove_counter` | Счётчик удалён | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py, ns_resources.py |
 | `remove_creature` | Существо удалено | редко | Область вкладок (закреплённые). Кнопка «Призвать...» вкладки существ (пакет 89А) | creature_card.py |
 | `remove_drive` | Драйв удалён | редко | Вкладки в «Ещё». Драйвы | tab_pages.py |
 | `remove_entry` | Запись удалена | редактор | Только режим редактора. Записи листа | tab_narrative.py, sheet_form.py |
@@ -2601,24 +2609,24 @@
 | `remove_ot_comfort` | Снятие ОТ комфортом | редко | Вкладки в «Ещё». Тренировка и внимание | purchases.json |
 | `remove_pool` | Пул удалён | редактор | Только режим редактора. Пулы, атаки, приёмы | records_dialog.py |
 | `remove_qualification_ability` | Способность квалификации удалена | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
-| `remove_status` | Статус закончен | в бою | Статусы (центр) | run_action.py, status_window.py, strike_strip.py, tab_class.py, focus_ask.py |
+| `remove_status` | Статус закончен | в бою | Статусы (центр) | ns_attacks.py, run_action.py, status_window.py, strike_strip.py, tab_class.py, focus_ask.py |
 | `remove_taken` | Убрано взятое | редактор | Только режим редактора. Записи листа | status_list.py, tab_pages.py |
 | `remove_template` | Шаблон удалён | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
 | `reset_char_setting` | Настройка персонажа сброшена | редактор | Настройки: Дополнительно. Числа правил | имя не встречается в коде окна |
 | `reset_rule_setting` | Правило сброшено | редактор | Настройки: Дополнительно. Числа правил | rule_constants.py |
 | `reset_settings_group` | Группа настроек сброшена | редактор | Настройки: Дополнительно. Числа правил | имя не встречается в коде окна |
 | `resolve_spell_failure` | Шанс провала заклинания | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py |
-| `restore` | Восстановлено | в бою | Панель действий боя. Восстановление, лечение, отдых | account_block.py, characters_dialog.py, create_boxes.py, resources_block.py, tab_abilities.py, ability_hits.py, pool_texts.py, forms.json |
-| `restore_actions` | Действия восстановлены | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
+| `restore` | Восстановлено | в бою | Панель действий боя. Восстановление, лечение, отдых | account_block.py, characters_dialog.py, create_boxes.py, ns_number.py, ns_resources.py, resources_block.py, tab_abilities.py, ability_hits.py, pool_texts.py, forms.json |
+| `restore_actions` | Действия восстановлены | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, ns_combat.py |
 | `restore_all_balance` | Энергия: восстановлено всё | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
 | `restore_charges` | Заряды восстановлены | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
-| `restore_energy` | Энергия: восстановление | в бою | Панель действий боя. Восстановление, лечение, отдых | resource_row.py, resources_block.py |
+| `restore_energy` | Энергия: восстановление | в бою | Панель действий боя. Восстановление, лечение, отдых | ns_resources.py, resource_row.py, resources_block.py |
 | `restore_mana` | Мана восстановлена | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
 | `restore_pool` | Пул восстановлен | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
-| `restore_reactions` | Реакции восстановлены | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
-| `restore_reroll` | Переброс восстановлен | в бою | Колонка ресурсов. Перебросы: ресурс колонки (ответ Q461) | account_block.py |
-| `return_action` | Возвращено действий | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
-| `return_reaction` | Возвращено реакций | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
+| `restore_reactions` | Реакции восстановлены | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, ns_combat.py |
+| `restore_reroll` | Переброс восстановлен | в бою | Колонка ресурсов. Перебросы: ресурс колонки (ответ Q461) | account_block.py, ns_resources.py |
+| `return_action` | Возвращено действий | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, ns_combat.py |
+| `return_reaction` | Возвращено реакций | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, ns_combat.py |
 | `run_trigger_action` | Выполнено действие напоминания | в бою | Напоминания (центр). Можно положить в ячейку | start_strip.py, status_blocks.py, typed_ask.py |
 | `set_ability_choice` | Выбор способности | настройка | Область вкладок (закреплённые). Класс, раса, черты | creation_pick.py, dialogs.py, creation.py, creation_session.py |
 | `set_active_stance` | Стойка | в бою | Панель действий боя. Раунд и атаки | combat_defense.py, stance_pick.py |
@@ -2636,34 +2644,34 @@
 | `set_creature_actions` | действий осталось | в бою | Область вкладок (закреплённые) | creature_dots.py |
 | `set_creature_hp` | ХП существа: = | в бою | Область вкладок (закреплённые) | creature_play.py, creature_ref.py |
 | `set_creature_reactions` | реакций осталось | в бою | Область вкладок (закреплённые) | creature_dots.py |
-| `set_creature_row` | атак в серии | в бою | Область вкладок (закреплённые) | creature_card.py |
+| `set_creature_row` | атак в серии | в бою | Область вкладок (закреплённые) | creature_card.py, ns_creature.py |
 | `set_delete_when_empty` | Удалять, когда закончится | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | tab_gear.py, tab_pouch.py |
 | `set_drive_level` | Уровень драйва: = | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
 | `set_drive_level_note` | Заметка уровня драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
 | `set_drive_principle` | Принцип драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
 | `set_drive_quest` | Квест драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
-| `set_favorite` | Избранное | редко | Избранное (центр) | attack_list.py, radial_window.py, status_blocks.py, strike_wheel.py, tab_pages2.py |
+| `set_favorite` | Избранное | редко | Избранное (центр) | attack_list.py, ns_abilities.py, ns_techniques.py, radial_window.py, status_blocks.py, strike_wheel.py, tab_pages2.py |
 | `set_food` | Еда: шт. по б | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, creation.py, creation_session.py |
 | `set_group_grants` | Группа «»: обновлено, что она даёт | редко | Вкладки в «Ещё» | create.py |
 | `set_held_by` | Привязка | настройка | Область вкладок (закреплённые). Класс, раса, черты | creation_pick.py, tab_pages2.py, creation_session.py |
 | `set_held_kept` | Привязка | настройка | Область вкладок (закреплённые). Класс, раса, черты | имя не встречается в коде окна |
 | `set_hp_roll` | Бросок ХП уровня | редко | Шапка | dialogs.py |
 | `set_ignore_bag_weight` | Вес сумки | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_gear.py |
-| `set_item_charges` | Количество или заряды: = | в бою | Область вкладок (закреплённые). Заряды расходника (пакет 69) | item_dialogs.py |
+| `set_item_charges` | Количество или заряды: = | в бою | Область вкладок (закреплённые). Заряды расходника (пакет 69) | item_dialogs.py, ns_resources.py |
 | `set_item_hp` | ХП предмета: = | редко | Область вкладок (закреплённые). Инвентарь и кукла | item_dialogs.py |
 | `set_item_masterwork` | Мастерская работа | редко | Область вкладок (закреплённые). Инвентарь и кукла | имя не встречается в коде окна |
 | `set_item_org` | Бренд вещи | редко | Вкладки в «Ещё» | creation_things.py, item_dialogs.py, creation_session.py, org_data.py |
-| `set_iterative_count` | Серия атак | редактор | Только режим редактора. Числа листа | attack_list.py |
+| `set_iterative_count` | Серия атак | редактор | Только режим редактора. Числа листа | attack_list.py, ns_attacks.py |
 | `set_main_hand` | Основная рука атаки | редактор | Только режим редактора. Пулы, атаки, приёмы | имя не встречается в коде окна |
 | `set_manual_condition` | Условие «» | в бою | Статусы (центр) | status_list.py, tab_pages2.py |
 | `set_mastery` | Владение оружием задано | редактор | Только режим редактора | mastery_panel.py, records_dialog.py, creation_gifts.py, creation_rows.py |
 | `set_mastery_pick` | Бонус мастерства,, уровень | редко | Вкладки в «Ещё» | mastery_panel.py, creation_session.py |
 | `set_money` | МЗ | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, creation.py, creation_gifts.py, creation_session.py |
-| `set_morale` | Шкала морали | в бою | Панель действий боя. Раунд и атаки | combat_pressure.py, state_line.py |
+| `set_morale` | Шкала морали | в бою | Панель действий боя. Раунд и атаки | combat_pressure.py, ns_head.py, state_line.py |
 | `set_moves` | Движений в раунде | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
 | `set_negative_state` | Состояние ниже 0 ХП | в бою | Панель действий боя. Урон | combat_defense.py, negative_ask.py |
 | `set_own_class` | Свой класс | настройка | Область вкладок (закреплённые). Класс, раса, черты | tab_class.py, creation.py |
-| `set_pool_rule` | Правило ресурса «» | редко | Колонка ресурсов. Что меняет ресурс само (пакет 88) | account_block.py |
+| `set_pool_rule` | Правило ресурса «» | редко | Колонка ресурсов. Что меняет ресурс само (пакет 88) | account_block.py, ns_resources.py |
 | `set_primary_attack` | Основная атака | редактор | Только режим редактора. Пулы, атаки, приёмы | имя не встречается в коде окна |
 | `set_race_name` | Раса | настройка | Область вкладок (закреплённые). Класс, раса, черты | tab_race.py, creation.py |
 | `set_requirements_met` | Условия предмета выполнены | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_gear.py |
@@ -2673,47 +2681,50 @@
 | `set_slots` | Ячейки круга | редактор | Только режим редактора. Числа листа | имя не встречается в коде окна |
 | `set_spell_damage` | Урон заклинания задан | редактор | Только режим редактора. Числа листа | имя не встречается в коде окна |
 | `set_status_attacks` | Статус: осталось атак | в бою | Статусы (центр) | status_list.py |
-| `set_status_duration` | Длительность статуса: — осталось | в бою | Статусы (центр) | status_window.py |
+| `set_status_duration` | Длительность статуса: — осталось | в бою | Статусы (центр) | ns_statuses.py, status_window.py |
 | `set_status_favorite` | Избранный статус | редко | Статусы (центр) | status_list.py, status_window.py |
 | `set_status_group` | Статус в своём источнике | редко | Статусы (центр) | status_window.py |
 | `set_status_hidden` | Статус | редко | Статусы (центр) | status_list.py |
-| `set_status_stacks` | Статус: × | в бою | Статусы (центр) | status_list.py |
+| `set_status_stacks` | Статус: × | в бою | Статусы (центр) | ns_statuses.py, status_list.py |
 | `set_status_standing` | Статус всегда на виду | редко | Статусы (центр) | status_list.py |
-| `set_temp_hp` | Временные ХП | в бою | Колонка ресурсов. Ресурсы | resources_block.py, demo.json |
+| `set_temp_hp` | Временные ХП | в бою | Колонка ресурсов. Ресурсы | ns_resources.py, resources_block.py, demo.json |
 | `set_trigger_handled` | Напоминание | редко | Напоминания (центр) | start_strip.py, status_blocks.py |
-| `set_twf` | Бой двумя оружиями | редактор | Только режим редактора. Пулы, атаки, приёмы | attack_list.py |
+| `set_twf` | Бой двумя оружиями | редактор | Только режим редактора. Пулы, атаки, приёмы | attack_list.py, ns_attacks.py |
 | `set_value` | Задано вручную: = | в бою | Колонка ресурсов. Ресурсы | tube_logic.py, demo.json |
 | `set_weapon_continues` | Оружие: изменено «Продолжает» | редко | Вкладки в «Ещё» | roll_copy.py, creation_session.py, forms.py |
 | `set_weapon_use` | Оружие: изменено «Использовать как» | редко | Вкладки в «Ещё» | creation_session.py, forms.py |
 | `share_attention_course` | Курс внимания распределён | редко | Вкладки в «Ещё». Тренировка и внимание | action_rows.py |
 | `shed_status` | Статус: снята одна за действие | в бою | Статусы (центр) | status_list.py |
 | `short_rest` | Короткий отдых | в бою | Панель действий боя. Восстановление, лечение, отдых | rest_dialog.py |
-| `source_add` | Добавлен источник | редактор | Только режим редактора. Окно источников | sources_dialog.py |
-| `source_edit` | Изменён источник | редактор | Только режим редактора. Окно источников | sources_dialog.py |
-| `source_remove` | Удалён источник | редактор | Только режим редактора. Окно источников | sources_dialog.py |
+| `source_add` | Добавлен источник | редактор | Только режим редактора. Окно источников | ns_number.py, sources_dialog.py |
+| `source_correct` | Поправка числа | редактор | Только режим редактора. Карточка числа (пакет 94) | ns_number.py |
+| `source_edit` | Изменён источник | редактор | Только режим редактора. Окно источников | ns_number.py, sources_dialog.py |
+| `source_remove` | Удалён источник | редактор | Только режим редактора. Окно источников | ns_number.py, sources_dialog.py |
+| `source_reset` | Число как по правилам | редактор | Только режим редактора. Карточка числа (пакет 94) | ns_number.py |
 | `source_toggle` | Источник | редактор | Только режим редактора. Окно источников | sources_dialog.py |
 | `spell_status` | Статус заклинания | в бою | Статусы (центр) | spell_status_ui.py, status_window.py, form_tables.py, status_add.py, forms.json |
-| `spend_actions` | Потрачено действий | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
+| `spend_actions` | Потрачено действий | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, ns_combat.py |
 | `spend_balance` | Расход, энергия | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `spend_bp` | Потрачено БП | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `spend_charge` | Потрачен заряд | в бою | Область вкладок (закреплённые). Можно положить в ячейку | quick_run.py, run_action.py |
 | `spend_ov` | Потрачено ОВ | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `spend_pool` | Потрачено из пула | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
-| `spend_reaction` | Потрачено реакций | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
-| `spend_reroll` | Потрачен переброс | в бою | Колонка ресурсов. Перебросы: ресурс колонки (ответ Q461) | account_block.py |
+| `spend_reaction` | Потрачено реакций | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, ns_combat.py |
+| `spend_reroll` | Потрачен переброс | в бою | Колонка ресурсов. Перебросы: ресурс колонки (ответ Q461) | account_block.py, ns_resources.py |
 | `sprout_seed` | Зерно проросло | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_rows.py, purchases.json |
 | `start_card` | Начальная вещь набора правил | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | creation.py |
-| `start_combat` | Начало боя | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, creature_strip.py, quick_run.py, strip_logic.py |
+| `start_combat` | Начало боя | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, creature_strip.py, ns_creature.py, quick_run.py, strip_logic.py |
 | `summon_from_template` | Призыв по шаблону | редко | Область вкладок (закреплённые). Кнопка «Призвать...» вкладки существ (пакет 89А) | bond_block.py, creation_gift.py, creature_play.py |
 | `summon_of_ability` | Призыв способности | в бою | Область вкладок (закреплённые) | creature_play.py |
 | `swap_slots` | Слоты обменяны: ↔ | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_doll.py |
+| `switch_one` | Выбрано | в бою | Панель действий боя. Новый экран (пакет 94) | ns_attacks.py |
 | `take_damage` | Получен урон | в бою | Панель действий боя. Урон | combat_tab.py, lite_blocks.py, resources_block.py, steps.py, demo.json |
 | `take_hands` | В руки взят набор | в бою | Панель действий боя. Кнопка «Сменить оружие» и наборы рук (пакет 87B) | arms_menu.py, quick_run.py |
 | `take_hit` | Получен урон | в бою | Панель действий боя. Урон | hit_data.py, steps.py |
 | `take_org` | Организация взята | редко | Вкладки в «Ещё» | org_cards.py, creation.py |
 | `take_template` | Шаблон | редко | Область вкладок (закреплённые) | template_block.py, creation.py |
 | `throw_damage` | Урон | в бою | Панель действий боя. Раунд и атаки | roll_copy.py, throw_ui.py |
-| `tick` | Тик нулевой инициативы | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, creature_strip.py, fight_text.py |
+| `tick` | Тик нулевой инициативы | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, creature_strip.py, ns_creature.py, fight_text.py |
 | `tick_org_line` | Отметка условия | редко | Вкладки в «Ещё» | org_cards.py, creation.py |
 | `tower_add` | Башня: добавлен бонус | редко | Вкладки в «Ещё». Башня волшебника | prof_card.py |
 | `tower_knowledge` | Башня: выбраны знания | редко | Вкладки в «Ещё». Башня волшебника | prof_card.py |

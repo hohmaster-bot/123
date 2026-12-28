@@ -462,7 +462,7 @@
    "label": "Понятно!",
    "kind": "button",
    "owner": "HintBar",
-   "file": "wp/ui/window.py",
+   "file": "wp/ui/hint_bar.py",
    "frequency": "rare",
    "target": "hint",
    "duplicate": "",
@@ -4177,6 +4177,30 @@
    "note": "Меню «Вид»"
   },
   {
+   "id": "menu:view/screen.new",
+   "area": "menu:view",
+   "label": "Новая раскладка",
+   "kind": "menu",
+   "owner": "menus",
+   "file": "wp/ui/menus.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Новая и прежняя раскладка (пакет 94)"
+  },
+  {
+   "id": "menu:view/screen.old",
+   "area": "menu:view",
+   "label": "Прежняя раскладка",
+   "kind": "menu",
+   "owner": "menus",
+   "file": "wp/ui/menus.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Новая и прежняя раскладка (пакет 94)"
+  },
+  {
    "id": "menu:view/second_strip",
    "area": "menu:view",
    "label": "Вторая полоса внизу",
@@ -5313,6 +5337,18 @@
    "file": "wp/ui/note_marks.py",
    "frequency": "rare",
    "target": "header",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/ns_statuses.py:fill:info",
+   "area": "question",
+   "label": "",
+   "kind": "info",
+   "owner": "fill",
+   "file": "wp/ui/ns_statuses.py",
+   "frequency": "rare",
+   "target": "tabs",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -10398,7 +10434,7 @@
    "label": "Понятно!",
    "kind": "button",
    "owner": "HintBar",
-   "file": "wp/ui/window.py",
+   "file": "wp/ui/hint_bar.py",
    "frequency": "setup",
    "target": "menu",
    "duplicate": "",
@@ -12287,6 +12323,42 @@
    "target": "actions",
    "duplicate": "ability_damage",
    "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.places.",
+   "area": "window:DamageWindow",
+   "label": "Герой",
+   "kind": "button",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Куда идёт урон (пакет 94)"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.places.balance",
+   "area": "window:DamageWindow",
+   "label": "Энергия",
+   "kind": "button",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Куда идёт урон (пакет 94)"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.places.palka",
+   "area": "window:DamageWindow",
+   "label": "Палка",
+   "kind": "button",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Куда идёт урон (пакет 94)"
   },
   {
    "id": "window:DamageWindow/DamageWindow.text[*]",
@@ -19754,6 +19826,7 @@
   {
    "id": "activate_status",
    "files": [
+    "wp/ui/ns_attacks.py",
     "wp/ui/run_action.py",
     "wp/ui/status_window.py",
     "wp/ui/strike_strip.py",
@@ -19775,7 +19848,8 @@
   {
    "id": "add_counter",
    "files": [
-    "wp/ui/account_block.py"
+    "wp/ui/account_block.py",
+    "wp/ui/ns_combat.py"
    ],
    "frequency": "rare",
    "target": "resources",
@@ -19805,6 +19879,7 @@
   {
    "id": "add_experience",
    "files": [
+    "wp/ui/ns_head.py",
     "wp/ui/xp_window.py",
     "wp/app/data/forms.json",
     "wp/ui/data/demo.json"
@@ -19918,6 +19993,7 @@
    "id": "adjust_value",
    "files": [
     "wp/ui/combat_gauge.py",
+    "wp/ui/ns_resources.py",
     "wp/ui/pool_rows.py",
     "wp/ui/quick_run.py",
     "wp/ui/resources_block.py",
@@ -20278,7 +20354,8 @@
   {
    "id": "change_counter",
    "files": [
-    "wp/ui/account_block.py"
+    "wp/ui/account_block.py",
+    "wp/ui/ns_resources.py"
    ],
    "frequency": "rare",
    "target": "resources",
@@ -20287,6 +20364,7 @@
   {
    "id": "change_item_charges",
    "files": [
+    "wp/ui/ns_resources.py",
     "wp/ui/tab_gear.py"
    ],
    "frequency": "combat",
@@ -20310,6 +20388,15 @@
    "frequency": "rare",
    "target": "tabs",
    "note": ""
+  },
+  {
+   "id": "change_state",
+   "files": [
+    "wp/ui/ns_head.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Новый экран (пакет 94)"
   },
   {
    "id": "choose_template",
@@ -20407,7 +20494,8 @@
    "id": "creature_damage",
    "files": [
     "wp/ui/creature_card.py",
-    "wp/ui/creature_play.py"
+    "wp/ui/creature_play.py",
+    "wp/ui/ns_creature.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -20461,7 +20549,8 @@
   {
    "id": "creature_heal",
    "files": [
-    "wp/ui/creature_card.py"
+    "wp/ui/creature_card.py",
+    "wp/ui/ns_creature.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -20534,8 +20623,11 @@
   {
    "id": "damage_to_balance",
    "files": [
+    "wp/ui/ns_combat.py",
+    "wp/ui/ns_resources.py",
     "wp/ui/resource_row.py",
-    "wp/ui/resources_block.py"
+    "wp/ui/resources_block.py",
+    "wp/app/hit_where.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -20750,6 +20842,7 @@
    "files": [
     "wp/ui/combat_tab.py",
     "wp/ui/creature_strip.py",
+    "wp/ui/ns_creature.py",
     "wp/ui/quick_run.py",
     "wp/ui/strip_logic.py"
    ],
@@ -20868,9 +20961,19 @@
    "note": "Ресурсы"
   },
   {
+   "id": "hide_technique",
+   "files": [
+    "wp/ui/ns_attacks.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Новый экран (пакет 94)"
+  },
+  {
    "id": "hit_item",
    "files": [
-    "wp/ui/item_dialogs.py"
+    "wp/ui/item_dialogs.py",
+    "wp/app/hit_where.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -20976,6 +21079,7 @@
     "wp/ui/lite_blocks.py",
     "wp/ui/moving_menu.py",
     "wp/ui/notes_panel.py",
+    "wp/ui/ns_combat.py",
     "wp/app/creature_view.py",
     "wp/app/effect_text.py",
     "wp/app/moving_rows.py"
@@ -20987,7 +21091,8 @@
   {
    "id": "move_counter",
    "files": [
-    "wp/ui/account_block.py"
+    "wp/ui/account_block.py",
+    "wp/ui/ns_resources.py"
    ],
    "frequency": "rare",
    "target": "resources",
@@ -21110,7 +21215,8 @@
   {
    "id": "remove_counter",
    "files": [
-    "wp/ui/account_block.py"
+    "wp/ui/account_block.py",
+    "wp/ui/ns_resources.py"
    ],
    "frequency": "rare",
    "target": "resources",
@@ -21249,6 +21355,7 @@
   {
    "id": "remove_status",
    "files": [
+    "wp/ui/ns_attacks.py",
     "wp/ui/run_action.py",
     "wp/ui/status_window.py",
     "wp/ui/strike_strip.py",
@@ -21314,6 +21421,8 @@
     "wp/ui/account_block.py",
     "wp/ui/characters_dialog.py",
     "wp/ui/create_boxes.py",
+    "wp/ui/ns_number.py",
+    "wp/ui/ns_resources.py",
     "wp/ui/resources_block.py",
     "wp/ui/tab_abilities.py",
     "wp/app/ability_hits.py",
@@ -21327,7 +21436,8 @@
   {
    "id": "restore_actions",
    "files": [
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/ui/ns_combat.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -21350,6 +21460,7 @@
   {
    "id": "restore_energy",
    "files": [
+    "wp/ui/ns_resources.py",
     "wp/ui/resource_row.py",
     "wp/ui/resources_block.py"
    ],
@@ -21374,7 +21485,8 @@
   {
    "id": "restore_reactions",
    "files": [
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/ui/ns_combat.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -21383,7 +21495,8 @@
   {
    "id": "restore_reroll",
    "files": [
-    "wp/ui/account_block.py"
+    "wp/ui/account_block.py",
+    "wp/ui/ns_resources.py"
    ],
    "frequency": "combat",
    "target": "resources",
@@ -21392,7 +21505,8 @@
   {
    "id": "return_action",
    "files": [
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/ui/ns_combat.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -21401,7 +21515,8 @@
   {
    "id": "return_reaction",
    "files": [
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/ui/ns_combat.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -21574,7 +21689,8 @@
   {
    "id": "set_creature_row",
    "files": [
-    "wp/ui/creature_card.py"
+    "wp/ui/creature_card.py",
+    "wp/ui/ns_creature.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -21622,6 +21738,8 @@
    "id": "set_favorite",
    "files": [
     "wp/ui/attack_list.py",
+    "wp/ui/ns_abilities.py",
+    "wp/ui/ns_techniques.py",
     "wp/ui/radial_window.py",
     "wp/ui/status_blocks.py",
     "wp/ui/strike_wheel.py",
@@ -21690,7 +21808,8 @@
   {
    "id": "set_item_charges",
    "files": [
-    "wp/ui/item_dialogs.py"
+    "wp/ui/item_dialogs.py",
+    "wp/ui/ns_resources.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -21727,7 +21846,8 @@
   {
    "id": "set_iterative_count",
    "files": [
-    "wp/ui/attack_list.py"
+    "wp/ui/attack_list.py",
+    "wp/ui/ns_attacks.py"
    ],
    "frequency": "editor",
    "target": "editor",
@@ -21788,6 +21908,7 @@
    "id": "set_morale",
    "files": [
     "wp/ui/combat_pressure.py",
+    "wp/ui/ns_head.py",
     "wp/ui/state_line.py"
    ],
    "frequency": "combat",
@@ -21826,7 +21947,8 @@
   {
    "id": "set_pool_rule",
    "files": [
-    "wp/ui/account_block.py"
+    "wp/ui/account_block.py",
+    "wp/ui/ns_resources.py"
    ],
    "frequency": "rare",
    "target": "resources",
@@ -21909,6 +22031,7 @@
   {
    "id": "set_status_duration",
    "files": [
+    "wp/ui/ns_statuses.py",
     "wp/ui/status_window.py"
    ],
    "frequency": "combat",
@@ -21946,6 +22069,7 @@
   {
    "id": "set_status_stacks",
    "files": [
+    "wp/ui/ns_statuses.py",
     "wp/ui/status_list.py"
    ],
    "frequency": "combat",
@@ -21964,6 +22088,7 @@
   {
    "id": "set_temp_hp",
    "files": [
+    "wp/ui/ns_resources.py",
     "wp/ui/resources_block.py",
     "wp/ui/data/demo.json"
    ],
@@ -21984,7 +22109,8 @@
   {
    "id": "set_twf",
    "files": [
-    "wp/ui/attack_list.py"
+    "wp/ui/attack_list.py",
+    "wp/ui/ns_attacks.py"
    ],
    "frequency": "editor",
    "target": "editor",
@@ -22051,6 +22177,7 @@
   {
    "id": "source_add",
    "files": [
+    "wp/ui/ns_number.py",
     "wp/ui/sources_dialog.py"
    ],
    "frequency": "editor",
@@ -22058,8 +22185,18 @@
    "note": "Окно источников"
   },
   {
+   "id": "source_correct",
+   "files": [
+    "wp/ui/ns_number.py"
+   ],
+   "frequency": "editor",
+   "target": "editor",
+   "note": "Карточка числа (пакет 94)"
+  },
+  {
    "id": "source_edit",
    "files": [
+    "wp/ui/ns_number.py",
     "wp/ui/sources_dialog.py"
    ],
    "frequency": "editor",
@@ -22069,11 +22206,21 @@
   {
    "id": "source_remove",
    "files": [
+    "wp/ui/ns_number.py",
     "wp/ui/sources_dialog.py"
    ],
    "frequency": "editor",
    "target": "editor",
    "note": "Окно источников"
+  },
+  {
+   "id": "source_reset",
+   "files": [
+    "wp/ui/ns_number.py"
+   ],
+   "frequency": "editor",
+   "target": "editor",
+   "note": "Карточка числа (пакет 94)"
   },
   {
    "id": "source_toggle",
@@ -22100,7 +22247,8 @@
   {
    "id": "spend_actions",
    "files": [
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/ui/ns_combat.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -22147,7 +22295,8 @@
   {
    "id": "spend_reaction",
    "files": [
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/ui/ns_combat.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -22156,7 +22305,8 @@
   {
    "id": "spend_reroll",
    "files": [
-    "wp/ui/account_block.py"
+    "wp/ui/account_block.py",
+    "wp/ui/ns_resources.py"
    ],
    "frequency": "combat",
    "target": "resources",
@@ -22188,6 +22338,7 @@
    "files": [
     "wp/ui/combat_tab.py",
     "wp/ui/creature_strip.py",
+    "wp/ui/ns_creature.py",
     "wp/ui/quick_run.py",
     "wp/ui/strip_logic.py"
    ],
@@ -22223,6 +22374,15 @@
    "frequency": "rare",
    "target": "tabs",
    "note": "Инвентарь и кукла"
+  },
+  {
+   "id": "switch_one",
+   "files": [
+    "wp/ui/ns_attacks.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Новый экран (пакет 94)"
   },
   {
    "id": "take_damage",
@@ -22292,6 +22452,7 @@
    "files": [
     "wp/ui/combat_tab.py",
     "wp/ui/creature_strip.py",
+    "wp/ui/ns_creature.py",
     "wp/app/fight_text.py"
    ],
    "frequency": "combat",

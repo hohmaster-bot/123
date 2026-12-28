@@ -48,6 +48,8 @@
   "adjust": "Изменить ресурс: кнопки −1 / +1 под колбой и окно по щелчку на колбу."
  },
  "rules": [
+  ["^menu:view/screen\\.(new|old)$", "setup", "menu", "", "Новая и прежняя раскладка (пакет 94)"],
+  ["^window:DamageWindow/DamageWindow\\.places", "combat", "resources", "", "Куда идёт урон (пакет 94)"],
   ["^menu:view/next_creature$", "combat", "menu", "", "следующее существо (пакет 89А)"],
   ["^tab:summons/", "rare", "tabs", "", "вкладка «Призывы» (пакет 89А)"],
   ["^window:OptionsDialog", "rare", "tabs", "", "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"],
@@ -286,6 +288,8 @@
   ["^question/", "rare", "tabs", "", "Вопрос программы"]
  ],
  "commands": [
+  ["^(change_state|switch_one|hide_technique)$", "combat", "actions", "Новый экран (пакет 94)"],
+  ["^source_(correct|reset)$", "editor", "editor", "Карточка числа (пакет 94)"],
   ["^(choose|drop|take)_template$", "rare", "tabs", ""],
   ["^(change_options|factory_choice)$", "rare", "tabs", ""],
   ["^(creature_\\w+|set_creature_\\w+|summon_of_ability)$", "combat", "tabs", ""],
