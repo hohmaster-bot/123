@@ -48,7 +48,7 @@ def hits(win):
 def concentration(win, name):
     """The throw; a hero without the skill throws the number the tab "Skills" shows for it (package 95R: it was a fault)."""
     tr, session = win.tr, win.session
-    own = next((r for r in sr.every(session, lambda sid: sid) if r.sid == NUMBER.partition(":")[2]), None)
+    own = next((r for r in sr.every(session, lambda sid: sid) if r.sid == NUMBER.rpartition(":")[-1]), None)
     if own is None or own.there:
         return rt.check(tr, session, NUMBER, name, rc.fmt(session))
     return rt.plain_check(name, own.number, "", rc.fmt(session))

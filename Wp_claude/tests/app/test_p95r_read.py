@@ -41,7 +41,7 @@ const answer = (line) => (line.match(/\\[\\[.*?\\]\\]/g) || []).map(b => { const
 chatSendBtn.onclick = () => { const line = document.querySelector('textarea').value; window.sent.push(line);
   const p = window.plan.shift() || {}; const rolls = answer(line);
   for (const o of p.others || []) add('', o, 'Somebody secret');
-  if (!p.lost) setTimeout(() => { add('you', rolls, 'My secret name'); for (const o of p.after || []) add('', o, 'x'); }, p.delay || 0); };
+  if (!p.lost) setTimeout(() => { add('you', rolls, 'My secret name'); for (const o of p.after || []) add('', o, 'x'); for (const o of p.own || []) add('you', o, 'x'); }, p.delay || 0); };
 </script></body></html>""".encode("ascii")
 
 
@@ -148,6 +148,14 @@ def _():
     told(c, [1, 2], [{"delay": 4700}, {"delay": 1500}])
     first, second = read(c, BOW), read(c, BOW)
     return (first.rolls, first.why), (second.rolls, second.why)
+
+
+@S.case("two own", "the player typed a roll himself at the same moment: two own messages, nobody knows which is ours: not read; the next one is", ((), "two", ((9, (4,)),)))
+def _():
+    c = chat()
+    told(c, [18, 4], [{"own": [[[12, [7]]]]}])
+    r = read(c, BOW)
+    return r.rolls, r.why, read(c, BOW).rolls
 
 
 @S.case("late between", "the late answer came between two throws: the next one is read at once", ("late", ((8, (3,)),)))

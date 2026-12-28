@@ -1,8 +1,8 @@
 # Spell statuses made by the tool: review list (package 57)
 
-Made by `python Wp_claude/tools/build_spell_statuses.py` from the OGL English text (circles 0-3). Every row is marked "авто, проверить" in the catalog. Check the kind, the rounds and the effects; a row you fix by hand: set its field made to "hand" (the tool then never overwrites it).
+Made by `python Wp_claude/tools/build_spell_statuses.py` from the OGL English text (circles 0-3). Every row has made "auto" in the catalog. Check the kind, the rounds and the effects; a row you fix by hand: set its field made to "hand" (the tool then never overwrites it).
 
-Counts: buff 325, debuff 210, with effects 33, hand-made kept 6, no status 1019.
+Counts: buff 323, debuff 210, with effects 33, hand-made kept 11, no status 1016.
 
 | spell | circle | kind | rounds | escape DC | effects | uncertain |
 |---|---|---|---|---|---|---|
@@ -187,7 +187,6 @@ Counts: buff 325, debuff 210, with effects 33, hand-made kept 6, no status 1019.
 | Blood Armor | 2 | buff | 10 * level | - | ac +1 enhancement | - |
 | Blood Blaze | 2 | buff | level | - | - | text only (no unambiguous number) |
 | Blood In The Water | 2 | buff | level | - | - | +2 bonus to Strength and Constitution and take a -2 penalty to AC; text only (no unambiguous number) |
-| Blur | 2 | buff | 10 * level | - | - | text only (no unambiguous number) |
 | Bone Fists | 2 | buff | 10 * level | - | - | +1 bonus to natural armor; +2 bonus on damage rolls with natural weapons, and they are treated as having armor spikes, with which they are proficient; text only (no unambiguous number) |
 | Book Ward | 2 | buff | 14400 * level | - | - | duration: 1 day/level or until discharged; text only (no unambiguous number) |
 | Brow Gasher | 2 | buff | level | - | - | -1 penalty on all attack rolls; duration: 1 round/level or until discharged; text only (no unambiguous number) |
@@ -405,7 +404,6 @@ Counts: buff 325, debuff 210, with effects 33, hand-made kept 6, no status 1019.
 | Defile Armor | 3 | buff | 10 * level | - | - | text only (no unambiguous number) |
 | Deft Digits | 3 | buff | 100 * level | - | - | text only (no unambiguous number) |
 | Delay Poison, Communal | 3 | buff | 600 * level | - | - | text only (no unambiguous number) |
-| Displacement | 3 | buff | level | - | - | text only (no unambiguous number) |
 | Divine Transfer | 3 | buff | level | - | - | text only (no unambiguous number) |
 | Domination Link | 3 | debuff | 10 * level | Воля, КС заклинания | - | duration: concentration, up to 1 min./level; conditions in the text: frightened; effects of the condition status frightened |
 | Draconic Malice | 3 | buff | 10 * level | - | - | text only (no unambiguous number) |

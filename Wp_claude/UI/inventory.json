@@ -21457,6 +21457,7 @@
     "wp/ui/create_boxes.py",
     "wp/ui/ns_number.py",
     "wp/ui/ns_resources.py",
+    "wp/ui/read_ui.py",
     "wp/ui/resources_block.py",
     "wp/ui/tab_abilities.py",
     "wp/app/ability_hits.py",
@@ -21559,6 +21560,7 @@
   {
    "id": "run_trigger_action",
    "files": [
+    "wp/ui/read_ui.py",
     "wp/ui/start_strip.py",
     "wp/ui/status_blocks.py",
     "wp/app/typed_ask.py"
@@ -22125,6 +22127,7 @@
    "id": "set_temp_hp",
    "files": [
     "wp/ui/ns_resources.py",
+    "wp/ui/read_ui.py",
     "wp/ui/resources_block.py",
     "wp/ui/data/demo.json"
    ],

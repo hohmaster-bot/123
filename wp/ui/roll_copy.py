@@ -211,7 +211,10 @@ def after_press(win, run, moment, button):
     r = (run or _run(win))("after_attack", where=button["where"], aid=button["aid"], lid=moment.lid or 0, iid=button["iid"])
     if r is not None and r.ok and button["again"]:         # package 88: the same roll to hit, the row does not go on
         rows = [h.row for h in moment.hits]
-        put(win, rt.attack(win.tr, rows, fmt(win.session), (rt.ATTACK,)), "%s: %s" % (moment.name, button["name"]))
+        with rl.noted() as notes:
+            text = rt.attack(win.tr, rows, fmt(win.session), (rt.ATTACK,))
+        name = "%s: %s" % (moment.name, button["name"])
+        put(win, text, name, rr.Press(rr.ATTACK, (rr.ATTACK, moment.record or moment.oid), tuple(notes), name=name), True)
     if r is not None and r.ok and button["says"]:
         say(win, button["says"])
     return r

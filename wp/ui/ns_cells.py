@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 from wp.app import ladder_text as lt
 from wp.app import number_tips as nt
 from wp.app import quick_cells as qc
+from wp.app import roll_read as rr
 from wp.ui import hover_card as hc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
@@ -192,6 +193,7 @@ class NewParameters(_Cells, ParametersBlock):
             if isinstance(text, tuple):
                 text = tr(text[0], values=text[1])
             rows = situational.get(nid, ())
+            text = rr.tail(self.session, (nid,), text) if ns_number.throws(nid) else text
             cell.put(tr("number.short." + nid) + (STAR if rows else ""), text, "warn" if style == pl.OVER else "")
             nk.paint(cell, "look", lk.ACT if ns_number.throws(nid) else None)
             moves = nt.move_lines(tr, self.sheet) if nid == SPEED else ()

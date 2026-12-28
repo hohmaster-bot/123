@@ -54,6 +54,7 @@ def ready(read=True, combat=True, lucky=False):
     w.character_changed()
     kit.settle()
     w.roll20.worker.jobs.clear()
+    w.roll20.worker.state = cl.READY
     return s, w, saw, axe
 
 
@@ -196,14 +197,49 @@ def _():
     line = lines_of(s, w)[-1]
     ns_number.throw(w, "fort", "Fort")
     came(w, (4, (4,)))
-    return w.messages[-1] == "Fort: 4", lines_of(s, w)[-1] == line
+    return w.messages[-1] == "Fort 4", lines_of(s, w)[-1] == line
+
+
+@S.case("again", "'the same roll to hit again' after an attack is judged as an attack too: die 19 asks for its confirmation", (1, 1))
+def _():
+    s, w, saw, _axe = ready()
+    rc.copy_attack(w, rc._run(w), rid_of(s, saw))
+    came(w, (13, (10,)))
+    done = type("R", (), {"ok": True})
+    rc.after_press(w, lambda *_a, **_k: done, st.last(w.tr, s), {"formula": "", "name": "Again", "where": "", "aid": "", "iid": "", "again": True, "says": ""})
+    n = len(w.roll20.worker.jobs)
+    came(w, (22, (19,)))
+    return n, len(w.roll20.worker.jobs)
+
+
+@S.case("next round", "the answer comes after a new round: the log and the message have it, the weapon of the new round not", (None, True))
+def _():
+    s, w, saw, _axe = ready()
+    rc.copy_attack(w, rc._run(w), rid_of(s, saw))
+    assert s.dispatch("tick").ok
+    came(w, (13, (10,)))
+    return rr.mark(s, ("attack", rid_of(s, saw))), any(x.note.endswith("= 13") for x in s.fight_lines())
+
+
+@S.case("later undo", "the undo of a later step keeps the number of the attack in the log; a resource that moved by itself does not get it", (True, "use_attack"))
+def _():
+    s, w, saw, _axe = ready()
+    rc.copy_attack(w, rc._run(w), rid_of(s, saw))
+    s.dispatch("spend_reaction", n=1)
+    came(w, (13, (10,)))
+    s.undo()
+    from wp.app.steps import GAUGE_LINE
+    kept = s.fight_lines()[-1].note.endswith("= 13")
+    s._fight += (replace(s._fight[-1], lid=999, command=GAUGE_LINE),)
+    return kept, s.command_line().command
 
 
 def spell(s, w, eid, circle=1):
-    if not any(x.name == eid for x in s.character.spells):
+    if not any(x.spid == eid for x in s.character.spells):
         assert s.dispatch("catalog_add", **ui_data.take_params(s, "spells", eid)).ok
+        assert s.character.spells[-1].spid == eid
     s.character = replace(s.character, mana=Pool(99, 99))
-    return s.character.spells[-1].spid
+    return eid
 
 
 @S.case("temporary HP", "False Life (on oneself only): the 7 that was read is written in, one undo takes the throw and the HP back", (7, 0, True))
@@ -216,6 +252,37 @@ def _():
     have, rows = s.character.temp_hp, len(s.fight_lines()) - n
     assert s.undo().ok
     return have, s.character.temp_hp, rows == 1 and len(s.fight_lines()) == n
+
+
+@S.case("undone", "the throw was undone, or its line cancelled, before the answer: nothing is written", (0, 0))
+def _():
+    s, w, _saw, _axe = ready()
+    sp, out = spell(s, w, "false_life"), []
+    for back in (lambda: s.undo(), lambda: s.fight_turn_line(s.fight_lines()[-1].lid)):
+        rc.throw_damage(w, rc._run(w), st.spell_now(w.tr, s, sp))
+        back()
+        came(w, (7, (6,)))
+        out.append(s.character.temp_hp)
+    return tuple(out)
+
+
+@S.case("another hero", "another hero is open when the answer comes: nothing is his", (0, 0, 0))
+def _():
+    s, w, saw, _axe = ready()
+    sp = spell(s, w, "false_life")
+    kept, name = s.character, s.name
+    rc.copy_attack(w, rc._run(w), rid_of(s, saw))
+    rc.throw_damage(w, rc._run(w), st.spell_now(w.tr, s, sp))
+    s.save()
+    s.new("Other%d" % len(w.messages))
+    came(w, (22, (19,)))
+    came(w, (7, (6,)))
+    out = (s.character.temp_hp, len(w.roll20.worker.jobs), len(rr.of(s).marks))
+    s.close(save=False)
+    s.open(name)
+    s.character = kept
+    w.character_changed()
+    return out
 
 
 @S.case("healing", "Cure Light Wounds: 'on myself?' yes: HP go up by the 5 read; no: nothing; something else done in between = a step of its own, both undos right", (5, 0, (5, 0)))
@@ -258,6 +325,19 @@ def _():
     job, lines = came(w, (17, (12,)))
     return ("\u0437\u0430\u043a\u0440\u044b\u0442\u043e" in said[0], "\u0438\u0433\u0440" in said[1], read_ui.CHECK_FILE in said[2], off, '"why": "late"' in text and "WipeFinder" not in text,
             job == wk.TRY and lines == ("\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 WipeFinder [[1d20+5 ]]",), "17" in w.roll20.facts and s.setting("roll_read"))
+
+
+@S.case("potion asks", "the old look, or no game open: the number cannot be read, so the potion asks as before", (False, False, True))
+def _():
+    from wp.ui import read_ui
+    s, w, _saw, _axe = ready()
+    w.set_setting("roll_format", "rolls")
+    old = read_ui.possible(w)
+    w.set_setting("roll_format", "labels")
+    w.roll20.worker.state = cl.CLOSED
+    shut = read_ui.possible(w)
+    w.roll20.worker.state = cl.READY
+    return old, shut, read_ui.possible(w)
 
 
 @S.case("potion", "a thing that heals 1d8+2 is not asked for: the die that was read is typed in, one undo", (True, 9, 0))

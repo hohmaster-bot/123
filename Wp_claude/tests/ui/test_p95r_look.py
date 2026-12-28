@@ -173,5 +173,19 @@ def _():
     return out
 
 
+@S.case("creature reads", "two pieces of a creature = two strikes of one press, and its confirmation says its own name", (2, True))
+def _():
+    from wp.app import creature_rolls as cr
+    from wp.app import roll_read as rr
+    s, w, _saw = window()
+    if not s.character.creatures:
+        creature_play.call_row(w, rc._run(w), cv.templates(s)[0][0])
+    b = cv.card(s, s.character.creatures[0].cid)
+    with rl.noted() as notes:
+        made = cr.strike(w.tr, b, 0, "labels", pieces=2)
+    press = creature_play._pressed(w, made, notes)
+    return sum(1 for n in rl.plan(made.text, press.notes) if n.kind == rl.HIT), press.who == b["head"]["name"] and press.kind == rr.ATTACK
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

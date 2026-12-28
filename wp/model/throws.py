@@ -38,12 +38,14 @@ def penalty(ch, hit, counts=None):
 
 def after(ch, hit, counts, info):
     """The character after a press with the tag: in combat the row goes on by one, however many rays there are."""
+    if ch.in_combat and hit and not is_attack(hit, counts):       # package 95R: no place in the row of attacks, but a roll to hit
+        return counted.after_attack(ch, None, free=True), info
     if not ch.in_combat or not is_attack(hit, counts):
         return ch, info
     from dataclasses import replace
     step = 0 if counted.holds_series(ch, None) else 1
     count = ch.iterative_count + step
-    return replace(counted.after_attack(ch, None), iterative_count=count), dict(info, count=count, iterative=itv.penalty(ch))
+    return replace(counted.after_attack(ch, None, hits=bool(hit)), iterative_count=count), dict(info, count=count, iterative=itv.penalty(ch))
 
 
 def save_of(ch, a):

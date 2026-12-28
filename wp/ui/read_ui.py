@@ -23,9 +23,10 @@ NOTE = "note"                          # what a thing gives by dice: the note th
 
 def press_of(win, press, text, line):
     """The press as it goes with its line: the notes in the order of the boxes, the line of the log it just made (line = a command ran)."""
-    lines = win.session.fight_lines() if line and win.session.character.in_combat else ()
+    made = win.session.command_line() if line and win.session.character.in_combat else None
     notes = [n._replace(text=ab.shown(n.text)) for n in press.notes]
-    return press._replace(notes=rl.plan(text, notes), lid=lines[-1].lid if lines else 0)
+    return press._replace(notes=rl.plan(text, notes), lid=made.lid if made is not None else 0,
+                          hero=win.session.opened, moment=rr.of(win.session).moment)
 
 
 def gives(win, moment):
@@ -33,12 +34,17 @@ def gives(win, moment):
     somebody else asks the question of a cast ("On myself?", package 75) until task 20 gives it a button for the others."""
     row = moment.hits[0].row
     what, case = row.get("gives") or ("", "")
-    if what not in GIVEN or not rr.on(win.session):
+    if what not in GIVEN or not possible(win):
         return ""
     sp = next((x for x in win.session.character.spells if x.spid == moment.oid), None) if moment.kind == "spell" else None
     if case == "self" or sp is None or spell_blocks.own_only(sp):
         return what
     return what if win.ask_on_self(sp.name) else ""
+
+
+def possible(win):
+    """Will a throw made now be read: the setting, the look with boxes, a game open in the window of Roll20. Else the old question stays."""
+    return rr.on(win.session) and win.session.setting("roll_format") == rt.LABELS and win.roll20.state() == cl.READY
 
 
 def refresh(win):
@@ -49,15 +55,17 @@ def arrived(win, what, press, result):
     """The numbers of one own throw are here."""
     from wp.ui import roll_copy as rc
     tr, session = win.tr, win.session
-    if session.character is None:
-        return None
+    if session.character is None or session.opened is not press.hero:        # another hero is open: nothing of this is his
+        return rc.say(win, tr("roll20.thrown", what=what))
+    if session.taken_back(press.lid, press.more[1] if press.kind == rr.GIVES else None):
+        return rc.say(win, tr("roll_read.undone", what=what))
     if press.kind == rr.GIVES:
         return _give(win, press, result.rolls)
     m, threats = rr.arrived(tr, session, press, result.rolls)
-    said = rr.text_of(tr, m)
+    said = tr("roll_read.said", name=press.name or what, sum=rr.text_of(tr, m))
     if press.lid:
         session.note_line(press.lid, said)
-    rc.say(win, tr("roll_read.said", name=press.name or what, sum=said))
+    rc.say(win, said)
     for i in threats:
         confirm(win, press, i)
     refresh(win)
@@ -70,8 +78,7 @@ def confirm(win, press, strike):
     rows = [n.row for n in press.notes if n.kind == rl.HIT]
     with rl.noted() as notes:
         text = rr.confirm_text(tr, rows[strike])
-    who = "" if press.key[:1] == ("creature",) else win.session.character.name or win.session.name
-    text = ab.shown(rl.whose(who, text))
+    text = ab.shown(rl.whose(press.who or win.session.character.name or win.session.name, text))
     name = tr("roll_read.confirm", name=rows[strike]["name"])
     more = press._replace(kind=rr.CONFIRM, notes=rl.plan(text, [n._replace(text=ab.shown(n.text)) for n in notes]), strike=strike, name=name)
     return win.roll20.throw(text, name, more)
@@ -90,7 +97,7 @@ def _give(win, press, rolls):
         r = session.into_step(step, "restore", resource="hp", amount=max(0, total))
     said = win.tr("roll_read.temp" if kind == TEMP else "roll_read.healed", n=total)
     if press.lid:
-        session.note_line(press.lid, said)
+        session.note_line(press.lid, "%s: %s" % (press.name, said))
     refresh(win)
     rc.say(win, said if r.ok else win.tr("roll_read.said", name=press.name, sum=total), "" if r.ok else cp.WARNING)
     return r

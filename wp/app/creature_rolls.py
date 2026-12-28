@@ -87,7 +87,7 @@ def strike(tr, block, index, fmt=rt.ROLLS, pieces=1, free=False):
     """The attack; pieces = an attack of all pieces of a reference card: a roll each."""
     row = attack_row(tr, block, index, free=free)
     said = _made(tr, block, index, fmt, free=free)
-    text = _its(block, rt.NL.join([rt.attack(tr, [said], fmt, (rt.ATTACK,)) + _say(row)] * max(1, int(pieces))), fmt)
+    text = _its(block, rt.NL.join(rt.attack(tr, [said], fmt, (rt.ATTACK,)) + _say(row) for _n in range(max(1, int(pieces)))), fmt)
     return Throw(text, "%s %s%+d" % (row["name"], rt.die(), row["to_hit"]) + (" x%d" % pieces if pieces > 1 else ""),
                  "creature_attack", dict({"cid": block["head"]["id"], "attack": index}, **({"free": True} if free else {})))
 

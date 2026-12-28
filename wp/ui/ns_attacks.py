@@ -34,7 +34,7 @@ from wp.ui import roll_copy as rc
 from wp.ui import run_action as act
 from wp.ui import stance_pick
 from wp.ui.blocks import Block
-from wp.ui.ns_after import COL, EXTRA, HIT, AfterStrike
+from wp.ui.ns_after import COL, EXTRA, HIT, READ, READ_W, AfterStrike
 
 ATTACKS, MANEUVERS, ABILITIES = TABS = ("attacks", "maneuvers", "abilities")
 PLAIN = "attack"                       # the common technique "Attack"
@@ -139,7 +139,7 @@ class AttacksBlock(AfterStrike, Block):
         room = self.room(self.width()) - (bar.sizeHint().width() if bar.isVisible() else 0)
         col = max(1, (room - 3 * gap) // 4)
         drop, small = nk.px(self.scaled, "drop"), max(1, round(4 * self.scaled))
-        size = {COL: col, NAME: col, DROP: drop, HIT: nk.px(self.scaled, "hit"), HIT_ALONE: nk.px(self.scaled, "hit") + drop + gap, "modes3": 3 * col + 2 * gap, "modes2": 2 * col + gap, EXTRA: 2 * nk.px(self.scaled, "series_w") + small}
+        size = {COL: col, NAME: col, DROP: drop, HIT: nk.px(self.scaled, "hit"), HIT_ALONE: nk.px(self.scaled, "hit") + drop + gap, "modes3": 3 * col + 2 * gap, "modes2": 2 * col + gap, EXTRA: 2 * nk.px(self.scaled, "series_w") + small, READ: round(READ_W * self.scaled)}
         for w, kind in self.sized:
             nk.fit(w, size[kind])
 
@@ -407,7 +407,7 @@ class AttacksBlock(AfterStrike, Block):
                 line.setSpacing(nk.px(self.scaled, "between_x"))
                 line.addStretch(1)
                 self.lay.addLayout(line)
-            out[key] = self._size(w, EXTRA)
+            out[key] = self._size(w, READ if key.startswith("read:") else EXTRA)
             line.addWidget(w)
         self.widgets[(r["kind"], r["id"])] = out
         if not off and st.is_row(self.moment, "attack", rid, ""):

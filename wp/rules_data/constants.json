@@ -211,6 +211,9 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+   "wp/app/roll_line.py": {"MOST_NAMES": "package 95R, the look and the reading of a throw: px, names in a label, the limit of a field, the bonus of the check line (UI, not a rule)"},
+   "wp/ui/ns_after.py": {"READ_W": "package 95R, the look and the reading of a throw: px, names in a label, the limit of a field, the bonus of the check line (UI, not a rule)", "MOST_AC": "package 95R, the look and the reading of a throw: px, names in a label, the limit of a field, the bonus of the check line (UI, not a rule)"},
+   "wp/ui/read_ui.py": {"TRY_BONUS": "package 95R, the look and the reading of a throw: px, names in a label, the limit of a field, the bonus of the check line (UI, not a rule)"},
    "wp/ui/ns_width.py": {"FIELD": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "GAP": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_skills.py": {"GAP": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_look.py": {"FLAT": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "CORNER": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "WASH": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "INK": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
@@ -795,6 +798,7 @@
     }
   },
   "inline": {
+   "wp/ui/ns_after.py": {"2": "package 95R, the look and the reading of a throw: px, names in a label, the limit of a field, the bonus of the check line (UI, not a rule)"},
    "wp/ui/vulnerable.py": {"2": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_width.py": {"2": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "4": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "3": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_skills.py": {"2": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "3": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},

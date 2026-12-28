@@ -2624,7 +2624,7 @@
 | `reset_rule_setting` | Правило сброшено | редактор | Настройки: Дополнительно. Числа правил | rule_constants.py |
 | `reset_settings_group` | Группа настроек сброшена | редактор | Настройки: Дополнительно. Числа правил | имя не встречается в коде окна |
 | `resolve_spell_failure` | Шанс провала заклинания | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py |
-| `restore` | Восстановлено | в бою | Панель действий боя. Восстановление, лечение, отдых | account_block.py, characters_dialog.py, create_boxes.py, ns_number.py, ns_resources.py, resources_block.py, tab_abilities.py, ability_hits.py, pool_texts.py, forms.json |
+| `restore` | Восстановлено | в бою | Панель действий боя. Восстановление, лечение, отдых | account_block.py, characters_dialog.py, create_boxes.py, ns_number.py, ns_resources.py, read_ui.py, resources_block.py, tab_abilities.py, ability_hits.py, pool_texts.py, forms.json |
 | `restore_actions` | Действия восстановлены | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, ns_combat.py |
 | `restore_all_balance` | Энергия: восстановлено всё | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
 | `restore_charges` | Заряды восстановлены | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
@@ -2635,7 +2635,7 @@
 | `restore_reroll` | Переброс восстановлен | в бою | Колонка ресурсов. Перебросы: ресурс колонки (ответ Q461) | account_block.py, ns_resources.py |
 | `return_action` | Возвращено действий | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, ns_combat.py |
 | `return_reaction` | Возвращено реакций | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, ns_combat.py |
-| `run_trigger_action` | Выполнено действие напоминания | в бою | Напоминания (центр). Можно положить в ячейку | start_strip.py, status_blocks.py, typed_ask.py |
+| `run_trigger_action` | Выполнено действие напоминания | в бою | Напоминания (центр). Можно положить в ячейку | read_ui.py, start_strip.py, status_blocks.py, typed_ask.py |
 | `set_ability_choice` | Выбор способности | настройка | Область вкладок (закреплённые). Класс, раса, черты | creation_pick.py, dialogs.py, creation.py, creation_session.py |
 | `set_active_stance` | Стойка | в бою | Панель действий боя. Раунд и атаки | combat_defense.py, stance_pick.py |
 | `set_addon_free` | Доп. урон на свободных атаках | редко | Статусы (центр) | status_list.py |
@@ -2695,7 +2695,7 @@
 | `set_status_hidden` | Статус | редко | Статусы (центр) | status_list.py |
 | `set_status_stacks` | Статус: × | в бою | Статусы (центр) | ns_statuses.py, status_list.py |
 | `set_status_standing` | Статус всегда на виду | редко | Статусы (центр) | status_list.py |
-| `set_temp_hp` | Временные ХП | в бою | Колонка ресурсов. Ресурсы | ns_resources.py, resources_block.py, demo.json |
+| `set_temp_hp` | Временные ХП | в бою | Колонка ресурсов. Ресурсы | ns_resources.py, read_ui.py, resources_block.py, demo.json |
 | `set_trigger_handled` | Напоминание | редко | Напоминания (центр) | start_strip.py, status_blocks.py |
 | `set_twf` | Бой двумя оружиями | редактор | Только режим редактора. Пулы, атаки, приёмы | attack_list.py, ns_after.py |
 | `set_value` | Задано вручную: = | в бою | Колонка ресурсов. Ресурсы | tube_logic.py, demo.json |

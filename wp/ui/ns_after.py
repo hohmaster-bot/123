@@ -17,7 +17,8 @@ from wp.ui import roll_copy as rc
 from wp.ui import spell_damage_ui as spd
 from wp.ui import weapon_ask
 
-COL, HIT, EXTRA = "col", "hit", "extra"
+COL, HIT, EXTRA, READ = "col", "hit", "extra", "read"
+READ_W = 58                            # px at 100 %: "Hit" / "Missed" beside the number of the throw
 MOST_AC = 999                          # the field (UI, not a rule)
 
 
@@ -69,6 +70,7 @@ class AfterStrike:
             return out
         if crit is not None:
             crit.parts.insert(0, (rr.short(tr, m), True))
+            crit.brief = "/".join(str(s.total) for s in m.strikes)
             crit.setToolTip(rr.text_of(tr, m))
             crit.update()
         if rr.asks(self.session, m):
@@ -81,7 +83,7 @@ class AfterStrike:
     def _said_hit(self, key, hit):
         m = rr.say_hit(self.session, key, hit)
         if m is not None and m.lid:
-            self.session.note_line(m.lid, rr.text_of(self._tr, m))
+            self.session.note_line(m.lid, self._tr("roll_read.said", name=m.name, sum=rr.text_of(self._tr, m)))
         self.win.character_changed()
 
     def _extras(self, r, off, rid):
@@ -134,7 +136,7 @@ class AfterStrike:
             line.addWidget(w)
         more = dict(self.read_mark(moment.oid), **spd.others(self.win, self.run, moment), **self._after())
         for w in more.values():
-            line.addWidget(self._size(nk.paint(w, "ns", "small"), EXTRA))
+            line.addWidget(self._size(nk.paint(w, "ns", "small"), READ if w.text() in (tr("roll_read.hit"), tr("roll_read.miss")) else EXTRA))
         line.addStretch(1)
         self.lay.addLayout(line)
         self.widgets[("strip", "")] = dict({"title": name, "damage": b}, **more)

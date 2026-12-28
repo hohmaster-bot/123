@@ -11,6 +11,7 @@ from wp.app import main_facts as mf
 from wp.app import main_rows as mr
 from wp.app import number_cards as nmc
 from wp.app import quick_cells as qc
+from wp.app import roll_read as rr
 from wp.app import standard_rows as sdr
 from wp.app import throw_rows as tw
 from wp.ui import hover_card as hc
@@ -138,7 +139,7 @@ def _standard(block, g, r):
     record = block.with_what if any(x[0] == block.with_what for x in r["with"]) else ""
     number = next((n for rid, _name, n in r["with"] if rid == record), r["number"])
     b = nk.Button(r["name"], "b")
-    b.tail, b.tail_strong = mr.signed(number), True
+    b.tail, b.tail_strong = rr.tail(block.session, (qc.STANDARD, mid), mr.signed(number)), True
     nk.paint(b, "left", True)
     hc.attach(b, nmc.standard(tr, sdr.with_weapon(block.session, r, record)), sides=hc.UNDER)
     b.clicked.connect(lambda _=False: rc.copy_standard(win, mid, record) if record else rc.copy_standard(win, mid))

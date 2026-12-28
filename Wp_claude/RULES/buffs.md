@@ -388,6 +388,12 @@ of the status. Where RULES differ from PF1e, RULES win:
 - The player sets the number by hand in the status menu, any whole number; 0 removes.
 - Test: attack (0), dragon (x3), attack 0 (x2), new round (x2), attack 0 (x1), attack 0 (gone), attack 0, attack -5.
 
+## One roll to hit: True Strike [OWNER 2026-12-28 11:51, package 95R]
+- «1 бросок» instead of rounds: gone after the next attack roll of the hero (weapon, ray, wheel, a free attack too); a maneuver without a roll to
+  hit takes nothing. Several rolls in one press (two weapons, strikes, rays): only the FIRST has it.
+- True Strike: insight, +5 for each full 5 caster levels, at least +5, in all rule sets; the number of the cast.
+- Test: level 1 / 4 / 5 / 9 / 10 / 19 / 20 -> +5 / +5 / +5 / +5 / +10 / +15 / +20.
+
 ## One-time changes [OWNER, package 73; L2]
 Owner words: "любой источник может влиять на любой. Снижать хп, давать дебаф (статус) по окончанию с другим статусом".
 Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.

@@ -57,6 +57,7 @@ class Steps:
     """A part of the Session: needs character, setting(), _changed(), _keep_current, _topics()."""
 
     def _forget_steps(self):
+        self.opened = object()              # package 95R: another hero, or the same one opened anew = another one
         self._undo, self._redo = [], []     # [(state before, command, the combat log before)] newest last
         self._fight, self._fight_next = (), 1
         self.plain_attack = None            # package 87A: the attack copied last out of combat (command, params, character)
@@ -137,7 +138,22 @@ class Steps:
     # -------------------------------------------------------------- what came after a step (package 95R)
     def note_line(self, lid, text):
         """The number of the throw beside the words of its line; no step of its own."""
-        self._fight = tuple(replace(x, note=text) if x.lid == lid else x for x in self._fight)
+        def noted(rows):
+            return tuple(replace(x, note=text) if x.lid == lid else x for x in rows)
+        self._fight = noted(self._fight)
+        self._undo = [(s, c, noted(f)) for s, c, f in self._undo]        # an undo of a later step keeps the number
+        self._redo = [(s, c, noted(f)) for s, c, f in self._redo]
+
+    def command_line(self):
+        """The line the last command made: a resource that moved by itself (GAUGE_LINE) stands after it."""
+        return next((x for x in reversed(self._fight) if x.command != GAUGE_LINE), None)
+
+    def taken_back(self, lid=0, mark=None):
+        """Was the press undone or cancelled since: its line of the log, or the step it belongs to, is gone."""
+        line = self.fight_line(lid) if lid else None
+        if lid and (line is None or line.cancelled):
+            return True
+        return mark is not None and all(s is not mark[0] for s, _c, _f in self._undo) and len(self._undo) < int(self.setting("undo_depth"))
 
     def step_mark(self):
         """The last step of the undo as it is now (into_step)."""
@@ -145,7 +161,7 @@ class Steps:
 
     def into_step(self, mark, command, **params):
         """A command that belongs to the step `mark` (the number of its own throw came a moment later): one undo with it. When something
-        else was done since, or without a mark, it is an ordinary step."""
+        else was done since, or without a mark, it is an ordinary step. The step was undone (taken_back): ask before."""
         if mark is None or not self._undo or self._undo[-1][0] is not mark[0] or self.character is not mark[1]:
             return self.dispatch(command, **params)
         undo, redo, fight = self._undo, self._redo, self._fight

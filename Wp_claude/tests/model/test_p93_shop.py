@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path[:0] = [os.path.join(HERE, "..", "core"), ROOT]
 from _runner import Suite  # noqa: E402
+import old_rolls  # noqa: E402,F401  the exact lines of the old look
 
 from wp.app import attack_rows as ar  # noqa: E402
 from wp.app import creation_view as cv  # noqa: E402

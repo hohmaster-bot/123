@@ -89,7 +89,7 @@ def _():
 
 
 @S.case("labels", "one line with the names of every part", (
-        "Saw: \u0430\u0442\u0430\u043a\u0430 [[1d20cs>19+3[\u0421\u0438\u043b\u0430]]], \u0443\u0440\u043e\u043d [[2d6+3[\u0421\u0438\u043b\u0430 (\u043e\u0434\u043d\u0430 \u0440\u0443\u043a\u0430)]]]"))
+        "**Strong** Saw [[1d20cs>19+3[\u0421\u0438\u043b] ]], \u043a\u0440\u0438\u0442 19-20 \u00d72, \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435 +0, \u0443\u0440\u043e\u043d [[2d6+3[\u0421\u0438\u043b] ]] (\u0440\u0443\u0431\u044f\u0449\u0438\u0439)"))
 def _():
     s, w = strong("e-labels")
     it = weapon(s, w, "Saw", damage_medium="2d6", crit_range="19")
@@ -99,7 +99,7 @@ def _():
 
 @S.case("penalty", "the penalty of the next attack is in the number: 3 - 5 = -2, never \"+-2\"", (
         "/r 1d20cs>20-2 \\ Saw: \u0430\u0442\u0430\u043a\u0430, \u043a\u0440\u0438\u0442 20 x2",
-        "Saw: \u0430\u0442\u0430\u043a\u0430 [[1d20cs>20+3[\u0421\u0438\u043b\u0430]-5[\u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0430\u044f \u0430\u0442\u0430\u043a\u0430 (\u0438\u0442\u0435\u0440\u0430\u0442\u0438\u0432\u043d\u0430\u044f)]]]"))
+        "**Strong** Saw [[1d20+3[\u0421\u0438\u043b]-5[\u0441\u043b\u0435\u0434. \u0430\u0442\u0430\u043a\u0430] ]], \u043a\u0440\u0438\u0442 20 \u00d72, \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u0438\u0435 +0"))
 def _():
     s, w = strong("e-penalty")
     it = weapon(s, w, "Saw")
@@ -113,7 +113,7 @@ def _():
 
 @S.case("two-types", "extra damage of two types: both dice in the formula, every type named", (
         "/r 2d6+3+1d6+1d4 \\ Saw: \u0443\u0440\u043e\u043d (\u0440\u0443\u0431\u044f\u0449\u0438\u0439 + \u043e\u0433\u043e\u043d\u044c + \u0445\u043e\u043b\u043e\u0434)",
-        "Saw: \u0443\u0440\u043e\u043d [[2d6+3[\u0421\u0438\u043b\u0430 (\u043e\u0434\u043d\u0430 \u0440\u0443\u043a\u0430)]+1d6[\u043e\u0433\u043e\u043d\u044c]+1d4[\u0445\u043e\u043b\u043e\u0434]]]"))
+        "**Strong** Saw, \u0443\u0440\u043e\u043d [[2d6+3[\u0421\u0438\u043b]+1d6[\u043e\u0433\u043e\u043d\u044c]+1d4[\u0445\u043e\u043b\u043e\u0434] ]] (\u0440\u0443\u0431\u044f\u0449\u0438\u0439)"))
 def _():
     s, w = strong("e-types")
     it = weapon(s, w, "Saw", damage_medium="2d6", rows=TWO_PARTS)
@@ -146,7 +146,7 @@ def _():
 
 
 @S.case("lucky", "the lucky die is a line of its own without bonuses; a threshold of 14", (
-        "/r 1d20cs>14 \\ Saw: \u0441\u0447\u0430\u0441\u0442\u043b\u0438\u0432\u0430\u044f \u0430\u0442\u0430\u043a\u0430 (14+)", "Saw: \u0441\u0447\u0430\u0441\u0442\u043b\u0438\u0432\u0430\u044f [[1d20cs>14]]"))
+        "/r 1d20cs>14 \\ Saw: \u0441\u0447\u0430\u0441\u0442\u043b\u0438\u0432\u0430\u044f \u0430\u0442\u0430\u043a\u0430 (14+)", "**Strong** Saw, \u0441\u0447\u0430\u0441\u0442\u043b\u0438\u0432\u0430\u044f 14+ [[1d20cs>14 ]]"))
 def _():
     s, w = strong("e-lucky")
     it = weapon(s, w, "Saw")
@@ -210,7 +210,7 @@ def _():
     w.set_setting("roll_format", "labels")
     p.copy_buttons[sid].click()
     second = w.clipboard.text
-    return (first == "/r 1d20-3 \\ %s" % name and second.startswith(name + ": [[1d20-3[") and "+-" not in second
+    return (first == "/r 1d20-3 \\ %s" % name and second.startswith("**Strong** " + name + " [[1d20-3[") and "+-" not in second
             and w.messages[-1] == "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e: %s 1d20-3" % name)
 
 
@@ -323,8 +323,9 @@ def _():
     s, w = strong("e-settings")
     from wp.ui import page_window
     box = page_window.open_page(w, "settings").page.rolls
-    box.format.setCurrentIndex(1)
-    box.format.activated.emit(1)
+    i = box.format.findData("labels")
+    box.format.setCurrentIndex(i)
+    box.format.activated.emit(i)
     box.set_way("count")
     for key in ("roll_attack", "roll_damage", "roll_lucky"):
         box.checks[key].setChecked(key == "roll_lucky")

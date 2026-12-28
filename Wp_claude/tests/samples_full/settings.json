@@ -1,7 +1,7 @@
 {
  "kind": "app_settings",
  "format": 1,
- "app": "2026.12.28.4",
+ "app": "2026.12.28.5",
  "values": {
   "language": "en",
   "abbreviations": "latin",
@@ -20,7 +20,7 @@
    "word"
   ],
   "standard_open": true,
-  "roll_format": "labels",
+  "roll_format": "rolls",
   "roll_button_copies": false,
   "roll_attack": false,
   "roll_damage": false,
@@ -29,6 +29,7 @@
   "radial_size": 101,
   "roll_lucky_apart": false,
   "roll_target": "roll20",
+  "roll_read": true,
   "roll20_browser": "word",
   "roll20_files": {
    "word": "word"

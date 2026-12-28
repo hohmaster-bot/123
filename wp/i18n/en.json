@@ -5411,7 +5411,7 @@
 "roll20.browser": "Browser",
 "roll20.open": "Open Roll20",
 "roll20.check": "Check",
-"roll20.check_tip": "Throws /r 1d20 into the chat and says what was found in the window",
+"roll20.check_tip": "Throws 1d20 into the chat and says what was found in the window",
 "roll20.steps": "1. \"Open Roll20\": a browser window of its own opens.\n2. Log in to Roll20 in that window (once).\n3. Enter your game and play in that window. When the \"Roll20\" mark is green, a press on a roll throws it into the chat.",
 "roll20.no_browser": "Roll20: none of Opera, Chrome, Edge, Firefox was found",
 "roll20.no_start": "Roll20: the browser did not start",
@@ -6916,7 +6916,7 @@
  "roll_read.no_chat": "Not possible: no chat was found in the game. Wait until the game has loaded, open the chat tab and try again.",
  "roll_read.not_read": "The line was sent, but the number was not read. What was found in the window is in the file {file}. The reading is off.",
  "roll_read.unread": "The result was not read",
- "roll_read.said": "{name}: {sum}",
+ "roll_read.said": "{name} {sum}",
  "roll_read.hurt": "damage {n}",
  "roll_read.lucky": "lucky {n}",
  "roll_read.lucky_yes": "Lucky!",
@@ -6941,5 +6941,13 @@
  "catalog.field.one_roll": "Until the next attack roll",
  "status.one_roll": "1 roll",
  "rules.dice.d100_faces": "Faces of the percent die",
- "rules.dice.d100_faces.desc": "The die of a miss chance"
+ "rules.dice.d100_faces.desc": "The die of a miss chance",
+ "status.true_strike": "True Strike",
+ "status.blur": "Blur",
+ "status.displacement": "Displacement",
+ "status.entropic_shield": "Entropic Shield",
+ "status.shield_of_darkness": "Shield of Darkness",
+ "status.concealing_amorpha": "Concealing Amorpha",
+ "status.concealing_amorpha_greater": "Concealing Amorpha, Greater",
+ "roll_read.undone": "{what}: the press was undone, the result is not kept"
 }

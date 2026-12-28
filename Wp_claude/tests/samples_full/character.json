@@ -1,7 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
- "app": "2026.12.28.4",
+ "app": "2026.12.28.5",
  "character": {
   "_t": "Character",
   "level": 2,
@@ -736,6 +736,7 @@
       "ignores_iterative": true,
       "attacks": 1,
       "attacks_used": 1,
+      "one_roll": true,
       "attack_group": "attack_group_271",
       "concentration": 1,
       "this_round": true,
@@ -1124,6 +1125,7 @@
     "ignores_iterative": true,
     "attacks": 1,
     "attacks_used": 1,
+    "one_roll": true,
     "attack_group": "attack_group_421",
     "concentration": 1,
     "this_round": true,
@@ -3807,6 +3809,7 @@
       "ignores_iterative": true,
       "attacks": 1,
       "attacks_used": 1,
+      "one_roll": true,
       "attack_group": "attack_group_1435",
       "concentration": 1,
       "this_round": true,

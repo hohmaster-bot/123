@@ -83,6 +83,8 @@ class Strip(QFrame):
 class Facts(nk.Elided):
     """"20 x3 . 80 ft . lucky 18+": no room = first the distance goes, then the words of the mode; both stay in the hover."""
 
+    brief = ""                             # package 95R: the number of the throw alone, where the whole sum has no room
+
     def __init__(self, crit, reach="", mode=""):
         self.parts = [x for x in ((crit, False), (reach, False), (mode, True)) if x[0]]
         self.crit, self.reach, self.said = crit, reach, mode
@@ -93,7 +95,7 @@ class Facts(nk.Elided):
         for out in (self.parts, [x for x in self.parts if x[0] != self.reach], self.parts[:1]):
             if m.horizontalAdvance(nk.DOT.join(t for t, _m in out)) <= room:
                 return out
-        return self.parts[:1]
+        return [(self.brief, True)] if self.brief else self.parts[:1]
 
     def cut(self):
         return self.fontMetrics().horizontalAdvance(self.crit) > self.contentsRect().width()

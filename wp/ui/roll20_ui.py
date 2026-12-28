@@ -20,7 +20,7 @@ FILES = "roll20_files"                       # package 87A: {browser id: the fil
 TARGETS = ("copy", ROLL20)
 DOT = "\u25cf"
 TICK_MS = 200
-TEST_ROLL = "/r 1d20"
+TEST_ROLL = "WipeFinder [[1d20 ]]"
 LEAVE_S = 1                                  # s: how long the program waits for the thread when it goes
 
 

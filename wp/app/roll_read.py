@@ -26,6 +26,9 @@ class Press(NamedTuple):
     name: str = ""
     strike: int = 0                    # CONFIRM: which strike of that press
     more: Any = None                   # MISS: the percent; GIVES: what is given
+    who: str = ""                      # a creature that throws ("" = the hero)
+    hero: Any = None                   # Session.opened and the moment (in combat, round) of the press: the answer comes later
+    moment: Any = None
 
 
 @dataclass(frozen=True)
@@ -83,6 +86,12 @@ def mark(session, key):
         line = session.fight_line(m.lid)
         return m if line is not None and not line.cancelled else None
     return m
+
+
+def tail(session, key, number):
+    """"+2 = 23": the number of a button with what its throw of this round gave."""
+    m = mark(session, key)
+    return "%s = %d" % (number, m.strikes[0].total) if m is not None and m.strikes else number
 
 
 def set_ac(session, value):
@@ -160,7 +169,7 @@ def arrived(tr, session, press, rolls):
         else:
             strikes.append(Strike(said(total, dice), total))
     m = Mark(tuple(strikes), tuple(more), press.lid, press.name, press.kind == ATTACK)
-    if press.key:
+    if press.key and press.moment in (None, state.moment):       # a new round has begun since: only the log and the message
         state.marks[press.key] = m
     return m, tuple(threats)
 

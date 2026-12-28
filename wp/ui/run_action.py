@@ -177,7 +177,7 @@ def use_item(run, it, win=None):
     """win (package 91) = who gets the text of what the thing throws ("1d6 cold", "healing 1d8+2")."""
     how = gl.usable(it)
     rows = tw.of_thing(win.tr, win.session.character, it) if how and win is not None else ()
-    if len(rows) == 1 and sum(1 for o in it.on_use if o.dice) == 1 and rr.on(win.session):
+    if len(rows) == 1 and sum(1 for o in it.on_use if o.dice) == 1 and read_ui.possible(win):
         return _used_and_read(run, it, how, win, rows[0])
     r = _used(run, it, how)
     if rows and r is not None and r.ok:

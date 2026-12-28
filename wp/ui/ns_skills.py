@@ -207,10 +207,8 @@ class NewSkills(SkillsPage):
     def _button(self, key, name, number):
         b = self.buttons_of[key] = nk.Button(name, "b")
         nk.paint(b, "left", True)
-        b.tail, b.tail_strong = num.signed(number) if number else "+0", True
-        read = rr.mark(self.session, ("ability:" + key[len("stat:"):] if key.startswith("stat:") else "skill:" + key,))
-        if read is not None:                   # package 95R: the number of the throw of this round
-            b.tail = "%s = %d" % (b.tail, read.strikes[0].total)
+        kept = ("ability:" + key[len("stat:"):] if key.startswith("stat:") else "skill:" + key,)
+        b.tail, b.tail_strong = rr.tail(self.session, kept, num.signed(number) if number else "+0"), True       # package 95R: the throw of this round
         return b
 
     def _stat(self, a, number):

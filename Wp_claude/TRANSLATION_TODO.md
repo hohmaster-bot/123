@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5381)
+## Лишние ключи (нигде не нужны) (5416)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1673,6 +1673,7 @@
 - `effect_target.maneuver_one`
 - `effect_target.masterwork_held`
 - `effect_target.max_dex`
+- `effect_target.miss_chance`
 - `effect_target.morale_penalty_less`
 - `effect_target.morale_scale`
 - `effect_target.move`
@@ -2002,6 +2003,7 @@
 - `form.field.notes`
 - `form.field.on_use`
 - `form.field.on_use_status`
+- `form.field.one_roll`
 - `form.field.one_shot`
 - `form.field.order`
 - `form.field.ov`
@@ -3284,6 +3286,9 @@
 - `menus.source.spells`
 - `menus.source.stances`
 - `menus.title`
+- `miss_chance.button`
+- `miss_chance.tip`
+- `miss_chance.words`
 - `mission.brand`
 - `mission.broke`
 - `mission.close`
@@ -3889,6 +3894,7 @@
 - `roll.format.rolls`
 - `roll.lucky`
 - `roll.nothing`
+- `roll.src.iterative`
 - `roll.target`
 - `roll.target.copy`
 - `roll.target.count`
@@ -3924,6 +3930,34 @@
 - `roll20.thrown`
 - `roll20.unsure`
 - `roll20.wrong_file`
+- `roll_read.ac`
+- `roll_read.ac_tip`
+- `roll_read.closed`
+- `roll_read.confirm`
+- `roll_read.confirm_part`
+- `roll_read.confirm_said`
+- `roll_read.confirmed`
+- `roll_read.healed`
+- `roll_read.hit`
+- `roll_read.hit_tip`
+- `roll_read.hurt`
+- `roll_read.line`
+- `roll_read.lucky`
+- `roll_read.lucky_yes`
+- `roll_read.miss`
+- `roll_read.miss_tip`
+- `roll_read.no_chat`
+- `roll_read.no_game`
+- `roll_read.not_read`
+- `roll_read.ok`
+- `roll_read.said`
+- `roll_read.temp`
+- `roll_read.tick`
+- `roll_read.try`
+- `roll_read.try_tip`
+- `roll_read.unconfirmed`
+- `roll_read.unread`
+- `roll_read.wait`
 - `rule_links.tip`
 - `rules_dialog.col.changed`
 - `rules_dialog.col.default`
@@ -4516,6 +4550,7 @@
 - `status.next_pay`
 - `status.on_hero`
 - `status.on_hero_of`
+- `status.one_roll`
 - `status.taken_options`
 - `status_add.actions`
 - `status_add.after`

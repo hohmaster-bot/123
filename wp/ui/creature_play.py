@@ -20,10 +20,16 @@ def throw(win, run, made, always=False, notes=()):
         r = (run or roll_copy._run(win))(made.command, **made.params)
         if not r.ok:
             return r
-    press = rr.Press(rr.ATTACK if any(n.kind == rl.HIT for n in notes) else rr.PLAIN, ("creature",) + tuple(str(v) for v in made.params.values()), tuple(notes),
-                     name=made.what.rpartition(" " + rt.die())[0] or made.what)
-    roll_copy.put(win, made.text, made.what, press, r is not None)
+    roll_copy.put(win, made.text, made.what, _pressed(win, made, notes), r is not None)
     return r
+
+
+def _pressed(win, made, notes):
+    """For the reading of the result (package 95R): whose throw it is."""
+    kind = rr.ATTACK if any(n.kind == rl.HIT for n in notes) else rr.PLAIN
+    who = _block(win, made.params["cid"])["head"]["name"]
+    return rr.Press(kind, ("creature",) + tuple(str(v) for v in made.params.values()), tuple(notes), name=made.what.rpartition(" " + rt.die())[0] or made.what,
+                    who=who)
 
 
 def _struck(win, run, cid, index, **more):
@@ -105,10 +111,12 @@ def press(win, run, cid, row):
         asked = win.ask_int(a.name, ask_label(win.tr, hover), 1, lo=0 if top is None else 1, hi=None if top is None else max(1, top))
         if asked is None:
             return None
-    made = cr.press(win.tr, s, _block(win, cid), row["fid"], row["aid"], asked, roll_copy.fmt(s))
+    with rl.noted() as notes:
+        made = cr.press(win.tr, s, _block(win, cid), row["fid"], row["aid"], asked, roll_copy.fmt(s))
+    pressed = _pressed(win, made, notes)
     r = (run or roll_copy._run(win))(made.command, **made.params)
     if r.ok and made.text:
-        roll_copy.put(win, made.text, made.what)
+        roll_copy.put(win, made.text, made.what, pressed, True)
     return r
 
 

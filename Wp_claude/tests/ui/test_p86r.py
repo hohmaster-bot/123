@@ -156,7 +156,7 @@ def _():
     return before, shown, names, bids, first_stopped, w.roll20.made[-1].stopped, box.roll20.isHidden()
 
 
-@S.case("check", "Check throws /r 1d20 and says the facts in words", ([("check", ("/r 1d20",), None)], True, True))
+@S.case("check", "Check throws one line and says the facts in words", ([("check", ("WipeFinder [[1d20 ]]",), None)], True, True))
 def _():
     s, w = window("r-check")
     w.roll20.check()

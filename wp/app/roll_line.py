@@ -19,7 +19,7 @@ JOIN = "; "
 BOX = re.compile(r"\[\[(.*?) \]\]")
 STAT, SOURCE_SIGN = "stat:", "source."
 SHORT = {"iterative": "roll.src.iterative", "bab": "attack.line.bab"}
-CAPITAL_KEPT = 2                       # source names said in one label; more = "and others" is not written, the hover has them
+MOST_NAMES = 2                         # source names said in one label; the hover of the attack has all of them
 
 
 class Note(NamedTuple):
@@ -75,7 +75,7 @@ def label(tr, name, sources=()):
     if sep and tr("stat_short." + head) != "stat_short." + head:
         return tr("stat_short." + head)                   # "str:one": the hand stands in the hover
     given = [nt.row_name(tr, None, s) for s in sources if s] if name not in FIXED else []
-    return ", ".join(given[:CAPITAL_KEPT]) if given else line_label(tr, name)
+    return ", ".join(given[:MOST_NAMES]) if given else line_label(tr, name)
 
 
 def source(tr, session, row):

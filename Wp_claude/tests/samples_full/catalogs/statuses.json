@@ -1,7 +1,7 @@
 {
  "kind": "statuses",
  "format": 1,
- "app": "2026.12.28.4",
+ "app": "2026.12.28.5",
  "title": "Mine",
  "counter": 7,
  "retired": [
@@ -41,6 +41,7 @@
    "ignores_iterative": true,
    "attacks": 3,
    "ends_on_move": true,
+   "one_roll": true,
    "iterative_limit": 3,
    "strike": {
     "ru": "word"

@@ -386,6 +386,22 @@ same tick. A free attack by a maneuver is not built.
   combat log still throws its damage again).
 - Together (the old way): the free switches that are on are in the first damage; the ticks throw a new one «вместо прошлого».
 
+## Reading the own throw [OWNER 2026-12-28 12:42, 13:07, 17:46, package 95R]
+- Only the player's own message, sent by the program a moment ago, only while the setting «Читать результат моих бросков» is on. Not read =
+  one message, nothing happens by itself. The number stands beside the weapon for the round and in the combat log: «18 + 5 = 23».
+- The confirmation of a crit is thrown ONLY then: the natural d20 lies in the crit range of that attack = at once 1d20 + the bonuses of the same
+  attack + the hint (×2 +0, ×3 +4, ×4 +8), for each strike of a press by itself. It costs no action and does not move the iteration. The
+  crit does not multiply the damage (above, "NO CRIT IN THE PROGRAM").
+- «КД врага» (empty at first, emptied at the end of the fight): the total at or above it = «Попал», else «Мимо»; the same for the
+  confirmation. Only words: no damage and no HP depend on them. A natural 20 or 1 has no word of its own here (Q689).
+- Lucky: read at or above its number = «Счастливая!». Temporary HP and healing of the hero: the number read is written in, one undo with its throw.
+- Tests: die 19, crit 19-20, +3 -> confirmation 1d20+3; ×3: die 20 -> 1d20+3+4; AC 21: 22 hits, confirmation 21 yes, 20 no.
+
+## Miss chance on the hero [OWNER 2026-12-28 12:42, package 95R]
+- The effect `miss_chance` N (percent) of a status or a thing: a button «Промах N %» in «Можно сейчас», with the largest N; it throws 1d100, 1-N =
+  the enemy missed. Never counted in a damage or the AC. Blur 20, Displacement 50, Entropic Shield 20 (ranged only, in words), Shield of
+  Darkness 50, Concealing Amorpha 20 and greater 50. What depends on the light or the place stays text.
+
 ## Movement [OWNER 2026-12-24, package 87A M1-M5]
 - Counters of the round and of the last round; a new round: last = this, this = 0; the start and the end of a combat: 0, 0.
   «Движение» = 1 action, +1. A step of 5 feet is no movement here. Out of combat nothing is counted.

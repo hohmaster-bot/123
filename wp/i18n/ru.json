@@ -5411,7 +5411,7 @@
 "roll20.browser": "Браузер",
 "roll20.open": "Открыть Roll20",
 "roll20.check": "Проверить",
-"roll20.check_tip": "Бросает /r 1d20 в чат и пишет, что нашлось в окне",
+"roll20.check_tip": "Бросает 1d20 в чат и пишет, что нашлось в окне",
 "roll20.steps": "1. «Открыть Roll20»: откроется отдельное окно браузера.\n2. Войдите в Roll20 в этом окне (один раз).\n3. Зайдите в свою игру и играйте в этом окне. Когда значок «Roll20» зелёный, нажатие на бросок сразу кидает его в чат.",
 "roll20.no_browser": "Roll20: не нашёлся ни один из браузеров Opera, Chrome, Edge, Firefox",
 "roll20.no_start": "Roll20: браузер не запустился",
@@ -6916,7 +6916,7 @@
  "roll_read.no_chat": "Не получилось: в игре не нашёлся чат. Дождитесь, пока игра загрузится, откройте вкладку чата и повторите.",
  "roll_read.not_read": "Строка отправлена, но число не прочитано. Что нашлось в окне, записано в файл {file}. Чтение выключено.",
  "roll_read.unread": "Результат не прочитан",
- "roll_read.said": "{name}: {sum}",
+ "roll_read.said": "{name} {sum}",
  "roll_read.hurt": "урон {n}",
  "roll_read.lucky": "счастливая {n}",
  "roll_read.lucky_yes": "Счастливая!",
@@ -6941,5 +6941,13 @@
  "catalog.field.one_roll": "До следующего броска атаки",
  "status.one_roll": "1 бросок",
  "rules.dice.d100_faces": "Грани куба процентов",
- "rules.dice.d100_faces.desc": "Куб для шанса промаха"
+ "rules.dice.d100_faces.desc": "Куб для шанса промаха",
+ "status.true_strike": "Верный удар",
+ "status.blur": "Размытость",
+ "status.displacement": "Смещение",
+ "status.entropic_shield": "Энтропийный щит",
+ "status.shield_of_darkness": "Щит тьмы",
+ "status.concealing_amorpha": "Скрывающая аморфа",
+ "status.concealing_amorpha_greater": "Скрывающая аморфа, высшая",
+ "roll_read.undone": "{what}: ход отменён, результат не записан"
 }

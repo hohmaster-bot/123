@@ -113,8 +113,8 @@ def _counts():
             all(any(ord(c) > 127 for c in e["status_block"][0]["name"]) for e in auto))
 
 
-S.case("counts", "file counts by kind = the tool counts = the review list; 6 hand-made kept (3 pkg 56 + 3 pkg 57); "
-       "circles 0-3 only; every auto row marked and named in Russian", (True, 6, True, True, True, True, True))(_counts)
+S.case("counts", "file counts by kind = the tool counts = the review list; 11 hand-made kept (3 pkg 56 + 3 pkg 57 + 5 pkg 95R); "
+       "circles 0-3 only; every auto row marked and named in Russian", (True, 11, True, True, True, True, True))(_counts)
 
 
 def _idempotent():

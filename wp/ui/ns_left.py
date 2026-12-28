@@ -73,7 +73,7 @@ class FightLog(QWidget):
         self.head.setToolTip(tr("fight.button_tip"))
         rows = []
         for line in reversed(session.fight_lines()[-KEPT:]):
-            rows.append((line.round, fight_text.title(tr, line, lang, session.character), line.cancelled))
+            rows.append((line.round, line.note or fight_text.title(tr, line, lang, session.character), line.cancelled))
         self.lines.put(rows)
 
 
