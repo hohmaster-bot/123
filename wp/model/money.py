@@ -18,7 +18,7 @@ def price_of(entry, field):
     if isinstance(v, bool) or v in (None, ""):
         return None
     if isinstance(v, (int, float)):
-        return dc.tidy(v) if v >= 0 else None
+        return dc.price(v) if v >= 0 else None
     m = _PRICE.match(str(v))
     return int(m.group(1)) if m else None
 
@@ -26,4 +26,4 @@ def price_of(entry, field):
 def parse(value):
     """The typed number ("12", "-3", "1 200", "0,5"), or None = not one."""
     v = dc.parse(value)
-    return None if v is None else dc.tidy(v)
+    return None if v is None else dc.price(v)

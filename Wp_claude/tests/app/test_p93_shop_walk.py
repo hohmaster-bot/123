@@ -46,7 +46,7 @@ def seen(s, gid):
 def walk(gid):
     s = t.hero({})
     s.character = replace(s.character, training=100000)
-    kinds = [i for i, e in t.WEAPONS.items() if gid in e.get("groups", ()) and e["kind"] == "weapon"]
+    kinds = [i for i, e in t.WEAPONS.items() if gid in e.get("groups", ()) and e["kind"] == "weapon" and e.get("shop")]
     entry, names = ui_data.catalog_entry(s, "weapon_groups", gid), {m["id"]: m for m in t.GROUPS[gid].get("granted_maneuvers", ())}
     wrong, opened, looked = [], set(), 0
     for level in range(1, 13):

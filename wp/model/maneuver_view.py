@@ -131,6 +131,15 @@ def _numbers(ch, m, item_id, record, it=None):
                           need=need)
 
 
+def _the_way(ch, it, r, want):
+    """The record used the way a technique needs (melee / ranged / thrown): as it is now, else by another group of the same thing
+    (package 94 C7: a short spear of Spears and Throwing is one thing); None = the thing has no such way."""
+    for group in (r.group,) + tuple(g for g in mst.ways(ch, it) if g != r.group):
+        if not want or akd.kind(r, wpr.card(ch, it, group)) == want:
+            return r if group == r.group else replace(r, group=group)
+    return None
+
+
 def _unarmed_record(ch):
     return next((r for r in ch.attacks if r.item == rec.UNARMED), None) or rec.default_unarmed()
 
@@ -176,7 +185,8 @@ def view_one(ch, m):
         if r is None:
             reasons.append(NO_RECORD)
             continue
-        if spc.of(m).only_way and akd.kind(r, wpr.card(ch, it, r.group)) != spc.of(m).only_way:
+        r = _the_way(ch, it, r, spc.of(m).only_way)
+        if r is None:
             continue
         entries.append(_numbers(ch, m, it.iid, r, it))
     named = what == spc.UNARMED or what == spc.BY_TAGS and UNARMED_TAG in m.required_tags

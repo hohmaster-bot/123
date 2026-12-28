@@ -267,11 +267,11 @@ class ResourcesBlock(Block):
             return self.run("restore", resource=HP, amount=amount)
         return self.run("damage_to_balance", amount=amount)
 
-    def open_damage(self, rows=()):
+    def open_damage(self, rows=(), where=""):
         from wp.ui.damage_window import open_damage
         if self.win is None or self.session is None or self.session.character is None:
             return None
-        self.dialog = open_damage(self.win, RES["damage_max"], self.hit_done, rows)
+        self.dialog = open_damage(self.win, RES["damage_max"], self.hit_done, rows, where)
         return self.dialog
 
     def hit_done(self, r, rows):

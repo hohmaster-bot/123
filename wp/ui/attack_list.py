@@ -261,6 +261,8 @@ class AttackList(QWidget):
             for w in out.values():
                 w.setToolTip(tip)
                 line.addWidget(w)
+            for w in (name, number):
+                hc.attach(w, nc.standard(tr, r), sides=hc.UNDER)
             line.addStretch(1)
             self.widgets[("standard", mid)] = out
 
@@ -385,6 +387,7 @@ class AttackList(QWidget):
         hc.attach(crit, nc.crit(tr, r), sides=hc.UNDER)
         kind = QLabel(tl.label(tr, "attack.type." + r["type"], r["type"]))
         kind.setObjectName("muted")
+        kind.setToolTip(nc.reach(tr, r))
         out = {"button": b, "damage": dmg, "crit": crit, "type": kind}
         why = style_pick.lack(self.block.session, r["group"], r["weapon"], tr) if r["unqualified"] else ""
         price = ", ".join(tr(key, n=n) for key, n in zip(("attack.cost_actions", "attack.cost_reactions"), r["cost"]) if n)
@@ -419,7 +422,7 @@ class AttackList(QWidget):
             copy = rc.button(win, lambda: rc.copy_attack(win, self.block.run, rid))
             copy.setEnabled(r["available"])
             rc.context(win, b, (("roll.copy", lambda: rc.copy_attack(win, self.block.run, rid)),)
-                       + rc.attack_ways(win, self.block.run, rid) + rc.style_ways(win, self.block.run, r["weapon"]) + (("special.form.new", lambda: from_attack(win, rid)),))
+                       + rc.attack_ways(win, self.block.run, rid) + rc.thing_ways(win, self.block.run, r["weapon"]) + (("special.form.new", lambda: from_attack(win, rid)),))
             quick_drag.source(win, b, lambda _pos: quick_drag.cells(win, "attack", rid))
             out = dict([("button", b), ("copy", copy)] + [(k, w) for k, w in out.items() if k != "button"])
         for w in out.values():

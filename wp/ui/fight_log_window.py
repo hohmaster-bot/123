@@ -6,9 +6,11 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtWidgets import QDialog, QFrame, QLabel, QMenu, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from wp.app import fight_text as ft
+from wp.app import number_cards as nc
 from wp.app import strikes as st
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import hover_card as hc
 from wp.ui import roll_copy as rc
 from wp.ui.dialog_size import SizedDialog
 
@@ -63,6 +65,7 @@ class Row(QFrame):
             text = tr("strike.damage", text=st.button_text(tr, box.session, moment))
             self.damage = cp.by_key(QPushButton(text), "damage")
             self.damage.setToolTip(tr("strike.damage_tip"))
+            hc.attach(self.damage, nc.of_moment(tr, box.session, moment), sides=hc.UNDER)
             self.damage.clicked.connect(lambda _=False: rc.throw_damage(box.win, None, moment))
             more.addWidget(self.damage, 0, Qt.AlignLeft)
         self.details.hide()

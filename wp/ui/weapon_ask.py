@@ -40,6 +40,6 @@ def strength(win, params):
     entry = (params or {}).get("entry") or {}
     if win is None or not ww.asks_strength(entry):
         return params
-    price = entry.get("price_sp") or 0
-    n = win.ask_int(entry.get("name", ""), win.tr("bow.ask", price=price, more=entry[ww.PER_STR]), 0, lo=0)
+    price, more = ww.prices(entry, bool(params.get("unchecked")))
+    n = win.ask_int(entry.get("name", ""), win.tr("bow.ask", price=price, more=more), 0, lo=0)
     return None if n is None else dict(params, entry=ww.with_strength(entry, int(n)))

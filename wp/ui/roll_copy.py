@@ -6,6 +6,7 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QAbstractScrollArea, QMenu, QPushButton
 
 from wp.app import attack_rows as ar
+from wp.app import gear_data
 from wp.app import press_data as pd
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
@@ -16,6 +17,7 @@ from wp.app import strikes as st
 from wp.app import style_pick
 from wp.app import throw_way as tw
 from wp.ui import components as cp
+from wp.ui import item_dialogs
 from wp.ui import roll20_ui
 from wp.ui import weapon_ask
 
@@ -247,6 +249,13 @@ def style_ways(win, run, iid):
                  for gid, name, now in style_pick.options(win.session, iid))
 
 
+def thing_ways(win, run, iid):
+    """What the menu of a weapon offers besides the throws, the same in the list, the card, the wheel and a quick cell: its styles
+    and "Parried with it" (package 94 C5)."""
+    return style_ways(win, run, iid) + tuple(("parried", lambda x=it: item_dialogs.parried(win, x), win.tr("combat.parried", name=it.name))
+                                             for it in gear_data.parry_weapons(win.session) if it.iid == iid)
+
+
 def ask_style(win, run, iid):
     """The thing was just taken in the hand: with which style (two or more trained ones fit, none chosen yet)."""
     found = style_pick.to_ask(win.session, iid)
@@ -371,7 +380,7 @@ def cell_extras(win, run, cell):
         out.append(("free", tr("attack.free"), lambda: free_attack(win, run, oid), may))
         out += [(key.split(".")[-1], tr(key), do, oid in free) for key, do in attack_ways(win, run, oid)]
         weapon = next((r["weapon"] for r in ar.rows(session) if r["kind"] == "attack" and r["id"] == oid), "")
-        out += [(key, text, do, True) for key, do, text in style_ways(win, run, weapon)]
+        out += [(key, text, do, True) for key, do, text in thing_ways(win, run, weapon)]
     elif kind == qc.STANDARD:
         row = sdr.row(session, tr, oid)
         for rid, name, number in row["with"] if row else ():

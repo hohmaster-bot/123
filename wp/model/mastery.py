@@ -65,6 +65,12 @@ def arm_level(e, it):
     return e.arm_level(it.wkind) if own is None else own
 
 
+def _shipped_use(ch, gid):
+    """A group that says how its thing is used (a throw) needs what its list says without standing on the sheet too (package 94 C4)."""
+    from wp.model import weapon_props as wpr
+    return wpr.uses()[gid] if wpr.can_use(ch, gid) else None
+
+
 def needed(ch, gid, it):
     """The level this thing needs in this group (below it: -4): from the list of the style, else from the card; a basic group
     needs none, a named weapon what the group it continues needs."""
@@ -75,7 +81,7 @@ def needed(ch, gid, it):
         gid = continued(ch, it)
     if _basic(ch, gid):
         return 0
-    n = node(ch, gid)
+    n = node(ch, gid) or _shipped_use(ch, gid)
     level = arm_level(n, it) if n is not None else None
     return it.required_level if level is None else level
 

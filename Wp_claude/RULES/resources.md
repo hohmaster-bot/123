@@ -243,7 +243,8 @@ Mechanism: ARCH/mechanisms.md#comfort-per-fight.
 - The comfort is never added silently: the combat end leaves a reminder with a button "take +N comfort"; the
   button is a command (journal, undo); the next combat start forgets an unaccepted gain.
 - The end of a combat says two numbers in the journal and in the combat log [OWNER, package 93]: «Бой окончен: мораль −2, ОТ за
-  бой 3»: the morale of that moment (scale + effects) and the OT now minus the OT when the combat began. The character keeps both
+  бой 3»: the MORALE of that moment (half of the scale + effects, the number of the screen, never the pressure) and the OT GAINED in this
+  fight (package 94 C3): what an injury or attention takes does not lower it, an undo takes it back. The character keeps both
   until the next combat begins. A combat begun by an older version: nothing is said.
 - [OWNER 2026-12-23] Mordon Banner of Blood (not Wall of Bones): 1 more off and at most 3 (2 -> 0, 5 -> 3); the buy-out
   brings the normal rule back.

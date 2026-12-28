@@ -41,6 +41,13 @@ def asks_strength(entry):
     return bool(entry.get(PER_STR))
 
 
+def prices(entry, unchecked=False):
+    """(the price, what a point of Str adds) as they will be taken (package 94 C8): without the check of the shop too."""
+    from wp.commands import catalog_take_cmds as ct
+    both = entry.get("price_sp") or 0, entry[PER_STR]
+    return tuple(ct.no_check(x) for x in both) if unchecked and entry.get("shop") else both
+
+
 def with_strength(entry, n):
     """The entry of the bow for the Str modifier n: its price grows with every point."""
     n = max(0, int(n))

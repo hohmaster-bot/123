@@ -117,13 +117,15 @@ class DurabilityDialog(_Base):
             self.page.run("set_item_hp", iid=self.iid, value=int(self.value.value()))
 
 
-def parried(win, run, it):
-    """Package 93 4.2: parried with this weapon, from the combat: the same window, the damage goes into the weapon."""
-    dlg = DurabilityDialog(SimpleNamespace(block=SimpleNamespace(win=win), _tr=win.tr, session=win.session, run=run), it)
-    dlg.parry.setChecked(bool(it.parry_hardness))
-    dlg.damage.setFocus()
-    dlg.damage.selectAll()
-    return show(win, dlg)
+def parried(win, it):
+    """A blow was parried with this weapon (packages 93 4.2, 94 C5): the one way everywhere = the damage window with the weapon
+    already chosen in the row "Where"."""
+    from wp.ui.damage_window import open_damage
+    from wp.ui.resource_row import RES
+    block = (getattr(win, "blocks", None) or {}).get("resources")
+    if block is not None and getattr(block, "session", None) is not None:
+        return block.open_damage(where=it.iid)
+    return open_damage(win, RES["damage_max"], where=it.iid)
 
 
 def open_durability(page, it):

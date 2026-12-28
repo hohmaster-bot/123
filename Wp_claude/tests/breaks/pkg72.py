@@ -74,6 +74,6 @@ ENTRIES = [
          rule="E: the unit is the balk"),
     dict(id="p72-dagger", file="wp/catalog/data/weapons.json", old='   "price_sp": 1,\n   "damage_small": "1d3"', new='   "price_sp": 10,\n   "damage_small": "1d3"',
          suites=E, rule="E: the silver prices / 10"),
-    dict(id="p72-money-part", file="wp/model/money.py", old="        return dc.tidy(v) if v >= 0 else None", new="        return int(v) if v >= 0 else None",
+    dict(id="p72-money-part", file="wp/model/money.py", old="        return dc.price(v) if v >= 0 else None", new="        return int(v) if v >= 0 else None",
          suites=E, rule="E: a price may be a part of a unit"),
 ]

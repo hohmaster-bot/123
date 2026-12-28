@@ -83,7 +83,7 @@ def delete_empty(result):
 
 @command
 def set_money(ch, value=0.0):
-    value = dc.tidy(value)
+    value = dc.price(value)
     return commit(replace(ch, coins=value), "set_money", "money %s" % value,
                   dict({"money": value}, **({"warnings": ["money_negative"]} if value < 0 else {})))
 

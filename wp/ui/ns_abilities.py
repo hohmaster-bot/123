@@ -7,10 +7,12 @@ from typing import Any, NamedTuple, Tuple
 from wp.app import favorite_names as fn
 from wp.app import main_facts as mf
 from wp.app import main_rows as mr
+from wp.app import number_cards as nmc
 from wp.app import quick_cells as qc
 from wp.app import standard_rows as sdr
 from wp.app import throw_rows as tw
 from wp.ui import components as cp
+from wp.ui import hover_card as hc
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_techniques as nt
@@ -97,7 +99,7 @@ def _own(block, g, m):
 def _standard(block, g, r):
     tr, win, mid = block.tr, block.win, r["id"]
     b = nk.Button("%s %s" % (r["name"], mr.signed(r["number"])), "b")
-    b.setToolTip(tr("std.tip", text=r["text"], n=r["actions"]))
+    hc.attach(b, nmc.standard(tr, r), sides=hc.UNDER)
     b.clicked.connect(lambda _=False: rc.copy_standard(win, mid))
 
     def card():

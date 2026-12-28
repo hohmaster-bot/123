@@ -138,6 +138,16 @@ class _Watcher(QObject):
             self.hide()
         return False
 
+    def renew(self, widget):
+        """The shown card of this widget follows its number (package 94 C6): the mouse rests, the number changed."""
+        if widget is not self.over or self.shown is None or not shiboken6.isValid(self.shown):
+            return None
+        if card_of(widget) == self.shown.card:
+            return self.shown
+        self.shown.close()
+        self.shown = None
+        return self.show()
+
     def hide(self):
         self.timer.stop()
         if self.shown is not None and shiboken6.isValid(self.shown):
@@ -182,6 +192,8 @@ def attach(widget, card, avoid=None, sides=ASIDE):
     if card is None:
         if key is not None:
             _OF.pop(key, None)
+            if watcher().over is widget:
+                watcher().hide()
             widget.setProperty(PROP, None)
             widget.setToolTip("")
         return
@@ -193,3 +205,4 @@ def attach(widget, card, avoid=None, sides=ASIDE):
     _OF[key] = (card, avoid, sides)
     if not callable(card):
         widget.setToolTip(sc.plain(card))
+    watcher().renew(widget)

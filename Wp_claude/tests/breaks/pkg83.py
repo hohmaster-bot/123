@@ -37,7 +37,7 @@ ENTRIES = [
     dict(id="p83-ring-held", file=RA, old="    if held is not None and far >= ring.outer - BACK * f:",
          new="    if False:", suites=GEO, rule="F4: in the band the sector is held, moving along never jumps"),
     dict(id="p83-weapon-bonus", file="wp/model/standard.py",
-         old='total += wpn.mastery_flat(rec.group_picks(ch, record.group))["attack"] + av.qualification(ch, record, it)',
-         new="total += av.qualification(ch, record, it)", suites=("model/test_p83g.py",),
+         old='wpn.mastery_flat(rec.group_picks(ch, record.group))["attack"], (record.group,))',
+         new="0, (record.group,))", suites=("model/test_p83g.py",),
          rule="E3: with an armed thing the mastery bonus of its group counts"),
 ]

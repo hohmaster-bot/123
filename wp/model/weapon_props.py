@@ -8,6 +8,7 @@ loading), reload_both (all of the kind are loaded by one press). Package 93: ran
 throw of the damage / of the attack).
 card(ch, item, gid) = the card as an attack with the group gid sees it; held(ch, item) = as the thing itself is seen now (by
 the group it is used with). A line works from its level, under its rule set, for its kinds of weapon."""
+import functools
 import io
 import json
 import os
@@ -23,6 +24,7 @@ from wp.model.maneuver_records import of_rules
 
 NAMES = frozenset(f.name for f in fields(Item))
 IF_SHIELD, RELOAD, RELOAD_BOTH = "if_shield", "reload", "reload_both"
+KIND = "attack_kind"                   # the field of a card: melee / ranged / thrown
 RANGE_LEAST, UNSKILLED, SAID, SAID_HIT = "range_least", "unskilled", "said", "said_hit"           # package 93
 OWN = (IF_SHIELD, RELOAD, RELOAD_BOTH, RANGE_LEAST, UNSKILLED, SAID, SAID_HIT)
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "loading.json")
@@ -34,18 +36,37 @@ def _shield(ch):
     return any(itm.in_hand(x) and (x.kind == SHIELD or x.shield_type) for x in ch.items)
 
 
-def _any(ch):
-    return any(line.props for e in ch.weapons for line in e.lines)
+@functools.lru_cache(maxsize=None)
+def uses():
+    """{group: the shipped group} with only the lines that say HOW its thing is used (a throw): they need no group on the sheet, who
+    has not learned it pays the usual penalty (package 94 C4)."""
+    from wp.catalog import store
+    out = {}
+    for e in store.load_shipped("weapon_groups").entries:
+        if any(KIND in (x.get("props") or {}) for x in e.get("lines", ())):
+            n = mst.node_from_entry(e)
+            out[e["id"]] = replace(n, lines=tuple(x for x in n.lines if KIND in (x.props or {})))
+    return out
+
+
+def can_use(ch, gid):
+    """Does the group say how its thing is used (a throw) under the rule set of this hero?"""
+    n = uses().get(gid)
+    return n is not None and n.works_in(ch)
+
+
+def _any(ch, item):
+    return any(g in uses() for g in item.groups) or any(line.props for e in ch.weapons for line in e.lines)
 
 
 def lines(ch, item, gid):
     """The lines with properties that work for this thing used with the group gid (a weapon by its name: the group it
     continues)."""
-    if item is None or not _any(ch):
+    if item is None or not _any(ch, item):
         return ()
     if mst.is_named(gid):
         gid = mst.continued(ch, item)
-    e = mst.node(ch, gid)
+    e = mst.node(ch, gid) or uses().get(gid)
     if e is None or not e.works_in(ch):
         return ()
     out = []
@@ -95,12 +116,12 @@ def way(ch, item):
 
 
 def held(ch, item):
-    return card(ch, item, way(ch, item)) if item is not None and item.groups and _any(ch) else item
+    return card(ch, item, way(ch, item)) if item is not None and item.groups and _any(ch, item) else item
 
 
 def shown(ch, item):
     """((the name of the line, its group, {field: value}), ...) that change this thing now: said at the thing."""
-    if item is None or not item.groups or not _any(ch):
+    if item is None or not item.groups or not _any(ch, item):
         return ()
     return tuple((line.name, e.title or e.gid, dict(line.props)) for e, line in lines(ch, item, way(ch, item)))
 

@@ -117,7 +117,7 @@ def _():
 
 
 @S.case("old-file", "a file of the version before: the style learns its list, the old dagger is a dagger and keeps its name; no "
-                    "-4 at the third level in the style, the thorn at the seventh", (True, "dagger", (BASIC,), True, 0, True))
+                    "-4 at the third level in the style, the thorn at the seventh", (True, "dagger", (BASIC, "rn_thrown"), True, 0, True))
 def _():
     s = kit.hero(ME, 7, ("me_dagger",), stance=False)
     ch = s.character

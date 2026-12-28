@@ -89,7 +89,7 @@ def condition(text, reason, **params):
 def pay_money(available, cost):
     """The money after a payment (it may go below 0: package 69); a gift takes nothing."""
     from wp.core import decimals as dc
-    return available if is_gift() else dc.tidy(available - cost)
+    return available if is_gift() else dc.price(available - cost)
 
 
 def pay_training(available, cost, source):
@@ -209,12 +209,12 @@ def _sync_pools(before, result):
     return result if state is result.state else replace(result, state=state)
 
 
-def _track_morale(result):
-    """Package 38 (owner decision 5): after a changing command in combat the stored peak follows |morale|."""
+def _track_fight(before, result):
+    """Package 38 (owner decision 5): after a changing command in combat the stored peak follows |morale|; package 94: the OT that came."""
     if CHANGED not in result.events or not hasattr(result.state, "combat_morale_peak"):
         return result
     from wp.model import fight_comfort as fc
-    state = fc.track(result.state)
+    state = fc.ot_track(before, fc.track(result.state))
     return result if state is result.state else replace(result, state=state)
 
 
@@ -252,7 +252,7 @@ def dispatch(ch, cmd, listeners=(), /, **params):
     from wp.commands import item_tab_cmds
     result = item_tab_cmds.delete_empty(result)      # package 69: "delete when it runs out", the same undo step
     result = _sync_pools(ch, result)         # package 68: the pools of items, feats and statuses follow their carrier
-    result = _track_morale(result)           # package 38: the largest |morale| of the combat (comfort per fight)
+    result = _track_fight(ch, result)        # package 38: the largest |morale| of the combat (comfort per fight)
     if CHANGED in result.events and result.state == ch:
         result = replace(result, events=tuple(e for e in result.events if e != CHANGED))   # no-op: not logged (F7)
     if CHANGED in result.events:       # read-only / refused-softly / no-op commands are not logged

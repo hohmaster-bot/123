@@ -367,7 +367,7 @@ class CombatBlock(Block):
         for it in gear_data.parry_weapons(self.session):      # package 93 4.2: a parry with a weapon is a hit on the weapon
             a = acts["parried:" + it.iid] = menu.addAction(tr("combat.parried", name=it.name))
             a.setToolTip(tr("combat.parried_tip"))
-            a.triggered.connect(lambda _=False, i=it: item_dialogs.parried(self.win, self.run, i))
+            a.triggered.connect(lambda _=False, i=it: item_dialogs.parried(self.win, i))
         links = rl.links_for(COMBAT)
         if links:
             menu.addSeparator()

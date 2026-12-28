@@ -38,7 +38,7 @@ ENTRIES = [
          old="    return replace(ch, combat_morale_peak=p) if p > ch.combat_morale_peak else ch",
          new="    return replace(ch, combat_morale_peak=p)", suites=M,
          rule="decision 5: the LARGEST |morale| of the combat is kept"),
-    dict(id="p38-comfort-hook", file="wp/commands/base.py", old="    result = _track_morale(result)",
+    dict(id="p38-comfort-hook", file="wp/commands/base.py", old="    result = _track_fight(ch, result)",
          new="    result = result", suites=M, rule="decision 5: the peak follows every command in combat"),
     dict(id="p38-comfort-clear", file="wp/commands/gear_cmds.py", old="                          combat_morale_peak=0, combat_ot_start",
          new="                          combat_ot_start", suites=M, rule="decision 5: the combat start clears the peak"),

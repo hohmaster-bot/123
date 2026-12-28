@@ -509,8 +509,9 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
   Examples: balance 6, damage 4 -> 2, HP unchanged; balance 2, damage 5 -> 0, OT +3, pain +1, HP unchanged.
 - [OWNER, package 78] A free hand gives no parry bonus. Parrying with a hand = «Урон в баланс».
 - [OWNER 2026-12-26 20:40, package 93; changes package 78 "or with anything else"] Parried with a WEAPON: the damage goes into the weapon:
-  -1 HP of the thing for every full hardness (hardness 11: damage 12 = -1, damage 22 = -2; the command hit_item). In a combat: «Прочее» ->
-  «Парировал оружием: ...», or the tab «Инвентарь», the button «ХП» of the weapon. With the bare hand: «Урон в баланс».
+  -1 HP of the thing for every full hardness (hardness 11: damage 12 = -1, damage 22 = -2; the command hit_item). One way everywhere (package 94 C5):
+  the damage window with the weapon chosen in the row «Куда» («Получить урон» in the full window, «Лайт», the wheel, the quick panel; or
+  «Парировал оружием: ...» in the menu of the attack). With the bare hand: «Урон в баланс».
 
 #### Unarmed [OWNER]
 - Unarmed combat is always available: the attack list always has the unarmed attack next to the weapons in hand.
@@ -2123,7 +2124,8 @@ Mechanism: ARCH/mechanisms.md#comfort-per-fight.
 - The comfort is never added silently: the combat end leaves a reminder with a button "take +N comfort"; the
   button is a command (journal, undo); the next combat start forgets an unaccepted gain.
 - The end of a combat says two numbers in the journal and in the combat log [OWNER, package 93]: «Бой окончен: мораль −2, ОТ за
-  бой 3»: the morale of that moment (scale + effects) and the OT now minus the OT when the combat began. The character keeps both
+  бой 3»: the MORALE of that moment (half of the scale + effects, the number of the screen, never the pressure) and the OT GAINED in this
+  fight (package 94 C3): what an injury or attention takes does not lower it, an undo takes it back. The character keeps both
   until the next combat begins. A combat begun by an older version: nothing is said.
 - [OWNER 2026-12-23] Mordon Banner of Blood (not Wall of Bones): 1 more off and at most 3 (2 -> 0, 5 -> 3); the buy-out
   brings the normal rule back.
@@ -2683,6 +2685,10 @@ An entry with the field `shop` (`rn_common`) has no organisation: it neither giv
 - Selling 20 % of the price, repair 10 % of the price for 1 HP: words only (the program has no way to sell or repair for money).
 - Class of access 1-5: 1 = may be bought anywhere, 5 = only from the makers, rare even there.
 - Armor and shields of this shop take at most 1 damage at a time (`durable`). The tower shield: -2 to attacks, proficient or not.
+  A penalty to attacks written on ANY shield counts for every attack, also when the shield names no weapon (package 94 C1).
+- A thing with a range of a throw (TH) can always be thrown, the group «Метательное» on the sheet or not; who is below the level the
+  list of that group asks pays the usual -4 (package 94 C4: every dagger of Ranniag, the ritual ones too).
+- One rounding of every price: to hundredths, up from half (package 94 C10): food for a day 0.05 without a check = 0.075 = 0.08.
 - Food: a ration 0.25, food for a day 0.05; it goes into the line "Food".
 - A new hero of Ranniag has the fist of this shop: 1d3 / 1d4, B/P/S, Contact Amateur. Old sheets keep theirs.
 

@@ -1,6 +1,7 @@
 """Package 94: the breaks of the new main screen: one of several, hiding, where a hit goes, the card of a number, the arrangement."""
 M = ("ui/test_p94_screen.py",)
 C = ("ui/test_p94_card.py",)
+R, U = ("model/test_p94_repairs.py",), ("ui/test_p94_repairs_ui.py",)
 ENTRIES = [
     dict(id="p94-one-of-several", file="wp/commands/main_cmds.py",
          old="tuple(ef.deactivate(s) if s in gone else s for s in ch.statuses)", new="ch.statuses", suites=M,
@@ -22,4 +23,25 @@ ENTRIES = [
     dict(id="p94-typed-over", file="wp/commands/source_cmds.py",
          old="    value = old.value + int(delta)\n", new="    value = int(delta)\n", suites=C,
          rule="B.10: typed again = the same row changes"),
+    # section C: the check of part A
+    dict(id="p94-shield-penalty", file="wp/model/attack_view.py", old="rec.is_shield(it) and b.value < 0", new="False", suites=R,
+         rule="C1: the penalty of a shield that names no weapon counts for every attack"),
+    dict(id="p94-own-morale", file="wp/commands/gear_cmds.py", old="fight_morale=bv.morale_bonus(ch)", new="fight_morale=ch.morale_scale", suites=R,
+         rule="C2: the end of a fight says the morale, not the pressure"),
+    dict(id="p94-thrown-always", file="wp/model/weapon_props.py", old="mst.node(ch, gid) or uses().get(gid)", new="mst.node(ch, gid)", suites=R,
+         rule="C4: a thing with a throw is thrown without the group on the sheet"),
+    dict(id="p94-thrown-level", file="wp/model/mastery.py", old="node(ch, gid) or _shipped_use(ch, gid)", new="node(ch, gid)", suites=R,
+         rule="C4: who has not learned it pays -4"),
+    dict(id="p94-throw-offered", file="wp/app/style_pick.py", old="            found = ways\n", new="            found = found\n", suites=R,
+         rule="C4: the menu of the attack offers the throw"),
+    dict(id="p94-one-thing", file="wp/model/maneuver_view.py", old="for group in (r.group,) + tuple(g for g in mst.ways(ch, it) if g != r.group):",
+         new="for group in (r.group,):", suites=R, rule="C7: a thing of two groups is one thing"),
+    dict(id="p94-round", file="wp/core/decimals.py", old="ROUND_HALF_UP)))", new="\"ROUND_HALF_EVEN\")))", suites=R,
+         rule="C10: a price is rounded up from half"),
+    dict(id="p94-bow-price", file="wp/app/weapon_words.py", old="if unchecked and entry.get(\"shop\") else both", new="if False else both", suites=R,
+         rule="C8: the question names the prices that are taken"),
+    dict(id="p94-card-follows", file="wp/ui/hover_card.py", old="    watcher().renew(widget)", new="    watcher()", suites=U,
+         rule="C6: a shown card follows its number"),
+    dict(id="p94-parry-way", file="wp/ui/item_dialogs.py", old="block.open_damage(where=it.iid)", new="block.open_damage()", suites=("ui/test_p93_fight.py",),
+         rule="C5: a parry with a weapon opens the damage window with the weapon chosen"),
 ]

@@ -158,9 +158,12 @@ def _item_bonuses(ch, item):
         for e in dv.item_tab(it, dv.picks(ch, it)):
             b = e.as_bonus(it.name, ctx)
             if rec.attack_groups(it) and b.target in WEAPON_TARGETS and b.weapon is None:
-                if item is None or it.iid != item.iid:
+                if rec.is_shield(it) and b.value < 0:      # package 94 C1: a shield hinders every attack, not its own blow alone
+                    b = replace(b, weapon=bo.EVERY)
+                elif item is None or it.iid != item.iid:
                     continue
-                b = replace(b, weapon=it.iid)
+                else:
+                    b = replace(b, weapon=it.iid)
             out.append(b)
     return out
 
@@ -227,7 +230,7 @@ def drum(ch, record, item):
     return out
 
 
-def _typed_lines(bonuses, target, ids):
+def typed_lines(bonuses, target, ids):
     lines = []
     for btype, value in sorted(bo.by_type(bonuses, target, ids).items()):
         srcs = tuple(b.source for b in bonuses if b.btype == btype and bo.applies(b, target, ids))
@@ -332,7 +335,7 @@ def attack(ch, record, extra=()):
     it_pen = itv.penalty(ch, record)
     if it_pen:
         hit.append(Line("iterative", it_pen))       # combat.md: a separate negative line (package 16 C)
-    hit += _typed_lines(blk.unblocked(ch, bonuses, bo.ATTACK), bo.ATTACK, ids)
+    hit += typed_lines(blk.unblocked(ch, bonuses, bo.ATTACK), bo.ATTACK, ids)
 
     dmg = [Line(*akd.damage_part(ch, record, item, dv.ability_mod, str_damage))]   # kind rules (package 17)
     if weak and not dmg[0].label.startswith("str"):
@@ -347,7 +350,7 @@ def attack(ch, record, extra=()):
     race = pn.damage_bonus(dv.pain_total(ch), prof)
     if race:
         dmg.append(Line("pain: race bonus", race))   # resources.md: damage bonus per pain (R6)
-    dmg += _typed_lines(blk.unblocked(ch, bonuses, bo.DAMAGE), bo.DAMAGE, ids)
+    dmg += typed_lines(blk.unblocked(ch, bonuses, bo.DAMAGE), bo.DAMAGE, ids)
 
     p = wpn.mastery_flat(rec.group_picks(ch, record.group))["parry"]
     parry_lines = (Line("group parry", p, (record.group,)),) if p else ()

@@ -29,7 +29,7 @@ def rows(session, tr):
     names = weapon_names(session, tr)
     with rd.using(ch):
         armed = std.armed(ch)
-        return tuple({"id": mid, "name": name(tr, mid), "actions": n, "number": std.number(ch, mid),
+        return tuple({"id": mid, "name": name(tr, mid), "actions": n, "number": std.number(ch, mid), "lines": ar.source_lines(ch, std.lines(ch, mid)),
                       "with": tuple((r.rid, names[r.rid], std.number(ch, mid, r)) for r in armed),
                       "text": tr("std.maneuver.%s.text" % mid)} for mid, n in std.MANEUVERS)
 

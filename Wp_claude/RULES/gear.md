@@ -351,5 +351,9 @@ An entry with the field `shop` (`rn_common`) has no organisation: it neither giv
 - Selling 20 % of the price, repair 10 % of the price for 1 HP: words only (the program has no way to sell or repair for money).
 - Class of access 1-5: 1 = may be bought anywhere, 5 = only from the makers, rare even there.
 - Armor and shields of this shop take at most 1 damage at a time (`durable`). The tower shield: -2 to attacks, proficient or not.
+  A penalty to attacks written on ANY shield counts for every attack, also when the shield names no weapon (package 94 C1).
+- A thing with a range of a throw (TH) can always be thrown, the group «Метательное» on the sheet or not; who is below the level the
+  list of that group asks pays the usual -4 (package 94 C4: every dagger of Ranniag, the ritual ones too).
+- One rounding of every price: to hundredths, up from half (package 94 C10): food for a day 0.05 without a check = 0.075 = 0.08.
 - Food: a ration 0.25, food for a day 0.05; it goes into the line "Food".
 - A new hero of Ranniag has the fist of this shop: 1d3 / 1d4, B/P/S, Contact Amateur. Old sheets keep theirs.

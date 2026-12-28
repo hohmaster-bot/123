@@ -34,8 +34,10 @@ def _parry(amount):
     balance = s.character.balance_current
     acts = w.blocks["combat"].open_rare()
     acts["parried:" + held.iid].trigger()
-    w.item_dialog.damage.setValue(amount)
-    w.item_dialog.hit.click()
+    dlg = w.blocks["resources"].dialog      # package 94 C5: the damage window with the weapon chosen
+    assert dlg.where == held.iid
+    dlg.amount.setText(str(amount))
+    dlg.apply()
     now = s.character.item(held.iid)
     return 5 if now.hp_current is None else now.hp_current, s.character.balance_current == balance
 
@@ -59,9 +61,9 @@ def _end():
     return _said(out), (out.fight_morale, out.fight_ot, out.morale_scale), (again.fight_morale, again.fight_ot), _said(rest)
 
 
-# OT 2 at the start, 5 at the end: 3 of this fight; morale -2
+# OT 2 at the start, 5 at the end: 3 of this fight; the scale -2 = morale -1 (RULES/defense.md: half), as the screen shows it (package 94 C2)
 S.case("end", "the end of the combat says the morale and the OT of this fight and keeps both until the next one",
-       ("\u0411\u043e\u0439 \u043e\u043a\u043e\u043d\u0447\u0435\u043d: \u043c\u043e\u0440\u0430\u043b\u044c \u22122, \u041e\u0422 \u0437\u0430 \u0431\u043e\u0439 3", (-2, 3, 0), (None, None), "\u0411\u043e\u0439 \u043e\u043a\u043e\u043d\u0447\u0435\u043d \u0438 \u0434\u043e\u043b\u0433\u0438\u0439 \u043e\u0442\u0434\u044b\u0445: \u043c\u043e\u0440\u0430\u043b\u044c \u22122, \u041e\u0422 \u0437\u0430 \u0431\u043e\u0439 3"))(_end)
+       ("\u0411\u043e\u0439 \u043e\u043a\u043e\u043d\u0447\u0435\u043d: \u043c\u043e\u0440\u0430\u043b\u044c \u22121, \u041e\u0422 \u0437\u0430 \u0431\u043e\u0439 3", (-1, 3, 0), (None, None), "\u0411\u043e\u0439 \u043e\u043a\u043e\u043d\u0447\u0435\u043d \u0438 \u0434\u043e\u043b\u0433\u0438\u0439 \u043e\u0442\u0434\u044b\u0445: \u043c\u043e\u0440\u0430\u043b\u044c \u22121, \u041e\u0422 \u0437\u0430 \u0431\u043e\u0439 3"))(_end)
 
 
 def _old():

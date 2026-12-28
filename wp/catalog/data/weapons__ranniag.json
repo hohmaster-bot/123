@@ -43,9 +43,7 @@
    "wkind": "dagger",
    "replaced_by": "dagger",
    "kind": "weapon",
-   "groups": [
-    "basic_simple"
-   ],
+   "groups": ["basic_simple", "rn_thrown"],
    "price_sp": 2,
    "damage_small": "1d4",
    "damage_medium": "1d4",
@@ -372,9 +370,7 @@
    "sample": false,
    "icon": "dagger",
    "kind": "weapon",
-   "groups": [
-    "basic_simple"
-   ],
+   "groups": ["basic_simple", "rn_thrown"],
    "price_sp": 4,
    "damage_small": "1d3",
    "damage_medium": "1d4",
@@ -512,9 +508,7 @@
    "sample": false,
    "icon": "dagger",
    "kind": "weapon",
-   "groups": [
-    "basic_simple"
-   ],
+   "groups": ["basic_simple", "rn_thrown"],
    "price_sp": 15,
    "damage_small": "1d3",
    "damage_medium": "1d4",
@@ -533,7 +527,7 @@
   {"id": "rn_sickle", "icon": "scythe", "name": "Серп", "name_en": "Sickle", "sample": false, "module": "ranniag", "shop": "rn_common", "access_class": 1, "kind": "weapon", "groups": ["rn_light_blades"], "price_sp": 4, "damage_small": "1d4", "damage_medium": "1d6", "crit_range": 20, "crit_mult": 2, "weight_l": 10, "dmg_type": "S", "qualification": "Ученик", "hands": 1, "durability": 10, "hp": 1},
   {"id": "rn_dagger", "icon": "dagger", "name": "Кинжал", "name_en": "Dagger", "sample": false, "module": "ranniag", "shop": "rn_common", "instead_of": "dagger", "access_class": 2, "wkind": "dagger", "kind": "weapon", "groups": ["rn_light_blades", "rn_thrown"], "price_sp": 4, "damage_small": "1d3", "damage_medium": "1d4", "crit_range": 19, "crit_mult": 2, "range_ft": 10, "weight_l": 1, "dmg_type": "P/S", "qualification": "Ученик", "finesse": true, "hands": 1, "durability": 10, "hp": 1},
   {"id": "rn_short_sword", "icon": "sword", "name": "Короткий меч", "name_en": "Short sword", "sample": false, "module": "ranniag", "shop": "rn_common", "access_class": 3, "kind": "weapon", "groups": ["rn_light_blades"], "price_sp": 8, "damage_small": "1d4", "damage_medium": "1d6", "crit_range": 19, "crit_mult": 2, "weight_l": 10, "dmg_type": "P/S", "qualification": "Любитель", "hands": 1, "durability": 10, "hp": 2},
-  {"id": "rn_ritual_dagger", "icon": "dagger", "name": "Ритуальный кинжал", "name_en": "Ritual dagger", "sample": false, "module": "ranniag", "shop": "rn_common", "access_class": 5, "wkind": "dagger", "kind": "weapon", "groups": ["rn_light_blades"], "price_sp": 12, "damage_small": "1d3", "damage_medium": "1d4", "crit_range": 19, "crit_mult": 2, "range_ft": 10, "weight_l": 1, "dmg_type": "P/S", "qualification": "Опытный", "finesse": true, "hands": 1, "durability": 10, "hp": 1, "text": "Ритуальный кинжал можно использовать для передачи касательных заклинаний - произнеся заклинание, сделайте атаку кинжалом вместо рукопашного касания или метните его для дальнего касательного заклинания. Аналог (кинжал): Если Вы владеете чертами, приемами или особенностями на кинжал, они применяются и на ритуальный кинжал."},
+  {"id": "rn_ritual_dagger", "icon": "dagger", "name": "Ритуальный кинжал", "name_en": "Ritual dagger", "sample": false, "module": "ranniag", "shop": "rn_common", "access_class": 5, "wkind": "dagger", "kind": "weapon", "groups": ["rn_light_blades", "rn_thrown"], "price_sp": 12, "damage_small": "1d3", "damage_medium": "1d4", "crit_range": 19, "crit_mult": 2, "range_ft": 10, "weight_l": 1, "dmg_type": "P/S", "qualification": "Опытный", "finesse": true, "hands": 1, "durability": 10, "hp": 1, "text": "Ритуальный кинжал можно использовать для передачи касательных заклинаний - произнеся заклинание, сделайте атаку кинжалом вместо рукопашного касания или метните его для дальнего касательного заклинания. Аналог (кинжал): Если Вы владеете чертами, приемами или особенностями на кинжал, они применяются и на ритуальный кинжал."},
   {"id": "rn_light_crossbow", "icon": "crossbow", "name": "Легкий арбалет", "name_en": "Light crossbow", "sample": false, "module": "ranniag", "shop": "rn_common", "instead_of": "light_crossbow", "access_class": 4, "wkind": "light_crossbow", "kind": "weapon", "groups": ["rn_crossbows"], "price_sp": 6, "damage_small": "1d6", "damage_medium": "1d8", "crit_range": 19, "crit_mult": 2, "range_ft": 20, "attack_kind": "ranged", "weight_l": 10, "dmg_type": "P", "qualification": "Новичок", "finesse": true, "hands": 2, "durability": 5, "hp": 1, "text": "Легкие арбалеты перезаряжаются двумя комплексными действиями."},
   {"id": "rn_heavy_crossbow", "icon": "crossbow", "name": "Тяжелый арбалет", "name_en": "Heavy crossbow", "sample": false, "module": "ranniag", "shop": "rn_common", "access_class": 5, "kind": "weapon", "groups": ["rn_crossbows"], "price_sp": 20, "damage_small": "1d8", "damage_medium": "1d10", "crit_range": 19, "crit_mult": 2, "range_ft": 20, "attack_kind": "ranged", "weight_l": 10, "dmg_type": "P", "qualification": "Ученик", "hands": 2, "durability": 5, "hp": 1, "text": "Тяжелые арбалеты перезаряжаются тремя комплексными действиями."},
   {"id": "rn_shortbow", "icon": "bow", "name": "Короткий лук", "name_en": "Shortbow", "sample": false, "module": "ranniag", "shop": "rn_common", "access_class": 2, "kind": "weapon", "groups": ["rn_bows"], "price_sp": 2, "damage_small": "1d4", "damage_medium": "1d6", "crit_range": 20, "crit_mult": 3, "range_ft": 60, "attack_kind": "ranged", "weight_l": 10, "dmg_type": "P", "qualification": "Ученик", "hands": 2, "durability": 5, "hp": 1, "text": "Луки получают штраф к урону и попаданию от негативной силы. Луки могут быть использованы для охоты и соответствующей проверке выживания.", "weak_str": true},

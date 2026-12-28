@@ -385,8 +385,7 @@ class Character:
     trauma: int = 0
     overload: int = 0
     absorbers: Tuple[str, ...] = ()    # temp-HP analogs in order, e.g. ("mana",)
-    # states
-    statuses: Tuple[Status, ...] = ()
+    statuses: Tuple[Status, ...] = ()  # states
     injuries: Tuple[Injury, ...] = ()
     injury_counter: int = 0            # last number used in an injury id; never goes down (Q75)
     negative_state: Optional[str] = None
@@ -394,6 +393,7 @@ class Character:
     in_combat: bool = False
     morale_scale: int = 0
     combat_ot_start: Optional[int] = None   # package 93: OT when this combat began; None = not known (a combat of an old file)
+    combat_ot_gained: int = 0          # package 94 C3: the OT that came in this combat; spending never lowers it
     fight_morale: Optional[int] = None      # the morale the last combat ended with, until the next one begins
     fight_ot: Optional[int] = None          # the OT that came in the last combat
     combat_morale_peak: int = 0        # package 38: the largest |morale| of this combat (comfort per fight); 0 at start

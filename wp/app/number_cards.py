@@ -49,13 +49,28 @@ def why_rows(why):
 
 def hit(tr, row, why=""):
     missing = "" if row.get("available", True) else tr("card.missing", items=", ".join(row.get("missing") or ()) or "?")
-    return sc.Card((tr("attack.what.hit"), sc.signed(row["to_hit"])), why_rows(missing) + why_rows(why) + _lines(tr, row["hit_lines"]) + _far(tr, row),
+    return sc.Card((tr("attack.what.hit"), sc.signed(row["to_hit"])), why_rows(missing) + why_rows(why) + _lines(tr, row["hit_lines"]),
                    note(NEXT.join(row.get("notes_hit") or ())))
 
 
-def _far(tr, row):
-    """How far it reaches (package 93: a technique may make it farther)."""
-    return (sc.Row((tr("card.range"), tr("card.feet", n=row["range_ft"]))),) if row.get("range_ft") else ()
+def reach(tr, row):
+    """How far it reaches in words; it stands beside the kind of the attack, not in the card of the hit (package 94 C9)."""
+    return "%s: %s" % (tr("card.range"), tr("card.feet", n=row["range_ft"])) if row.get("range_ft") else ""
+
+
+def standard(tr, row):
+    """The number of a maneuver everybody has: its sources, then every armed thing; the words under them (package 94 C9)."""
+    with_ = tuple(sc.Row((big(name), sc.signed(n))) for _rid, name, n in row["with"])
+    more = (sc.Card((tr("card.with_thing"), ""), with_),) if with_ else ()
+    return sc.Card((row["name"], sc.signed(row["number"])), _lines(tr, row["lines"]), (tr("std.tip", text=row["text"], n=row["actions"]),), more)
+
+
+def of_moment(tr, session, moment):
+    """The damage of an attack made already: in the log, under the last attack; None = it has none."""
+    if moment is None or not moment.hits or moment.hits[0].row.get("kind") == "throw" and not st.hurts(moment.hits[0].row):
+        return None
+    with rd.using(moment.then):
+        return damage(tr, session, moment.hits[0].row, moment.oid if moment.kind == "maneuver" else "")
 
 
 def _switches(session, row, maneuver, extra=()):

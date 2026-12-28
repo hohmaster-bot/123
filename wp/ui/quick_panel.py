@@ -12,7 +12,9 @@ from PySide6.QtGui import QColor, QIcon, QKeySequence, QPainter, QShortcut
 from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel,
                                QLineEdit, QMenu, QPlainTextEdit, QSpinBox, QTextEdit, QToolTip, QVBoxLayout, QWidget)
 
+from wp.app import quick_card as qcard
 from wp.app import quick_cells as qc
+from wp.ui import hover_card as hc
 from wp.ui import ns_card
 from wp.ui import roll_copy as rc
 from wp.ui import quick_drag
@@ -192,6 +194,7 @@ class QuickPanel(QWidget):
             e.setToolTip(tr("quick.edge_" + s))
         for i, cell in enumerate(self.data["layout"]):
             self.cells[i].set_look(colors, scale)
+            hc.attach(self.cells[i], qcard.of(session, tr, cell, qc.hotkey(i, self.data["columns"])), sides=hc.UNDER)
             self.cells[i].show_cell(tr, cell, qc.state(session, tr, lang, cell), qc.hotkey(i, self.data["columns"]))
         self.place()
 

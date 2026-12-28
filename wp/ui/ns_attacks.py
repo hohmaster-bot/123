@@ -487,7 +487,7 @@ class AttacksBlock(Block):
         name = self._size(nk.Elided(moment.name, "title", Qt.ElideMiddle), COL)
         said = st.named(tr, moment, st.button_text(tr, self.session, moment))
         b = self._size(nk.Button(said, "b", "primary"), COL)
-        b.setToolTip(tr("strike.damage_tip"))
+        hc.attach(b, nc.of_moment(tr, self.session, moment), sides=hc.UNDER)
         b.clicked.connect(lambda _=False: rc.throw_damage(self.win, self.run, moment))
         for w in (name, self._size(nk.label(""), HIT), b):
             line.addWidget(w)

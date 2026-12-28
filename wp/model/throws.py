@@ -69,7 +69,7 @@ def to_hit(ch, hit, counts=None):
     lines = [("bab", scv.klass.bab(ch), ()), ("stat:" + source, dv.ability_mod(ch, source), ()),
              ("size", dv.size_mod(ch), ()), ("pain", mods["pain"], ()), ("morale", mods["morale"], ()),
              ("flat", scv._general(ch, which), ()), ("iterative", penalty(ch, hit, counts), ())]
-    typed = av._typed_lines(blk.unblocked(ch, _bonuses(ch), bo.ATTACK), bo.ATTACK, frozenset())
+    typed = av.typed_lines(blk.unblocked(ch, _bonuses(ch), bo.ATTACK), bo.ATTACK, frozenset())
     lines = [x for x in lines if x[1]] + [(x.label, x.value, x.sources) for x in typed if x.value]
     return sum(x[1] for x in lines), tuple(lines)
 

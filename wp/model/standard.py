@@ -76,16 +76,22 @@ def _typed(ch, mid, record):
     ids = av.scope_ids(record, next((i for i in ch.items if i.iid == record.item), None)) if record is not None else frozenset()
     targets = (bo.CMB, bo.MANEUVER, PREFIX + mid, bo.ROLLS)
     found = [b for b in dv.all_bonuses(ch) if b.target in targets and (b.weapon is None or b.weapon in ids)]
-    return bo.stack(blk.unblocked(ch, [replace(b, weapon=None, target=bo.CMB) for b in found], bo.CMB))
+    return av.typed_lines(blk.unblocked(ch, [replace(b, weapon=None, target=bo.CMB) for b in found], bo.CMB), bo.CMB, frozenset())
 
 
 def number(ch, mid, record=None):
     """The roll of the maneuver mid: without a weapon the general CMB, with one + the mastery attack bonus of the group
     it is used with and -4 below the required level; then the penalty of the round."""
+    return sum(ln.value for ln in lines(ch, mid, record))
+
+
+def lines(ch, mid, record=None):
+    """Where the number comes from (package 94 C9): the lines of an attack, as the card of a number shows them."""
     ch = counted.view(ch, record.group if record is not None else None)      # package 84
     plain = stv.cmb(ch)
-    total = sum(v for label, v in plain.lines if label != "bonuses") + _typed(ch, mid, record)
+    out = [av.Line(label, v) for label, v in plain.lines if label != "bonuses"] + _typed(ch, mid, record)
     if record is not None:
         it = next((x for x in ch.items if x.iid == record.item), None)
-        total += wpn.mastery_flat(rec.group_picks(ch, record.group))["attack"] + av.qualification(ch, record, it)
-    return total + itv.penalty(ch, record)
+        out += [av.Line("bonuses", wpn.mastery_flat(rec.group_picks(ch, record.group))["attack"], (record.group,)),
+                av.Line("qualification", av.qualification(ch, record, it))]
+    return tuple(out + [av.Line("iterative", itv.penalty(ch, record))])

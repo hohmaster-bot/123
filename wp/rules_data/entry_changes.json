@@ -2907,7 +2907,7 @@
    }
   }
  },
- "things": {"2026.12.26.1": {"slow_grenade": {"throws": []}, "gacha_slow_grenade": {"throws": []}, "fist_holy_water": {"throws": []}, "mordo_holy_water": {"throws": []}, "maleficus_holy_water": {"throws": []}, "maleficus_talisman": {"throws": []}, "maleficus_capsule": {"throws": []}}},
+ "things": {"2026.12.28.3": {"rn_ritual_dagger": {"groups": ["rn_light_blades"]}, "nikola_ritual_dagger": {"groups": ["basic_simple"]}, "gacha_dagger": {"groups": ["basic_simple"]}, "me_dagger": {"groups": ["basic_simple"]}, "rn_tower_shield": {"effects_off": [{"target": "attack", "value": -2}], "effects_on": []}}, "2026.12.26.1": {"slow_grenade": {"throws": []}, "gacha_slow_grenade": {"throws": []}, "fist_holy_water": {"throws": []}, "mordo_holy_water": {"throws": []}, "maleficus_holy_water": {"throws": []}, "maleficus_talisman": {"throws": []}, "maleficus_capsule": {"throws": []}}},
  "weapons": {"2026.12.25.5": {"light_crossbow": {"attack_kind": "melee"}}},
  "classes": {
   "2026.12.27.1": {"reindzher": {"divine": false}},

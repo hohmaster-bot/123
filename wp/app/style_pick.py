@@ -2,6 +2,7 @@
 group or style a weapon is used, and why the -4 stands. Qt-free."""
 from wp.app import mastery_data as md
 from wp.model import mastery as mst
+from wp.model import weapon_props as wpr
 from wp.rules_data import rules as rd
 
 
@@ -9,8 +10,9 @@ def _item(session, iid):
     return next((x for x in session.character.items if x.iid == iid), None) if session.character is not None else None
 
 
-def options(session, iid):
-    """((group id, its name, is it the one in use), ...) of the trained groups that fit; () with fewer than two."""
+def options(session, iid, thrown=True):
+    """((group id, its name, is it the one in use), ...) of the trained groups that fit; () with fewer than two. thrown: a thing that can
+    be thrown offers every way of it, learned or not (package 94 C4): the throw and the blow by hand."""
     it = _item(session, iid)
     if it is None:
         return ()
@@ -18,6 +20,9 @@ def options(session, iid):
         found = mst.trained(session.character, it)
         now = it.continues or mst.continued(session.character, it)
         way = mst.auto_way(session.character, it)
+        ways = mst.groups(session.character, it)
+        if thrown and any(wpr.can_use(session.character, g) for g in ways):
+            found = ways
     if not found[1:]:
         return ()
     now = now if mst.is_named(way) else way
@@ -27,7 +32,7 @@ def options(session, iid):
 def to_ask(session, iid):
     """The choice at the moment the thing is taken in the hand: only while the player has not chosen yet."""
     it = _item(session, iid)
-    return options(session, iid) if it is not None and not it.continues else ()
+    return options(session, iid, thrown=False) if it is not None and not it.continues else ()
 
 
 def lack(session, gid, iid, tr):

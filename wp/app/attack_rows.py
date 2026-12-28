@@ -63,7 +63,7 @@ def _source(ch, s):
     return KEY + s.replace(" ", "_")
 
 
-def _lines(ch, lines):
+def source_lines(ch, lines):
     return tuple((ln.label, int(ln.value), tuple(_source(ch, s) for s in ln.sources if s)) for ln in lines)
 
 
@@ -125,9 +125,9 @@ def _attack_row(ch, a):
             "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a),
             "marks": damage_marks(ch), "types": tuple(a.types),           # package 73: the types of the own dice and the parts of every source
             "parts": tuple(_part(ch, p) for p in a.parts), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
-            "lucky": int(a.lucky), "iterative": int(a.iterative), "hit_lines": _lines(ch, a.to_hit_lines),
+            "lucky": int(a.lucky), "iterative": int(a.iterative), "hit_lines": source_lines(ch, a.to_hit_lines),
             "size": body_view.size(ch), "usual": _usual(ch, a),      # package 93: "3d6 (usually 1d12)"
-            "damage_lines": _lines(ch, a.damage_lines), "crit_hint": a.crit_hint,
+            "damage_lines": source_lines(ch, a.damage_lines), "crit_hint": a.crit_hint,
             "from": natural.carrier_name(giver.carrier) if giver else "",
             "form": (giver.coll + "_natural", giver.cid) if giver else (),
             "twf": bool(record.twf) if record is not None and twf.offered(ch, record) else None,   # package 77: None = not offered

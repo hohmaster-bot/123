@@ -45,6 +45,18 @@ def track(ch):
     return replace(ch, combat_morale_peak=p) if p > ch.combat_morale_peak else ch
 
 
+def ot_track(before, ch):
+    """After a command in combat: the OT it brought (package 94 C3); an injury or a comfort that takes OT away is not counted."""
+    if not getattr(ch, "in_combat", False) or not getattr(before, "in_combat", False) or ch.trauma <= before.trauma:
+        return ch
+    return replace(ch, combat_ot_gained=ch.combat_ot_gained + ch.trauma - before.trauma)
+
+
+def ot_gained(ch):
+    """The OT of this combat; a combat begun by an older version knows only its start."""
+    return max(ch.combat_ot_gained, ch.trauma - ch.combat_ot_start)
+
+
 def offer(ch):
     """At the combat end (ch still holds the peak): a reminder note with the button "take N comfort" when N > 0."""
     from wp.core import triggers as tg

@@ -184,7 +184,7 @@ def _profile(mode):
             {"id": "page_9", "name": "Mine", "panels": ["life", "quick"]}], plates={"page_9/life": [1, 2, 300, 40]})
         return out
     slot = dict(_record("doll_slot", "head"), x=0.1, y=0.2, width=0.3, height=0.4)
-    out.update(panels=[_record("panel", "own_panel")], cells=[_record("cell", "own_cell")],
+    out.update(panels=[_record("panel", "own_panel")], panels_new=[_record("panel", "own_panel")], cells=[_record("cell", "own_cell")],
                doll={"background": "own_picture", "basic": [slot]}, strips=[["temp_hp", "attention"], ["initiative"]],
                quick_layout=[{"kind": "status", "id": "sid:haste", "name": "word"}, {}, {"kind": "arm", "id": "axe"}],
                radial_menus=[{"id": "own_menu", "name": "Own", "source": "own", "items": [{"kind": "skill", "id": "acrobatics"}]}],

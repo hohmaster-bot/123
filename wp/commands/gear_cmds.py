@@ -149,7 +149,7 @@ def start_combat(ch):
     ch = us.status_recharge(ch, us.recharge(ch, us.COMBAT_START), (us.COMBAT_START,))   # usage charges, statuses (Q108)
     ch = weapon_props.all_loaded(movement.clear(ch))
     return commit(replace(ch, in_combat=True, balance_cap_hits=0, balance_cap_start=cap, combat_round=1,
-                          combat_morale_peak=0, combat_ot_start=ch.trauma, fight_morale=None, fight_ot=None), "start_combat",
+                          combat_morale_peak=0, combat_ot_start=ch.trauma, combat_ot_gained=0, fight_morale=None, fight_ot=None), "start_combat",
                   "combat started, balance cap %d" % cap)
 
 
@@ -173,10 +173,11 @@ def fight_said(ch):
 def end_combat_state(ch):
     """The state after the end of combat (end_combat, long_rest_end_combat). Iterative series cleared (package 16 C).
     Package 38: the largest |morale| stays stored and its comfort is offered as a reminder with a button."""
+    from wp.model import body_view as bv
     from wp.model import fight_comfort as fc
     known = ch.combat_ot_start is not None
-    ch = fc.offer(replace(ch, combat_morale_peak=fc.peak(ch), fight_morale=fc.morale_now(ch) if known else None,
-                          fight_ot=ch.trauma - ch.combat_ot_start if known else None, combat_ot_start=None))
+    ch = fc.offer(replace(ch, combat_morale_peak=fc.peak(ch), fight_morale=bv.morale_bonus(ch) if known else None,
+                          fight_ot=fc.ot_gained(ch) if known else None, combat_ot_start=None, combat_ot_gained=0))
     new = replace(weapon_props.all_loaded(movement.clear(ch)), in_combat=False, combat_round=0, overload=0, morale_scale=0, balance_cap_hits=0, balance_cap_start=None,
                   statuses=counted.end_combat(ef.end_combat(ch.statuses)), iterative_count=0, reactions_current=None,
                   actions_current=None)

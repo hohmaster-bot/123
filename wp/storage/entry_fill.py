@@ -16,6 +16,7 @@ from wp.catalog import maker_words
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "entry_changes.json")
 CATALOG = "catalog:"                   # Spell.source of a spell of the catalog
 KINDS = {"class": "class_abilities", "race": "race_abilities"}       # by the head of the source of a taken ability
+THINGS = ("items", "weapons", "armor_shields")       # the catalogs an Item is taken from (package 94: all three)
 PARTS = ("spells", "things", "weapons", "classes")       # here a version names only the fields that changed
 OWN = ("fid", "source", "cost", "brought", "choice")       # of the character, never of the entry
 
@@ -120,7 +121,7 @@ def _things(ch, app):
         return ch
     from wp.catalog import store
     from wp.catalog.item_fields import decode
-    now, out = {e["id"]: e for e in store.load_shipped("items").entries}, []
+    now, out = {e["id"]: e for kind in THINGS for e in store.load_shipped(kind).entries}, []
     for it in ch.items:
         eid = it.source[len(CATALOG):] if it.source.startswith(CATALOG) else ""
         new = {k: decode(k, now[eid][k]) for k, old in changed[eid].items()

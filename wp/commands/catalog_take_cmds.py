@@ -80,10 +80,15 @@ def money_price(kind, entry):
     return money.price_of(entry, schema.TAKE.get(kind, {}).get("money"))
 
 
+def no_check(cost):
+    """The price of a common shop without the check."""
+    return dc.price(cost * NO_CHECK / sw.PCT)
+
+
 def unchecked_price(kind, entry):
     """Package 93 5.6: what a thing of a common shop costs without the check; None = it is no such thing."""
     cost = money_price(kind, entry) if entry.get("shop") else None
-    return None if cost is None else dc.tidy(cost * NO_CHECK / sw.PCT)
+    return None if cost is None else no_check(cost)
 
 
 def _food(ch, entry):

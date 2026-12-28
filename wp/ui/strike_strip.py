@@ -3,8 +3,10 @@ strikes hit"; with a title and a damage button of its own where its row is not i
 fill(...) -> its widgets by a key: title, damage, sid:<status id>, hit:<n>."""
 from PySide6.QtWidgets import QLabel, QPushButton
 
+from wp.app import number_cards as nc
 from wp.app import strikes as st
 from wp.ui import components as cp
+from wp.ui import hover_card as hc
 from wp.ui import roll_copy as rc
 from wp.ui import spell_damage_ui as spd
 
@@ -45,6 +47,7 @@ def fill(line, tr, win, session, run, moment, titled):
         out["title"] = QLabel(tr("strike.title_spell" if moment.kind == "spell" else "strike.title", name=moment.name))
         text = st.named(tr, moment, st.button_text(tr, session, moment))
         out["damage"] = damage_button(win, run, text, lambda: rc.throw_damage(win, run, moment), True)
+        hc.attach(out["damage"], nc.of_moment(tr, session, moment), sides=hc.UNDER)
         out.update(spd.others(win, run, moment))
     now = st.state(session, moment)
     for t in st.ticks(tr, session, moment):

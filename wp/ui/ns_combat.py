@@ -261,7 +261,7 @@ class NewCombat(CombatBlock):
                 card.button("pressure", tr("ns.pressure", scale=num.signed(m["scale"]), bonus=num.signed(m["bonus"])), self.pressure.ask,
                             tip=self.pressure.tip(tr, m))
             for it in gear_data.parry_weapons(self.session):
-                card.button("parried:" + it.iid, tr("combat.parried", name=it.name), lambda i=it: item_dialogs.parried(win, self.run, i),
+                card.button("parried:" + it.iid, tr("combat.parried", name=it.name), lambda i=it: item_dialogs.parried(win, i),
                             tip=tr("combat.parried_tip"))
             card.rule()
             card.button("cycle", tr("combat.cycle"), lambda: self.press("cycle"))

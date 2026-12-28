@@ -4614,7 +4614,7 @@
  "state.morale_out": "The {~morale.nom} can be changed only in combat",
  "header.sheet_hint": "The read-only character sheet (F2)",
  "tabs.more_hint": "The tabs that do not fit, the catalog and the settings",
- "combat.rare_hint": "End of cycle, end of mission, combat rules",
+ "combat.rare_hint": "End of cycle, end of mission, parried with a weapon, combat rules",
  "panel.quick_access": "Quick access",
  "panel.quick_access.desc": "Your quick buttons: macros and commands",
  "status_kind.class": "Class",
@@ -6572,8 +6572,8 @@
  "creature.reactions_tip": "Empty: 1 reaction, like a player",
  "creature.cell.free": "{name}: free attack, {what}",
  "combat.parried": "Parried with: {name}…",
- "combat.parried_tip": "The damage goes into the weapon: −1 {~hp.nom} of the thing for every full hardness. Type the damage and press “A hit on the item”",
- "resources.hint.damage_to_balance": "Parried with an empty hand: the damage goes into the {~balance.nom}. Parried with a weapon: it goes into the weapon, “Other” → “Parried with”",
+ "combat.parried_tip": "The damage window opens with this weapon already in the row “Where”: a number, Enter. −1 {~hp.nom} of the thing for every full hardness",
+ "resources.hint.damage_to_balance": "Parried with an empty hand: the damage goes into the {~balance.nom}. Parried with a weapon: it goes into the weapon. In the damage window choose the weapon in the row “Where”, or right-click the attack with it → “Parried with”",
  "attack.line.weak_str": "negative Str",
  "weapon.prop.if_shield": "together with a shield",
  "weapon.prop.range_least": "range {v} ft",
@@ -6769,5 +6769,8 @@
  "statuses.off_short": "Off: {n}",
  "move.short": "Move",
  "arms.short": "Weapon",
- "ns.load_of": "{have} of {max}"
+ "ns.load_of": "{have} of {max}",
+ "card.with_thing": "With a thing in hand",
+ "settings.screen": "Main screen",
+ "settings.screen.desc": "The new or the former layout; empty = the program chooses"
 }

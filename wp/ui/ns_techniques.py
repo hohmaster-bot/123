@@ -134,7 +134,7 @@ def weapon_card(block, r, at):
     entries += [(key, tr(key), do) for key, do in rc.attack_ways(win, run, rid)]
     if r.get("pair"):
         entries.append(("only", tr("strike.only", name=qm.attack_name(tr, r)), lambda: rc.row_damage(win, run, "attack", rid, only=0)))
-    entries += [(key, text, do) for key, do, text in rc.style_ways(win, run, r["weapon"])]
+    entries += [(key, text, do) for key, do, text in rc.thing_ways(win, run, r["weapon"])]
     entries.append(("new", tr("special.form.new"), lambda: from_attack(win, rid)))
     cells = quick_drag.cells(win, "attack", rid)
     if cells:
@@ -143,7 +143,7 @@ def weapon_card(block, r, at):
         entries.append(("edit", tr("attack.edit"), lambda: open_form(win, *r["form"], title=r["from"])))
     entries.append(("hide", tr("card.hide"), lambda: block.hide_it(*block.key_of(r), True)))
     price = ", ".join(tr(key, n=n) for key, n in zip(("attack.cost_actions", "attack.cost_reactions"), r["cost"]) if n)
-    words = NL.join(x for x in (tr("attack.type." + r["type"]), price, tr("attack.from", name=r["from"]) if r["from"] else "") if x)
+    words = NL.join(x for x in (tr("attack.type." + r["type"]), nmc.reach(tr, r), price, tr("attack.from", name=r["from"]) if r["from"] else "") if x)
     return nc.actions(win, at, qm.attack_name(tr, r), entries, words)
 
 
