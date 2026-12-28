@@ -9,6 +9,18 @@
    "quick_columns": 8,
    "strips": [],
    "tab_rows": 0,
+   "panels_new": [
+    {"id": "experience_strip", "panel": "experience_strip", "visible": true, "dock": "top", "position": [0, 0], "size": [1350, 58], "tab_order": 0},
+    {"id": "identity", "panel": "identity", "visible": true, "dock": "top", "position": [0, 0], "size": [260, 58], "tab_order": 1},
+    {"id": "resources", "panel": "resources", "visible": true, "dock": "left", "position": [0, 0], "size": [256, 534], "tab_order": 2},
+    {"id": "ac_block", "panel": "ac_block", "visible": true, "dock": "center", "position": [0, 0], "size": [317, 157], "tab_order": 3},
+    {"id": "parameters", "panel": "parameters", "visible": true, "dock": "center", "position": [0, 10], "size": [317, 157], "tab_order": 4},
+    {"id": "statuses", "panel": "statuses", "visible": true, "dock": "center", "position": [0, 20], "size": [642, 40], "tab_order": 5},
+    {"id": "combat", "panel": "combat", "visible": true, "dock": "center", "position": [0, 30], "size": [642, 107], "tab_order": 6},
+    {"id": "tabs", "panel": "tabs", "visible": true, "dock": "right", "position": [0, 0], "size": [436, 534], "tab_order": 7},
+    {"id": "quick_access", "panel": "quick_access", "visible": true, "dock": "foot", "position": [0, 0], "size": [642, 48], "tab_order": 8},
+    {"id": "reminders", "panel": "reminders", "visible": true, "dock": "foot", "position": [0, 10], "size": [700, 48], "tab_order": 9}
+   ],
    "panels": [
     {
      "id": "experience_strip",

@@ -13,7 +13,7 @@ window_classic (saved on close, restored on open). The first-run hint shows unti
 import os
 
 from PySide6.QtCore import QEvent, Qt, QTimer
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton
+from PySide6.QtWidgets import QFrame, QMainWindow, QMessageBox
 
 from wp.app.about import app_name
 from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
@@ -23,33 +23,17 @@ from wp.i18n import numbers as num
 from wp.app import change_text, ui_data
 from wp.ui import big_tabs, creature_strip, hold_keys, look, menus, note_marks, press_ask, qt_words, roll20_ui
 from wp.ui import components as cp
+from wp.ui import screen_pick as sp
 from wp.ui import theme_logic as thl
-from wp.ui.board import GAP, Area, Board
+from wp.ui.board import GAP, Area
 from wp.ui.files_ui import Files
+from wp.ui.hint_bar import HintBar
 from wp.ui.shell_data import SHELL
 from wp.ui import undo_keys
 
 ALL = "all"
 STATUS_MS = 6000                       # ms: how long a line of the status bar stays (the bar is hidden without one)
 ASK_INT_MAX = 1000                     # the number prompt range (an input limit, not a rule)
-
-
-class HintBar(QFrame):
-    def __init__(self, win, hint_id):
-        super().__init__()
-        self.setObjectName("hint")
-        self.hint_id = hint_id
-        row = QHBoxLayout(self)
-        self.text = QLabel()
-        self.text.setWordWrap(True)
-        self.button = cp.by_key(QPushButton(), "understood", small=False)
-        self.button.clicked.connect(lambda: win.session_settings("hint_dismiss", hint_id=hint_id))
-        row.addWidget(self.text, 1)
-        row.addWidget(self.button)
-
-    def retranslate(self, tr):
-        self.text.setText(tr("hint." + self.hint_id))
-        self.button.setText(tr("hint.understood"))
 
 
 class MainWindow(QMainWindow):
@@ -102,8 +86,8 @@ class MainWindow(QMainWindow):
 
     # ------------------------------------------------------------ layout from the profile
     def _build(self):
-        self.built = Board.signature(self.session)
-        self.board = Board(self, self.hint)
+        self.built = sp.signature(self)
+        self.board = sp.board(self)
         self.blocks = self.board.blocks
         self.scroll.setWidget(self.board)      # the old board is deleted by the scroll area
         self.board.show()
@@ -240,7 +224,6 @@ class MainWindow(QMainWindow):
         if getattr(self, "roll20", None) is not None:
             self.roll20.show_marks()
         self.hint.retranslate(tr)
-        self.hint.setVisible(self.session.hint_visible(self.hint.hint_id))
         for b in self.blocks.values():
             b.retranslate(tr)
         for pw in getattr(self, "page_windows", {}).values():
@@ -287,7 +270,7 @@ class MainWindow(QMainWindow):
             self.retranslate()
         self.big.check()                   # package 79: a combat that starts, or the setting, folds a self-expanded tab
         if tuple(topics) == SETTINGS_TOPICS:
-            if Board.signature(self.session) != self.built:     # the layout editor / a profile reset (package 35 P5)
+            if sp.signature(self) != self.built:     # the layout editor / a profile reset (package 35 P5)
                 self.rebuild()
             else:
                 self.apply_settings()
@@ -319,7 +302,7 @@ class MainWindow(QMainWindow):
     def wake(self):
         """Back to the full window: the blocks catch up with everything that happened."""
         self.asleep = False
-        if Board.signature(self.session) != self.built:
+        if sp.signature(self) != self.built:
             self.rebuild()
         else:
             self.apply_settings()

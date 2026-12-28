@@ -297,9 +297,9 @@ def profile_field_range(mode, field):
     return int(f["min"]), int(f["max"])
 
 
-def shipped_panels(mode):
+def shipped_panels(mode, field="panels"):
     """The blocks of the layout profile that comes with the program (package 70: the board compares the player's own with it)."""
-    return [dict(i) for i in st._shipped_profiles()[mode][0]["panels"]]
+    return [dict(i) for i in st._shipped_profiles()[mode][0][field]]
 
 
 def layout_warnings(session, mode="classic"):

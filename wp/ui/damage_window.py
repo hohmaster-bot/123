@@ -4,7 +4,8 @@ Simple form (the first one): a number, Enter = one hit without a type; the field
 next hit (its own pain). Complex form (the button or Ctrl+Enter): one hit = several rows, a row = a number and up to three
 tags (a damage type / a stat and the kind of its loss). Under both: what the hit WILL do (a dry run of the same command)
 and what reduction works in which row; the gear shows the reductions that fit this hit, an unticked one does not work.
-The window stays open until Esc or "Done". Rows and words: wp/app/hit_data.py. One hit = one command take_hit.
+The first row says where the hit goes (package 94): the hero, the balance, a weapon in the hands, the shield, the armor
+(wp/app/hit_where.py); for anything but the hero one number is enough. The window stays open until Esc or "Done". Rows and words: wp/app/hit_data.py. One hit = one command take_hit.
 """
 from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QIntValidator
@@ -12,9 +13,11 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QGridLayout, QHBox
                                QVBoxLayout, QWidget)
 
 from wp.app import hit_data as hd
+from wp.app import hit_where as hw
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
+from wp.ui.flow_layout import FlowLayout, flow_policy
 
 SIMPLE, COMPLEX = "damage", "damage_complex"       # the dialog ids: each form keeps its own size
 FIRST_ROWS = 3                         # rows of a fresh complex form (the owner's example has three)
@@ -61,7 +64,7 @@ class TagBox(QComboBox):
 
 
 class DamageWindow(SizedDialog, QDialog):
-    def __init__(self, win, maximum, report=None):
+    def __init__(self, win, maximum, report=None, where=hw.HERO):
         super().__init__(win)
         self.win, self.session, self.tr, self.maximum = win, win.session, win.tr, maximum
         self.report = report               # report(result): the block that opened it shows warnings and refusals too
@@ -69,7 +72,9 @@ class DamageWindow(SizedDialog, QDialog):
         self.lines = []                    # per row: what worked in it
         tr = self.tr
         self.setWindowTitle(tr("resources.button.take_damage"))
+        self.where = hw.HERO
         lay = QVBoxLayout(self)
+        lay.addWidget(self._where_row(tr))
         lay.addWidget(self._simple_page(tr))
         lay.addWidget(self._complex_page(tr))
         self.total = QLabel()
@@ -114,7 +119,46 @@ class DamageWindow(SizedDialog, QDialog):
             b.setAutoDefault(False)        # Enter is one thing here: the hit (keyPressEvent)
         self._show_form()
         self.setup_size(win, SIMPLE)
+        if where != hw.HERO:
+            self.set_where(where)
         self.amount.setFocus()
+
+    # ------------------------------------------------------------ where the hit goes
+    def _where_row(self, tr):
+        box = QWidget()
+        row = FlowLayout(box)
+        flow_policy(box)
+        row.addWidget(QLabel(tr("hit.where")))
+        self.places = {}
+        for place, name in hw.places(self.session):
+            b = self.places[place] = QPushButton(name or tr("hit.where.balance" if place == hw.BALANCE else "hit.where.hero"))
+            b.setToolTip(tr("hit.where.tip.%s" % ("thing" if name else place or "hero")))
+            cp.kind(b, cp.SEGMENT)
+            b.setCheckable(True)
+            b.setChecked(place == self.where)
+            b.setAutoDefault(False)
+            b.clicked.connect(lambda _=False, p=place: self.set_where(p))
+            row.addWidget(b)
+        return box
+
+    def set_where(self, place):
+        """Another target; a thing and the balance take one number, so the simple form is enough."""
+        self.where = place if place in self.places else hw.HERO
+        if self.where != hw.HERO and self.complex:
+            self.set_complex(False)
+        for p, b in self.places.items():
+            b.setChecked(p == self.where)
+        hero = self.where == hw.HERO
+        self.form_button.setEnabled(hero)
+        self.hint.setVisible(hero)
+        self.typed_hint.setVisible(hero and hd.has_reductions(self.session))
+        for box in self.half:
+            box.setVisible(hero)
+        self.preview()
+        self.amount.setFocus()
+
+    def _number(self):
+        return int(self.amount.text() or 0)
 
     def _half_box(self, name):
         box = QCheckBox(self.tr("hit.half", name=name))
@@ -252,6 +296,15 @@ class DamageWindow(SizedDialog, QDialog):
             return None                        # still being built
         for _n, _t, how in self.rows:
             how.hide()
+        if self.where != hw.HERO:
+            n, refusal, words = self._number(), None, self.tr("hit.total.empty")
+            if n:
+                words, refusal = hw.preview(self.session, self.tr, self.where, n)
+                words = i18n.text_for(refusal, self.win.lang()) if refusal is not None else "\n".join([self.tr("hit.total"), words])
+            cp.state(self.total, "")
+            self.total.setText(words)
+            self.apply_button.setEnabled(bool(n) and refusal is None)
+            return None
         try:
             rows = self.hit_rows()
         except hd.TagError as e:
@@ -319,6 +372,8 @@ class DamageWindow(SizedDialog, QDialog):
     # ------------------------------------------------------------ the hit
     def apply(self):
         """One hit = one command = one line of the journal and one undo; then the form is empty for the next one."""
+        if self.where != hw.HERO:
+            return self._apply_there()
         try:
             rows = self.hit_rows()
         except hd.TagError:
@@ -335,6 +390,23 @@ class DamageWindow(SizedDialog, QDialog):
         if self.report is not None:
             self.report(r, rows)
         cp.say(self.message, hd.hit_text(self.tr, rows, vars(r.info["report"])), cp.SUCCESS)
+        self.clear()
+        return r
+
+    def _apply_there(self):
+        n = self._number()
+        if not n:
+            return None
+        words, _refusal = hw.preview(self.session, self.tr, self.where, n)
+        command, params = hw.command(self.session, self.where, n)
+        r = self.result_ = self.session.dispatch(command, **params)
+        if not r.ok:
+            cp.say(self.message, i18n.text_for(r, self.win.lang()), cp.ERROR)
+            return r
+        cp.say(self.message, words, cp.SUCCESS)
+        if self.where not in dict(hw.places(self.session)):        # the thing broke for good
+            self.places[self.where].setEnabled(False)
+            self.set_where(hw.HERO)
         self.clear()
         return r
 
@@ -366,9 +438,9 @@ class DamageWindow(SizedDialog, QDialog):
         super().keyPressEvent(event)           # Esc closes
 
 
-def open_damage(win, maximum, report=None, rows=()):
-    """rows: ((number, tag, ...), ...) = the complex form, filled."""
-    dlg = DamageWindow(win, maximum, report)
+def open_damage(win, maximum, report=None, rows=(), where=hw.HERO):
+    """rows: ((number, tag, ...), ...) = the complex form, filled; where = the target chosen at once."""
+    dlg = DamageWindow(win, maximum, report, where)
     if rows:
         dlg.set_complex(True)
         for i, (n, *tags) in enumerate(rows):

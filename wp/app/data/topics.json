@@ -754,6 +754,11 @@
   "after_attack": ["all"],
   "set_pool_rule": ["resources", "combat", "log"],
   "set_addon_free": ["statuses", "combat", "log"],
+  "change_state": ["all"],
+  "switch_one": ["all"],
+  "hide_technique": ["attacks", "combat", "maneuvers", "items", "log"],
+  "source_correct": ["all"],
+  "source_reset": ["all"],
   "use_standard": ["attacks", "combat", "resources", "maneuvers", "statuses", "log"],
   "mark_start": [
    "all"

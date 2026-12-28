@@ -14,6 +14,7 @@ from wp.app import special_rows as sr
 from wp.app import standard_rows as sdr
 from wp.app import strikes as st
 from wp.app import style_pick
+from wp.app import throw_way as tw
 from wp.ui import components as cp
 from wp.ui import roll20_ui
 from wp.ui import weapon_ask
@@ -138,8 +139,8 @@ def copy_attack(win, run, rid, way="", alone=False, both=False, extra=()):
 
 
 def press_attack(win, run, rid):
-    """The attack button (the setting "the attack button copies the roll")."""
-    if not win.session.setting("roll_button_copies"):
+    """The attack button (the setting of the throws: wp/app/throw_way.py)."""
+    if not tw.copies(win.session):
         rows = st.rows_of(win.tr, win.session, rid)
         if not weapon_ask.loaded(win, run, [r["weapon"] for r in rows if r["empty"]]):
             return None
@@ -412,7 +413,8 @@ def context(win, widget, entries):
     def show(pos):
         menu = make(pos)
         if not win.quiet and widget.roll_actions:
-            menu.popup(widget.mapToGlobal(pos))
+            from wp.ui import ns_card
+            ns_card.popup(win, widget, "", menu, pos)
     widget.roll_menu = make
     owner = widget.parentWidget()          # the right click on the inside of a table comes to the table (package 87B)
     asks = owner if isinstance(owner, QAbstractScrollArea) and owner.viewport() is widget else widget

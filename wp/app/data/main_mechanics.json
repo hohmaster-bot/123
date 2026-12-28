@@ -1,0 +1,67 @@
+{
+ "format": 1,
+ "note": "Package 94 B.7: the mark 'main mechanic': what a player of the class presses in almost every fight. switches = families of which one works at a time: ONE button with a dash (main.switch.<id>), its members are buttons of abilities, '<ability>:<button>'. presses = a button of an ability: 'attack' = row 1 of the attacks (it changes an attack), 'combat' = the third row of the actions. The extra damage of an attack (Status.strike) needs no mark: it always stands in row 1. OPEN_QUESTIONS Q678. names = a shorter word on the button (an i18n key) where the name of the ability is used twice on the screen or is too long.",
+ "switches": [
+  {
+   "id": "foe",
+   "main": "attack",
+   "members": [
+    "reind_foe:foe",
+    "reind_second_foe:foe"
+   ]
+  },
+  {
+   "id": "land",
+   "main": "attack",
+   "members": [
+    "reind_land:land"
+   ]
+  },
+  {
+   "id": "task",
+   "main": "combat",
+   "members": [
+    "reind_focus:sneak",
+    "reind_focus:hold",
+    "reind_focus:hunt",
+    "reind_focus:clash",
+    "reind_focus:scout"
+   ]
+  }
+ ],
+ "presses": {
+  "skaut_pace:adapt": "attack",
+  "skaut_pace:dash": "combat",
+  "skaut_pace:impulse": "combat",
+  "skaut_pace:reaction": "combat",
+  "skaut_haste:haste": "combat",
+  "mekh_exo_overheat:overheat": "attack",
+  "mekh_exo:exo": "combat",
+  "mekh_exo_barrier:barrier": "combat",
+  "mekh_exo_antigrav:antigrav": "combat",
+  "mekh_doll_haste:haste": "combat",
+  "koldun_cerano_front:front": "attack",
+  "koldun_geo_armor:self": "combat",
+  "koldun_sacro_tears:tears": "combat",
+  "volsh_bond_book_2:stable": "combat",
+  "volsh_school_abjuration_2:drop_mark": "combat",
+  "volsh_school_conjuration_3:drop_mark": "combat",
+  "volsh_school_divination_2:drop_mark": "combat",
+  "volsh_school_enchantment_2:drop_mark": "combat",
+  "volsh_school_evocation_2:drop_mark": "combat",
+  "volsh_school_illusion_2:drop_mark": "combat",
+  "volsh_school_necromancy_3:drop_mark": "combat",
+  "volsh_school_transmutation_2:drop_mark": "combat",
+  "otst_unstable_strike:pay": "attack",
+  "otst_destab:pay": "attack",
+  "otst_shield:pay": "combat",
+  "otst_barrier:pay": "combat",
+  "otst_negation:pay": "combat",
+  "otst_calm:pay": "combat"
+ },
+ "names": {
+  "skaut_pace:reaction": "main.name.reaction_ac",
+  "skaut_haste:haste": "main.name.haste",
+  "mekh_exo:exo": "main.name.exo"
+ }
+}

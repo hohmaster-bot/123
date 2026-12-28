@@ -18,13 +18,13 @@ from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import layout_logic as ll
+from wp.ui import screen_pick as sp
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.notes_panel import NotesPanel
 from wp.ui.screen_blocks import SB
 from wp.ui.flow_layout import fit_columns
 
 CLASSIC = "classic"
-PANELS = "panels"
 COLS = ("block", "column", "position", "size", "visible")
 
 
@@ -84,6 +84,10 @@ class LayoutEditor(SizedDialog, QDialog):
     def tr(self, key, **params):
         return self.win.tr(key, **params)
 
+    def panels(self):
+        """The blocks of the main screen that is shown now (package 94: each screen keeps its own changes)."""
+        return sp.collection(sp.shown(self.win))
+
     def profile(self):
         return self.session.profile(CLASSIC)
 
@@ -100,7 +104,7 @@ class LayoutEditor(SizedDialog, QDialog):
         self.reset_button.setText(tr("layout_editor.reset"))
         self.tab_rows_label.setText(tr("layout_editor.tab_rows"))
         self.tab_rows.setValue(int(self.profile().get("tab_rows", 0) or 0))
-        items = [dict(i) for i in self.profile().get(PANELS, ())]
+        items = [dict(i) for i in self.profile().get(self.panels(), ())]
         self.items = sorted(items, key=lambda i: (ll.COLUMNS.index(i.get("dock")) if i.get("dock") in ll.COLUMNS
                                                   else -1, ll._key(i)))
         self.table.setRowCount(len(self.items))
@@ -117,7 +121,7 @@ class LayoutEditor(SizedDialog, QDialog):
             ids = [i["id"] for i in self.items]
             if keep in ids:
                 self.table.selectRow(ids.index(keep))
-        warn = ui_data.layout_warnings(self.session, CLASSIC)
+        warn = ui_data.layout_warnings(self.session, CLASSIC) if self.panels() == sp.PANELS else ()
         self.warning_ids = [w[0] for w in warn]
         self.warnings.setText("\n".join(("%s: %s" % (tr("panel." + p), tr("warning." + w))) if p else
                                         tr("warning." + w) for w, _i, p in warn) or tr("layout_editor.no_warnings"))
@@ -142,7 +146,7 @@ class LayoutEditor(SizedDialog, QDialog):
     # ------------------------------------------------------------ commands (settings only)
     def _edit(self, item_id, **fields):
         return self.win.session_settings("layout_edit", mode=CLASSIC, pid=self.profile().get("id"),
-                                         collection=PANELS, item_id=item_id, **fields)
+                                         collection=self.panels(), item_id=item_id, **fields)
 
     def _done(self, r, keep):
         if r is not None and not r.ok:
@@ -185,6 +189,9 @@ class LayoutEditor(SizedDialog, QDialog):
                                                     tab_rows=int(rows)), None)
 
     def reset(self):
+        if self.panels() == sp.PANELS_NEW:
+            home = ui_data.shipped_panels(CLASSIC, sp.PANELS_NEW)
+            return self._done(self.win.session_settings("profile_set", mode=CLASSIC, pid=self.profile().get("id"), panels_new=home), None)
         return self._done(self.win.session_settings("profile_reset", mode=CLASSIC, pid=self.profile().get("id")),
                           None)
 

@@ -26,6 +26,8 @@ def targets_of(number):
         return (number, "attack", "rolls")
     if number in ("initiative", "cmb"):
         return (number, "rolls")
+    if number.startswith(sr.SKILL):        # package 94: a skill has its conditions too
+        return (number, "skill", "rolls")
     target, _ = sr.target_of(number)
     return (target,) if target else ()
 

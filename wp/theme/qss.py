@@ -187,6 +187,11 @@ def _sizes(toks, shell, scale, density):
         out[name + "_in"], out[name + "_focus"] = _px(h - SIDES * border), _px(h - SIDES * ring)
     for name, v in shell["cards"].items():        # package 93: the small card of a number
         out[name] = _px(v * scale)
+    for name, v in shell["grid"].items():         # package 94: the buttons and the cells of the new screen
+        h = v * scale
+        out[name], out[name + "_in"], out[name + "_focus"] = _px(h), _px(h - SIDES * border), _px(h - SIDES * ring)
+    if "font_body" in toks:
+        out["font_value"] = _px(float(toks["font_body"]) * shell["value_px"] / shell["icon_text_px"])
     pad = float(out["space_2"])
     out["pad"], out["pad_focus"] = _px(pad), _px(max(0.0, pad + border - ring))
     target = max(float(shell["min_target"]), shell["min_target"] * scale)

@@ -288,7 +288,7 @@ def _():
     def text(name):
         with open(os.path.join(ROOT, "wp", "ui", name), encoding="utf-8") as f:
             return f.read()
-    return "Board(" in text("window.py"), "ls.SPEC" in text("board.py") and "ls.Plan" in text("board.py")
+    return "sp.board(self)" in text("window.py") and "Board(" in text("screen_pick.py"), "ls.SPEC" in text("board.py") and "ls.Plan" in text("board.py")
 
 
 if __name__ == "__main__":

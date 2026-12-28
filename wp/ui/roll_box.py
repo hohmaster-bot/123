@@ -1,17 +1,17 @@
-"""Settings > "Quick access" > "Rolls" (package 79b part E): the format of the copied text, what the attack button does,
-which rolls of an attack are written; package 86 R: where a roll goes (the clipboard, or also into the chat of Roll20),
+"""Settings > "Quick access" > "Rolls" (package 79b part E): the format of the copied text, which rolls of an attack are written; package 86 R: where a roll goes (the clipboard, or also into the chat of Roll20),
 the browser, "Open Roll20", three steps in words and "Check"."""
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import roll_text as rt
 from wp.app import strikes as st
+from wp.app import throw_way as tw
 from wp.ui import roll20_ui as r20
 from wp.ui.flow_layout import FlowLayout
 
 TICKS = tuple("roll_" + p for p in rt.PARTS)
 APART = "roll_lucky_apart"                 # the lucky attack when the damage has its own button
-CHECKS = ("roll_button_copies",) + TICKS + (APART,)
-WORDS = {"roll_button_copies": "roll.button_copies", APART: "roll.tick.lucky"}
+CHECKS = TICKS + (APART,)
+WORDS = {APART: "roll.tick.lucky"}
 BY_WAY = {"roll_lucky": False, "roll_damage": False, APART: True}          # shown when the damage is apart / together
 LEAST_LETTERS = 24                          # of the closed list of the browsers (UI)
 
@@ -29,9 +29,9 @@ class RollBox(QWidget):
         form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         lay.addLayout(form)
         self.target_name, self.target = QLabel(), QComboBox()
-        for t in r20.TARGETS:
+        for t in tw.WAYS:
             self.target.addItem(t, t)
-        self.target.activated.connect(lambda i: self.set(r20.TARGET, self.target.itemData(i)))
+        self.target.activated.connect(lambda i: self.set_way(self.target.itemData(i)))
         form.addRow(self.target_name, self.target)
         self._roll20(lay)
         more = QFormLayout()
@@ -98,6 +98,12 @@ class RollBox(QWidget):
         if not self._busy:
             self.win.set_setting(key, value)
 
+    def set_way(self, way):
+        """One choice, kept in the two settings of before (wp/app/throw_way.py)."""
+        for key, value in tw.fields(way):
+            if self.win.session.setting(key) != value:
+                self.set(key, value)
+
     def retranslate(self, tr):
         self.title.setText(tr("roll.box"))
         self.target_name.setText(tr("roll.target"))
@@ -139,7 +145,7 @@ class RollBox(QWidget):
     def refresh(self, session):
         self._busy = True
         try:
-            self.target.setCurrentIndex(max(0, self.target.findData(session.setting(r20.TARGET))))
+            self.target.setCurrentIndex(max(0, self.target.findData(tw.now(session))))
             self._show_roll20(session)
             self.format.setCurrentIndex(max(0, self.format.findData(session.setting("roll_format"))))
             for key, box in self.checks.items():

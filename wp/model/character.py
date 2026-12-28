@@ -104,8 +104,7 @@ class Item:
     activation_day: int = 0            # spirit price for "day" (until the short rest); 0 = not set
     activation_decade: int = 0         # spirit price for "decade" (until the long rest); 0 = not set
     active_until: str = ""             # state while activated: "short" / "long"
-    # weapon card (owner's table)
-    groups: Tuple[str, ...] = ()       # weapon groups this weapon belongs to (any number)
+    groups: Tuple[str, ...] = ()       # the weapon card (owner's table): weapon groups this weapon belongs to (any number)
     wkind: str = ""                    # weapon kind id = the catalog card id (a maneuver tag, package 12 B)
     icon: str = ""                     # weapon picture (package 79b); "" = the one of its weapon group
     required_level: int = 0            # qualification level (weapons.md), from the card's qualification
@@ -168,6 +167,7 @@ class Item:
     masterwork_crit: int = 0           # package 93: the crit of a masterwork one starts here; 0 = as usual
     parry_hardness: int = 0            # package 93: its hardness is so much higher against the damage of a parry
     twf_trained: bool = False          # package 93: its two ends need no feat for two weapons
+    hidden_techniques: Tuple[str, ...] = ()   # package 94: its techniques the player put away (commands/main_cmds.py)
 
 
 @dataclass(frozen=True)
@@ -347,8 +347,7 @@ class Character:
     temp_hp: int = 0
     temp_hp_spent: int = 0             # own effect temp HP already used (target temp_hp, package 35)
     journal_notes: int = 0             # journal notes written (journal_note; the text is in its journal line, pkg 35)
-    # balance / BP (maxima derived)
-    balance_current: int = 0
+    balance_current: int = 0           # balance / BP (maxima derived)
     balance_bonus: int = 0             # race, class, other
     balance_regen_bonus: int = 0
     bp_current: int = 0                # may be above max: "overcap" (narrative BP...), package 8 C
@@ -471,6 +470,7 @@ class Character:
     creatures: Tuple[Any, ...] = ()    # package 48: the summons (model/summon_types.Creature; RULES/summons.md)
     creature_counter: int = 0          # last creature id number (never reused)
     asleep: Asleep = Asleep()          # package 87C: what a style of another rule set keeps (model/asleep.py)
+    hidden_techniques: Tuple[str, ...] = ()   # package 94: put away by the player (commands/main_cmds.py hide_technique)
 
     def __post_init__(self):
         # dict fields are read-only mappings (package 16 A7): no in-place change without a command

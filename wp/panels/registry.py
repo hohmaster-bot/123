@@ -104,7 +104,7 @@ def _ref(pid, mode):
 def check_item(collection, item, mode):
     """A classic panel item must name a registry panel (field "panel"); a cell or element MAY name one."""
     pid = item.get("panel")
-    if collection == "panels" and not pid:
+    if collection in ("panels", "panels_new") and not pid:
         return PANEL_NEEDED, {"values": ("panel",)}
     return _ref(pid, mode) if pid else None
 
@@ -112,14 +112,14 @@ def check_item(collection, item, mode):
 def check_profile(profile, mode):
     """Warnings (never refusals) for a stored profile: (reason, item id, panel id)."""
     out = []
-    for coll in ("panels", "cells", "elements"):
+    for coll in ("panels", "panels_new", "cells", "elements"):
         for item in profile.get(coll, ()):
             pid = item.get("panel")
             if pid:
                 bad = _ref(pid, mode)
                 if bad:
                     out.append((bad[0], item.get("id", ""), pid))
-            elif coll == "panels":
+            elif coll in ("panels", "panels_new"):
                 out.append((PANEL_NEEDED, item.get("id", ""), ""))
     return tuple(out)
 

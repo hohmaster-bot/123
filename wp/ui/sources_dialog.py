@@ -61,6 +61,28 @@ def detail_lines(tr, v):
     return out
 
 
+def name_of(tr, session, number):
+    """The number in words (package 59, GP43: a pool, an AC cell and a status by their names, never an id)."""
+    n, ch = number, session.character
+    if n.startswith("skill:"):              # package 58 (GP24): the bonus of one skill, by its name
+        return tr("sources.skill", name=tl.skill_name(tr, n[len("skill:"):]))
+    head, _sep, rest = n.partition(":")
+    if head == "ability":                   # package 62: one ability score
+        return tr("stat." + rest)
+    if head == "pool":
+        p = next((x for x in ch.pools if x.pid == rest), None) if ch is not None else None
+        return (p.name if p is not None and p.name else rest)
+    if head == "status":
+        st = next((x for x in ch.statuses if x.sid == rest), None) if ch is not None else None
+        return (st.name if st is not None and st.name else rest)
+    if head in ("hit", "damage"):             # package 94: one attack
+        thing = next((i.name for i in ch.items if i.iid == rest), None) if ch is not None else None
+        return tr("card.of_" + head, name=thing or tl.label(tr, "weapon_group." + rest, rest))
+    if head == "ac":
+        return tr("sources.ac_cell", cell=tl.label(tr, "ac_cell." + rest, rest))
+    return tl.label(tr, "number." + n, n)
+
+
 class SourcesDialog(SizedDialog, QDialog):
     def __init__(self, win, number):
         super().__init__(win)
@@ -103,22 +125,7 @@ class SourcesDialog(SizedDialog, QDialog):
         return row_label(tr, self.session, raw)
 
     def number_name(self, tr):
-        """The number in words (package 59, GP43: a pool, an AC cell and a status by their names, never an id)."""
-        n, ch = self.number, self.session.character
-        if n.startswith("skill:"):              # package 58 (GP24): the bonus of one skill, by its name
-            return tr("sources.skill", name=tl.skill_name(tr, n[len("skill:"):]))
-        head, _sep, rest = n.partition(":")
-        if head == "ability":                   # package 62: one ability score
-            return tr("stat." + rest)
-        if head == "pool":
-            p = next((x for x in ch.pools if x.pid == rest), None) if ch is not None else None
-            return (p.name if p is not None and p.name else rest)
-        if head == "status":
-            st = next((x for x in ch.statuses if x.sid == rest), None) if ch is not None else None
-            return (st.name if st is not None and st.name else rest)
-        if head == "ac":
-            return tr("sources.ac_cell", cell=tl.label(tr, "ac_cell." + rest, rest))
-        return tl.label(tr, "number." + n, n)
+        return name_of(tr, self.session, self.number)
 
     def tr(self, key, **params):
         return self.win.tr(key, **params)
@@ -252,8 +259,12 @@ class SourcesDialog(SizedDialog, QDialog):
         return self._run("source_remove", sid=sid)
 
 
-def open_sources(win, number):
+def open_sources(win, number, widget=None):
     """Open (or re-point) the one Sources dialog of the window; tests (quiet) get it without showing it."""
+    from wp.ui import screen_pick
+    if screen_pick.is_new(win):            # package 94 B.10: the card of the number
+        from wp.ui import ns_number
+        return ns_number.open_card(win, number, widget)
     dlg = SourcesDialog(win, number)
     win.sources = dlg
     if not win.quiet:

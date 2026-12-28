@@ -107,6 +107,7 @@ class Plan(object):
     def __init__(self, bp, squeeze, facts, spec, measure):
         self.bp, self.squeeze, self.facts, self.spec, self.measure = bp, squeeze, facts, spec, measure
         self.s = sizes(squeeze, spec)
+        self.rows_gap = None                 # package 94: another distance between the blocks of a column
         self.rects, self.columns, self.switches = {}, [], []
         self.free = {}                       # {block standing low: the empty rect above it}
         self.stats = self.state = ""
@@ -153,6 +154,9 @@ class Plan(object):
             return shown(node, self.facts, self.squeeze, self.spec)
         return bool(self.kids(node)[1])
 
+    def between(self):
+        return self.s["gap"] if self.rows_gap is None else self.rows_gap
+
     def min_w(self, node):
         way, kids = self.kids(node)
         if not way:
@@ -176,7 +180,7 @@ class Plan(object):
             return self.leaf_height(node, w)
         if way == "row":
             return max(self.height(k, kw) for k, kw in zip(kids, self.widths(kids, w)))
-        return sum(self.height(k, w) for k in kids) + self.s["gap"] * (len(kids) - 1)
+        return sum(self.height(k, w) for k in kids) + self.between() * (len(kids) - 1)
 
     def want(self, node, w):
         """The height at which nothing of the node scrolls (a list block: all its rows)."""
@@ -185,7 +189,7 @@ class Plan(object):
         way, kids = self.kids(node)
         if way == "row":
             return max(self.want(k, kw) for k, kw in zip(kids, self.widths(kids, w)))
-        return sum(self.want(k, w) for k in kids) + self.s["gap"] * (len(kids) - 1)
+        return sum(self.want(k, w) for k in kids) + self.between() * (len(kids) - 1)
 
     def grow(self, node):
         way, kids = self.kids(node)
@@ -209,18 +213,18 @@ class Plan(object):
                 self.put(k, x, y, kw, h)
                 x += kw + self.s["gap"]
             return
-        hs = column(h - self.s["gap"] * (len(kids) - 1),
+        hs = column(h - self.between() * (len(kids) - 1),
                     [(self.height(k, w), self.want(k, w), self.grow(k)) for k in kids])
         for k, kh in zip(kids, hs):
             self.put(k, x, y, w, kh)
-            y += kh + self.s["gap"]
+            y += kh + self.between()
 
     def run(self, width, height):
         s, body = self.s, self.bp["body"]
         x, w = s["outer"], width - 2 * s["outer"]
         head, top = self.head(w), self.top
         self.rects["header"] = (x, top, w, head)
-        y = top + head + s["gap"]
+        y = top + head + self.between()
         low = height - s["outer"]
         for bid in ("strip", "hint"):           # from the bottom up; the strip only when the header has no room
             if self.strip() if bid == "strip" else self.there(bid):

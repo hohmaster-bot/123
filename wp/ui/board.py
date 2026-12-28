@@ -22,6 +22,7 @@ from wp.ui import layout_profile as lp
 from wp.ui import layout_spec as ls
 from wp.ui.attacks_part import PART, AttacksPart
 from wp.ui.header_block import Header
+from wp.ui import screen_pick as sp
 
 CLASSIC = "classic"
 HEAD = ("identity", "experience_strip")            # the blocks of the header (always in it)
@@ -110,6 +111,8 @@ class LivePlan(ls.Plan):
 
 
 class Board(QWidget):
+    screen = sp.OLD                    # package 94: which of the two main screens this is (screen_pick.py)
+
     def __init__(self, win, hint):
         super().__init__()
         self.setObjectName("central")
@@ -117,14 +120,21 @@ class Board(QWidget):
         self.pixmap, self.alpha, self.path = None, 0, ""
         self.gap, self.scale, self.level, self.pick, self.expanded, self.done = 8, 1.0, 0, "ac", None, None
         self.squeezed = None
-        self.spec = copy.deepcopy(ls.SPEC)
-        self.spec["squeeze"] = [dict(self.spec["squeeze"][0], **AIR)] + self.spec["squeeze"]
-        self.header = Header()
+        self.spec = self.make_spec()
+        self.header = self.make_header()
         self.header.setParent(self)
         hint.setParent(self)
         self.hint.here = lambda: not hint.isHidden()
         self.parts, self.blocks, self.sizes = {HINT: hint}, {}, {}       # parts: by the spec id; blocks: by the profile id
         self.build()
+
+    def make_spec(self):
+        out = copy.deepcopy(ls.SPEC)
+        out["squeeze"] = [dict(out["squeeze"][0], **AIR)] + out["squeeze"]
+        return out
+
+    def make_header(self):
+        return Header()
 
     # ------------------------------------------------------------ the blocks from the profile
     @staticmethod

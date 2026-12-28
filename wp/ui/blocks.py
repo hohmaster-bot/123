@@ -160,10 +160,11 @@ class Placeholder(Block):
         self.note.setText("%s; %s" % (tr("shell.placeholder"), tr("shell.reads", views=views)))
 
 
-def make(pid, item, shell):
+def make(pid, item, shell, types=None):
     """The block of a layout item; an unknown one (a panel without a window of its own yet) = the placeholder."""
-    for name, (module, cls) in TYPES.items():
-        if pid == name:
+    for known in (types or {}, TYPES):         # package 94: the new screen has blocks of its own for the same panels
+        if pid in known:
+            module, cls = known[pid]
             return getattr(importlib.import_module(module), cls)(pid, item, shell)
     return Placeholder(pid, item, shell)
 

@@ -12,6 +12,9 @@ from wp.app.session import SETTINGS_TOPICS
 from wp.ui import components as cp
 from wp.ui import creature_card as cc
 from wp.ui import creature_windows as cw
+from wp.ui import ns_creature
+from wp.ui import ns_strip
+from wp.ui import screen_pick as sp
 from wp.ui import tube_logic as tl
 from wp.ui.tube import color
 
@@ -84,7 +87,7 @@ class Strip(QWidget):
         return int(n * (self.scale() if self.scale else float(self.win.session.setting("ui_scale"))))
 
     def refresh(self, now):
-        s, found = self.win.session, cv.companions(self.win.session)
+        s, found = self.win.session, self.keeper.found()
         cp.drop_focus(self)
         while self.lay.count():
             w = self.lay.takeAt(0).widget()
@@ -97,10 +100,19 @@ class Strip(QWidget):
             return
         name = character_name(s)
         hp = s.view("resources")["hp"]
+        if self.scale is None and sp.is_new(self.win):          # package 94 B.1: equal cells with "+" on the new main screen
+            ns_strip.fill_strip(self, found, (name, (hp["current"], hp["max"])), now)
+            return
         self._add(Portrait(self, "", name, (hp["current"], hp["max"])), name, now)
         for b in found:
             h = b["head"]
             self._add(Portrait(self, h["id"], h["name"], (h["hp"], h["hp_max"]), b), cv.line(self.win.tr, b), now)
+
+    def wheelEvent(self, event):
+        """The mouse wheel over the strip: the next one, the one before."""
+        if self.scale is None and event.angleDelta().y():
+            self.keeper.next(-1 if event.angleDelta().y() > 0 else 1)
+            event.accept()
 
     def _add(self, p, tip, now):
         p.setChecked(p.cid == now)
@@ -172,6 +184,7 @@ class Creatures(QObject):
         bar = self.win.menuBar()
         old = bar.cornerWidget()
         box = QWidget()
+        box.setObjectName("list_inner")
         row = QHBoxLayout(box)
         row.setContentsMargins(0, 0, 0, 0)
         row.addWidget(self.strip)
@@ -180,6 +193,12 @@ class Creatures(QObject):
         self.corner = box
         bar.setCornerWidget(box)
         self.win.session.subscribe(self.on_topics)
+
+    def found(self):
+        """Who stands in the strip: the companions; on the new main screen every creature that is on (package 94 B.1)."""
+        if sp.is_new(self.win) and not self.lite_on():
+            return tuple(b for b in cv.listed(self.win.session) if b["head"]["active"] or b["head"]["tier"] == cv.COMPANION)
+        return cv.companions(self.win.session)
 
     # ------------------------------------------------------------ what is shown
     def on_topics(self, topics):
@@ -197,7 +216,7 @@ class Creatures(QObject):
     def refresh(self):
         """Everything of the creatures that is on the screen."""
         have = {b["head"]["id"] for b in cv.cards(self.win.session)}
-        if self.now and self.now not in {b["head"]["id"] for b in cv.companions(self.win.session)}:
+        if self.now and self.now not in {b["head"]["id"] for b in self.found()}:
             self.now = ""
         for w in list(self.windows.values()):
             w.refresh()
@@ -221,24 +240,42 @@ class Creatures(QObject):
         """The corner of the menu takes the width of the portraits of now."""
         if self.win.gone:
             return
+        high = 0
+        if sp.is_new(self.win) and not self.lite_on():       # 28 px and the air around them, with creatures or without
+            s = float(self.win.session.setting("ui_scale"))
+            high = round((ns_strip.SPEC["px"]["creature_h"] + 8) * s)
+            self.corner.layout().setContentsMargins(0, round(4 * s), round(8 * s), round(3 * s))
+        else:
+            self.corner.layout().setContentsMargins(0, 0, 0, 0)
+        self.corner.setMinimumHeight(high)
         self.corner.layout().activate()
         self.corner.adjustSize()
         self.win.menuBar().setCornerWidget(self.corner)
         self.corner.setVisible(True)
 
+    def fit(self):
+        """The window has another width: as many cells as fit now (the new main screen)."""
+        if self.found() and getattr(self.strip, "fitted", None) not in (None, ns_strip.room(self.strip)):
+            self.strip.refresh(self.now)
+            self.measure()
+
     def show_creature(self, cid):
         """The card of a companion in place of the sheet; "" = the character again."""
-        if cid and self.page is None:
-            self.page = CreaturePage(self)
+        kind = ns_creature.NewPage if sp.is_new(self.win) else CreaturePage
+        if cid and type(self.page) is not kind:
+            if self.page is not None:
+                self.stack.removeWidget(self.page)
+                self.page.deleteLater()
+            self.page = kind(self)
             self.stack.addWidget(self.page)
         self.now = cid
         self.refresh()
         return self.now
 
-    def next(self):
+    def next(self, step=1):
         """The key "next companion": the character, the first companion ... and again."""
-        ring = [""] + [b["head"]["id"] for b in cv.companions(self.win.session)]
-        return self.show_creature(ring[(ring.index(self.now) + 1) % len(ring)] if self.now in ring else "")
+        ring = [""] + [b["head"]["id"] for b in self.found()]
+        return self.show_creature(ring[(ring.index(self.now) + step) % len(ring)] if self.now in ring else "")
 
     def apart(self, cid):
         """The card in a window of its own (one per creature); in Lite the small one."""

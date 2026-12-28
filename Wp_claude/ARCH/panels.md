@@ -30,3 +30,7 @@ block ids below are layout blocks, added to the registry in the UI phase, Wp_cla
   item may name a panel or a block. PANELS stays the list of views (18).
 - The shipped classic default profile is the Classic screen v2: experience_strip (top); identity, resources (left);
   ac_block + parameters (one row), statuses, favorites, reminders (center); tabs, combat (right); bottom_strip.
+
+## The collection `panels_new` (package 94)
+The classic profile holds two collections of blocks: `panels` (the former arrangement) and `panels_new` (the new main screen), the same
+records, checked by the same code (`wp/panels/registry.py`, `wp/settings/heal.py`). A block is known by the same panel id in both.

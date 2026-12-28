@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QComboBox, QDialo
                                QLineEdit, QMenu, QPlainTextEdit, QSpinBox, QTextEdit, QToolTip, QVBoxLayout, QWidget)
 
 from wp.app import quick_cells as qc
+from wp.ui import ns_card
 from wp.ui import roll_copy as rc
 from wp.ui import quick_drag
 from wp.ui import quick_run
@@ -89,6 +90,7 @@ class QuickPanel(QWidget):
         self.side, self.gap, self.colors, self.scale = HANDLE + HANDLE, 4, {}, 1.0
         self.editing, self.preview, self.started, self.menu, self.dialog = False, None, None, None, None
         self.hint_text = ""
+        self.columns, self.box, self.shown_rows = 0, None, 0      # package 94: a fixed row of oblong cells, how many rows are open
         self.edges = {s: Edge(self, s) for s in (RIGHT, BOTTOM)}
         for s, e in self.edges.items():
             e.moved.connect(lambda d, s=s: self.drag(s, d))
@@ -114,6 +116,8 @@ class QuickPanel(QWidget):
 
     def cell_side(self, room):
         """The size of a cell; the small one when only with it the whole row fits."""
+        if self.box:
+            return self.box[0]
         want = (self.preview or (0, self.data["columns"]))[1]
         small = min(self.side, int(SMALL * self.scale))
         return small if self.fit(room, self.side) < want <= self.fit(room, small) else self.side
@@ -121,16 +125,22 @@ class QuickPanel(QWidget):
     def shape(self, room):
         """(cells, columns that fit this width, rows)."""
         n, want = self.preview or (self.data["cells"], self.data["columns"])
+        if self.columns:
+            return n, self.columns, -(-n // self.columns)
         cols = max(1, min(want, self.fit(room, self.cell_side(room))))
         return n, cols, (n + cols - 1) // cols
 
     def height_for(self, room, rows=0):
-        rows = rows or self.shape(room)[2]
+        rows = rows or self.shown_rows or self.shape(room)[2]
+        if self.box:
+            return rows * (self.box[1] + self.gap) - self.gap
         return rows * (self.cell_side(room) + self.gap) - self.gap + self.tail()
 
     def place(self):
         n, cols, rows = self.shape(self.width())
         side, tail = self.cell_side(self.width()), self.tail()
+        if self.box:                           # ten equal cells over the width there is
+            return self._oblong(n, cols)
         step = side + self.gap
         left = max(0, (self.width() - tail - cols * step + self.gap) // 2)
         for i, c in enumerate(self.cells):
@@ -141,6 +151,16 @@ class QuickPanel(QWidget):
         self.edges[BOTTOM].setGeometry(left, h, w, tail)
         for e in self.edges.values():
             e.setVisible(self.editing)
+        self.setMinimumHeight(self.height_for(self.width()))
+
+    def _oblong(self, n, cols):
+        w, h = self.box
+        w = min(w, (self.width() + self.gap) // cols - self.gap)
+        for i, c in enumerate(self.cells):
+            c.setGeometry(i % cols * (w + self.gap), i // cols * (h + self.gap), w, h)
+            c.setVisible(i < n and i // cols < (self.shown_rows or n))
+        for e in self.edges.values():
+            e.hide()
         self.setMinimumHeight(self.height_for(self.width()))
 
     def resizeEvent(self, event):
@@ -162,6 +182,10 @@ class QuickPanel(QWidget):
         self.session, self._tr, self.lang, self.editing = session, tr, lang, bool(editing)
         self.colors, self.scale, self.side, self.gap = colors, scale, int(side), int(gap)
         self.data = qc.view(session)
+        if self.columns:
+            kept = qc.full(session)                # the first row is always whole
+            n = max(self.columns, self.data["cells"])
+            self.data = dict(self.data, cells=n, columns=self.columns, layout=tuple((kept + [{}] * n)[:n]))
         self._have(self.data["cells"])
         for s, e in self.edges.items():
             e.color = QColor(colors.get("accent", "#808080"))
@@ -267,7 +291,7 @@ class QuickPanel(QWidget):
                 acts[key].setEnabled(may)
         self.menu = menu
         if not self.host.win.quiet:
-            menu.popup(self.cells[i].mapToGlobal(at))
+            ns_card.popup(self.host.win, self.cells[i], self.data["layout"][i].get("name", ""), menu, at)
         return acts
 
     # ------------------------------------------------------------ a press

@@ -221,6 +221,23 @@ Package 75: the look (theme, sizes, `classic` and `lite`) is a design profile an
   differences (hidden, column, order, size); an old profile gets the new blocks by itself. The window never writes it.
 - Tests: ui/test_p70e.py, test_p67b.py (sizes), test_p66a.py (the spec); breaks/pkg70.py; pictures ui_shots/main_*.png.
 
+## The new main screen (package 94)
+- Two arrangements of the full window: NEW (`layout_spec.json` "screen_new", the blocks `wp/ui/ns_*.py`) and the FORMER one (the section
+  above). Which one: `wp/ui/screen_pick.py`, the setting `screen` ("" = by itself: an arrangement the player never changed gets the new
+  screen, a changed one stays and a strip asks once; "new" / "old" = the menu «Вид»). The places of each are kept apart in the profile
+  (`panels` / `panels_new`), so switching loses neither. Tests of former packages run on the former one (a quiet window; `WP_SCREEN=new`
+  turns it round).
+- Blocks: `ns_board` (the places), `ns_head`, `ns_resources`, `ns_cells` (AC, saves and parameters), `ns_statuses`, `ns_attacks` +
+  `ns_techniques` + `ns_abilities`, `ns_combat`, `ns_tabs`, `ns_quick`, `ns_reminders`, `ns_strip` + `ns_creature` (the strip of the
+  creatures and the page of one). Shared parts: `ns_kit` (buttons, columns, cut words), `ns_card` (the one small card), `ns_number`
+  (the card of a number, instead of the window «Источники»).
+- What stands in the rows of the class comes from data: `wp/app/data/main_mechanics.json` (switches = one of several; presses =
+  "attack" or "combat"), read by `wp/app/main_rows.py`. A new class adds rows there, no code.
+- The window asks the sheet through `wp/app/main_facts.py`, `main_rows.py`, `hit_where.py` (where a hit goes), `throw_way.py` (the one
+  setting of the throws). Commands: `wp/commands/main_cmds.py` (`switch_one`, `hide_technique`, `change_state`), `source_correct`,
+  `source_reset`.
+- `UI/screen_places.json` -> `tools/make_screen_places.py` -> `UI/SCREEN_PLACES.md`: every control of the former screen and its new place.
+
 ## The creation window (package 82)
 One separate window beside the main one (`wp/ui/creation_window.py`); its preview is a `MainWindow(preview=True)`.
 The whole description: ARCH/creation.md.

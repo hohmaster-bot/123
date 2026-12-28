@@ -64,7 +64,7 @@ ENTRIES = [
          suites=PE, rule="E1: parts of 0 are left out"),
     dict(id="p79b-roll-combat", file=RC, old='    if combat or not rows[0]["available"]:',
          new='    if True:', suites=PE, rule="E4: out of combat copying counts nothing"),
-    dict(id="p79b-roll-button", file=RC, old="    if not win.session.setting(\"roll_button_copies\"):", new="    if False:",
+    dict(id="p79b-roll-button", file=RC, old="    if not tw.copies(win.session):", new="    if False:",
          suites=PE, rule="E4: the setting switches the copy of the button off"),
     # ------------------------------------------------------------ F: the iteration of attacks
     dict(id="p79b-iter-last", file=IT, old="    return int(steps[min(max(0, int(count)), len(steps) - 1)])",

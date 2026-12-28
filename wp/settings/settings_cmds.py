@@ -23,8 +23,8 @@ from wp.settings import schema as sch
 from wp.settings import store as st
 
 REGISTRY = {}
-COLLECTIONS = {"classic": ("panels", "cells"), "lite": ("elements",)}
-ITEM_KIND = {"panels": "panel", "cells": "cell", "elements": "element"}
+COLLECTIONS = {"classic": ("panels", "panels_new", "cells"), "lite": ("elements",)}
+ITEM_KIND = {"panels": "panel", "panels_new": "panel", "cells": "cell", "elements": "element"}
 
 
 @dataclass(frozen=True)

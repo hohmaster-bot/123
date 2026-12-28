@@ -17,6 +17,7 @@ from wp.app import radial_data as rm
 from wp.app import small_card as sc
 from wp.app import strike_wheel as sw
 from wp.app import strikes as st
+from wp.app import throw_way as tw
 from wp.ui import roll_copy as rc
 from wp.ui import strike_paint
 from wp.ui.radial_paint import PAD, SIDE_MIN
@@ -123,7 +124,7 @@ class StrikeWheel(RadialMenu):
         ways = {"alone": part == sw.HIT, "both": part == sw.BOTH, "extra": extra}
         if what == "maneuver":
             return rc.copy_maneuver(win, oid, run=run, record=rid, **ways)
-        if part == sw.BOTH and not win.session.setting("roll_button_copies"):
+        if part == sw.BOTH and not tw.copies(win.session):
             return run("use_attack", rid=rid, **({"way": cell.way} if cell.way else {}))
         return rc.copy_attack(win, run, rid, cell.way, **ways)
 

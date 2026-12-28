@@ -23,6 +23,7 @@ from wp.app import strikes as st
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import ns_card
 from wp.ui import quick_drag
 from wp.ui import icons as ui_icons
 from wp.ui import run_action as act
@@ -192,7 +193,7 @@ class SpellsPage(Page):
             acts["quick"] = menu.addAction(text)
             acts["quick"].triggered.connect(lambda _=False, run=do: run())
         if not win.quiet:
-            menu.popup(self.table.viewport().mapToGlobal(at or QPoint()))
+            ns_card.popup(win, self.table.viewport(), name, menu, at or QPoint())
         return acts
 
     def cost_text(self, tr, o):

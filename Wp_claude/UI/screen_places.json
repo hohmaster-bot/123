@@ -1,0 +1,295 @@
+{
+ "note": "Package 94: every control of the blocks of the former main screen and its place on the new one: [the id of UI/inventory.json (regular expression, the first that fits), the place in words, the probe of tests/ui/test_p94_places.py]. Menus, windows, forms and the pages of the tabs are the same on both screens. tools/make_screen_places.py writes UI/SCREEN_PLACES.md.",
+ "rules": [
+  [
+   "^block:ac_block/AcBlock\\.cells\\.ac:5$",
+   "КД: средняя клетка «Вы» (не нажимается, как раньше)",
+   "ac:5"
+  ],
+  [
+   "^block:ac_block/AcBlock\\.cells\\.",
+   "КД: та же клетка; любая кнопка мыши открывает карточку числа",
+   "ac"
+  ],
+  [
+   "^block:ac_block/ModesLine",
+   "КД: строка заголовка, «врасплох» и «касание»; нажатие открывает карточку",
+   "ac_mode"
+  ],
+  [
+   "^block:bottom_strip/.*attention",
+   "Ресурсы: строка «Внимание» под «Комфортом» (когда не 0); задаётся в карточке",
+   "attention"
+  ],
+  [
+   "^block:bottom_strip/.*initiative",
+   "Спасброски и параметры: «Инициатива», левая кнопка бросает",
+   "param:initiative"
+  ],
+  [
+   "^block:bottom_strip/.*temp_hp",
+   "Ресурсы: нажатие на ХП, поле «Временные»; отметка в строке ХП",
+   "temp_hp"
+  ],
+  [
+   "CombatBlock\\.buttons\\.arms$",
+   "Бой: «Сменить оружие ▾»",
+   "combat:arms"
+  ],
+  [
+   "CombatBlock\\.buttons\\.attacks$",
+   "Блок атак: он всегда открыт",
+   "attacks"
+  ],
+  [
+   "CombatBlock\\.buttons\\.combat$",
+   "Бой: «Начать бой» / «Закончить бой»",
+   "combat:end"
+  ],
+  [
+   "CombatBlock\\.buttons\\.heal$|resources/hp/Row\\.button_widgets\\.heal$",
+   "Ресурсы: «Лечить» под ХП",
+   "heal"
+  ],
+  [
+   "CombatBlock\\.buttons\\.take_damage$|resources/hp/Row\\.button_widgets\\.take_damage$",
+   "Ресурсы: «Получить урон» под ХП",
+   "damage"
+  ],
+  [
+   "CombatBlock\\.buttons\\.log$",
+   "Бой: «Прочее ▾» → «Лог боя»",
+   "other:log"
+  ],
+  [
+   "CombatBlock\\.buttons\\.move$",
+   "Бой: «Движение: N»",
+   "combat:move"
+  ],
+  [
+   "CombatBlock\\.buttons\\.(ways)$",
+   "Бой: ▾ у «Движения»",
+   "combat:ways"
+  ],
+  [
+   "CombatBlock\\.buttons\\.rare$",
+   "Бой: «Прочее ▾»",
+   "combat:rare"
+  ],
+  [
+   "CombatBlock\\.buttons\\.rest$",
+   "Вне боя: «Отдых ▾»; в бою: «Прочее ▾» → «Отдых…»",
+   "other:rest"
+  ],
+  [
+   "CombatBlock\\.buttons\\.zero$",
+   "Бой: «Нулевая инициатива»",
+   "combat:zero"
+  ],
+  [
+   "CombatBlock\\.move_count$",
+   "Бой: число на кнопке «Движение: N»; поправить: ▾ → «Сколько движений…»",
+   "moves_set"
+  ],
+  [
+   "CombatBlock\\.squares",
+   "Бой: «Действия» 1 2 3",
+   "squares"
+  ],
+  [
+   "CombatBlock\\.reaction_squares",
+   "Бой: «Реакции»",
+   "reactions"
+  ],
+  [
+   "Group\\.button\\[",
+   "Бой: «Прочее ▾» → «Вернуть все действия» / «Вернуть все реакции»",
+   "other:restore_actions"
+  ],
+  [
+   "DefenseRow\\.negative$",
+   "Бой: красная кнопка в третьем ряду, пока ХП ниже 0",
+   "negative"
+  ],
+  [
+   "DefenseRow\\.stance$",
+   "Атаки, первый ряд: «Стойка: — ▾»",
+   "stance"
+  ],
+  [
+   "PressureRow\\.buttons\\.(minus|plus)$",
+   "Шапка: ◀ ▶ у «Морали»",
+   "morale"
+  ],
+  [
+   "PressureRow\\.buttons\\.set$",
+   "Шапка: нажатие на «Мораль» → «Задать…»; в бою ещё «Прочее ▾» → «Давление…»",
+   "morale_set"
+  ],
+  [
+   "experience_strip/.*add_button$",
+   "Шапка: нажатие на полосу опыта → поле, + и −",
+   "xp"
+  ],
+  [
+   "experience_strip/.*level_button$",
+   "Шапка: полоса опыта «Новый уровень!» → «Повысить уровень»",
+   "level"
+  ],
+  [
+   "experience_strip/.*sheet_button$",
+   "Шапка: «Лист»",
+   "sheet"
+  ],
+  [
+   "^block:favorites/",
+   "Блок атак, вкладка «Способности», группа «Избранное»",
+   "favorites"
+  ],
+  [
+   "^block:hint/",
+   "То же место: строка подсказки над экраном",
+   "hint"
+  ],
+  [
+   "StateLine\\.cells\\.(load|ot|pain|round)$",
+   "Шапка: та же клетка; у «Боли» и «ОТ» ещё ◀ ▶",
+   "state"
+  ],
+  [
+   "StateLine\\.cells\\.morale$",
+   "Шапка: «Мораль» числом с ◀ ▶",
+   "morale"
+  ],
+  [
+   "identity/Stats\\.cells",
+   "Шапка: клетка характеристики; нажатие открывает карточку",
+   "ability"
+  ],
+  [
+   "^block:parameters/",
+   "Спасброски и параметры: та же клетка; левая кнопка бросает, правая открывает карточку",
+   "param"
+  ],
+  [
+   "quick_access/QuickBlock\\.gear$",
+   "Нижний ряд, в режиме редактора: та же кнопка «Размер...»; в ряду всегда 10 ячеек, остальные ряды под ▾",
+   "quick_card"
+  ],
+  [
+   "quick_access/QuickPanel",
+   "Нижний ряд: ячейка; остальные ряды под ▾",
+   "quick"
+  ],
+  [
+   "^block:reminders/",
+   "Нижний ряд справа: «Можно сейчас: …», нажатие открывает список",
+   "reminders"
+  ],
+  [
+   "AccountBox\\.add$",
+   "Бой: «Прочее ▾» → «Добавить счётчик»",
+   "other:add_counter"
+  ],
+  [
+   "AccountBox\\.counters\\.",
+   "Ресурсы: строка счётчика ◀ число ▶; нажатие открывает карточку «Задать», «Изменить», «Удалить»",
+   "counter"
+  ],
+  [
+   "BarTools\\.",
+   "Меню «Настройки» → «Дополнительно» → толщина полос: действует в «Прежней раскладке»; на новом экране полосы одной высоты",
+   "settings"
+  ],
+  [
+   "note_marks",
+   "То же: «!» в углу того же блока",
+   "notes"
+  ],
+  [
+   "RerollRows\\.widgets\\..*\\.use$",
+   "Ресурсы: строка перебросов, ◀ тратит",
+   "reroll"
+  ],
+  [
+   "RerollRows\\.widgets\\..*\\.restore$",
+   "Ресурсы: строка перебросов, ▶ возвращает",
+   "reroll"
+  ],
+  [
+   "resources/balance/Row\\.button_widgets\\.damage_to_balance$",
+   "«Получить урон» → «Куда: Баланс»; карточка баланса; «Прочее ▾»",
+   "damage_balance"
+  ],
+  [
+   "resources/balance/Row\\.button_widgets\\.restore_energy$",
+   "Ресурсы: карточка энергии → «Энергия до максимума»",
+   "energy"
+  ],
+  [
+   "resources/comfort/Row",
+   "Ресурсы: строка «Комфорт» ◀ число ▶",
+   "comfort"
+  ],
+  [
+   "resources/hp/Row\\.custom",
+   "Ресурсы: карточка ХП, свои кнопки",
+   "hp_card"
+  ],
+  [
+   "resources/mana/Row\\.button_widgets\\.overload",
+   "Ресурсы: карточка маны → «перегрузка −» и «перегрузка +»; отметка в строке",
+   "overload"
+  ],
+  [
+   "resources/pool/Row\\.action_widgets",
+   "Ресурсы: карточка ресурса класса → его действия",
+   "pool_actions"
+  ],
+  [
+   "resources/[a-z]+/Row\\.button_widgets\\.(minus|plus)$",
+   "Ресурсы: ◀ ▶ в строке ресурса; держать = подряд",
+   "arrows"
+  ],
+  [
+   "resources/[a-z]+/Row\\.(tube|value)$",
+   "Ресурсы: нажатие на число или полосу открывает карточку «Потратить / Вернуть / Задать»",
+   "res_card"
+  ],
+  [
+   "StatusBox\\.name$",
+   "Статусы: ячейка статуса; нажатие открывает карточку",
+   "status"
+  ],
+  [
+   "StatusBox\\.on$",
+   "Статусы: карточка → «Снять»; выключенные: «Выключенные: N ▾»",
+   "status_off"
+  ],
+  [
+   "StatusesBlock\\.add$",
+   "Статусы: «+ Статус»",
+   "status_add"
+  ],
+  [
+   "StatusesBlock\\.filters\\.",
+   "Статусы: ряд показывает всё, вид виден по цвету; выключенные в карточке разделены по видам",
+   "off_kinds"
+  ],
+  [
+   "StatusesBlock\\.off_line$",
+   "Статусы: «Выключенные: N ▾»",
+   "off_kinds"
+  ],
+  [
+   "^block:tabs/",
+   "Тот же блок вкладок; названия вкладок собраны в шесть групп",
+   "tabs"
+  ]
+ ],
+ "texts": {
+  "title": "# Старое место → новое место (главный экран, пакет 94)",
+  "intro": "Создано программой: `python Wp_claude/tools/make_screen_places.py` из `UI/inventory.json` и `UI/screen_places.json`. По таблице ходит тест `tests/ui/test_p94_places.py`. Меню, окна, формы и страницы вкладок те же, что были: их здесь нет.",
+  "head": "| Было (кнопка или число) | Где на новом экране |"
+ }
+}

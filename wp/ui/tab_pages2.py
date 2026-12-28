@@ -73,6 +73,7 @@ class SkillsPage(Page):
         fit_columns(self.table)
         fill_width(self.table)
         rc.context(win, self.table.viewport(), (("roll.copy", self.copy_selected),))
+        self.table.viewport().number_of = lambda: "" if self.selected() is None else "skill:" + self.selected()[0]
 
     def copy_selected(self):
         row = self.selected()

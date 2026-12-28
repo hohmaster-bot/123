@@ -324,7 +324,8 @@ def _():
     box = page_window.open_page(w, "settings").page.rolls
     box.format.setCurrentIndex(1)
     box.format.activated.emit(1)
-    for key in ("roll_button_copies", "roll_attack", "roll_damage", "roll_lucky"):
+    box.set_way("count")
+    for key in ("roll_attack", "roll_damage", "roll_lucky"):
         box.checks[key].setChecked(key == "roll_lucky")
     return tuple(s.setting(k) for k in ("roll_format", "roll_button_copies", "roll_attack", "roll_damage", "roll_lucky"))
 

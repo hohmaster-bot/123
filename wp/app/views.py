@@ -163,6 +163,7 @@ def items(ch, session=None, doll_view="body"):
             "items": tuple(dv.item_view(ch, it.iid) for it in ch.items),
             "weight": lv.weight_view(ch), "load": _load(ch), "base": dv.base_view(ch),
             "hand_sets": tuple((x.hid, x.name, x.items) for x in ch.hand_sets),       # package 87B
+            "hidden": (ch.hidden_techniques, tuple((i.iid, i.hidden_techniques) for i in ch.items if i.hidden_techniques)),     # package 94
             "gear": gear_view.view(ch)}        # package 52: places, the unload, the tower, the requirement marks
 
 

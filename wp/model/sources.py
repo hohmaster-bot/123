@@ -31,6 +31,8 @@ STATUS = "status:"                     # package 34 part 2: the effects of one b
 
 
 def known(ch, number):
+    if sr.weapon_of(number) is not None:             # package 94
+        return any(sr.weapon_of(number) in (a.item, a.group) for a in ch.attacks)
     if number in NUMBERS:
         return True
     if number.startswith(sr.POOL):
@@ -119,7 +121,12 @@ def effect_rows(ch, bonuses):
 def off_rows(ch, number):
     """Manual rows switched off (they give no effect, so they are not among the bonuses)."""
     return [_row(r.sid, r.name, MANUAL, r.value, on=False, manual=True, record="manual") for r in ch.source_rows
-            if r.number == number and not r.on]
+            if r.number == number and not r.on and not r.when]
+
+
+def when_rows(ch, number):
+    """Package 94 B.10: the manual rows with a condition ("against paralysis"): never in the total, changed in the card."""
+    return tuple(r for r in ch.source_rows if r.number == number and r.when)
 
 
 def target_bonuses(ch, target):
@@ -330,7 +337,7 @@ def _ac(ch, cell):
         free = dict(scr.cell_lines(ch, replace(dv.ac_input(ch), overloaded=False))[cell])
         load_cap = int(dict(parts).get(bo.DODGE, 0)) - int(free.get(bo.DODGE, 0))
         parts = tuple((layer, free[layer] if layer == bo.DODGE else value) for layer, value in parts)
-    manual = [r for r in ch.source_rows if r.number == sr.AC + cell]
+    manual = [r for r in ch.source_rows if r.number == sr.AC + cell and not r.when]
     on_sum = sum(int(r.value) for r in manual if r.on)
     rows = []
     for layer, value in parts:         # the manual rows are inside the flat layer: shown apart
@@ -423,14 +430,21 @@ def view(ch, number):
                 "effects_only": True}
     from wp.model import skill_sources
     if number.startswith(skill_sources.PREFIX):      # package 58 (GP24): read-only, no manual rows
+        from wp.model import situational as sit
         total, rows = skill_sources.view(ch, number[len(skill_sources.PREFIX):])
-        return {"number": number, "total": int(total), "rows": tuple(rows), "target": "", "editable_target": False,
-                "effects_only": False}
+        return {"number": number, "total": int(total), "rows": tuple(rows + off_rows(ch, number)), "target": number,
+                "editable_target": True, "effects_only": False, "situational": sit.situational(ch, number),
+                "conditions": sit.conditions(ch, number)}
     from wp.model import ability_sources
     if number.startswith(ability_sources.PREFIX):    # package 62: read-only, no manual rows
         total, rows = ability_sources.view(ch, number[len(ability_sources.PREFIX):])
-        return {"number": number, "total": int(total), "rows": tuple(rows), "target": "", "editable_target": False,
-                "effects_only": False}
+        return {"number": number, "total": int(total), "rows": tuple(rows + off_rows(ch, number)),
+                "target": sr.target_of(number)[0], "editable_target": True, "effects_only": False}
+    if sr.weapon_of(number) is not None:             # package 94: the hit / the damage of one attack
+        rows = [_row(r.sid, r.name, MANUAL, r.value, on=r.on, manual=True, record="manual") for r in ch.source_rows
+                if r.number == number and not r.when]
+        return {"number": number, "total": sum(r["value"] for r in rows if r["on"]), "rows": tuple(rows),
+                "target": sr.target_of(number)[0], "editable_target": True, "effects_only": False, "of_attack": True}
     from wp.model import sheet_sources
     if number.startswith(sheet_sources.PREFIX):      # package 66: read-only, no manual rows
         total, rows = sheet_sources.view(ch, number[len(sheet_sources.PREFIX):])

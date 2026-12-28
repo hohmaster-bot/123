@@ -238,6 +238,11 @@ def check(tr, session, number, name, fmt=ROLLS):
     return "%s: [[%s%s]]" % (clean(name), die(), _labelled(total, parts))
 
 
+def plain_check(name, total, when=""):
+    """1d20 + a total counted by the card of the number: an ability, or a save with its condition (package 94 B.10)."""
+    return _roll(die() + _term(total), clean(name + (", " + when if when else "")), "")
+
+
 def number_check(tr, ch, feat, a):
     """1d20 + a number of the ability (package 88)."""
     from wp.model import class_view as cv

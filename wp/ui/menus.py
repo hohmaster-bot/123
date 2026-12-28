@@ -13,12 +13,13 @@ from PySide6.QtGui import QAction, QActionGroup, QDesktopServices
 from wp.app import key_table, paths
 from wp.app import rule_links as rl
 from wp.ui import rule_links_ui as rlu
+from wp.ui import screen_pick as sp
 from wp.ui.key_edit import to_qt
 
 PERCENT = 100                          # the label of a scale: 1.25 -> "125 %"
 LANGS = ("ru", "en")
 # package 82: what the preview of a new character cannot do (files, Lite, the program folder)
-NOT_IN_PREVIEW = ("new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "lite",
+NOT_IN_PREVIEW = ("screen.new", "screen.old", "new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "lite",
                   "program_folder")
 RULE = "rule."                         # the actions of the menu Rules: rule.0, rule.1 ... in the file order
 
@@ -77,6 +78,9 @@ def build(win):
     _act(win, v, "second_strip", lambda: __import__("wp.ui.bottom_strip", fromlist=["x"]).toggle_second(win), True)
     _act(win, v, "theme_editor", lambda: __import__("wp.ui.theme_editor", fromlist=["open_editor"]).open_editor(win))
     _act(win, v, "editor", lambda on: win.session.set_editor_mode(bool(on)), True)   # package 34
+    group = QActionGroup(win)                      # package 94: the two main screens
+    for screen in (sp.NEW, sp.OLD):
+        group.addAction(_act(win, v, "screen." + screen, lambda _=False, x=screen: sp.pick(win, x), True))
     _act(win, v, "layout_editor", lambda: __import__("wp.ui.layout_editor", fromlist=["x"]).open_layout_editor(win))
     _act(win, v, "designs", lambda: __import__("wp.ui.design_dialog", fromlist=["x"]).open_designs(win))   # package 75
     _act(win, v, "design_load", lambda: __import__("wp.ui.design_dialog", fromlist=["x"]).load(win))
@@ -155,6 +159,9 @@ def retranslate(win, tr):
     win.actions["editor"].setChecked(bool(getattr(win.session, "editor_mode", False)))
     win.actions["top.settings"].setText(tr("menu.settings"))
     win.actions["top.catalog"].setText(tr("menu.catalog"))
+    for screen in (sp.NEW, sp.OLD):
+        win.actions["screen." + screen].setText(tr("menu.screen." + screen))
+        win.actions["screen." + screen].setChecked(sp.shown(win) == screen)
     for key in ("new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
                 "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices",
                 "statuses", "character_sheet", "next_creature", "second_strip", "designs", "design_load", "lite", "about", "program_folder"):

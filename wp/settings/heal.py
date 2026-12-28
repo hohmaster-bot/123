@@ -4,7 +4,7 @@ does not know is kept as it is. healed(data) -> the data every reader can trust.
 (profile_fields) and from the shipped profile, so a new field needs nothing here."""
 from wp.settings import schema as sch
 
-LISTS = {"panels": "panel", "cells": "cell", "elements": "element", "radial_menus": "", "notes": "", "pages": "", "strips": None,
+LISTS = {"panels": "panel", "panels_new": "panel", "cells": "cell", "elements": "element", "radial_menus": "", "notes": "", "pages": "", "strips": None,
          "quick_layout": None}          # the records of a list: the table of their fields; "" = needs an id; None = as it is
 STRIPS = "strips"                      # not records: every strip is a list of the ids of its cells
 NEEDS = {"pages": {"panels": list}, "radial_menus": {"source": str, "items": list}, "notes": {"target": str, "text": str}}

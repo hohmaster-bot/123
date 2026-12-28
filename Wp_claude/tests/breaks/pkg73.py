@@ -27,7 +27,7 @@ ENTRIES = [
     dict(id="p73-two-stats", file=HP, old="            if stat:\n", new="            if False:\n", suites=A, rule="one stat in a row"),
     dict(id="p73-one-hit", file=DW, old="                self.apply()\n            event.accept()",
          new="                pass\n            event.accept()", suites=U, rule="10.3: Enter = one hit"),
-    dict(id="p73-stays-open", file=DW, old="        self.clear()\n        return r", new="        self.accept()\n        return r",
+    dict(id="p73-stays-open", file=DW, old="cp.SUCCESS)\n        self.clear()\n        return r", new="cp.SUCCESS)\n        self.accept()\n        return r",
          suites=U, rule="10.3: the window stays open and empty for the next hit"),
     dict(id="p73-ctrl-enter", file=DW, old="            if event.modifiers() & Qt.ControlModifier:", new="            if False:",
          suites=U, rule="10.3: Ctrl+Enter = the complex form"),

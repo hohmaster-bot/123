@@ -16,6 +16,7 @@ from PySide6.QtWidgets import QCheckBox, QFrame, QHBoxLayout, QLabel, QMenu, QPu
 
 from wp.app import status_list as sl
 from wp.ui import components as cp
+from wp.ui import ns_card
 from wp.ui import quick_drag
 from wp.ui import run_action as act
 from wp.ui import tab_logic as tlg
@@ -75,7 +76,7 @@ class StatusBox(QFrame):
         self.setToolTip(tip)
         self.name.setToolTip(tip)
         self.setContextMenuPolicy(Qt.CustomContextMenu)
-        self.customContextMenuRequested.connect(lambda at: self.menu().popup(self.mapToGlobal(at)))
+        self.customContextMenuRequested.connect(lambda at: ns_card.popup(block.win, self, self.words, self.menu(), at))
         for w in (self, self.name) if block.win is not None else ():
             quick_drag.source(block.win, w, lambda _pos: self.quick_cells(), menu=False)
         self.set_full(True)

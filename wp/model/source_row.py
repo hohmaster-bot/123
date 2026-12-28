@@ -12,6 +12,11 @@ class SourceRow:
     name: str = ""
     value: int = 0
     on: bool = True
+    # package 94 B.10, the card of a number in the editor mode; the defaults change nothing
+    when: str = ""                     # "against paralysis": a situational bonus, never in the total
+    btype: str = ""                    # the bonus type (how it stacks); "" = without a type
+    formula: str = ""                  # "level/2": instead of the plain value
+    of_row: str = ""                   # the row it corrects ("source_correct"): "Base +2" typed over with "+4"
 
 
 # number id -> the effect target an ON manual row feeds (a flat bonus); None = no effect target (read-only sources)
@@ -27,6 +32,10 @@ AC = "ac:"
 POOL_TARGET = "pool_max:"
 AC_TARGET = "ac"
 CONST = "const:"
+# package 94 B.10: the numbers the card can change besides the table: "skill:<id>", "ability:<id>" and the hit / the damage of
+# one attack ("hit:<the thing or the weapon group of its record>")
+SKILL, ABILITY, STAT = "skill:", "ability:", "stat:"
+OF_ATTACK = {"hit:": "attack", "damage:": "damage"}
 
 
 def target_of(number):
@@ -39,7 +48,19 @@ def target_of(number):
         from wp.rules_data import rules as rd
         cid = number[len(CONST):]
         return (number if cid in rd.DEFAULTS and rd.numeric(rd.DEFAULTS[cid]) else None), ()
+    if number.startswith(SKILL):
+        return number, ()
+    if number.startswith(ABILITY):
+        return STAT + number[len(ABILITY):], ()
+    for head, target in OF_ATTACK.items():
+        if number.startswith(head):
+            return target, ()
     return TARGETS.get(number), ()
+
+
+def weapon_of(number):
+    """The thing or the group of an attack a row belongs to ("hit:<id>"), None for every other number."""
+    return next((number[len(h):] for h in OF_ATTACK if number.startswith(h)), None)
 
 
 def effects(rows):
@@ -49,5 +70,7 @@ def effects(rows):
     for r in rows:
         target, cells = target_of(r.number)
         if r.on and target:
-            out.append(("source:" + r.sid, (Effect(target, int(r.value), cells=cells),)))
+            more = {"btype": r.btype} if r.btype else {}
+            out.append(("source:" + r.sid, (Effect(target, r.formula or int(r.value), cells=cells, situational=r.when,
+                                                   weapon=weapon_of(r.number), **more),)))
     return out

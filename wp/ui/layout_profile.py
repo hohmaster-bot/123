@@ -7,6 +7,7 @@ merge(panels, shipped) -> the items: every shipped one, with the player's fields
 changes(items, shipped) -> {panel: {"dock", "y", "size"}}: only what differs (the header and the strip stay in their place).
 tree(body, changes, home) -> the body of a breakpoint with the changes: ids of the spec, {"row" / "col" / "switch"}."""
 COLUMNS = ("left", "center", "right")
+FOOT = "foot"
 
 
 def merge(panels, shipped):
@@ -18,7 +19,8 @@ def merge(panels, shipped):
     return out + list(own.values())
 
 
-def changes(items, shipped):
+def changes(items, shipped, foot=False):
+    """foot = the new screen: a block of the row under the columns may be moved into a column."""
     home = {i.get("id", i.get("panel")): i for i in shipped}
     out = {}
     for it in items:
@@ -27,7 +29,7 @@ def changes(items, shipped):
         if d is None:
             out[iid] = {"dock": it.get("dock"), "y": _y(it), "size": tuple(it.get("size") or ())}
             continue
-        if d.get("dock") not in COLUMNS:
+        if d.get("dock") not in COLUMNS and not (foot and d.get("dock") == FOOT):
             continue
         diff = {}
         if it.get("dock") != d.get("dock") and it.get("dock") in COLUMNS:
