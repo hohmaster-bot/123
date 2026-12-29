@@ -66,6 +66,13 @@ def _():
             sv.size(hero("medium", "two", "reduce")), tuple(sv.size(hero(s, "becomes")) for s in ("small", "medium", "large")))
 
 
+@S.case("template", "Large by a template is the own size: a large race with it is large, once; enlarged it is huge; a medium one large", ("large", "huge", "large"))
+def _():
+    from wp.model.template import Template
+    big = lambda ch: replace(ch, templates=(Template(tid="big", name="Big", effects=STATUS["becomes"]),))      # noqa: E731
+    return sv.size(big(hero("large"))), sv.size(on(big(hero("large")), "enlarge")), sv.size(big(hero()))
+
+
 @S.case("back", "taken off, every number is as before", True)
 def _():
     before = hero()

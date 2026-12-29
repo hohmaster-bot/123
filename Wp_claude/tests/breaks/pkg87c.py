@@ -30,4 +30,4 @@ ENTRIES = [
          suites=PT, rule="a tier costs experience"),
 ]
 ENTRIES.append(dict(id="p87c-large-twice", file="wp/model/size_view.py", old="    return max([cdv.LADDER.index(ch.size)] + [place for _src, place in _said(ch, True)])",
-                    new="    return cdv.LADDER.index(ch.size) + sum(place - 2 for _src, place in _said(ch, True))", suites=PG, rule="Large of the race and of a template count once"))
+                    new="    return cdv.LADDER.index(ch.size) + sum(place - 2 for _src, place in _said(ch, True))", suites=["model/test_p96r_size.py"], rule="Large of the race and of a template count once"))
