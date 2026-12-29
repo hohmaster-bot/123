@@ -6,11 +6,12 @@ A button that DOES something closes the card first (keep=True: it stays and is f
 A card is filled by a function fill(card), so it can be filled again after a command (reload)."""
 from PySide6.QtCore import QEvent, QPoint, QRect, Qt, QTimer
 from PySide6.QtGui import QGuiApplication
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
 
 import shiboken6
 
 from wp.i18n import i18n
+from wp.ui.skins.sheet import Sheet
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import hover_card as hc
@@ -23,7 +24,7 @@ SIDES = ("below", "right", "left", "above")
 SCROLL_AIR = 4                         # px between the rows and the scroll bar
 
 
-class Card(QFrame):
+class Card(Sheet):
     def __init__(self, win, fill):
         super().__init__(win, Qt.Popup | Qt.FramelessWindowHint)
         self.setObjectName("number_card")

@@ -268,7 +268,7 @@ def _shots():
     w.show()
     w2.resize(1280, 800)
     w2.show()
-    for tid in themes.shipped_ids():
+    for tid in themes.STYLES[themes.PLAIN]:
         for win in (w, w2):
             win.choose_theme(tid)
         QAPP.processEvents()

@@ -3,9 +3,10 @@ pages of the open group in ONE row when it has several. In a narrow window (layo
 press opens the tab as a panel over the middle of the screen, with a cross. The pages are those of work_tabs.py. A tab no group
 knows (a new one) stands at the end. The page of the characteristics stands in no row: each has its card (tab_in_cards)."""
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from wp.i18n import numbers as num
+from wp.ui.skins.sheet import Sheet
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui.layout_spec import SPEC
@@ -19,7 +20,7 @@ PAGE_COLUMNS = max(len(tabs) for _g, tabs in GROUPS)      # the pages of a group
 LEAST_WORK = 180                       # px at 100 %: the least height of a page
 
 
-class Panel(QFrame):
+class Panel(Sheet):
     """The open tab over the middle of a narrow window."""
 
     def __init__(self):

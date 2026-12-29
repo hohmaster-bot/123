@@ -6,11 +6,12 @@ comes after DELAY ms and never lies over what it belongs to.
 attach(widget, card, avoid=None, sides=ASIDE): card = wp/app/small_card.Card or a function that gives one when it is shown;
 avoid = the widget it must not cover (its own one when left out). The words of the card stay the tooltip text of the widget (a
 reader of the screen, the tests); the tooltip of Windows is not shown any more."""
+from wp.ui.skins.sheet import Sheet
 from itertools import count
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, Qt, QTimer
 from PySide6.QtGui import QGuiApplication
-from PySide6.QtWidgets import QFrame, QGridLayout, QLabel, QVBoxLayout
+from PySide6.QtWidgets import QGridLayout, QLabel, QVBoxLayout
 
 import shiboken6
 
@@ -34,7 +35,7 @@ def _label(text, name, right=False):
     return w
 
 
-class HoverCard(QFrame):
+class HoverCard(Sheet):
     def __init__(self, parent, card, toks=None):
         super().__init__(parent, Qt.ToolTip | Qt.FramelessWindowHint)
         self.setObjectName("small_card")

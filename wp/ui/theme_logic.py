@@ -18,7 +18,26 @@ ROUND_HALF = 0.5
 
 
 def color_tokens():
-    return tuple(themes.SCHEMA["colors"])
+    """The colours every theme gives, then those it may leave out (they come from its own other ones; package 97)."""
+    every = tuple(themes.SCHEMA["colors"])
+    return every + tuple(t for t in themes.SCHEMA["derived"] if t not in every)
+
+
+def names(tr, rows):
+    """((the words of the group, ((id, name), ...)), ...): the one list of styles (package 97), for every place that offers them."""
+    def name(r):
+        said = tr("theme." + r[0])
+        return said if said != "theme." + r[0] else (r[1] or r[0])
+    return tuple((tr("theme.group." + g), tuple((r[0], name(r)) for r in found)) for g, found in themes.groups(rows))
+
+
+def fill(box, tr, rows):
+    """A list to choose from: the words of a group cannot be chosen."""
+    for head, found in names(tr, rows):
+        box.addItem(head, "")
+        box.model().item(box.count() - 1).setEnabled(False)
+        for tid, name in found:
+            box.addItem(name, tid)
 
 
 def editable(tid, shipped_ids):

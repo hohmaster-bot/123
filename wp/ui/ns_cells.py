@@ -103,6 +103,7 @@ class NewAc(_Cells, AcBlock):
         for w in self.mode_words.values():
             self.side.addWidget(w)
         self.ns[YOU].setCursor(Qt.ArrowCursor)
+        self.ns[YOU].setProperty("you", True)
 
     def press(self, cid, _button):
         return None if cid == YOU or self.win is None else open_sources(self.win, "ac:" + cid, self.ns[cid])

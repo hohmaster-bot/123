@@ -2,11 +2,12 @@
 those of the hero (header, resources, AC, saves and parameters, statuses, attacks, actions, tabs). NewCreature is the card of
 wp/ui/creature_card.py laid out anew: the same buttons under the same keys, the same presses (wp/ui/creature_play.py)."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QScrollArea, QSizePolicy, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QScrollArea, QSizePolicy, QVBoxLayout, QWidget
 
 from wp.app import creature_view as cv
 from wp.app import roll_read as rr
 from wp.i18n import numbers as num
+from wp.ui.skins.sheet import Sheet
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creature_card as cc
@@ -31,7 +32,7 @@ SAVES = 3
 
 
 def frame(name, scale):
-    f = QFrame()
+    f = Sheet()
     f.setObjectName("block")
     lay = QVBoxLayout(f)
     nk.margins(lay, scale)

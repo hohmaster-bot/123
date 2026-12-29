@@ -13,6 +13,7 @@ from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
 from wp.ui import ns_kit as nk
+from wp.ui import ns_width as nw
 from wp.ui import template_block
 from wp.ui.creation_add import AddView
 from wp.ui.creation_bar import PurseBar
@@ -20,7 +21,7 @@ from wp.ui.creation_bar import PurseBar
 TILE_WIDTH = 320                       # px: a tile is at least so wide at scale 100 % (the package text)
 TILES_MOST = 3                         # tiles in a row at most
 RECEIPT_FROM = 1300                    # px of the window at scale 1 from which the receipt stands on the right
-PRICE_WIDTH, GAP = 58, 5               # px at scale 1: the button of a price, between the parts of a row
+PRICE_WIDTH, GAP, NAME_MOST = 58, 5, 130               # px at scale 1: the button of a price, between the parts of a row
 NAME_SHARE, STATE_SHARE = 3, 2         # how the name and the state share what the buttons leave
 RECEIPT_WIDTH = 270                    # px of the receipt column at scale 1
 
@@ -185,6 +186,7 @@ class TrainingPage(cw.Page):
             cells.addWidget(cw.label(row.value, "value", False))
         said = nk.DOT.join(x for x in ("" if row.menu else row.mark, row.state) if x)
         if said:
+            name.setFixedWidth(min(nw.words(row.name), int(NAME_MOST * self.scale())))        # package 97, C1: the state gets all the rest
             cells.addWidget(nk.Elided(said, "word"), STATE_SHARE)
         parts = []
         sign = gb.mark(tr, self.win, self.session, rows.gifts_of(self.session, row))

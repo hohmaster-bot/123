@@ -12,6 +12,7 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui import slot_icons as si
+from wp.ui.ns_button import Word
 from wp.ui.flow_layout import FlowLayout, flow_policy
 from wp.ui import ok_box
 
@@ -116,8 +117,7 @@ class GiftList(QWidget):
         self.setVisible(bool(found))
         if not found:
             return
-        self.head = QPushButton("%s %s" % (tr("gift.count", n=len(found)), "\u25be" if self.opened else "\u25b8"))
-        self.head.setObjectName("small")
+        self.head = Word("%s %s" % (tr("gift.count", n=len(found)), "\u25be" if self.opened else "\u25b8"))
         self.head.setAutoDefault(False)
         self.head.setProperty("focus_key", "gifts")
         self.head.clicked.connect(lambda _=False: QTimer.singleShot(0, self, self.toggle))

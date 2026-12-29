@@ -18,6 +18,11 @@ Python 3.12.7
 
 Game texts: Open Game License 1.0a, see OGL.txt.
 
+Fonts of the skins: Inter, Philosopher, Tektur, Marck Script
+  License: SIL Open Font License, Version 1.1 (OFL-1.1). The texts lie beside the fonts (wp/theme/data/fonts/OFL-*.txt).
+  Link: https://openfontlicense.org  -  source: https://github.com/google/fonts
+  The fonts are used unchanged.
+
 Weapon icons: game-icons.net (28 icons)
   License: Creative Commons Attribution 3.0 Unported (CC BY 3.0).
   Link: https://game-icons.net  -  source: https://github.com/game-icons/icons

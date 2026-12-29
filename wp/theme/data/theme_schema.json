@@ -106,7 +106,7 @@
   "number_hero": "positive"
  },
  "fonts_optional": {
-  "numbers": "string"
+  "numbers": "string", "title": "string", "title_size": "percent of the size of a title"
  },
  "scalars": {
   "radius": "size",
@@ -137,7 +137,7 @@
   ["muted", "background", "caption", "muted"],
   ["muted", "surface", "caption", "muted"],
   ["muted", "strip_background", "caption", "muted"],
-  ["text", "background_overlay", "caption", "overlay"],
+  ["overlay_text", "background_overlay", "caption", "overlay"],
   ["accent_text", "accent", "caption", "button_primary"],
   ["button_secondary_text", "button_secondary", "caption", "button_secondary"],
   ["button_danger_text", "button_secondary", "caption", "button_danger"],
@@ -202,7 +202,13 @@
   ["accent", "trough", "ui", "strip"],
   ["key_edge", "surface", "ui", "key"],
   ["skill_adv_line", "surface", "ui", "skill"],
-  ["skill_spec_line", "surface", "ui", "skill"]
+  ["skill_spec_line", "surface", "ui", "skill"],
+  ["on_text", "on_fill", "caption", "strip"],
+  ["confirm_text", "confirm_fill", "caption", "button_danger"],
+  ["disabled_text", "disabled_fill", "caption", "disabled"],
+  ["title", "surface", "caption", "text"],
+  ["text", "field_fill", "caption", "text"],
+  ["overlay_text", "overlay_button", "caption", "overlay"]
  ],
   "marks": {
     "hp": ["resource.hp", "●"], "balance": ["resource.balance", "▲"], "mana": ["resource.mana", "■"],
@@ -241,6 +247,46 @@
   "status_basic": "chip_neutral",
   "status_own": "chip_neutral",
   "key_edge": "control_outline", "trough": "background", "thumb": "chip_neutral", "thumb_text": "text", "lamp": "accent",
-  "skill_adv_line": "tier_silver", "skill_adv_mark": "tier_silver", "skill_spec_line": "tier_gold", "skill_spec_text": "tier_gold"
- }
+  "skill_adv_line": "tier_silver", "skill_adv_mark": "tier_silver", "skill_spec_line": "tier_gold", "skill_spec_text": "tier_gold",
+  "overlay_text": "text",
+  "overlay_frame": "control_outline",
+  "overlay_frame_2": "control_outline",
+  "overlay_button": "button_secondary",
+  "overlay_bad": "stat_bad",
+  "on_fill": "accent",
+  "on_text": "accent_text",
+  "on_line": "accent",
+  "frame": "border",
+  "frame_hi": "border",
+  "title": "text",
+  "confirm_fill": "button_danger_text",
+  "confirm_text": "background",
+  "disabled_fill": "surface",
+  "disabled_text": "muted",
+  "field_fill": "tube_empty",
+  "xp_fill": "muted",
+  "desk": "background",
+  "overlay_good": "stat_good"
+ },
+ "skin_tokens": {
+  "overlay_text": "text on every plate of «Лайт» and on the wheels",
+  "overlay_frame": "line of a plate of «Лайт», outer end",
+  "overlay_frame_2": "the same line, inner end",
+  "overlay_button": "button on a plate",
+  "overlay_bad": "lowered number on a plate",
+  "on_fill": "switched-on button",
+  "on_text": "its text",
+  "on_line": "its line and glow",
+  "frame": "bright frame of a block",
+  "frame_hi": "corner, bright part of a frame",
+  "title": "title of a block",
+  "confirm_fill": "«Подтвердить?»",
+  "confirm_text": "its text",
+  "disabled_fill": "button that cannot be pressed",
+  "disabled_text": "its text",
+  "field_fill": "field for a number",
+  "xp_fill": "bar of experience, words inside",
+  "desk": "window behind the blocks under a texture",
+  "overlay_good": "raised number on a plate"
+}
 }

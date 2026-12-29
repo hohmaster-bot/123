@@ -1,12 +1,13 @@
 """The line of hints over the board: the hint of the first run ("Understood") and, for a player who arranged the former screen himself,
 the news of package 94: "There is a new arrangement" [Turn on] [Keep mine]; both are asked once."""
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import screen_pick as sp
 
 
-class HintBar(QFrame):
+class HintBar(Sheet):
     def __init__(self, win, hint_id):
         super().__init__()
         self.setObjectName("hint")

@@ -6,6 +6,8 @@ from PySide6.QtGui import QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from wp.i18n import numbers as num
+from wp.ui import skins
+from wp.ui.skins.sheet import Sheet
 from wp.ui import header_block as hb
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
@@ -49,6 +51,8 @@ class XpBar(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         r = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
+        if skins.now() is not None:
+            return self._skin(p, r)
         radius = float(self.colors.get("radius", tb.RADIUS) or 0)
         path = QPainterPath()
         path.addRoundedRect(r, radius, radius)
@@ -68,6 +72,16 @@ class XpBar(QWidget):
         p.setClipping(False)
         p.setPen(QPen(tb.color(self.colors["control_outline"]), 1))
         p.drawRoundedRect(r, radius, radius)
+
+    def _skin(self, p, r):
+        look = skins.now()
+        look.bar(p, r, self.part, "xp_fill", words=True)
+        f = self.font()
+        f.setPixelSize(int(self.colors["font_caption"]))
+        p.setFont(f)
+        p.setPen(look.q("text"))
+        p.drawText(r, Qt.AlignCenter, p.fontMetrics().elidedText(self.words, Qt.ElideRight, int(r.width() - r.height())))
+        p.end()
 
     def mouseReleaseEvent(self, event):
         super().mouseReleaseEvent(event)
@@ -111,6 +125,10 @@ class StepCell(QFrame):
         if event.button() in (Qt.LeftButton, Qt.RightButton):
             self.press(self.nid, event.button())
 
+    def paintEvent(self, event):
+        if not nk.cell_skin(self):
+            super().paintEvent(event)
+
 
 class NewIdentity(hb.IdentityBlock):
     """Everything of the header but the experience."""
@@ -128,6 +146,7 @@ class NewIdentity(hb.IdentityBlock):
         self.col.setContentsMargins(0, 0, 0, 0)
         self.col.setSpacing(0)
         self.hero, self.words = nk.Elided("", "title"), nk.Elided("", "word")
+        self.hero.setProperty("hero", True)                    # package 97: a name is never written in the letters of the titles
         self.col.addWidget(self.hero)
         self.col.addWidget(self.words)
         self.lay.addWidget(self.face)
@@ -326,7 +345,7 @@ class NewExperience(hb.ExperienceStrip):
         return nc.show(win, fill, self.xp_bar)
 
 
-class NewHeader(QFrame):
+class NewHeader(Sheet):
     def __init__(self):
         super().__init__()
         self.setObjectName("strip")

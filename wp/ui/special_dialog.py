@@ -1,7 +1,7 @@
 """The window "Special attack" of a record of the character (package 83 C4): from the menu of an attack, from the list
 of maneuvers and from the creation window. A live line at the bottom shows how it will be copied."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QPushButton, QScrollArea,
+from PySide6.QtWidgets import (QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QScrollArea,
                                QVBoxLayout, QWidget)
 
 from wp.app import create as cr
@@ -11,6 +11,7 @@ from wp.app import special_form as sf
 from wp.app import special_preview as sp_view
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.special_fields import SpecialFields
 from wp.ui import ok_box
@@ -100,7 +101,7 @@ class SpecialDialog(SizedDialog, QDialog):
             self.fields.start = start
         lay.addWidget(self.fields.more)
         if self.mid and self.win is not None:              # package 87B: a file of the player instead of the list
-            own = QPushButton(self.tr_("special.form.icon_own"))
+            own = Word(self.tr_("special.form.icon_own"))
             own.setObjectName("small")
             own.clicked.connect(lambda _=False: self.own_picture())
             form.insertRow(form.getWidgetPosition(self.fields.icon)[0] + 1, "", own)

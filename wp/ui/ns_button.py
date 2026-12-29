@@ -7,9 +7,14 @@ from PySide6.QtWidgets import QPushButton, QSizePolicy, QStyle, QStyleOptionButt
 from wp.i18n import abbreviations as ab
 from wp.ui import components as cp
 from wp.ui import ns_look as lk
+from wp.ui import skins
 from wp.ui.hover_card import PROP
 
 AIR = 6                                # px of a button that its word never takes: the border and the smallest padding, both sides
+LEAST = 26                             # px: the narrowest button with a word of its own
+ENDS, CLOSEST = 4, -0.7               # px at 100 %: what the ends of a painted button take from words at its edge; how close letters may stand
+SQUARES = {"action_square": (True, False), "reaction_square": (True, True), "action_spent": (False, False), "reaction_spent": (False, True)}      # (free, a reaction)
+BARE = ("flat", "number", "plain")     # package 97: words without a frame
 FLAT_NS = ("flat", "number", "dash", "arrow", "square")      # buttons without the thick edge of a key
 
 
@@ -71,11 +76,23 @@ class Button(QPushButton):
         f = QFont(self.font())
         if self.is_look(lk.PICK, lk.TAB):
             f.setWeight(QFont.DemiBold)
+        return self.closer(f)
+
+    def closer(self, f):
+        """The letters of a skin are a little wider: a word that would be cut stands closer (package 97), never smaller."""
+        if skins.now() is not None:
+            wide, room, n = QFontMetrics(f).horizontalAdvance(self.short or self.text()), self.width() - sum(self.sides()), len(self.short or self.text())
+            if wide > room and n:
+                f.setLetterSpacing(QFont.AbsoluteSpacing, max(CLOSEST, (room - wide) / n - 0.02))
         return f
 
     def sides(self):
         """(px before the words, px after them): what the lamp, the signs and the tail take."""
+        if self.property("bare") is True:              # the name of a row: words from the very edge (package 97)
+            return 0, 0
         before = after = 0 if self.property("ns") == "plain" else AIR // 2 if not self.left() else lk.size(AIR)
+        if skins.now() is not None and not self.left() and not self.sign and self.property("ns") == "b":
+            before = after = before + (4 if self.property("kind") == cp.DANGER else 2)      # the double frame, the slanted ends
         if self.is_look(lk.LAMP):
             before = lk.size(lk.LAMP_LEFT + lk.RADIO + lk.LAMP_GAP)
         if self.lead:
@@ -86,6 +103,9 @@ class Button(QPushButton):
             after += lk.size(lk.BIG_SIGN + lk.BIG_AIR)
         if self.tail:
             after += QFontMetrics(self.tail_font()).horizontalAdvance(self.tail) + lk.size(AIR)
+        if self.left() and skins.now() is not None and self.property("ns") not in BARE:       # package 97: the ends of a painted button are not square
+            before += lk.size(ENDS)
+            after += lk.size(ENDS) if self.tail else 0
         return before, after
 
     def tail_font(self):
@@ -122,15 +142,20 @@ class Button(QPushButton):
     def ink(self):
         if not self.isEnabled():
             return lk.ink("disabled_text")
+        if skins.now() is not None and self.objectName() in SQUARES:
+            return skins.now().jewel_ink(SQUARES[self.objectName()][0])
         if self.isChecked() and self.is_look(lk.PICK, lk.LAMP):
             return lk.ink("thumb_text")
         return self.palette().color(QPalette.Active, QPalette.ButtonText)
 
     def paintEvent(self, _event):
         p, o = QStylePainter(self), QStyleOptionButton()
-        self.initStyleOption(o)
-        o.text, o.icon = "", QIcon()
-        p.drawControl(QStyle.CE_PushButton, o)
+        if skins.now() is None:
+            self.initStyleOption(o)
+            o.text, o.icon = "", QIcon()
+            p.drawControl(QStyle.CE_PushButton, o)
+        else:
+            self._skin(p)
         r, color = QRect(self.rect()), self.ink()
         if self.is_look(lk.ACT) and self.property("ns") not in FLAT_NS:          # the face of a key stands over its thick edge
             down = 2 if self.isDown() else 0
@@ -141,10 +166,10 @@ class Button(QPushButton):
         self._signs(p, r, color)
         if self.is_look(lk.LAMP):
             side = lk.size(lk.RADIO)
-            lk.lamp(p, QRect(lk.size(lk.LAMP_LEFT), r.y() + (r.height() - side) // 2, side, side), self.isChecked(), self.isEnabled())
+            lk.lamp(p, QRect(lk.size(lk.LAMP_LEFT + (ENDS if skins.now() is not None else 0)), r.y() + (r.height() - side) // 2, side, side), self.isChecked(), self.isEnabled())
         words, f = self.shown_text(), self.face()
         if self.is_look(lk.PICK, lk.TAB) and not self.isChecked():
-            f = QFont(self.font())
+            f = self.closer(QFont(self.font()))
         wide = QFontMetrics(f).horizontalAdvance(words)
         picture = self.iconSize().width() + AIR if self.pictured() else 0
         first = before - (lk.size(lk.BIG_SIGN + AIR) if self.lead else 0)
@@ -163,6 +188,22 @@ class Button(QPushButton):
         p.setPen(color)
         p.drawText(QRect(x, r.y(), wide + 2, r.height()), Qt.AlignVCenter | Qt.AlignLeft | Qt.TextSingleLine, words)
 
+    def _skin(self, p):
+        """The frame by the painter of the skin (package 97); the words stay where they are."""
+        ns, look = self.property("ns"), self.property("look")
+        st = skins.state(self, on=self.isChecked(), down=self.isDown(), main=self.property("kind") == cp.PRIMARY, danger=self.property("kind") == cp.DANGER,
+                         armed=self.property("armed") in (True, "true"), dash=ns == "dash")
+        if self.objectName() in SQUARES:
+            return skins.now().jewel(p, self.rect(), *SQUARES[self.objectName()], st)
+        if ns in BARE or self.property("inside") is True:          # no frame of its own: only the mouse and the keyboard are seen
+            st = st._replace(off=False, main=False, danger=False)
+            return skins.now().bare(p, self.rect(), st)
+        return skins.now().button(p, self.rect(), look, st, flat=ns in FLAT_NS)
+
+    def quiet(self, color):
+        """The colour of the tail: muted, but on the dark filling of a skin that of the word."""
+        return color if skins.now() is not None and (self.isChecked() or self.property("kind") == cp.PRIMARY) else lk.ink("muted")
+
     def _signs(self, p, r, color):
         """What stands at the right end: the arrow in its part, the sign of the mode, the number or the price."""
         right = self.width()
@@ -179,9 +220,10 @@ class Button(QPushButton):
             lk.sign(p, QRect(right, r.y() + (r.height() - side) // 2, side, side), self.mark, color)
         if self.tail:
             p.setFont(self.tail_font())
-            p.setPen(color if self.tail_strong or not self.isEnabled() else lk.ink("muted"))
+            p.setPen(color if self.tail_strong or not self.isEnabled() else self.quiet(color))
             if self.rank == lk.SPECIALISED and self.isEnabled():
                 p.setPen(lk.ink("skill_spec_text"))
+            right -= lk.size(ENDS) if skins.now() is not None else 0
             p.drawText(QRect(0, r.y(), right - lk.size(AIR), r.height()), Qt.AlignVCenter | Qt.AlignRight, self.tail)
 
     def event(self, event):
@@ -218,3 +260,26 @@ class Button(QPushButton):
             self.setAccessibleName("%s, %s" % (self.text(), lk.INK["chosen"]))
         elif self.is_look(lk.LAMP, lk.PICK):
             self.setAccessibleName(self.text())
+
+
+class Word(Button):
+    """A button of the six kinds that stands outside the grid, in a form or a window (package 97, C3): as wide as its word. key = its own key
+    (it gives the kind: "remove" is dangerous)."""
+
+    def __init__(self, text="", key="", kind="", look=lk.ACT):
+        super().__init__(text, "b", kind or (cp.kind_of(key) if key else ""), look=look)
+        self.setSizePolicy(QSizePolicy.Minimum, QSizePolicy.Fixed)
+
+    def natural(self):
+        self.ensurePolished()
+        picture = 0 if self.icon().isNull() else self.iconSize().width() + AIR
+        f = QFont(self.font())
+        f.setWeight(QFont.DemiBold)                  # the chosen one is bold: its room is always there
+        return max(LEAST, QFontMetrics(f).horizontalAdvance(self.text()) + sum(self.sides()) + picture + lk.size(AIR))
+
+    def sizeHint(self):
+        got = super().sizeHint()
+        return got if self.wide else QSize(self.natural(), got.height())
+
+    def minimumSizeHint(self):
+        return self.sizeHint()

@@ -435,6 +435,8 @@ class AttacksBlock(AfterStrike, Block):
 
     def _icon(self, button, code):
         toks, side = ui_icons.tokens(self.win, self.session)
+        if button.property("kind") == cp.PRIMARY:          # package 97: the picture has the colour of the word beside it
+            toks = dict(toks, text=toks["accent_text"])
         button.setIcon(ui_icons.icon(code, toks, side))
         button.setIconSize(ui_icons.size(side))
 

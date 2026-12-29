@@ -9,6 +9,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath, QPen, QPolygonF
 
 from wp.ui import components as cp
+from wp.ui import skins
 
 LOOKS = ACT, PICK, TAB, LAMP, COUNT, OPEN = ("act", "pick", "tab", "lamp", "count", "open")
 DOWN, UP, LEFT, RIGHT, TARGET, CHEVRONS = "down", "up", "left", "right", "target", "chevrons"
@@ -26,6 +27,7 @@ INK = {"scale": 1.0, "on": "", "off": "", "chosen": "", "least": "", "most": ""}
 def dress(tokens, scale):
     """The window put on its style sheet: the colours for what is drawn by hand."""
     INK.update(tokens, scale=float(scale))
+    skins.dress(tokens, scale)
 
 
 def words(tr):
@@ -114,6 +116,8 @@ def lamp(p, rect, on, enabled):
 
 def rank(p, rect, name):
     """The frame of a trained skill: advanced = a thin frame with two corner brackets, specialised = a thick one (ux7_skills)."""
+    if skins.now() is not None:
+        return skins.now().rank(p, rect, name, name == ADVANCED)
     p.save()
     line, r = ink("skill_adv_line" if name == ADVANCED else "skill_spec_line"), QRectF(rect)
     wash = QLinearGradient(r.topLeft(), r.topRight())

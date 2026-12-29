@@ -1,8 +1,9 @@
 """The tab "Summons" (package 89A A1): every creature of the character: the picture, the name, the HP bar, the rounds left, on or
 off, "Open"; "Call..." (a template, the card of an ability), "New creature"; under them the reference cards (A5)."""
-from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import creature_view as cv
+from wp.ui.skins.sheet import Sheet
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creature_card as cc
@@ -69,7 +70,7 @@ class SummonsPage(Page):
 
     def _row(self, tr, s, b):
         h = b["head"]
-        frame = QFrame()
+        frame = Sheet()
         frame.setObjectName("block")
         lay = QVBoxLayout(frame)
         box, row = cc.flow()

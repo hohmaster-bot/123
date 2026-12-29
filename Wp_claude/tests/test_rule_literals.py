@@ -9,6 +9,7 @@ import dataclasses
 import glob
 import importlib.util
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +39,8 @@ def _violations():
     for p in files():
         named, inline = hc.scan(p)
         r = rel(p)
+        if any(r.startswith(f) for f in allow.get("folders", {})):      # package 97: only drawings; l-drawings-only checks it
+            continue
         ok_named = allow.get("named", {}).get(r, {})
         ok_inline = allow.get("inline", {}).get(r, {})
         out += ["%s:%d %s" % (r, ln, name) for ln, name, _ in named if name not in ok_named]
@@ -46,6 +49,19 @@ def _violations():
 
 
 S.case("l-no-rule-literals", "D23: no rule number in code outside the allowlist", [])(_violations)
+
+
+def _drawings():
+    """What a folder of drawings imports of the program."""
+    out = set()
+    for p in files():
+        if any(rel(p).startswith(f) for f in rd.ALLOWLIST.get("folders", {})):
+            with open(p, encoding="ascii") as f:
+                out |= {x for x in re.findall(r"^\s*(?:from|import) (wp[.\w]*)", f.read(), re.M) if not x.startswith(("wp.ui.skins", "wp.theme"))}
+    return sorted(out - {"wp.ui"})
+
+
+S.case("l-drawings-only", "package 97: a folder that is free of the scan only draws: it imports nothing of the rules, the model, the commands", [])(_drawings)
 
 
 def _ref_defaults():

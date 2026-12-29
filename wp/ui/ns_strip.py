@@ -50,7 +50,8 @@ class Portrait(QFrame):
         self.strip.pick(self.cid)
 
     def paintEvent(self, event):
-        super().paintEvent(event)
+        if not nk.cell_skin(self):
+            super().paintEvent(event)
         have, most = self.hp
         if not most:
             return

@@ -5,10 +5,11 @@ EndField: an editable list; value() = "5" or the id of an end (wp/app/status_end
 EndDialog / ask_end(win, name, ...): the small question where a status starts without the form; returns the stored
 fields {"duration", "full_ticks"} or None when closed; tests (quiet) set win.answer_end ("" = by hand).
 """
-from PySide6.QtWidgets import QComboBox, QDialog, QHBoxLayout, QLabel, QPushButton, QVBoxLayout
+from PySide6.QtWidgets import QComboBox, QDialog, QHBoxLayout, QLabel, QVBoxLayout
 
 from wp.app import status_end as se
 from wp.ui import components as cp
+from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 
 
@@ -59,8 +60,8 @@ class EndDialog(SizedDialog, QDialog):
         lay.addWidget(self.message)
         bar = QHBoxLayout()
         bar.addStretch(1)
-        self.ok = cp.by_key(QPushButton(tr("status_end.start")), "apply", small=False)
-        self.cancel = QPushButton(tr("form.cancel"))
+        self.ok = Word(tr("status_end.start"), "apply")
+        self.cancel = Word(tr("form.cancel"))
         self.ok.clicked.connect(self.take)
         self.cancel.clicked.connect(self.reject)
         bar.addWidget(self.ok)

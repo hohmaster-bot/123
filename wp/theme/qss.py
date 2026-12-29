@@ -36,6 +36,7 @@ FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 TEMPLATE = os.path.join(FOLDER, "qss_template.json")
 SCHEMA = os.path.join(FOLDER, "theme_schema.json")
 ICONS = os.path.join(FOLDER, "icons")
+SKINS = os.path.join(FOLDER, "skins")   # package 97: the pictures of the skins
 _TOKEN = re.compile(r"\{([a-z_0-9]+)\}")
 INDENT = "    "
 SIZES = ("caption", "body", "label", "number", "number_big", "number_hero")
@@ -75,6 +76,7 @@ def tokens(theme):
     for k in ("radius", "border_width", "icon_style", "overlay_opacity", "tube_gloss"):
         if k in theme:
             out[k] = str(theme[k])
+    out["skin"] = str(theme.get("skin") or "")       # package 97: who paints it (wp/ui/skins); "" = this style sheet alone
     return out
 
 
@@ -130,10 +132,10 @@ def fallback_of(theme):
 
 def all_colors(theme, base):
     """Every colour: the own ones, then the derived ones (own colours too), then the fallback theme."""
-    return dict(_derived(base["colors"]), **_derived(theme.get("colors", {})))
+    return dict(derived(base["colors"]), **derived(theme.get("colors", {})))
 
 
-def _derived(own):
+def derived(own):
     """With the colours that come from other ones; a source may be derived itself (the order of the schema)."""
     out = dict(own)
     for k, src in _json(SCHEMA)["derived"].items():
@@ -213,6 +215,10 @@ def _sizes(toks, shell, scale, density):
     out["target_pair"] = _px(SIDES * (target + border))       # the two arrows of a number field side by side
     out["control_tab"] = _px(float(out["control"]) - border - shell["tab_line_px"])
     out["focus_px"], out["tab_line"] = _px(ring), _px(shell["tab_line_px"])
+    for name, side in (("", pad + border), ("_small", float(out["pad_small"]) + border)):      # package 97: the ends of a painted button lie in its padding
+        end = min(float(shell["skin_end_px"]), side)
+        out["skin_end" + name], out["skin_pad" + name] = _px(end), _px(side - end)
+    out["control_all"] = _px(float(out["control"]) - SIDES)
     out["scroll_bar"] = _px(shell["scroll_bar_px"] * max(scale, 1.0))
     return out
 
@@ -256,7 +262,12 @@ def build_qss(theme, scale=1.0, fallback=None, template=None, fonts=None, densit
     """The QSS text of the window shell (package 32): the template rules, then the shell rules."""
     shell = load_shell()
     rules = (load_template() + shell["rules"]) if template is None else template
-    return _render(rules, scaled(theme, scale, fallback, shell, fonts, density))
+    toks = scaled(theme, scale, fallback, shell, fonts, density)
+    if template is None and toks.get("skin"):          # package 97: what the painter of the skin does not paint itself
+        rules = rules + _json(TEMPLATE)["skin"]
+        toks.update(skin_pictures=os.path.join(SKINS, toks["skin"]).replace(os.sep, "/"), font_title=str(theme["fonts"].get("title") or toks["font_family"]),
+                    font_title_px=_px(float(toks["font_label"]) * float(theme["fonts"].get("title_size", 100)) / 100))
+    return _render(rules, toks)
 
 
 def lite_qss(toks, opacity, sizes):

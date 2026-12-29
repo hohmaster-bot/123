@@ -2,7 +2,7 @@
 is, the whole original text (only this part scrolls), "Learn as", and at its bottom ONE main button with the act and its price, "Add for
 free" beside it, the rest under "More". Refused = the main button is grey and the reason stands above it as words."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
 
 from wp.app import catalog_columns as cc
 from wp.app import catalog_spells as cs
@@ -13,6 +13,7 @@ from wp.app import org_data
 from wp.app import spell_reach
 from wp.app import ui_data
 from wp.i18n import i18n
+from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
@@ -25,7 +26,7 @@ MORE = ("to_self", "effects", "duplicate", "copy_code")
 FILES = ("edit_entry", "delete", "reset", "new_file", "export_file", "import_file", "class_card")      # only in the editor mode
 
 
-class EntryCard(QFrame):
+class EntryCard(Sheet):
     def __init__(self, page):
         super().__init__()
         self.page, self.buttons, self.notes, self.circle, self.row, self.whom = page, {}, [], None, None, ""

@@ -3,12 +3,13 @@ a row opens under it what will come back and the button "Cancel" (a cancelled ro
 the Menu key) offers "Roll everything back to here". Non-blocking, keeps its place and size, Esc closes. Keyboard: the
 arrows walk the rows, Enter opens one. The words are wp/app/fight_text.py, the doing is the Session."""
 from PySide6.QtCore import QPoint, Qt
-from PySide6.QtWidgets import QDialog, QFrame, QLabel, QMenu, QPushButton, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QDialog, QLabel, QMenu, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from wp.app import fight_text as ft
 from wp.app import number_cards as nc
 from wp.app import strikes as st
 from wp.i18n import i18n
+from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import hover_card as hc
 from wp.ui import roll_copy as rc
@@ -18,7 +19,7 @@ PLACE, KEY = "window_places", "fight_log"
 LEAST_ROW = 24
 
 
-class Row(QFrame):
+class Row(Sheet):
     def __init__(self, box, tr, data):
         super().__init__()
         self.log, self.data, self.lid = box, data, data["lid"]

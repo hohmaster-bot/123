@@ -2,14 +2,14 @@
 editor on a list not saved yet), the uses and their recharge, the cost of an ability. Each box gives value() ->
 {entry field: value}; an empty value removes the field (wp/app/create.compose)."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton, QSpinBox,
+from PySide6.QtWidgets import (QComboBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QSpinBox,
                                QToolButton, QVBoxLayout, QWidget)
 
 from wp.app import create as cr
 from wp.app import effect_editor as ee
 from wp.app import effect_text as et
 from wp.app import gear_data as gd
-from wp.ui import components as cp
+from wp.ui.ns_button import Word
 from wp.ui.flow_layout import FlowLayout
 
 MANY = 100000                           # the spin box range (UI, not a rule)
@@ -60,7 +60,7 @@ class EffectsBox(QWidget):
         self.text.setWordWrap(True)
         lay.addWidget(self.text)
         bar = QHBoxLayout()
-        self.button = cp.by_key(QPushButton(win.tr("create.effects_edit")), "change")
+        self.button = Word(win.tr("create.effects_edit"), "change")
         self.button.clicked.connect(lambda _=False: self.open())
         bar.addWidget(self.button)
         bar.addStretch(1)

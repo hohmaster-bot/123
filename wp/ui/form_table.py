@@ -4,11 +4,12 @@ a text cell for the others; "+" adds a row with the defaults of the row record, 
 typed texts go back to the form model, which checks every cell (a bad cell: nothing is saved).
 """
 from PySide6.QtCore import Signal
-from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout,
+from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QTableWidget, QTableWidgetItem, QVBoxLayout,
                                QWidget)
 
 from wp.app import form_picks, form_tables, forms
 from wp.ui import components as cp
+from wp.ui.ns_button import Word
 from wp.ui.form_picks import number_box
 
 
@@ -39,7 +40,7 @@ class TableField(QWidget):
         self.table.cellChanged.connect(lambda _r, _c: self.changed.emit())
         lay.addWidget(self.table)
         bar = QHBoxLayout()
-        self.add_button, self.remove_button = QPushButton(tr("form.row_add")), QPushButton(tr("form.row_remove"))
+        self.add_button, self.remove_button = Word(tr("form.row_add")), Word(tr("form.row_remove"))
         cp.by_key(self.remove_button, "row_remove", small=False)
         self.add_button.clicked.connect(lambda: self.add_row())
         self.remove_button.clicked.connect(lambda: self.remove_row())

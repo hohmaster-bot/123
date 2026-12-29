@@ -4,7 +4,7 @@ and what is not done yet, "Try", "Create" (a small window: a line of numbers, th
 of a window (messages, questions, texts), the program window behind keeps its own character."""
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QKeySequence, QShortcut
-from PySide6.QtWidgets import (QComboBox, QDialog, QFrame, QHBoxLayout, QPushButton, QStackedWidget, QVBoxLayout,
+from PySide6.QtWidgets import (QComboBox, QDialog, QHBoxLayout, QPushButton, QStackedWidget, QVBoxLayout,
                                QWidget)
 
 from wp.app import creation as cr
@@ -13,6 +13,7 @@ from wp.app import creation_view as cv
 from wp.app import module_view as mv
 from wp.i18n import names
 from wp.app.creation_session import DraftSession, numbers
+from wp.ui.skins.sheet import Sheet
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
@@ -83,7 +84,7 @@ class CreationWindow(SizedDialog, QDialog):
         from wp.ui.creation_training import TrainingPage
         root = QWidget()
         row = QHBoxLayout(root)
-        self.column = QFrame()
+        self.column = Sheet()
         self.column.setObjectName("block")
         left = QVBoxLayout(self.column)
         self.buttons = []

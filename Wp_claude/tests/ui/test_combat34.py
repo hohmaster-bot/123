@@ -168,7 +168,7 @@ def _shots():
     w.show()
     os.makedirs(SHOTS, exist_ok=True)
     out = []
-    for tid in themes.shipped_ids():
+    for tid in themes.STYLES[themes.PLAIN]:
         w.choose_theme(tid)
         QAPP.processEvents()
         for name, widget in (("statuses", w.blocks["statuses"]), ("combat", w.blocks["combat"])):

@@ -256,6 +256,7 @@ class LiteWindow(QWidget):
     def apply_look(self):
         """The theme of the program in the sizes of Lite."""
         prof, theme = self.profile(), self.win.theme()
+        theme = look.over_game(self.win, theme, prof.get("opacity"))
         self.scale = float(prof.get("scale", PERCENT)) / PERCENT
         self.colors = look.tokens(self.win, theme, scale=self.scale)
         shell = qss.load_shell()           # 80 % does not make a 9 px text (package 81)

@@ -114,7 +114,7 @@ def _shots():
     w.resize(1280, 800)
     w.show()
     out = []
-    for tid in themes.shipped_ids():
+    for tid in themes.STYLES[themes.PLAIN]:
         w.choose_theme(tid)
         w.blocks["tabs"].select("race")
         QAPP.processEvents()

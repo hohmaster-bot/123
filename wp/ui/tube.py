@@ -20,6 +20,7 @@ from PySide6.QtWidgets import QSizePolicy, QWidget
 
 from wp.i18n import numbers as num
 from wp.theme import contrast as ct
+from wp.ui import skins
 from wp.ui import tube_logic as tl
 
 _RGBA = re.compile(r"rgba\((\d+),\s*(\d+),\s*(\d+),\s*(\d+)\)")
@@ -119,6 +120,8 @@ class Tube(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing, True)
         r = self.bar_rect()
+        if skins.now() is not None:
+            return self._skin(p, r)
         radius = min(r.height() / HALF, float(self.colors.get("radius", RADIUS) or 0))
         body = QPainterPath()
         body.addRoundedRect(r, radius, radius)
@@ -152,6 +155,16 @@ class Tube(QWidget):
             p.setFont(self.number_font())
             p.setPen(self._c("warning" if tl.over_max(self.current, self.maximum) else "text"))
             p.drawText(plate, Qt.AlignCenter, self.text())
+        p.end()
+
+    def _skin(self, p, r):
+        """The bar of the skin (package 97): the same place, value and divisions."""
+        skins.now().bar(p, r, self.fill(), self.token, tl.ticks(self.maximum, self.step), extra=tl.temp_fill(self.temp, self.maximum) if self.temp > 0 else 0.0,
+                        extra_ticks=tl.ticks(self.maximum, self.temp_step))
+        if self.mode == THIN:
+            p.setFont(self.number_font())
+            p.setPen(self._c("warning" if tl.over_max(self.current, self.maximum) else "text"))
+            p.drawText(self.plate_rect(), Qt.AlignCenter, self.text())
         p.end()
 
     def _gloss(self, p, r, liquid):

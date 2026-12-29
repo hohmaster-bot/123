@@ -8,8 +8,7 @@ add or replace, the condition, the scope, the situational note, the bonus type; 
 Character carriers change only through commands (journal, undo); a catalog entry is saved to its user file with its
 module tag. Invalid input is never saved: the refusal text shows instead.
 """
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget,
-                               QPushButton, QVBoxLayout)
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QVBoxLayout)
 
 from wp.app import effect_editor as ee
 from wp.app import effect_targets as etg
@@ -17,6 +16,7 @@ from wp.app import effect_text as et
 from wp.app import form_words
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 
 MODES = ("add", "replace")
@@ -65,7 +65,7 @@ class EffectDialog(SizedDialog, QDialog):
         bar = QHBoxLayout()
         self.buttons = {}
         for op in OPS:
-            b = cp.by_key(QPushButton(), op, small=False)
+            b = Word("", op)
             b.clicked.connect(lambda _=False, o=op: self.act(o))
             self.buttons[op] = b
             bar.addWidget(b)

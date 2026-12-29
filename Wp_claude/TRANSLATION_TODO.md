@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5893)
+## Лишние ключи (нигде не нужны) (5897)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -840,6 +840,7 @@
 - `contrast.button_secondary`
 - `contrast.chip`
 - `contrast.danger_text`
+- `contrast.disabled`
 - `contrast.focus`
 - `contrast.icon`
 - `contrast.key`
@@ -5655,6 +5656,9 @@
 - `template.texts`
 - `template.tier`
 - `template.title`
+- `theme.group.own`
+- `theme.group.plain`
+- `theme.group.special`
 - `theme_editor.add_image`
 - `theme_editor.background`
 - `theme_editor.color`

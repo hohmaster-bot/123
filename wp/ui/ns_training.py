@@ -14,12 +14,14 @@ from wp.ui import ns_look as lk
 from wp.ui import tab_logic as tl
 from wp.ui.action_table import reason
 from wp.ui.flow_layout import FlowLayout
+from wp.ui import ns_width as nw
 from wp.ui.ns_side import SideCard
 from wp.ui.tab_pages import EDIT, REMOVE
 from wp.ui.tab_training import TrainingPage
 
+ARROW = "\u2192"
 FOLDED, ALL, MASTERY = "screen_training_folded", "", "mastery"
-WIDTHS = {"name": 134, "choice": 124, "price": 58, "wide_choice": 260}     # px at 100 %
+WIDTHS = {"name": 112, "choice": 124, "price": 58, "wide_choice": 260, "choice_most": 200}     # px at 100 %
 ROW, SIDE = 30, 336
 FIRST_FOLDED = (MASTERY,)              # the table of all weapon groups is long: it begins folded
 
@@ -133,7 +135,6 @@ class NewTraining(TrainingPage):
                 b.setCheckable(True)
                 b.clicked.connect(lambda _=False, x=g: self.choose_part(x))
                 self.chip_row.addWidget(b)
-        from wp.ui import ns_width as nw
         for g, b in self.chip_buttons.items():
             b.setText(tr("training.group." + g) if g else tr("ns.train.all"))
             b.setChecked(g == self.part)
@@ -168,10 +169,10 @@ class NewTraining(TrainingPage):
         self.lines.addStretch(1)
 
     def _head(self, key, text, count, is_open):
-        b = self.kept["group:" + key] = nk.Button(text if is_open or not count else "%s%s%d" % (text, nk.DOT, count), "b", look=lk.OPEN)
-        b.sign = lk.DOWN if is_open else lk.RIGHT
+        b = self.kept["group:" + key] = nk.Button(text if is_open or not count else "%s%s%d" % (text, nk.DOT, count), "plain", look=lk.OPEN)      # package 97, C2: a head has no frame
+        b.setFixedHeight(nk.px(lk.INK["scale"], "button"))
+        b.sign = lk.UP if is_open else lk.RIGHT
         nk.paint(b, "left", True)
-        nk.paint(b, "shown", is_open or None)
         b.clicked.connect(lambda _=False: self.turn(key))
         self.lines.addWidget(b)
 
@@ -182,8 +183,7 @@ class NewTraining(TrainingPage):
         lay = QHBoxLayout(w)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(nk.px(scale, "between_x"))
-        name = kept["name"] = nk.Button(line.name, "b", look=lk.OPEN)
-        name.sign = ""
+        name = kept["name"] = nk.paint(nk.Button(line.name, "flat"), "bare", True)          # words, no frame: the row is bought at its right end; a press opens the card
         nk.paint(name, "left", True)
         name.setToolTip("\n".join(["%s: %s" % f for f in line.facts] + [x for x in (line.why, line.rule) if x]))
         for signal in (name.clicked, name.asked):
@@ -195,13 +195,18 @@ class NewTraining(TrainingPage):
             nk.paint(choice, "left", True)
             choice.clicked.connect(lambda _=False, k=line.key: self.ask_choice(k))
         if choice is not None or line.change:
-            name.setFixedWidth(round(WIDTHS["name"] * scale))
+            name.setFixedWidth(max(round(WIDTHS["name"] * scale), 0 if self.expanded() else nw.natural(name, 0)) if choice is None else round(WIDTHS["name"] * scale))
         lay.addWidget(name, 0 if choice is not None or line.change else 1)
         if choice is not None:
-            choice.setFixedWidth(round(WIDTHS["wide_choice" if self.expanded() else "choice"] * scale))
+            choice.ensurePolished()
+            least = round(WIDTHS["wide_choice" if self.expanded() else "choice"] * scale)
+            choice.setFixedWidth(max(least, min(nw.natural(choice, 0), round(WIDTHS["choice_most"] * scale))))      # C1: as wide as its word
             lay.addWidget(choice)
         if choice is not None or line.change:
             kept["change"] = nk.Elided(line.change, "line")
+            if ARROW in line.change:                                  # no room for both: what it becomes
+                kept["change"].short = line.change.rpartition(ARROW)[2].strip()
+                kept["change"].put(line.change)
             lay.addWidget(kept["change"], 1)
         b = kept["buy"] = nk.Button(self.price_words(tr, line), "b")
         b.setEnabled(not line.why)
@@ -209,7 +214,8 @@ class NewTraining(TrainingPage):
         b.setAccessibleName("%s, %s" % (line.name, b.text()))
         b.clicked.connect(lambda _=False, k=line.key: self.buy_line(k))
         b.asked.connect(lambda k=line.key: self.open_card(k))
-        b.setFixedWidth(round(WIDTHS["price"] * scale))
+        b.ensurePolished()
+        b.setFixedWidth(max(round(WIDTHS["price"] * scale), nw.natural(b, 0)))              # C1: as wide as its word
         lay.addWidget(b)
         return w
 

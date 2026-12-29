@@ -1,17 +1,19 @@
 """A reference card (package 89A A5): the small card of a thing that lives shortly (a drone, a mine), under the button of its
 ability and in the tab "Summons": its numbers of now, each number that is a roll throws; "3 pcs", "-1", the HP of one and
 "Put away". Its actions only when it is played by them (package 93), no statuses, no window. refs(host, session, fid) -> the cards of one ability (None = all)."""
-from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QSpinBox, QVBoxLayout
+from PySide6.QtWidgets import QLabel, QSpinBox, QVBoxLayout
 
 from wp.app import creature_view as cv
+from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import creature_dots as dots
 from wp.ui import creature_play as play
 from wp.ui import hover_card as hc
+from wp.ui.ns_button import Word
 from wp.ui.creature_card import flow
 
 
-class ReferenceCard(QFrame):
+class ReferenceCard(Sheet):
     def __init__(self, host, block):
         super().__init__()
         self.host, self.win, self.block, self.cid = host, host.win, block, block["head"]["id"]
@@ -99,8 +101,7 @@ class ReferenceCard(QFrame):
         lay.addWidget(lab)
 
     def _button(self, key, text, do, tip=""):
-        b = QPushButton(text)
-        b.setObjectName("small")
+        b = Word(text)
         b.setToolTip(tip)
         b.clicked.connect(lambda _=False: do())
         self.buttons[key] = b

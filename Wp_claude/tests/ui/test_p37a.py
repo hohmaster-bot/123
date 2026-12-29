@@ -102,7 +102,7 @@ def _shots():
     for win in (w, w2):
         win.resize(1280, 800)
         win.show()
-    for tid in themes.shipped_ids():
+    for tid in themes.STYLES[themes.PLAIN]:
         for win, tab, name in ((w, "training", "tab_training"), (w2, "feats", "links")):
             win.choose_theme(tid)
             win.blocks["tabs"].select(tab)

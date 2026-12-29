@@ -287,7 +287,7 @@ def _shots():
     w.show()
     os.makedirs(SHOTS, exist_ok=True)
     out = []
-    for tid in themes.shipped_ids():
+    for tid in themes.STYLES[themes.PLAIN]:
         w.choose_theme(tid)
         QAPP.processEvents()
         path = os.path.join(SHOTS, "resources_%s.png" % tid)

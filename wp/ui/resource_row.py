@@ -14,6 +14,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLay
 from wp.app import pool_texts as pt
 from wp.i18n import numbers as num
 from wp.theme import qss
+from wp.ui.skins.sheet import Sheet
 from wp.ui import account_block as ab
 from wp.ui import components as cp
 from wp.ui import tube_logic as tl
@@ -130,7 +131,7 @@ class Row(QWidget):
         self.under = QWidget(self)         # no buttons under the tube = no place for them
         self.under.setLayout(self.buttons)
         lay.addWidget(self.under)
-        self.hint = QFrame(self)          # "no sources - editor mode: click to add" (package 35 P1, hints system)
+        self.hint = Sheet(self)          # "no sources - editor mode: click to add" (package 35 P1, hints system)
         self.hint.setObjectName("hint")
         hl = QHBoxLayout(self.hint)
         hl.setContentsMargins(0, 0, 0, 0)

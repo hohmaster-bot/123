@@ -9,9 +9,10 @@ block.retranslate(tr), block.refresh(session); the sizes: see Block (package 70:
 import importlib
 
 from PySide6.QtCore import QSize, Qt
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLayout, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QLayout, QScrollArea, QVBoxLayout, QWidget
 
 from wp.panels import registry
+from wp.ui.skins.sheet import Sheet
 
 
 def fresh(widget):
@@ -29,7 +30,7 @@ def fresh(widget):
             lay.invalidate()
 
 
-class Block(QFrame):
+class Block(Sheet):
     """Package 70 (stage 4): a block has no size of its own; the board (wp/ui/board.py) asks least_width(),
     least_height(width), want_height(width) (nothing inside scrolls) and gives it a rectangle. area / inner = the
     scrolling part, if any: the least height counts area_least px of it."""

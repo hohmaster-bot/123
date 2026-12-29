@@ -5,18 +5,20 @@ A Part says what it holds (fill), whether it is there (here) and how large it is
 Every press goes to the block of the new main screen that does it (lite_engine.py); its card opens beside the part."""
 from PySide6.QtCore import QRect, Qt
 from PySide6.QtGui import QPainter, QRegion
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from wp.app import class_row as cr
 from wp.app import quick_cells as qc
 from wp.app import key_table as kt
 from wp.app import state_facts as sf
 from wp.i18n import numbers as num
+from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui import ns_statuses as nst
+from wp.ui import skins
 from wp.ui import tube_logic as tl
 from wp.ui import vulnerable
 from wp.ui.blocks import fresh
@@ -57,6 +59,9 @@ class Bar(QWidget):
     def paintEvent(self, _event):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
+        if skins.now() is not None:
+            skins.now().bar(p, self.rect(), self.part, self.token)
+            return p.end()
         r, round_ = QRect(self.rect()).adjusted(0, 0, -1, -1), max(1, self.height() // 2)
         p.setPen(color(self.colors.get("control_outline")))
         p.setBrush(color(self.colors.get("tube_empty")))
@@ -69,7 +74,7 @@ class Bar(QWidget):
         p.end()
 
 
-class Part(QFrame):
+class Part(Sheet):
     KIND = ""
 
     def __init__(self, lite):
@@ -236,7 +241,7 @@ class Resources(Part):
         for i, w in enumerate(self.items.values()):
             w.move(x + (i % columns) * (side + gap), y + (i // columns) * (high + 2 * y + 2))
         while len(self.plates) < rows:
-            f = QFrame(self)
+            f = Sheet(self)
             f.setObjectName("block")
             f.lower()
             self.plates.append(f)

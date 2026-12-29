@@ -1,14 +1,15 @@
 """The card at the right of a page that has the whole window (package 95.6, the drawing ux_feats.html): the same parts as the small card
 (ns_card.py: head, row, note, button, line), but it stays; the text scrolls, the buttons stand at its bottom, the main one last."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
 
+from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 
 
-class SideCard(QFrame):
+class SideCard(Sheet):
     def __init__(self):
         super().__init__()
         self.setObjectName("block")

@@ -10,6 +10,7 @@ from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui import ns_look as lk
 from wp.ui import quick_drag
+from wp.ui import skins
 from wp.ui import slot_icons as si
 from wp.ui import stamp
 
@@ -115,7 +116,8 @@ class QuickCell(QPushButton):
         y = PAD - 1 if align & Qt.AlignTop else self.height() - h - PAD + 1
         plate = self._color("surface")
         plate.setAlpha(BACK)
-        p.fillRect(QRect(x, y, w, h), plate)
+        if skins.now() is None:
+            p.fillRect(QRect(x, y, w, h), plate)
         p.setPen(self._color(token))
         p.drawText(QRect(x, y, w, h), Qt.AlignCenter, text)
 

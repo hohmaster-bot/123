@@ -2,10 +2,11 @@
 "1 / 3"; what can be done from the reminder has its button in the line; a press on the words opens the list (the former block) as a
 panel over the line, with the strip of the start of a combat. It never opens by itself: it would cover the tabs (package 94)."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from wp.app import main_rows as mr
 from wp.app import miss_chance as mc
+from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import miss_throw
 from wp.ui import ns_kit as nk
@@ -31,7 +32,7 @@ class NewReminders(RemindersBlock):
         self.message.setParent(None)
         self.box.removeWidget(self.area)
         self.old = nk.store(self)
-        self.over = QFrame()
+        self.over = Sheet()
         self.over.setObjectName("block")
         self.over_lay = QVBoxLayout(self.over)
         self.over_lay.addWidget(self.message)

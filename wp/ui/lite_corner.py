@@ -117,6 +117,10 @@ class CornerLite(LiteWindow):
     # ------------------------------------------------------------ show
     def apply_look(self):
         prof, theme = self.profile(), self.win.theme()
+        opacity = prof.get("opacity") or CORNERS["opacity"]
+        if self.mode.passing:
+            opacity = min(opacity, CORNERS["opacity_through"])
+        theme = look.over_game(self.win, theme, opacity)
         self.scale = float(prof.get("scale", PERCENT)) / PERCENT
         self.colors = look.tokens(self.win, theme, scale=self.scale)
         ns_look.dress(self.colors, self.scale)
@@ -124,9 +128,6 @@ class CornerLite(LiteWindow):
         shell = qss.load_shell()
         sizes = {k: int(max(shell["min_font_px"], v * self.scale)) for k, v in (
             ("number", 16), ("hp", 20), ("caption", CORNERS["font"]), ("button", CORNERS["button"]))}
-        opacity = prof.get("opacity") or CORNERS["opacity"]
-        if self.mode.passing:
-            opacity = min(opacity, CORNERS["opacity_through"])
         style = look.style(self.win, theme, scale=self.scale) + qss.lite_qss(self.colors, opacity, sizes)
         if style != self.styleSheet():
             self.setStyleSheet(style)

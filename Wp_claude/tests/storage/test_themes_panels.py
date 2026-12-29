@@ -39,8 +39,8 @@ def reason(fn):
 
 
 # ---------------------------------------------------------------- validation
-S.case("v-shipped", "pkg 21: the shipped themes pass the schema and build a QSS (package 31: dark, light, grey_blue)",
-       [None, None, None])(
+S.case("v-shipped", "pkg 21: the shipped themes pass the schema and build a QSS (package 31: dark, light, grey_blue; package 97: + 3)",
+       [None] * 6)(
     lambda: [themes.check(e) for e in themes.shipped().entries])
 
 
@@ -99,7 +99,7 @@ def _override():
 S.case("l-override", "pkg 21: editing a shipped theme writes a user override (accent #000000, text kept); shipped file unchanged",
        ("#000000", "#2b2722", "override", True))(_override)
 S.case("l-duplicate-remove", "pkg 21: duplicate Dark -> dark_1; removing the shipped dark hides it (tombstone)",
-       ("dark_1", ["dark_1", "grey_blue", "light"]))(
+       ("dark_1", ["dark_1", "gold", "grey_blue", "light", "neon", "parchment"]))(
     lambda: (lambda r: (r[1], sorted(e["id"] for e, _ in cs.merged(themes.theme_remove(r[0], "dark")))))(
         themes.theme_duplicate(layers(), "dark")))
 

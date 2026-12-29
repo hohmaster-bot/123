@@ -132,7 +132,7 @@ def _low():
 
 S.case("c-warn", "owner: text #333333 on the dark background is below 4.5 -> a warning, the theme still saves",
        (["low_contrast"], "#333333"))(_low)
-S.case("c-shipped-ok", "owner: the three shipped themes have no contrast warning", ((), (), ()))(
+S.case("c-shipped-ok", "owner: the shipped themes have no contrast warning (package 97: six of them)", ((),) * 6)(
     lambda: tuple(themes.warnings(e) for e in themes.shipped().entries))
 
 
@@ -166,8 +166,8 @@ def _soft_light():
         sorted(e["id"] for e in themes.shipped().entries)
 
 
-S.case("c-three", "owner: three shipped themes; the light one is never pure white", (True, True,
-                                                                                     ["dark", "grey_blue", "light"]))(
+S.case("c-three", "owner: the shipped themes (package 97: + gold, neon, parchment); the light one is never pure white", (True, True,
+                                                                                     ["dark", "gold", "grey_blue", "light", "neon", "parchment"]))(
     _soft_light)
 S.case("c-tokens", "owner: the screen tokens exist in every shipped theme (tube, chips, thresholds, squares)", True)(
     lambda: all(all(k in e["colors"] for k in ("tube_glass", "tube_highlight", "chip_buff", "threshold_bad",

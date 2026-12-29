@@ -144,7 +144,7 @@ class RadialMenu(Shown, QWidget):
         self.ways_of, self.held, self.lit_way, self.ring_page = (), None, None, {}   # package 83 F
         self.scroll = rw.scrolls(win.session)             # package 84: do the pages of the outer circle turn
         self.ringed = False
-        theme, mode = win.theme(), self.mode
+        theme, mode = look.over_game(win, win.theme()), self.mode
         self.scale = mode.lite.scale if mode.on else asc.number(win.session)
         self.scale *= int(win.session.setting(SIZE)) / PCT           # package 87A: "Size of the wheel"
         self.again = self._repeated(items) if rm.repeats(m) else None

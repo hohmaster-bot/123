@@ -2,7 +2,7 @@
 forms.json "views"): the main section is open, the others folded, every field the view does not name is in "All fields".
 A new entry may start from a pattern of the catalog; it is saved to the player's own catalog and, with the tick, taken
 at once. The same form edits an existing entry. Works in play and in the editor mode."""
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPushButton,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QVBoxLayout, QWidget)
 
 from wp.app import create as cr
@@ -11,6 +11,8 @@ from wp.app import gear_data as gd
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import create_boxes as cb
+from wp.ui import ns_look as lk
+from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.form_dialog import FormDialog, label_of
@@ -30,7 +32,7 @@ class ViewDialog(FormDialog):
         if not oid and cr.patterns(self.session, view):
             row = QHBoxLayout()
             row.addWidget(QLabel(tr("create.pattern")))
-            self.pattern_button = QPushButton(tr("create.pattern_pick"))
+            self.pattern_button = Word(tr("create.pattern_pick"))
             self.pattern_button.clicked.connect(lambda _=False: self.pick_pattern())
             row.addWidget(self.pattern_button)
             row.addStretch(1)
@@ -54,7 +56,7 @@ class ViewDialog(FormDialog):
         self.save_button.setText(tr("create.save_take"))
         self.save_button.clicked.disconnect()
         self.save_button.clicked.connect(lambda _=False: self.save_as(True))
-        self.only_button = QPushButton(tr("create.save_only"))
+        self.only_button = Word(tr("create.save_only"))
         self.only_button.setAutoDefault(False)
         self.only_button.clicked.connect(lambda _=False: self.save_as(False))
         bar = self.layout().itemAt(self.layout().count() - 1).layout()
@@ -72,7 +74,7 @@ class ViewDialog(FormDialog):
         row = QHBoxLayout()
         self.kinds = {}
         for v in same:
-            b = self.kinds[v] = cp.kind(QPushButton(tr("create.type." + v)), cp.SEGMENT)
+            b = self.kinds[v] = Word(tr("create.type." + v), look=lk.PICK)
             b.setCheckable(True)
             b.setAutoDefault(False)
             b.setChecked(v == self.view)
@@ -222,7 +224,7 @@ class PatternDialog(SizedDialog, QDialog):
         lay.addWidget(self.list, 1)
         bar = QHBoxLayout()
         bar.addStretch(1)
-        self.ok = QPushButton(tr("create.pattern_ok"))
+        self.ok = Word(tr("create.pattern_ok"))
         self.ok.clicked.connect(lambda _=False: self.choose())
         bar.addWidget(self.ok)
         lay.addLayout(bar)
@@ -269,7 +271,7 @@ class ChooserDialog(SizedDialog, QDialog):
             line = QWidget()
             flow = FlowLayout(line)
             for t in types:
-                b = QPushButton(tr("create.type." + t))
+                b = Word(tr("create.type." + t))
                 b.clicked.connect(lambda _=False, v=t: self.pick(v))
                 b.setAutoDefault(True)
                 self.buttons[t] = b

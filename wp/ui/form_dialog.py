@@ -9,11 +9,12 @@ message is shown under the form and the dialog stays open. Opened only in the ed
 from PySide6.QtGui import QIcon
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
-                               QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
+                               QPlainTextEdit, QScrollArea, QVBoxLayout, QWidget)
 
 from wp.app import change_text, form_enums, form_picks, form_words, forms
 from wp.app import status_end as se
 from wp.i18n import i18n
+from wp.ui.ns_button import Word
 from wp.ui.brand_field import BrandField
 from wp.ui import icons as ui_icons
 from wp.ui import components as cp
@@ -84,7 +85,7 @@ class FormDialog(SizedDialog, QDialog):
         lay.addWidget(self.message)
         bar = QHBoxLayout()
         bar.addStretch(1)
-        self.save_button, self.cancel_button = QPushButton(tr("form.save")), QPushButton(tr("form.cancel"))
+        self.save_button, self.cancel_button = Word(tr("form.save")), Word(tr("form.cancel"))
         cp.by_key(self.save_button, "save", small=False)
         self.save_button.clicked.connect(self.save)
         self.cancel_button.clicked.connect(self.reject)

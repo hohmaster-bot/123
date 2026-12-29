@@ -202,7 +202,7 @@ def _shots():
     os.makedirs(SHOTS, exist_ok=True)
     out = []
     w.actions["second_strip"].trigger()
-    for tid in themes.shipped_ids():
+    for tid in themes.STYLES[themes.PLAIN]:
         w.choose_theme(tid)
         QAPP.processEvents()
         for name in ("journal", "settings"):

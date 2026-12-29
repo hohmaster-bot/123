@@ -6,13 +6,14 @@ every part comes from the style sheet: the property look (ns_look.py) and ns = "
 "cell" of a frame, "title" / "word" / "value" of a label."""
 import shiboken6
 from PySide6.QtCore import QEvent, QSize, Qt
-from PySide6.QtGui import QFontMetrics
+from PySide6.QtGui import QFontMetrics, QPainter
 from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 from wp.i18n import abbreviations as ab
 from wp.theme import qss
 from wp.ui import components as cp
 from wp.ui import ns_look as lk
+from wp.ui import skins
 from wp.ui.hover_card import PROP
 from wp.ui.layout_spec import SPEC
 from wp.ui.ns_button import AIR, Button     # noqa: F401 - the button of the grid
@@ -188,6 +189,19 @@ class Grid(QWidget):
         self.at, self.things = 0, []
 
 
+def cell_skin(w):
+    """A cell in the look of the skin; False = it is calm: the style sheet paints it."""
+    if skins.now() is None:
+        return False
+    p = QPainter(w)
+    if w.property("you") is True:                    # the middle of the AC: the instrument of the skin round "You"
+        skins.now().you(p, w.rect())
+    elif w.property("ns") == "cell":
+        skins.now().cell(p, w.rect(), skins.state(w, on=w.property("chosen") in (True, "true")), w.property("look") == lk.ACT)
+    p.end()
+    return True
+
+
 class Cell(QFrame):
     """A frame with a word above and a number below; left = the action, right = the card."""
 
@@ -222,6 +236,10 @@ class Cell(QFrame):
         self.word.setVisible(bool(word))
         self.value.put(str(value))
         paint(self.value, "tone", tone)
+
+    def paintEvent(self, event):
+        if not cell_skin(self):
+            super().paintEvent(event)
 
     def text(self):
         return ("%s %s" % (self.word.full, self.value.full)).strip()

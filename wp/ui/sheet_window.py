@@ -7,6 +7,7 @@ from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import (QDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout,
                                QWidget)
 
+from wp.ui.skins.sheet import Sheet
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import sheet_page as sp
@@ -173,7 +174,7 @@ class CharacterSheet(SizedDialog, QDialog):
             self._build(self.win.tr)
 
     def _section(self, sec, tips, one=False, scrolls=False):
-        frame = QFrame()
+        frame = Sheet()
         frame.setObjectName("block")
         lay = QVBoxLayout(frame)
         title = QLabel(sec.title)

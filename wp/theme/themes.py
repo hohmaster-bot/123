@@ -25,6 +25,8 @@ SHIPPED = os.path.join(DATA, "themes.json")
 KIND = "themes"
 COLOR = re.compile(r"^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$")
 DEFAULT = "dark"                       # the theme of a new profile (owner, package 31)
+PLAIN, SPECIAL, OWN = "plain", "special", "own"      # package 97: the groups of the one list of styles
+STYLES = {PLAIN: ("light", "dark", "grey_blue"), SPECIAL: ("gold", "neon", "parchment")}
 LIGHT = "light"                        # the shipped theme that fills a bright own theme (package 67)
 
 
@@ -66,8 +68,8 @@ def check(theme):
         v = fonts[name]
         if (kind == "string" and not isinstance(v, str)) or (kind == "positive" and not (_num(v) and v > 0)):
             return "bad_size", {"values": ("fonts." + name, v), "token": "fonts." + name}
-    for name in SCHEMA.get("fonts_optional", {}):        # package 33: e.g. fonts.numbers (a family name)
-        if name in fonts and not isinstance(fonts[name], str):
+    for name, _kind in SCHEMA.get("fonts_optional", {}).items():        # package 33: e.g. fonts.numbers (a family name)
+        if name in fonts and not (_num(fonts[name]) if _kind != "string" else isinstance(fonts[name], str)):
             return "bad_size", {"values": ("fonts." + name, fonts[name]), "token": "fonts." + name}
     for name, kind in SCHEMA["scalars"].items():
         if name not in theme:
@@ -186,6 +188,13 @@ def contrast_rows(theme):
     return ct.check_pairs(theme, SCHEMA)
 
 
+def over_game(theme):
+    """The theme as Lite and the wheels wear it (package 97): "overlay" = the colours that are others there (parchment: light words on dark glass)."""
+    out = dict(cs._plain(theme))
+    out["colors"] = dict(out.get("colors") or {}, **(out.get("overlay") or {}))
+    return out
+
+
 def warnings(theme):
     """Contrast warnings (never refusals, owner): every failing pair: (warning id low_contrast, (text token, background
     token, ratio, the needed ratio, the element that is hard to read)). A shipped theme must have none (a test)."""
@@ -206,9 +215,20 @@ def complete(theme):
     return out
 
 
+def groups(rows):
+    """((group, (row, ...)), ...): the one order of the styles everywhere; a row begins with its id; an own theme stands below them."""
+    by = {r[0]: r for r in rows}
+    out = [(g, tuple(by[t] for t in ids if t in by)) for g, ids in STYLES.items()]
+    known = {t for ids in STYLES.values() for t in ids}
+    out.append((OWN, tuple(r for r in rows if r[0] not in known)))
+    return tuple((g, found) for g, found in out if found)
+
+
 def view(app, layers, system_dark=None):
     """The themes for the settings page: (id, name, layer, warnings) and the active id."""
-    return {"themes": tuple((e["id"], e.get("name", ""), layer, warnings(e)) for e, layer in cs.merged(layers)),
+    rows = tuple((e["id"], e.get("name", ""), layer, warnings(e)) for e, layer in cs.merged(layers))
+    rows = tuple(r for _g, found in groups(rows) for r in found)
+    return {"themes": rows,
             "active": active(app, layers, system_dark)["id"]}
 
 

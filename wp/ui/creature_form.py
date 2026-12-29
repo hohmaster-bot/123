@@ -2,11 +2,12 @@
 ("level + 3", "int_mod"), said in the hover. The lists (attacks, skills, ways of moving, abilities ...) are rows with a "+"
 and a cross. What the player did not touch is not sent, so a card of an ability follows it further."""
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
-                               QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
+                               QPlainTextEdit, QScrollArea, QVBoxLayout, QWidget)
 
 from wp.app import creature_view as cv
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout, flow_policy
 
@@ -68,7 +69,7 @@ class Row(QWidget):
             col.addWidget(w)
             lay.addWidget(cell)
             self.fields[key], self.first[key] = (sort, w), self.read(sort, w)
-        cross = cp.by_key(QPushButton("\u2715"), "effect_drop")
+        cross = Word("\u2715", "effect_drop")
         cross.setToolTip(tr("creature.row_drop"))
         cross.clicked.connect(lambda _=False: box.drop(self))
         lay.addWidget(cross)
@@ -97,7 +98,7 @@ class Rows(QWidget):
         self.tr_, self.field, self.columns, self.rows = tr, field, columns, []
         self.lay = QVBoxLayout(self)
         self.lay.setContentsMargins(0, 0, 0, 0)
-        self.plus = cp.by_key(QPushButton(tr("creature.add." + field)), "add")
+        self.plus = Word(tr("creature.add." + field), "add")
         self.plus.clicked.connect(lambda _=False: self.add(dict(START.get(field, {}))))
         self.lay.addWidget(self.plus)
         for r in rows:
@@ -185,9 +186,9 @@ class CreatureForm(SizedDialog, QDialog):
         lay.addWidget(self.message)
         bar = QHBoxLayout()
         bar.addStretch(1)
-        self.ok = cp.by_key(QPushButton(tr("form.save")), "apply", small=False)
+        self.ok = Word(tr("form.save"), "apply")
         self.ok.clicked.connect(self.save)
-        self.cancel = QPushButton(tr("form.cancel"))
+        self.cancel = Word(tr("form.cancel"))
         self.cancel.clicked.connect(self.reject)
         bar.addWidget(self.ok)
         bar.addWidget(self.cancel)

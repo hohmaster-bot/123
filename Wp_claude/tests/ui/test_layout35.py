@@ -114,7 +114,7 @@ if HAVE_QT:
         w.resize(1280, 800)
         w.show()
         os.makedirs(SHOTS, exist_ok=True)
-        for tid in themes.shipped_ids():
+        for tid in themes.STYLES[themes.PLAIN]:
             w.choose_theme(tid)
             e = open_layout_editor(w)
             e.show()

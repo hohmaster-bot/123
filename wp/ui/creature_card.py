@@ -4,16 +4,19 @@ the tabs Defence / Attack / Skills / Abilities, its statuses. One widget for the
 Every number that is a roll is a button that throws (wp/ui/creature_play.py)."""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import (QBoxLayout, QFrame, QGridLayout, QHBoxLayout, QLabel, QMenu, QPushButton, QSpinBox, QVBoxLayout,
+from PySide6.QtWidgets import (QBoxLayout, QFrame, QGridLayout, QHBoxLayout, QLabel, QMenu, QSpinBox, QVBoxLayout,
                                QWidget)
 
 from wp.app import creature_view as cv
 from wp.i18n import numbers as num
+from wp.ui.skins.sheet import Sheet
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creature_dots as dots
 from wp.ui import creature_play as play
 from wp.ui import hover_card as hc
+from wp.ui import ns_look as lk
+from wp.ui.ns_button import Word
 from wp.ui.flow_layout import FlowLayout, flow_policy
 from wp.ui.tube import FLAT, THIN, Tube
 
@@ -57,7 +60,7 @@ def flow():
     return box, lay
 
 
-class CreatureCard(QFrame):
+class CreatureCard(Sheet):
     def __init__(self, host, cid, size=PLAIN):
         super().__init__()
         self.host, self.win, self.session, self.cid, self.size_ = host, host.win, host.win.session, cid, size
@@ -108,10 +111,9 @@ class CreatureCard(QFrame):
             out.addWidget(self._foot(b))
 
     def _button(self, key, text, do, tip="", kind=None):
-        b = QPushButton(text)
-        b.setObjectName("small")
+        b = Word(text, look=lk.ACT if kind != cp.SEGMENT else lk.TAB if key.startswith("tab:") else lk.OPEN)      # package 97, C3
         if kind is not None:
-            cp.kind(b, kind)
+            cp.kind(b, "" if kind == cp.SEGMENT else kind)
         else:
             cp.kind(b, cp.kind_of(key))
         b.setToolTip(tip)

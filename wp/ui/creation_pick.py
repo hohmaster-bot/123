@@ -22,7 +22,7 @@ from wp.ui.dialogs import chosen_word
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.options_dialog import OptionRows
 
-LIST_WIDTH = 356                       # px of the list at scale 1 (UI): the name and its main numbers
+LIST_WIDTH = 376                       # px of the list at scale 1 (UI): the name and its main numbers
 CARD_WIDTH = 200                       # px: the card beside the list is not narrower at scale 1 (UI)
 NUMBER_MAX = 99                        # input limit of a typed class number (UI)
 DIE_SIZES = (4, 6, 8, 10, 12)          # the dice offered for an own class (UI; typed into hit_die)

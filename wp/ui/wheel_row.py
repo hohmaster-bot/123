@@ -2,8 +2,9 @@
 and then strikes. The same cells as in the block of the attacks (lite_fight.class_cells); a press changes the numbers of the open wheel
 at once. While the mouse is on the row the release of the key strikes nothing."""
 from PySide6.QtCore import QEvent, Qt, QTimer
-from PySide6.QtWidgets import QApplication, QDialog, QFrame, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QDialog, QVBoxLayout, QWidget
 
+from wp.ui.skins.sheet import Sheet
 from wp.ui import ns_kit as nk
 from wp.ui import screen_pick as sp
 
@@ -31,7 +32,7 @@ def block_of(win):
     return combat.attacks_block
 
 
-class WheelRow(QFrame):
+class WheelRow(Sheet):
     def __init__(self, menu):
         super().__init__(menu)
         self.menu, self.over, self.grid, self.count, self.gone = menu, False, None, 0, False

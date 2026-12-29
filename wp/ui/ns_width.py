@@ -1,6 +1,6 @@
 """How wide a small window is (package 94B R13): as its widest row + 18 px, never a width of its own. natural(x) = the px a widget or a
 layout needs to show every word whole."""
-from PySide6.QtGui import QFontMetrics
+from PySide6.QtGui import QFont, QFontMetrics
 from PySide6.QtWidgets import QBoxLayout, QGridLayout, QLabel, QLineEdit, QScrollArea, QWidget
 
 from wp.ui import ns_kit as nk
@@ -10,6 +10,13 @@ LIST, NUMBERS, WORDS, WORDS_LEAST = 360, 472, 320, 260     # px at 100 %: a list
 FIELD = 72                             # px at 100 %: a field to type in
 GAP = 24                               # px at 100 %: at most so much between a name and its number
 ONE, TWO = 12, 24                      # so many buttons in one column; in two; more = with a field to find
+
+
+def words(text):
+    """How wide a line of text is in the window of now: for a widget that has no window yet and so no style sheet (package 97)."""
+    f = QFont(str(nk.lk.INK.get("font_family", "")))
+    f.setPixelSize(int(float(nk.lk.INK.get("font_body", 13))))
+    return QFontMetrics(f).horizontalAdvance(text) + 4
 
 
 def natural(x, words):

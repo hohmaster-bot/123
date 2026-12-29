@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QCheckBox, QFrame, QHBoxLayout, QLabel, QMenu, QP
 from wp.app import org_data
 from wp.app.org_data import COLORS, FORMS
 from wp.app import ui_data
+from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui import stamp
@@ -61,7 +62,7 @@ class OrgCards(QScrollArea):
         self.setWidget(holder)
 
     def card(self, tr, s, org, toks, side):
-        box = QFrame()
+        box = Sheet()
         box.setObjectName("block")
         lay = QVBoxLayout(box)
         head = QHBoxLayout()

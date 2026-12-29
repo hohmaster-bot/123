@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QScrollArea, QStyle, QStyleOption, QWidget
 
 from wp.app import ui_data
 from wp.panels import registry
+from wp.ui import skins
 from wp.ui import blocks, note_marks
 from wp.ui import layout_profile as lp
 from wp.ui import layout_spec as ls
@@ -331,6 +332,8 @@ class Board(QWidget):
         opt = QStyleOption()
         opt.initFrom(self)
         self.style().drawPrimitive(QStyle.PE_Widget, opt, p, self)
+        if self.pixmap is None and skins.now() is not None:
+            skins.now().desk(p, self.rect())
         if self.pixmap is not None:
             scaled = self.pixmap.scaled(self.size(), Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
             p.drawPixmap(0, 0, scaled)

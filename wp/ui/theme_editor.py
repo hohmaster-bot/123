@@ -17,7 +17,6 @@ from wp.i18n import i18n
 from wp.theme import themes
 from wp.ui import components as cp
 from wp.ui import theme_logic as tl
-from wp.ui import tab_logic
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import fit_columns
 
@@ -76,8 +75,7 @@ class ThemeEditor(SizedDialog, QDialog):
             self.setWindowTitle(tr("theme_editor.title"))
             view = self.session.themes_view(self.win.system_dark())
             self.theme.clear()
-            for tid, name, _layer, _warn in view["themes"]:
-                self.theme.addItem(tab_logic.label(tr, "theme." + tid, name or tid), tid)   # package 62: shipped in Russian
+            tl.fill(self.theme, tr, view["themes"])
             self.theme.setCurrentIndex(max(0, self.theme.findData(view["active"])))
             t = self.current()
             own = tl.editable(t["id"], themes.shipped_ids())
@@ -90,7 +88,7 @@ class ThemeEditor(SizedDialog, QDialog):
             self.table.setHorizontalHeaderLabels([tr("theme_editor.token"), tr("theme_editor.color")])
             tokens = tl.color_tokens()
             self.table.setRowCount(len(tokens))
-            colors = dict(t.get("colors") or {})
+            colors = dict(themes.complete(t)["colors"])
             for i, tok in enumerate(tokens):
                 name = QTableWidgetItem(tok)
                 name.setFlags(name.flags() & ~Qt.ItemIsEditable)

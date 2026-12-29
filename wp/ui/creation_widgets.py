@@ -1,12 +1,14 @@
 """Small parts of the creation window (package 82): texts, buttons, framed blocks of the design system, a page that
 rebuilds itself without losing the focus and the scroll position."""
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QScrollArea, QVBoxLayout, QWidget
 
 from wp.app import creation_gifts as gifts
 from wp.i18n import i18n
 from wp.theme import qss
+from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
+from wp.ui.ns_button import Word
 from wp.ui.flow_layout import FlowLayout
 
 SIGNS = 2                              # a text this short is a sign, not a word (UI)
@@ -24,16 +26,11 @@ def label(text="", name="", wrap=True):
 
 def button(text, on=None, key="", kind="", small=True, tip="", enabled=True, focus=""):
     """A button of the design system; on = what a click does (run on the next event: it may rebuild the page)."""
-    b = QPushButton(text)
+    b = Word(text)
     if len(text) <= SIGNS:             # a sign button is still not smaller than the least click area
         b.setMinimumWidth(int(qss.load_shell()["min_target"]))
-    if key:
-        cp.by_key(b, key, small)
-    else:
-        if small:
-            b.setObjectName("small")
-        if kind:
-            cp.kind(b, kind)
+    if key or kind:
+        cp.kind(b, kind or cp.kind_of(key))
     b.setAutoDefault(False)            # Enter never presses a button by accident
     if tip:
         b.setToolTip(tip)
@@ -47,7 +44,7 @@ def button(text, on=None, key="", kind="", small=True, tip="", enabled=True, foc
 
 def frame(title=""):
     """(the framed block, its layout); the title in the style of a block title."""
-    box = QFrame()
+    box = Sheet()
     box.setObjectName("block")
     lay = QVBoxLayout(box)
     if title:

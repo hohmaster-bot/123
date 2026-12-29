@@ -23,7 +23,7 @@ from wp.i18n import abbreviations as abb
 from wp.ui import auto_scale as asc
 from wp.ui import big_tabs
 from wp.ui import components as cp
-from wp.ui import tab_logic
+from wp.ui import theme_logic as thl
 from wp.ui.background_box import BackgroundBox
 from wp.ui.keys_box import KeysBox
 from wp.ui.lite_settings import LiteBox
@@ -346,9 +346,7 @@ class SettingsPage(QWidget):
 
     def _show_theme(self, s):
         box = self.w["theme"]
-        box.clear()
-        for tid, name, _layer, _warn in s.themes_view()["themes"]:
-            box.addItem(tab_logic.label(self._tr, "theme." + tid, name or tid), tid)   # p62: shipped in Russian
+        thl.fill(box, self._tr, s.themes_view()["themes"])
         box.addItem(self._tr("menu.theme_follow_system"), SYSTEM)
         self._pick(box, SYSTEM if s.setting("theme_follow_system") else s.setting("theme"))
 

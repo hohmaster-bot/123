@@ -15,6 +15,7 @@ from wp.app import rule_links as rl
 from wp.ui import auto_scale as asc
 from wp.ui import rule_links_ui as rlu
 from wp.ui import screen_pick as sp
+from wp.ui import theme_logic as thl
 from wp.ui.key_edit import to_qt
 
 PERCENT = 100                          # the label of a scale: 1.25 -> "125 %"
@@ -130,15 +131,19 @@ def _theme_menu(win, tr):
     group = QActionGroup(win)
     view = win.session.themes_view(win.system_dark())
     follow = bool(win.session.setting("theme_follow_system"))
-    for tid, name, _layer, _warn in view["themes"]:
-        a = QAction(win)
-        a.setCheckable(True)
-        a.setText(tr("theme." + tid) if tr("theme." + tid) != "theme." + tid else (name or tid))
-        a.setChecked(tid == view["active"] and not follow)
-        a.triggered.connect(lambda _=False, t=tid: win.choose_theme(t))
-        group.addAction(a)
-        menu.addAction(a)
-        win.actions["theme." + tid] = a
+    for head, found in thl.names(tr, view["themes"]):       # package 97: one list, in groups
+        menu.addSeparator()
+        words = menu.addAction(head)
+        words.setEnabled(False)
+        for tid, name in found:
+            a = QAction(win)
+            a.setCheckable(True)
+            a.setText(name)
+            a.setChecked(tid == view["active"] and not follow)
+            a.triggered.connect(lambda _=False, t=tid: win.choose_theme(t))
+            group.addAction(a)
+            menu.addAction(a)
+            win.actions["theme." + tid] = a
     menu.addSeparator()
     a = QAction(win)
     a.setCheckable(True)

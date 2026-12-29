@@ -53,7 +53,7 @@ def _pairs_there():
     have = {(p[0], p[1]) for p in SCHEMA["pairs"]}
     want = {("text", "background"), ("text", "surface"), ("muted", "background"), ("muted", "surface"),
             ("accent_text", "accent"), ("button_secondary_text", "button_secondary"),
-            ("button_danger_text", "button_secondary"), ("text", "background_overlay")}
+            ("button_danger_text", "button_secondary"), ("overlay_text", "background_overlay")}
     want |= {("chip_text", c) for c in SCHEMA["colors"] if c.startswith("chip_") and c != "chip_text"}
     want |= {("chip_text", "overload_chip")}
     want |= {(a, b) for a in ("focus_ring", "control_outline") for b in ("background", "surface")}
@@ -94,8 +94,9 @@ S.case("flask-fill", "addendum 1 item 3: the full part is 3 : 1 from the empty p
 S.case("flask-outline", "addendum 1 item 3: the outline of the flask is 3 : 1 from the block", [True] * 3)(
     lambda: [ct.contrast_ratio(SHIPPED[t]["colors"]["control_outline"], SHIPPED[t]["colors"]["surface"]) >= 3
              for t in IDS])
-S.case("flask-dark", "addendum 1 item 3: the empty part stays DARK in every theme (luminance under 0.05)", [True] * 3)(
-    lambda: [ct.luminance(SHIPPED[t]["colors"]["tube_empty"]) < 0.05 for t in IDS])
+S.case("flask-dark", "package 97 A2.3 (over addendum 1 item 3): the empty part is dark in the dark and the blue style, sand in the light one",
+       [True, "#cfc6b4", True])(
+    lambda: [SHIPPED[t]["colors"]["tube_empty"] if t == "light" else ct.luminance(SHIPPED[t]["colors"]["tube_empty"]) < 0.05 for t in IDS])
 # #804020 x 1.2 = 153.6, 76.8, 38.4 = #9a4d26; / 1.06 = 120.75, 60.4, 30.2 = #793c1e
 S.case("flask-range", "the glass gradient: #804020 at 120 % and at 1 / 1.06 of its brightness", ("#9a4d26", "#793c1e"))(
     lambda: ct.fill_range("#804020"))

@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QSizePolicy
 from wp.ui import components as cp
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import skins
 
 
 class Strip(QFrame):
@@ -68,7 +69,12 @@ class Strip(QFrame):
 
     def paintEvent(self, event):
         """A thin line between two parts that are not chosen."""
-        super().paintEvent(event)
+        if skins.now() is None:
+            super().paintEvent(event)
+        else:
+            q = QPainter(self)
+            skins.now().strip(q, self.rect())
+            q.end()
         there = [b for b in self.parts.values() if not b.isHidden()]
         p, high = QPainter(self), lk.size(12)
         for a, b in zip(there, there[1:]):
@@ -148,6 +154,13 @@ class Counter(QFrame):
         nk.paint(self, "on", bool(value) if on is None else bool(on))
         self.setAccessibleName("%s %s" % (name, value))
         return self
+
+    def paintEvent(self, event):
+        if skins.now() is None:
+            return super().paintEvent(event)
+        p, yes = QPainter(self), (True, "true")
+        skins.now().counter(p, self.rect(), self.property("on") in yes, self.property("idle") in yes, self.underMouse())
+        return p.end()
 
     def text(self):
         return "%s %s" % (self.name.full, self.value.text())

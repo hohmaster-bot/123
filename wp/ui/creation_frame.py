@@ -6,6 +6,8 @@ from PySide6.QtWidgets import QFrame, QGridLayout, QPushButton, QScrollArea, QSt
 
 from wp.app import creation_facts as cf
 from wp.app import creation_view as cv
+from wp.ui import skins
+from wp.ui.skins.sheet import Sheet
 from wp.ui import creation_widgets as cw
 
 AIR = 8                                # px at the sides of a step button
@@ -43,11 +45,16 @@ class StepButton(QPushButton):
         p, o = QStylePainter(self), QStyleOptionButton()
         self.initStyleOption(o)
         o.text = ""
-        p.drawControl(QStyle.CE_PushButton, o)
+        ink = o.palette.buttonText().color()
+        if skins.now() is None:
+            p.drawControl(QStyle.CE_PushButton, o)
+        else:                              # package 97: a cell of the skin, the chosen step is lit
+            skins.now().cell(p, self.rect(), skins.state(self, on=self.isChecked()), False)
+            ink = skins.now().q("on_text" if self.isChecked() else "text")
         high = QFontMetrics(self.font()).height()
         top = (self.height() - high * LINES) // LINES
         r = QRect(AIR, top, self.width() - AIR * LINES, high)
-        p.setPen(o.palette.buttonText().color())
+        p.setPen(ink)
         p.setFont(self.bold())
         p.drawText(r, Qt.AlignLeft | Qt.AlignVCenter, self.words)
         p.drawText(r, Qt.AlignRight | Qt.AlignVCenter, self.mark)
@@ -55,7 +62,7 @@ class StepButton(QPushButton):
         p.drawText(r.translated(0, high), Qt.AlignLeft | Qt.AlignVCenter, QFontMetrics(self.font()).elidedText(self.chosen, Qt.ElideRight, r.width()))
 
 
-class NowColumn(QFrame):
+class NowColumn(Sheet):
     """The numbers: before this step -> now; the open things: they never hinder."""
 
     def __init__(self, win):

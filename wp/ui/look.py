@@ -12,8 +12,10 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QFontDatabase, QGuiApplication, QPalette
 
 from wp.ui import auto_scale as asc
+from wp.ui import skins
 from wp.theme import qss
 from wp.theme import system_contrast as sysc
+from wp.theme import themes
 
 SPI_GETHIGHCONTRAST, HCF_HIGHCONTRASTON = 0x0042, 0x0001       # the Windows API
 ROLES = {"window": (QPalette.Active, QPalette.Window), "text": (QPalette.Active, QPalette.WindowText),
@@ -65,10 +67,22 @@ def theme(win):
     return sysc.build(dict(own, colors=qss.all_colors(own, qss.fallback_of(own))), system)
 
 
+def over_game(win, shown, opacity=None):
+    """The theme of Lite and of the wheels (package 97): the colours a skin gives for glass over the game; opacity = percent of the plates."""
+    if not shown.get("skin"):
+        return shown
+    out = themes.over_game(shown)
+    alpha = round(255 * (float(opacity or shown["overlay_opacity"]) / 100))
+    out["colors"] = dict(out["colors"], overlay_on="1", background_overlay=out["colors"]["background_overlay"][:7] + "%02x" % alpha)
+    return out
+
+
 def fonts(win, shown, size=None):
     """The app font settings (package 33): family, numbers family, body size (or the tried `size`); not installed ->
     fallback."""
     s = win.session
+    if shown.get("skin"):
+        skins.fonts()
     return qss.fonts(shown, s.setting("font_family"), s.setting("font_family_numbers"), size or s.setting("font_size"),
                      QFontDatabase.families(), QFontDatabase.systemFont(QFontDatabase.GeneralFont).family())
 
