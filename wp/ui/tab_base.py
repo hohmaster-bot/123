@@ -56,7 +56,8 @@ class BasePage(GearPage):
         cp.state(self.buy_slots, cp.WARNING if over else "")
         self.buy_slots.setToolTip(tr("gear.base_slots_hint"))
         tower = bool(gear["tower"][1] or gear["tower"][0])
-        self.summary.setText(gl.counter(tr, "gear.tower_counter", *gear["tower"]) if tower else tr("gear.base_note"))
+        self.summary.setText(gl.counter(tr, "gear.tower_counter", *gear["tower"]) if tower else tr("gear.base_short"))
+        self.summary.setToolTip("" if tower else tr("gear.base_note"))
         self.slots_button.setText(tr("tabs_page.base.slots_button"))
         self.slots_button.setToolTip(nt.tip(tr, s, "base_slots"))      # package 59 (GP31): every part of the maximum
         self.put_rows(tr, s, gl.base_rows(s.character.items, gear), lambda it: {

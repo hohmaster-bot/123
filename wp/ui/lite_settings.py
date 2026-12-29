@@ -15,6 +15,7 @@ from wp.ui import lite_pick
 from wp.ui.key_edit import KeyRow
 from wp.ui.layout_spec import SPEC
 from wp.ui.keys_box import fill
+from wp.ui import components as cp
 
 PERCENT = " %"
 KEYS = "keys"
@@ -144,7 +145,7 @@ class LiteBox(QWidget):
             worst, _all = ct.overlay_contrast(dict(self.win.theme(), overlay_opacity=self.now_opacity()))
             self.pale.setVisible(worst < ct.limit_of("caption", themes.SCHEMA))
             self._rows()
-            self.enter.setEnabled(not self.mode.on and self.session.character is not None)
-            self.reset.setEnabled(bool(prof.get("plates")))
+            cp.grey(self.enter, not self.mode.on and self.session.character is not None, "lite_on")
+            cp.grey(self.reset, bool(prof.get("plates")), "nothing_moved")
         finally:
             self._busy = False

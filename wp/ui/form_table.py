@@ -48,7 +48,7 @@ class TableField(QWidget):
         bar.addStretch(1)
         lay.addLayout(bar)
         if field.table.get("one"):
-            self.add_button.setEnabled(not field.value)
+            cp.grey(self.add_button, not field.value, "one_row")
         if field.table.get("fixed"):       # package 87B: rows the record has, only their columns change
             self.add_button.hide()
             self.remove_button.hide()
@@ -117,7 +117,7 @@ class TableField(QWidget):
             else:
                 self.table.setItem(r, c, QTableWidgetItem(value))
         if self.field.table.get("one"):
-            self.add_button.setEnabled(False)
+            cp.grey(self.add_button, False, "one_row")
         self.fit()
         self.changed.emit()
         return r

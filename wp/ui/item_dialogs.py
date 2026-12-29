@@ -91,8 +91,8 @@ class DurabilityDialog(_Base):
         self.hit, self.harm = QPushButton(tr("gear.durability.hit")), QPushButton(tr("gear.durability.harm"))
         self.hit.setToolTip(tr("gear.durability.hit_hint", hard=hard))
         self.harm.setToolTip(tr("gear.durability.harm_hint"))
-        self.hit.setEnabled(state != "destroyed" and hard > 0)
-        self.harm.setEnabled(state != "destroyed")
+        cp.grey(self.hit, state != "destroyed" and hard > 0, "cannot_break")
+        cp.grey(self.harm, state != "destroyed", "destroyed")
         self.hit.clicked.connect(lambda _=False: self._hit())
         self.harm.clicked.connect(lambda _=False: self._run("damage_item", amount=int(self.damage.value())))
         for b in (self.hit, self.harm):

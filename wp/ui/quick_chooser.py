@@ -83,7 +83,7 @@ class QuickChooser(SizedDialog, QDialog):
         else:
             text = self.tr_("quick.no_macros" if self.kind == qc.MACRO and not self.search.text() else "quick.none")
         self.note.setText(text)
-        self.ok.setEnabled(bool(self.rows) and i >= 0)
+        cp.grey(self.ok, bool(self.rows) and i >= 0, "no_row")
 
     def choose(self, oid):
         """Select the row `oid`; without one the first."""

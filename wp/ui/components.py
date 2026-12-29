@@ -62,10 +62,29 @@ def kind_of(key):
     return next((k for k in (PRIMARY, DANGER, SEGMENT) if key in KINDS[k]), "")
 
 
+def deletes(key):
+    """Does the button of this key delete something: it is red and stands apart (package 96, point 5)."""
+    return str(key).rpartition(":")[2] in ("delete", "remove", "trigger_delete") and not str(key).startswith("drop:")
+
+
 def by_key(button, key, small=True):
     if small:
         button.setObjectName("small")
     return kind(button, kind_of(key))
+
+
+WORDS = {"tr": None}                   # the translation of the window (ns_look.words)
+
+
+def grey(button, on, key, **params):
+    """The one way to switch a button off (package 96, point 5): while it is grey its hover begins with the reason, the text "why.<key>"."""
+    said, own = button.property("said_tip"), button.toolTip()
+    own = button.property("own_tip") if said is not None and own == said else own
+    button.setEnabled(bool(on))
+    why = "" if on or WORDS["tr"] is None else WORDS["tr"]("why." + key, **params)
+    button.setProperty("own_tip", own or "")
+    button.setToolTip("\n".join(x for x in (why, own) if x))
+    button.setProperty("said_tip", button.toolTip())
 
 
 def state(widget, name=""):

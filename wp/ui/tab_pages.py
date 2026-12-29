@@ -201,7 +201,7 @@ class Page(QWidget):
         self.empty.setText(self._tr(tl.empty_key(self)) if not rows else "")
         self.empty.setVisible(not rows)
         for key, b in self.buttons.items():    # an editor Add works on an empty table too (package 50, GP11)
-            b.setEnabled(bool(rows) or not self.NEEDS_ROW or key in self.EDITOR_ACTIONS)
+            cp.grey(b, bool(rows) or not self.NEEDS_ROW or key in self.EDITOR_ACTIONS, "no_rows")
 
     NEEDS_ROW = True
 
@@ -354,7 +354,7 @@ class InjuriesPage(Page):
             part.setVisible(bool(self.drain_rows))
         self.drain_button.setText(tr("tabs_page.injuries.drain_remove"))
         self.drain_button.setToolTip(tr("tabs_page.injuries.drain_remove_hint"))
-        self.drain_button.setEnabled(bool(self.drain_rows))
+        cp.grey(self.drain_button, bool(self.drain_rows), "no_drain")
         self.drain_title.setToolTip(tr("tabs_page.injuries.drain_none") if not self.drain_rows else "")
 
     def remove_drain(self):

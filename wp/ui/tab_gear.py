@@ -150,7 +150,7 @@ class GearPage(Page):
         offer = self.offer(it) if it is not None else None
         for key, b in self.buttons.items():
             if key in (EDIT, REMOVE):
-                b.setEnabled(it is not None)
+                cp.grey(b, it is not None, "no_row")
             elif key == "qualify":
                 b.setVisible(offer is not None)
                 b.setToolTip(self._tr("gear.hover.qualification_next", level=offer["level"] + 1, price=offer["price"])

@@ -331,6 +331,6 @@ class RadialBox(QWidget):
                         ("down", 0 <= at < len(ids) - 1), ("item_add", own), ("item_remove", own and 0 <= i < n),
                         ("item_up", own and i > 0), ("item_down", own and 0 <= i < n - 1),
                         ("add_shipped", bool(rm.missing(list(self.rows))))):
-            self.buttons[key].setEnabled(on)
+            cp.grey(self.buttons[key], on, "no_menu_row")
         for key in ITEM_BUTTONS:
             self.buttons[key].setVisible(own)

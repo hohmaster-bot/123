@@ -184,7 +184,7 @@ class DollPage(GearPage):
         self.ready_title.setText(tr("gear.ready"))
         self.keep.setText(tr("arms.keep"))
         self.keep.setToolTip(tr("arms.keep_tip"))
-        self.keep.setEnabled(any(self.held.get(e) for e in gd.HAND_ENTRIES))
+        cp.grey(self.keep, any(self.held.get(e) for e in gd.HAND_ENTRIES), "empty_hands")
         for entry, tile in self.tiles.items() if self.block.win is not None else ():
             quick_drag.source(self.block.win, tile, lambda _pos, e=entry: self.quick_cells(self.held.get(e, "")))
         self._ready(tr, s, gear, gl.in_place(s.character.items, gear, gd.READY), colors)

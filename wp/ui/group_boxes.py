@@ -195,7 +195,7 @@ class LineForm(SizedDialog, QDialog):
             act.setChecked(key in have)
             act.toggled.connect(lambda _=False: self.show_kinds())
         self.kinds.setMenu(menu)
-        self.kinds.setEnabled(bool(self.kind_actions))
+        cp.grey(self.kinds, bool(self.kind_actions), "nothing_to_choose")
         self.show_kinds()
         form.addRow(tr("create.line.kinds"), self.kinds)
         self.stance_only = QCheckBox(tr("create.line.stance_only"))
@@ -296,8 +296,8 @@ class RowsBox(QWidget):
             self.list.addItem("; ".join(x for x in self.line(row) if x))
         shown = min(max(len(self.rows), 1), LIST_ROWS)
         self.list.setFixedHeight(self.list.fontMetrics().height() * (shown + 1) + self.list.frameWidth() + self.list.frameWidth())
-        self.change_button.setEnabled(bool(self.rows))
-        self.remove_button.setEnabled(bool(self.rows))
+        cp.grey(self.change_button, bool(self.rows), "no_rows")
+        cp.grey(self.remove_button, bool(self.rows), "no_rows")
 
     def _open(self, row, done):
         self.dialog = self.form_class(self.win, row, done)
@@ -379,8 +379,8 @@ class ManeuversBox(RowsBox):
         shown = min(max(self.list.count(), 1), LIST_ROWS)
         self.list.setFixedHeight(self.list.fontMetrics().height() * (shown + 1) + self.list.frameWidth()
                                  + self.list.frameWidth())
-        self.change_button.setEnabled(bool(self.rows))
-        self.remove_button.setEnabled(bool(self.rows))
+        cp.grey(self.change_button, bool(self.rows), "no_rows")
+        cp.grey(self.remove_button, bool(self.rows), "no_rows")
 
     def current(self):
         item = self.list.currentItem()

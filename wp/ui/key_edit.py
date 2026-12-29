@@ -141,9 +141,9 @@ class KeyRow(QObject):
         self.key.setText(key or tr("keys.none"))
         for k, b in self.buttons.items():
             b.setText(tr("keys.button." + k))
-        self.buttons["reset"].setEnabled(kt.changed(s, self.action))
         self.buttons["reset"].setToolTip(tr("keys.default", keys=kt.default_of(self.action) or tr("keys.none")))
-        self.buttons["clear"].setEnabled(bool(key))
+        cp.grey(self.buttons["reset"], kt.changed(s, self.action), "default_key")
+        cp.grey(self.buttons["clear"], bool(key), "no_key")
         text = self.problems(key)
         self.note.setText(text)
         self.note.setVisible(bool(text))

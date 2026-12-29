@@ -131,7 +131,8 @@ class HeroRows:
 
     def buttons_line(self, made):
         """Buttons side by side, IN_ROW in a line; made = ((key, text, do, {enabled, tip, checked}), ...)."""
-        out = {}
+        out, gone = {}, [m for m in made if cp.deletes(m[0])]
+        made = [m for m in made if m not in gone]
         for at in range(0, len(made), IN_ROW):
             w = QWidget()
             w.setObjectName("list_inner")
@@ -147,6 +148,18 @@ class HeroRows:
                 b.setToolTip(more.get("tip", ""))
                 b.clicked.connect(lambda _=False, f=do: f())
                 lay.addWidget(b, 1)
+            self.lines.addWidget(w)
+        for key, text, do, more in gone:       # package 96: what deletes is red and stands apart, at the right edge of a line of its own
+            w = QWidget()
+            w.setObjectName("list_inner")
+            lay = QHBoxLayout(w)
+            lay.setContentsMargins(0, 0, 0, 0)
+            b = out[key] = nk.Button(text, "b", cp.DANGER)
+            b.setEnabled(more.get("enabled", True))
+            b.setToolTip(more.get("tip", ""))
+            b.clicked.connect(lambda _=False, f=do: f())
+            lay.addStretch(2)
+            lay.addWidget(b, 1)
             self.lines.addWidget(w)
         return out
 

@@ -24,6 +24,7 @@ from wp.ui.tab_pages import Page
 from wp.ui.bond_block import BondCard
 from wp.ui.template_block import TemplateCard
 from wp.ui import ok_box
+from wp.ui import components as cp
 
 MANA_MAX = 100000                      # the spin box range of the typed class mana (an input limit, not a rule)
 LEVELS = 20                            # the rows of the own circle table (levels 1..20, the class tables' length)
@@ -222,7 +223,7 @@ class ClassPage(Page):
             self.layout().insertWidget(1, self.bonds)
         self.bonds.show_data(tr, s)
         self.buttons["add_own"].setEnabled(True)
-        self.buttons["class_magic"].setEnabled(cc.class_magic(s) is not None)      # package 54
+        cp.grey(self.buttons["class_magic"], cc.class_magic(s) is not None, "no_magic")      # package 54
         self.buttons["own_class"].setEnabled(True)
 
     def toggle_status(self, f):

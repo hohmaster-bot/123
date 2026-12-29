@@ -119,7 +119,7 @@ class RerollRows(QWidget):
         head.addWidget(text, 1)
         head.addWidget(value)
         use = small_button(w, tr("rerolls.use"), lambda: self.block.run("spend_reroll", ref=ref))
-        use.setEnabled(left > 0)
+        cp.grey(use, left > 0, "none_left")
         lay.addWidget(use)
         self.widgets[ref] = {"text": text, "value": value, "use": use}
         if rule == MANUAL:

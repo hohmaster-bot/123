@@ -145,7 +145,7 @@ class CatalogsPage(CatalogList, Page):
         else:
             self._entries(tr, s)
         self.update_take()
-        self.buttons["new_file"].setEnabled(bool(self.kind.currentData()) and not self.packs_tab())
+        cp.grey(self.buttons["new_file"], bool(self.kind.currentData()) and not self.packs_tab(), "no_kind")
 
     def filter_kind(self):
         return ui_data.PACKS if self.packs_tab() else (self.kind.currentData() or ui_data.ALL)
@@ -271,7 +271,7 @@ class CatalogsPage(CatalogList, Page):
             refusal = offer.get(key, True) if row is not None else True
             self.buttons[key].setEnabled(refusal is None)
             self.buttons[key].setToolTip(i18n.text_for(refusal, lang) if refusal not in (None, True) else "")
-        self.buttons["duplicate"].setEnabled(row is not None)
+        cp.grey(self.buttons["duplicate"], row is not None, "no_row")
         self.buttons["to_self"].setVisible(row is not None and row.kind == SPELLS and self.session.character is not None)
         cost = gear_data.money_price(row.kind, row.entry) if row is not None else None
         if cost is not None and offer.get("buy") is None and self.session.character is not None:    # package 69

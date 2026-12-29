@@ -8,6 +8,7 @@ from wp.app import strikes as st
 from wp.app import throw_way as tw
 from wp.ui import roll20_ui as r20
 from wp.ui.flow_layout import FlowLayout
+from wp.ui import components as cp
 
 TICKS = tuple("roll_" + p for p in rt.PARTS)
 APART = "roll_lucky_apart"                 # the lucky attack when the damage has its own button
@@ -153,7 +154,7 @@ class RollBox(QWidget):
         self.browser.setCurrentIndex(self.browser.findData(now.bid if now else ""))
         self.browser.setToolTip(self.browser.currentText())
         for button in (self.open, self.check, self.try_it):
-            button.setEnabled(now is not None)
+            cp.grey(button, now is not None, "no_browser")
         self.steps.setText(self.win.tr("roll20.steps" if now else "roll20.no_browser"))
         self.show_facts()
 

@@ -150,7 +150,7 @@ class ProfCard(QWidget):
     def _spell(self, p, ch, n):
         taken = pv.taken_spells(ch)
         self.row(self.label(self.tr(p["text"], n=n) + " " + self.tr("prof.chosen", taken=taken, most=n)),
-                 self.button("spell", self.tr("prof.choose"), self.choose_spell, taken < n))
+                 self.button("spell", self.tr("prof.choose"), self.choose_spell, taken < n, "" if taken < n else self.tr("why.all_chosen")))
 
     def _tower(self, p, ch, n):
         used, most = pv.tower_slots(ch)

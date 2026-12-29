@@ -450,7 +450,7 @@ class AttacksBlock(AfterStrike, Block):
     def _damage(self, row, kind, oid, record, only=None, m=None):
         said, lit = self.damage_words(row, kind, oid, record, m) if only is None else (rt.damage_formula(self._tr, row), False)
         w = self._size(nk.Button(said, "b", "primary" if lit else ""), COL)
-        w.setEnabled(m is None or m["damage_mode"] != "none")
+        cp.grey(w, m is None or m["damage_mode"] != "none", "no_damage")
         hc.attach(w, nt.hurt(self, row, m), sides=hc.UNDER)
         w.clicked.connect(lambda _=False: rc.row_damage(self.win, self.run, kind, oid, record, only=only))
         return w

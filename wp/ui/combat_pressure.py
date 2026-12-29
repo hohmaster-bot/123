@@ -6,6 +6,7 @@ the effects "count morale X higher" are named apart (D-SRC). At the losing / win
 Sources row of the morale number (the bottom strip, editor mode) stays as it was.
 """
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QWidget
+from wp.ui import components as cp
 
 STEP = 1                               # one press moves the scale by one step
 STEPS = (("minus", -STEP), ("plus", STEP))
@@ -59,8 +60,8 @@ class PressureRow(QWidget):
         self.buttons["set"].setText(tr("pressure.set"))
         for b in self.buttons.values():
             b.setToolTip(tip)
-        self.buttons["minus"].setEnabled(m["stored"] > m["min"])
-        self.buttons["plus"].setEnabled(m["stored"] < m["max"])
+        cp.grey(self.buttons["minus"], m["stored"] > m["min"], "least")
+        cp.grey(self.buttons["plus"], m["stored"] < m["max"], "most")
         self.mood.setText(tr("pressure.mood." + m["mood"]) if m["mood"] else "")
         self.mood.setVisible(bool(m["mood"]))
 

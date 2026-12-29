@@ -11,6 +11,7 @@ from wp.ui.pool_rows import actions_menu
 from wp.ui.tab_class import ClassPage, class_lines
 from wp.ui.tab_pages2 import FeatsPage
 from wp.ui.tab_race import RacePage
+from wp.ui import components as cp
 
 RACE, CLASS = "race:", "class:"
 NUMBERS = "numbers"
@@ -165,7 +166,7 @@ class NewClass(AbilityRows, ClassPage):
             self.title(tr("ns.hero.own"))
         for f in own:
             self.ability(tr, s, f, more=self.own_buttons(tr, f), tail=charges(f) or self.mode_text(tr, f))
-        self.low_buttons["class_magic"].setEnabled(cc.class_magic(s) is not None)
+        cp.grey(self.low_buttons["class_magic"], cc.class_magic(s) is not None, "no_magic")
 
     def own_buttons(self, tr, f):
         out = [self.by_press("own_edit", tr("tabs_page.class.own_edit"))]

@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QDialog, QHeaderView, QLabel, 
 
 from wp.app import characters as chars
 from wp.app.session import CommandError
+from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout
 
@@ -98,7 +99,7 @@ class CharactersDialog(SizedDialog, QDialog):
 
     def _selected(self):
         for b in self.buttons.values():
-            b.setEnabled(bool(self.name()))
+            cp.grey(b, bool(self.name()), "no_hero_row")
 
     # ------------------------------------------------------------ actions
     def create_new(self):

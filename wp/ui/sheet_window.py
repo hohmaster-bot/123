@@ -93,7 +93,7 @@ class CharacterSheet(SizedDialog, QDialog):
         self.stale = False
         tr = self.win.tr
         self.pdf.setText(tr("sheet.pdf"))
-        self.pdf.setEnabled(session.character is not None)
+        cp.grey(self.pdf, session.character is not None, "no_hero")
         page = sp.page(session, tr)
         data = [(sec, [sp.hover(session, tr, row) for row in sec.rows]) for sec in page]
         if data == self.data:

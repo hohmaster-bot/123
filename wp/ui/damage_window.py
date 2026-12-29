@@ -303,14 +303,14 @@ class DamageWindow(SizedDialog, QDialog):
                 words = i18n.text_for(refusal, self.win.lang()) if refusal is not None else "\n".join([self.tr("hit.total"), words])
             cp.state(self.total, "")
             self.total.setText(words)
-            self.apply_button.setEnabled(bool(n) and refusal is None)
+            cp.grey(self.apply_button, bool(n) and refusal is None, "no_amount")
             return None
         try:
             rows = self.hit_rows()
         except hd.TagError as e:
             self.total.setText(self.tr(e.key))
             cp.state(self.total, cp.ERROR)
-            self.apply_button.setEnabled(False)
+            cp.grey(self.apply_button, False, "wrong_text")
             return None
         cp.state(self.total, "")
         o = hd.offer(self.session, self.tr, rows, self.skipped(), self.note.text().strip(), self.halved())
@@ -322,7 +322,7 @@ class DamageWindow(SizedDialog, QDialog):
         else:
             text = "\n".join([self.tr("hit.total")] + [t for _id, t in o.totals]) if rows else self.tr("hit.total.empty")
         self.total.setText(text)
-        self.apply_button.setEnabled(bool(rows) and o.refusal is None)
+        cp.grey(self.apply_button, bool(rows) and o.refusal is None, "no_amount")
         self._checks(o.reductions)
         return o
 

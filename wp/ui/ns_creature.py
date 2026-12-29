@@ -51,7 +51,7 @@ class NewCreature(cc.CreatureCard):
         return asc.number(self.session)
 
     def _button(self, key, text, do, tip="", kind=None):
-        b = nk.Button(text, "b", kind if kind == cp.PRIMARY else "")
+        b = nk.Button(text, "b", kind if kind == cp.PRIMARY else cp.DANGER if cp.deletes(key) else "")
         b.setToolTip(tip)
         b.clicked.connect(lambda _=False: do())
         self.buttons[key] = b
@@ -441,6 +441,10 @@ class NewCreature(cc.CreatureCard):
         grid.set_scale(self.scale)
         for key in ("edit", "template", "switch", "apart", "follow", "remove"):
             if key in before:
+                if cp.deletes(key):                # in a row of its own
+                    grid.next_row()
+                    grid.put(before[key], place=1)
+                    continue
                 grid.put(before[key])
         made.deleteLater()
         return grid

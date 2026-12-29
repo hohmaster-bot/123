@@ -16,6 +16,7 @@ from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import strip_logic as sl
 from wp.ui import tab_pages
+from wp.ui import components as cp
 
 MODES = ("short", "full")
 
@@ -108,8 +109,8 @@ class JournalPage(QWidget):
             return
         s = self.session
         self.mode.setCurrentIndex(MODES.index(s.setting("journal_mode")))
-        self.undo_button.setEnabled(s.can_undo())
-        self.redo_button.setEnabled(s.can_redo())
+        cp.grey(self.undo_button, s.can_undo(), "no_undo")
+        cp.grey(self.redo_button, s.can_redo(), "no_redo")
         from wp.app import journal_text as jt
         lang = s.setting("language") if s.setting("language") in i18n.LANGS else i18n.BASE
         log = self.source()

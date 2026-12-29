@@ -53,7 +53,7 @@ class OrgCards(QScrollArea):
                 menu.addAction(name, lambda eid=eid: self.page.run(
                     "take_org", entry=ui_data.catalog_entry(s, org_data.KIND, eid)))
         self.add_button.setMenu(menu)
-        self.add_button.setEnabled(not menu.isEmpty())
+        cp.grey(self.add_button, not menu.isEmpty(), "nothing_to_choose")
         row.addWidget(self.add_button)
         row.addStretch(1)
         lay.addLayout(row)

@@ -116,7 +116,7 @@ class Card(QFrame):
         self.outer.addWidget(nk.line())
 
     def _button(self, key, text, do, kind="", tip="", enabled=True, keep=False, checked=None):
-        b = nk.Button(text, "b", kind)
+        b = nk.Button(text, "b", kind or (cp.DANGER if cp.deletes(key) else ""))
         b.setToolTip(tip)
         b.setEnabled(bool(enabled))
         if checked is not None:
@@ -128,6 +128,8 @@ class Card(QFrame):
         return b
 
     def button(self, key, text, do, **more):
+        if cp.deletes(key) and not key.startswith("more:"):       # apart from the others: a press beside one of them deletes nothing
+            self.rule()
         self.outer.addWidget(self._button(key, text, do, **more))
         return self.buttons[key]
 

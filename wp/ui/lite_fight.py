@@ -52,8 +52,8 @@ class Mini(QWidget):
     def put(self, word, value, may=True, tip=""):
         self.word.setText(word)
         self.value.setText(str(value))
-        self.minus.setEnabled(may)
-        self.plus.setEnabled(may)
+        for b in (self.minus, self.plus):
+            cp.grey(b, may, "no_fight")
         self.setToolTip(tip)
 
 

@@ -111,9 +111,9 @@ class DesignDialog(SizedDialog, QDialog):
         row = next((r for r in self.rows if r[0] == self.did()), None)
         _did, _name, live, _users = row or ("", "", True, ())
         for key in ("choose", "load"):
-            self.buttons[key].setEnabled(self.session.character is not None and not live)
+            cp.grey(self.buttons[key], self.session.character is not None and not live, "design_now")
         for key in ("copy", "rename", "delete"):
-            self.buttons[key].setEnabled(row is not None)
+            cp.grey(self.buttons[key], row is not None, "no_row")
 
     # ------------------------------------------------------------ the buttons
     def press(self, key):

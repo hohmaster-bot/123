@@ -357,7 +357,7 @@ class CreatureCard(QFrame):
                 box, row = flow()
                 use = self._button("use:" + a["id"], self.tr_("creature.use", n=have, most=most), lambda x=a: self.run(
                     "creature_charge", cid=self.cid, fid=x["id"], value=x["charges"][0] - 1))
-                use.setEnabled(have > 0)
+                cp.grey(use, have > 0, "none_left")
                 row.addWidget(use)
                 row.addWidget(self._button("give:" + a["id"], self.tr_("creature.charges_back"), lambda x=a: self.run(
                     "creature_charge", cid=self.cid, fid=x["id"], value=x["charges"][1])))

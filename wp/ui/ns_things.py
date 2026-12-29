@@ -354,7 +354,7 @@ class NewDoll(DollPage):
             b.update()
         self.keep_button.setText(tr("arms.keep"))
         self.keep_button.setToolTip(tr("arms.keep_tip"))
-        self.keep_button.setEnabled(any(self.held.get(e) for e in gd.HAND_ENTRIES))
+        cp.grey(self.keep_button, any(self.held.get(e) for e in gd.HAND_ENTRIES), "empty_hands")
         self.unarmed_button.setText(tr("ns.doll.unarmed"))
         self.unarmed_button.setVisible(bool(self.ready_tiles))
 

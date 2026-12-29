@@ -19,6 +19,7 @@ from wp.ui import xp_window
 from wp.ui.number_click import open_number
 from wp.ui.score_cell import tone
 from wp.ui.sources_dialog import open_sources
+from wp.ui import components as cp
 
 MORALE, PAIN, OT, VULNERABLE, COMFORT = "morale", "pain", "ot", "vulnerability", "comfort"
 STEPS = (MORALE, PAIN, OT, VULNERABLE, COMFORT)
@@ -97,7 +98,7 @@ class StepCell(QFrame):
         self.word.put(word)
         self.stepper.put(value, tone_)
         for b in (self.stepper.minus, self.stepper.plus):
-            b.setEnabled(may)
+            cp.grey(b, may, "no_fight")
         if most:
             self.stepper.plus.setEnabled(False)
         self.setToolTip(tip)

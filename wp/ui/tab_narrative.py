@@ -109,13 +109,13 @@ class NarrativePage(Page):
             for c in range(self.table.columnCount()):
                 self.table.item(r, c).setToolTip(tip)
         self.buttons["close"].setText(tr("tabs_page.narrative.close." + kind))
-        self.buttons["close"].setEnabled(bool(rows))
+        cp.grey(self.buttons["close"], bool(rows), "no_rows")
         self.buttons["close"].setVisible(kind in ("quest", "quirk"))
         self.buttons["card"].setVisible(kind != "quirk")
         for key in LENS:
             self.buttons[key].setVisible(kind == "lens")
         for key in ("edit", "card", "remove") + tuple(LENS):
-            self.buttons[key].setEnabled(bool(rows))
+            cp.grey(self.buttons[key], bool(rows), "no_rows")
         self.buttons["remove"].setVisible(kind != "quirk")   # package 40 P4: a quirk only in the editor mode
 
     def act(self, key):

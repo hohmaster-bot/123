@@ -185,11 +185,20 @@ class Button(QPushButton):
             p.drawText(QRect(0, r.y(), right - lk.size(AIR), r.height()), Qt.AlignVCenter | Qt.AlignRight, self.tail)
 
     def event(self, event):
+        if event.type() == QEvent.ToolTip and not self.isEnabled() and not self.toolTip() and self.sign in (lk.LEFT, lk.RIGHT) and self.property(PROP) is None:
+            QToolTip.showText(event.globalPos(), self.reason(), self)          # an arrow at the end of its number (package 96, point 5)
+            return True
         if event.type() == QEvent.ToolTip and self.shown_text() != self.text() and self.property(PROP) is None:
             tip = self.toolTip()
             QToolTip.showText(event.globalPos(), self.text() + ("\n" + tip if tip else ""), self)
             return True
         return super().event(event)
+
+    def reason(self):
+        """Why it is grey."""
+        if self.isEnabled():
+            return ""
+        return self.toolTip() or {lk.LEFT: lk.INK["least"], lk.RIGHT: lk.INK["most"]}.get(self.sign, "")
 
     def mouseReleaseEvent(self, event):
         super().mouseReleaseEvent(event)

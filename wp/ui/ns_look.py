@@ -20,7 +20,7 @@ FLAT = {UP: ((0, 1), (1, 1), (0.5, 0.35)), DOWN: ((0, 0.25), (1, 0.25), (0.5, 0.
 ADVANCED, SPECIALISED = "advanced", "specialised"
 CORNER = 7                             # px: the bracket at the upper corners of an advanced skill
 WASH = 0.16                            # how strong the wash of the colour begins at the left
-INK = {"scale": 1.0, "on": "", "off": "", "chosen": ""}
+INK = {"scale": 1.0, "on": "", "off": "", "chosen": "", "least": "", "most": ""}
 
 
 def dress(tokens, scale):
@@ -29,7 +29,8 @@ def dress(tokens, scale):
 
 
 def words(tr):
-    INK.update({k: tr("look." + k) for k in ("on", "off", "chosen")})
+    INK.update({k: tr("look." + k) for k in ("on", "off", "chosen", "least", "most")})
+    cp.WORDS["tr"] = tr
 
 
 def size(n):
