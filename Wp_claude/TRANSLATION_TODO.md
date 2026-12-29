@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5653)
+## Лишние ключи (нигде не нужны) (5656)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -4246,6 +4246,9 @@
 - `share.put_ask`
 - `share.save_file`
 - `share.saved`
+- `sheet.pdf`
+- `sheet.pdf_done`
+- `sheet.pdf_failed`
 - `shell.broken_settings`
 - `shell.crashed`
 - `shell.error`

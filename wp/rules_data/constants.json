@@ -211,6 +211,7 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+   "wp/ui/sheet_pdf.py": {"COLUMNS": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_catalog.py": {"STRIP_MOST": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "WIDTHS": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/app/catalog_words.py": {"TIP": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_beasts.py": {"ANY_WIDTH": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "ACROSS": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
@@ -803,6 +804,7 @@
     }
   },
   "inline": {
+   "wp/ui/sheet_pdf.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "100": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_things.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "3": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_catalog_card.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "3": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_catalog.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},

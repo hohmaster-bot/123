@@ -5605,6 +5605,42 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/sheet_pdf.py:ask:ask_path",
+   "area": "question",
+   "label": "Сохранить в PDF",
+   "kind": "ask_path",
+   "owner": "ask",
+   "file": "wp/ui/sheet_pdf.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/sheet_pdf.py:ask:info",
+   "area": "question",
+   "label": "Сохранить в PDF",
+   "kind": "info",
+   "owner": "ask",
+   "file": "wp/ui/sheet_pdf.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/sheet_window.py:__init__:ask",
+   "area": "question",
+   "label": "",
+   "kind": "ask",
+   "owner": "__init__",
+   "file": "wp/ui/sheet_window.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/special_dialog.py:own_picture:ask_path",
    "area": "question",
    "label": "Своя картинка...",
@@ -9263,6 +9299,18 @@
    "target": "more",
    "duplicate": "",
    "note": ""
+  },
+  {
+   "id": "window:CharacterSheet/CharacterSheet.pdf",
+   "area": "window:CharacterSheet",
+   "label": "Сохранить в PDF",
+   "kind": "button",
+   "owner": "CharacterSheet",
+   "file": "wp/ui/sheet_window.py",
+   "frequency": "rare",
+   "target": "sheet",
+   "duplicate": "",
+   "note": "Лист персонажа, только чтение: щелчок по числу открывает его источники"
   },
   {
    "id": "window:CharacterSheet/SheetRow.value",

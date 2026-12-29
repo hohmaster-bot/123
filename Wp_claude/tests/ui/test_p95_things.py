@@ -122,5 +122,22 @@ def _():
     return got
 
 
+@S.case("pdf", "95.8: the button of the sheet writes a PDF of one or two A4 pages; no place chosen = nothing", (0, True, True, True))
+def _():
+    from wp.ui import sheet_pdf
+    from wp.ui.sheet_window import open_sheet
+    s, w, _p, _x = ranger("doll")
+    dlg = open_sheet(w)
+    w.answer_path = ""
+    first = sheet_pdf.ask(w)
+    path = os.path.join(nsk.TMP, "sheet.pdf")
+    w.answer_path = path
+    dlg.pdf.click()
+    with open(path, "rb") as f:
+        head = f.read(5)
+    text = sheet_pdf.html(s, w.tr)
+    return first, head == b"%PDF-", sheet_pdf.save(s, w.tr, path) in (1, 2), "char_sheet." not in text and "<b>" in text
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

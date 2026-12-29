@@ -4,9 +4,12 @@ title, the drives, two sub-columns, the lists of names. The contents are wp/ui/s
 game screens); a click on a number opens its Sources, the hover is the hover of the game. It has no command: nothing
 on the sheet changes the character. The main window keeps it among its page windows and refreshes it on every topic."""
 from PySide6.QtCore import QSize, Qt
-from PySide6.QtWidgets import (QDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QScrollArea, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QPushButton, QScrollArea, QVBoxLayout,
+                               QWidget)
 
+from wp.ui import components as cp
 from wp.ui import sheet_page as sp
+from wp.ui import sheet_pdf
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.resource_row import ClickLabel
 from wp.ui.number_click import open_number
@@ -59,6 +62,12 @@ class CharacterSheet(SizedDialog, QDialog):
         self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.scroll.setFrameShape(QFrame.NoFrame)
         outer.addWidget(self.scroll)
+        self.pdf = cp.by_key(QPushButton(), "sheet_pdf")
+        self.pdf.clicked.connect(lambda _=False: sheet_pdf.ask(win))
+        low = QHBoxLayout()
+        low.addStretch(1)
+        low.addWidget(self.pdf)
+        outer.addLayout(low)
         self.setMinimumWidth(MIN_W + FRAME_W)
         self.refresh(win.session)
         self.setup_size(win, "page:" + PAGE)
@@ -78,6 +87,8 @@ class CharacterSheet(SizedDialog, QDialog):
             return
         self.stale = False
         tr = self.win.tr
+        self.pdf.setText(tr("sheet.pdf"))
+        self.pdf.setEnabled(session.character is not None)
         page = sp.page(session, tr)
         data = [(sec, [sp.hover(session, tr, row) for row in sec.rows]) for sec in page]
         if data == self.data:
