@@ -196,6 +196,8 @@ def _tails(entry, lang, ch=None):
         from wp.app import change_text
         out += i18n.t("journal.tail.changes", lang, list=change_text.done(
             lambda key, **p: i18n.t(key, lang, **p), res, ch))
+    if res.get("reactions_spent"):     # queue task 40: an immediate spell, a press for a reaction
+        out += i18n.t("journal.tail.reactions", lang, n=res["reactions_spent"])
     if res.get("actions"):             # package 83 B: the actions the press spent
         out += i18n.t("journal.tail.actions", lang, n=res["actions"])
         if "actions_had" in res:

@@ -209,10 +209,14 @@ def status_rows(session, rec):
 
 def cast_actions(session, spid):
     """Package 83 B2: what a cast of this spell spends as it is (its number, else its casting time)."""
-    from wp.core import magic as mg
-    from wp.model import press
+    return cast_price(session, spid).actions
+
+
+def cast_price(session, spid):
+    """The price in a fight (model/cast_time.Price): actions, or a reaction, or nothing (minutes and hours)."""
+    from wp.model import cast_time
     from wp.rules_data import rules as rd
     sp = next((x for x in session.character.spells if x.spid == spid), None)
     with rd.using(session.character):
-        return press.of(sp, int(mg.STANDARD_ACTION))
+        return cast_time.spell(sp)
 

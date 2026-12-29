@@ -223,13 +223,18 @@ def actions_of(ch, a, asked=None):
 
 def react(ch, a, info):
     """The reactions of a press in combat: too few = said, never refused."""
-    if not a.reactions or not ch.in_combat:
+    return pay_reactions(ch, a.reactions, info)
+
+
+def pay_reactions(ch, n, info):
+    if not n or not ch.in_combat:
         return ch, info
     from wp.commands import reaction_cmds
     have = reaction_cmds.reactions_current(ch)
-    if have < a.reactions:
-        info = dict(info, warnings=tuple(info.get("warnings", ())) + ((REACTIONS_SHORT, a.reactions, have),))
-    return (reaction_cmds.spend(ch, min(have, a.reactions)) if have > 0 else ch), info
+    info = dict(info, reactions_spent=n)
+    if have < n:
+        info = dict(info, warnings=tuple(info.get("warnings", ())) + ((REACTIONS_SHORT, n, have),))
+    return (reaction_cmds.spend(ch, min(have, n)) if have > 0 else ch), info
 
 
 def on_cards(ch, a):

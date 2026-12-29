@@ -2,7 +2,6 @@
 from dataclasses import replace
 
 from wp.commands import action_cmds, cast_more, changes, press_cmds
-from wp.commands.action_cmds import pay_press
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import damage as dm
 from wp.core import effects as ef, formula as fm
@@ -16,7 +15,7 @@ from wp.model import movement
 from wp.model import formulas as fx
 from wp.model import blocks as blk
 from wp.model import pool_view as pv
-from wp.model import press
+from wp.model import cast_time
 from wp.model import restores as rst
 from wp.model import usage as us
 from wp.model import spell_view as sv
@@ -110,7 +109,7 @@ def _metamagic(ch, fid, up):
 
 
 @command
-def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, from_item=False,
+def cast_spell(ch, circle=1, cast_actions=None, mana_cost=None, from_item=False,
                overload=None, penalty_balance=0, spid="", metamagic="", metamagic_up=None, on_self=(),
                self_ticks=None, self_end="", actions=None, ticks=(), stored="", on_creatures=(), rows=(), calls=None):
     """Cast: mana/slot, balance, overload (formula or typed value), concentration DC.
@@ -130,7 +129,7 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     character has not learned); self_ticks / self_end = the end the player picked. The cost is paid whatever the
     status does: a status that cannot start is a warning.
     Package 83 B: in combat the cast spends its actions: actions = typed for this cast only, else the number of the
-    spell, else its casting time (cast_actions).
+    spell, else its casting time (model/cast_time.py; cast_actions = typed by the caller): a reaction, or nothing and a word.
     Package 91: ticks may change the price and keep the spell in a thing; stored = the status that holds this spell: it is
     let out for one action, without mana, balance and overload (cast_more.py).
     Package 95: on_creatures = the ids of the own creatures that get the statuses `rows` of the spell too; one price.
@@ -180,7 +179,8 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     if pb < 0 or pb > extra:
         raise CommandError("penalty paid with balance must be 0..%d" % extra, "penalty_paid_balance_must", values=(extra,))
     c0 = None if rule_set.slots_forbidden(ch) else ch.slots.get(0)
-    cost = mg.cast_cost(caster or mg.MAGE, circle, cast_actions, mana_cost,
+    x = cast_time.overload_actions(sp) if cast_actions is None else cast_actions
+    cost = mg.cast_cost(caster or mg.MAGE, circle, x, mana_cost,
                         circle0_slots=c0.max if c0 else 0, from_item=from_item, overload=overload,
                         extra_mana=extra - pb, extra_balance=pb)
     cost = replace(cost, overload=max(0, cost.overload + stg.value(ch, "spell_overload")))   # package 17
@@ -221,7 +221,7 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     warnings = tuple(warnings) + klass.low_stat(ch, circle)        # package 93
     if warnings:
         info["warnings"] = warnings
-    new, info = pay_press(new, cast_more.let_out_actions(new) if stored else press.of(sp, cast_actions) if actions is None else int(actions), info)   # package 83 B
+    new, info = cast_more.pay_time(new, sp, info, stored, cast_actions, actions)      # package 83 B, queue task 40
     new = press_cmds.cast_ticks(new, ticks, circle, info)      # package 87A2: "for this spell" of the abilities
     new = cast_more.after(new, ticks, circle, sp, info, stored)
     if sp is not None:                         # package 87B: a spell with a roll to hit is an attack of the row

@@ -95,6 +95,17 @@ def spell_rows(spells):
     return out
 
 
+def time_lines(tr, price):
+    """What the cast takes of a round of the fight (queue task 40)."""
+    if price is None:
+        return []
+    if price.long:
+        return [tr("cast.time_long")]
+    if price.reactions:
+        return [tr("cast.time_reactions", n=price.reactions)]
+    return [tr("cast.time_actions", n=price.actions)] + ([tr("warning.cast_rounds", values=(price.rounds,))] if price.rounds > 1 else [])
+
+
 def cast_lines(tr, o):
     """Package 51 (G4): the hover / result lines of a cast offer (ui_data.cast_offer): only its numbers, no rule here."""
     lines = [tr("cast.circle", n=o["circle"])]
@@ -105,6 +116,7 @@ def cast_lines(tr, o):
     if o.get("refusal") is not None:
         return lines
     lines.append(tr("cast.cost", mana=o["mana"], balance=o["balance"], overload=o["overload"]))
+    lines += time_lines(tr, o.get("price"))
     if o.get("slot") is not None:
         lines.append(tr("cast.slot", n=o["slot"]))
     if o.get("mana_penalty"):

@@ -341,6 +341,8 @@ def cast_offer(session, spid="", circle=0, metamagic="", metamagic_up=None, tick
      mana_penalty, mana, balance, overload, slot, ot, pain, concentration_dc, refusal (a CommandError or None)}."""
     from wp.commands import CommandError, dispatch
     from wp.model import class_view
+    from wp.commands import cast_more
+    from wp.model import cast_time
     from wp.model import spell_view as sv
     from wp.rules_data import rules as rd
     ch = session.character
@@ -365,7 +367,8 @@ def cast_offer(session, spid="", circle=0, metamagic="", metamagic_up=None, tick
             return out
     cost, res = r.info["cost"], r.info["result"]
     out["circle"] = r.info.get("circle", c)
-    out.update(mana=cost.mana, balance=cost.balance, overload=cost.overload, slot=cost.slot_circle,
+    out.update(price=cast_time.Price(cast_time.OWN, cast_more.let_out_actions(ch)) if stored else cast_time.spell(sp),
+               mana=cost.mana, balance=cost.balance, overload=cost.overload, slot=cost.slot_circle,
                ot=res.ot_gained, pain=res.pain_gained, concentration_dc=res.concentration_dc,
                mana_penalty=r.info.get("penalty", 0), other=r.info.get("other"))
     return out

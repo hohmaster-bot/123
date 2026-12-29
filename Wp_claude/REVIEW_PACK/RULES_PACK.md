@@ -330,7 +330,13 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 ### Combat
 
 #### Actions [OWNER]
-- Shift 1, Move 1, Standard 2, Full-round 3, Complete round 4 actions.
+- Swift (shift) 1, Move 1, Standard 2, Full-round 3, Complete round 4 actions. ("Shift" in the older texts = the swift action
+  of Pathfinder: one and the same thing.)
+- The price of a cast [OWNER 2026-12-28, queue task 40] = its casting time: standard 2, one round 3, swift EXACTLY 1, move 1,
+  free 0; immediate = 1 reaction and no action; minutes and hours have no price in a fight, the program only says so. Several
+  rounds: the price of this round (3) and a word about the rest. No casting time on the card = standard. The number of the
+  spell itself and the number typed for one cast win. The overload reads the same actions (classes_magic.md); a reaction and
+  minutes count 2 there, as before (Q705). Data: `wp/rules_data/cast_times.json`. Tests: model/test_p96r_time.
 - [OWNER, package 26 A] Actions are a resource: 3 per turn (data constant), effects "actions_max" add more (spells,
   abilities, items, statuses; typed stacking). They come back on the zero-initiative tick and at the end of combat.
   Attack records, maneuvers, quick buttons and spells show a cost in actions (the costs above are presets).

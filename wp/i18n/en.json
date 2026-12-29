@@ -7426,5 +7426,11 @@
  "why.no_fight": "It changes only in a fight",
  "why.default_key": "The key of the program stands already",
  "why.all_chosen": "Everything is chosen already",
- "why.no_key": "There is no key anyway"
+ "why.no_key": "There is no key anyway",
+ "cast.time_actions": "In a fight, actions: {n}",
+ "cast.time_reactions": "In a fight, reactions: {n}",
+ "cast.time_long": "Takes longer than a round: no actions are spent in a fight",
+ "warning.cast_long": "The casting takes minutes or hours: usually too long for a fight. No actions were spent",
+ "warning.cast_rounds": "The casting takes rounds: {values[0]}. Only this round was paid",
+ "journal.tail.reactions": "; reactions {n}"
 }

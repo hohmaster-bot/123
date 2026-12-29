@@ -10,6 +10,7 @@ from wp.commands.base import REGISTRY, CommandError
 from wp.core import effects as ef
 from wp.core import magic as mg
 from wp.model import actives as ac
+from wp.model import cast_time, press
 from wp.rules_data import rules as rd
 
 CHEAPER = ("mana", "balance", "overload")
@@ -18,6 +19,21 @@ KEPT = "spell:"                        # Status.source_ref of the status that ke
 
 def let_out_actions(ch):
     return rd.const("magic.let_out_actions", ch)
+
+
+def pay_time(ch, sp, info, stored="", cast_actions=None, actions=None):
+    """What a cast spends of the round (queue task 40; model/cast_time.py): its actions, or a reaction, or nothing and it is said."""
+    from wp.commands.action_cmds import pay_press
+    if stored:
+        return pay_press(ch, let_out_actions(ch), info)
+    if actions is not None or cast_actions is not None:
+        return pay_press(ch, press.of(sp, cast_actions) if actions is None else int(actions), info)
+    price = cast_time.spell(sp)
+    ch, info = pay_press(ch, price.actions, info)
+    ch, info = press_cmds.pay_reactions(ch, price.reactions, info)
+    if ch.in_combat and cast_time.said(price):
+        info = dict(info, warnings=tuple(info.get("warnings", ())) + cast_time.said(price))
+    return ch, info
 
 
 def _ticks(ch, ticks):
