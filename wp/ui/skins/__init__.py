@@ -8,9 +8,10 @@ import os
 from collections import namedtuple
 
 from PySide6.QtCore import QRect
-from PySide6.QtGui import QFontDatabase
+from PySide6.QtGui import QFontDatabase, QPen
 
 from wp.theme import qss
+from wp.ui.skins.base import tint     # noqa: F401 - a colour of a token as a QColor
 
 State = namedtuple("State", "on over down off focus main danger armed dash", defaults=(False,) * 9)
 PAINTERS = {"gold": "wp.ui.skins.gold:Gold", "neon": "wp.ui.skins.neon:Neon", "parchment": "wp.ui.skins.parchment:Parchment"}
@@ -35,6 +36,20 @@ def painter(name):
         module, cls = PAINTERS[name].split(":")
         NOW["made"][name] = getattr(__import__(module, fromlist=[cls]), cls)()
     return NOW["made"][name]
+
+
+def fresh(tokens):
+    """A painter of its own for one small picture: that of the window keeps its colours; None = calm."""
+    name = str(tokens.get("skin", ""))
+    if painter(name) is None:
+        return None
+    p = type(painter(name))()
+    p.dress(tokens, 1.0)
+    return p
+
+
+def pen(color, wide):
+    return QPen(color, wide)
 
 
 def dress(tokens, scale):

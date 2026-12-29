@@ -156,9 +156,7 @@ class BeastWheel(RadialMenu):
         lit = self.spot[1] if self.spot is not None and self.spot[0] == i else ""
         end = d.big if got.parts else d.reach
         main = lit in (bw.BOTH, bw.WHOLE)
-        p.setBrush(self._color("accent", self.alpha) if main else self._color("surface", int(self.alpha * HALF_AIR)))
-        p.setPen(QPen(self._color("control_outline"), LINE))
-        p.drawPath(sp.slice_of(self, d.inner, end, bw.span(d, i)))
+        self.wedge(p, sp.slice_of(self, d.inner, end, bw.span(d, i)), main, air=HALF_AIR)
         for part, text in ((bw.HIT, got.number), (bw.HURT, got.hurt)) if got.parts else ():
             sp._part(self, p, d.big, d.reach, bw.half(d, i, part), text, lit == part, False)
         ink = self._color("accent_text" if main else "text")
@@ -172,9 +170,7 @@ class BeastWheel(RadialMenu):
     def _middle(self, p):
         """The name and the HP; a press there cancels."""
         d, c = self.disc, self.centre
-        p.setBrush(self._color("background", self.alpha))
-        p.setPen(QPen(self._color("control_outline"), LINE))
-        p.drawEllipse(self._circle(d.middle))
+        self.wedge(p, self.disc_path(d.middle), token="background")
         if self.block is None:
             return
         h = self.block["head"]

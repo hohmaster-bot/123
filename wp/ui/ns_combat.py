@@ -25,6 +25,7 @@ from wp.ui.ns_attacks import AttacksBlock
 
 MOST = 4                               # main mechanics in one row; more = the last cell "More"
 STEP = 1
+SQUARES_AT = 66                        # px at 100 %: the word before the squares
 LAST = 3                               # the last of the four columns
 
 
@@ -179,7 +180,9 @@ class NewCombat(CombatBlock):
                 ("reaction", tr("combat.reactions"), c["reaction_squares"], "spend_reaction", "return_reaction")):
             if not squares:                # rule 5: 0 / 0 is not shown
                 continue
-            self.line.addWidget(nk.label(name, "word"))
+            word = nk.label(name, "word")
+            word.setMinimumWidth(round(SQUARES_AT * self.scaled))          # package 97: the squares stand at one place in every font
+            self.line.addWidget(word)
             out = self.squares if kind == "action" else self.reaction_squares
             for n, spent in squares:
                 b = nk.Button(str(n), "square", look=lk.COUNT)

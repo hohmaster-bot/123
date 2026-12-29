@@ -150,6 +150,8 @@ class RadialMenu(Shown, QWidget):
         self.again = self._repeated(items) if rm.repeats(m) else None
         self.on_again = False
         self.colors = look.tokens(win, theme, scale=self.scale)
+        if self.colors.get("skin"):                  # package 97: what is lit has the filling "on" of the skin and its words
+            self.colors["accent_text"] = self.colors["on_text"]
         opacity = (mode.on and mode.lite.profile().get("opacity")) or theme["overlay_opacity"]
         self.alpha = int(WHITE * float(opacity) / PCT)
 

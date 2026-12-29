@@ -11,8 +11,9 @@ from wp.ui import skins
 from wp.ui.hover_card import PROP
 
 AIR = 6                                # px of a button that its word never takes: the border and the smallest padding, both sides
+SMALLEST = 12                          # px: no text is smaller
 LEAST = 26                             # px: the narrowest button with a word of its own
-ENDS, CLOSEST = 4, -0.7               # px at 100 %: what the ends of a painted button take from words at its edge; how close letters may stand
+ENDS, CLOSEST = 4, -1.0               # px at 100 %: what the ends of a painted button take from words at its edge; how close letters may stand
 SQUARES = {"action_square": (True, False), "reaction_square": (True, True), "action_spent": (False, False), "reaction_spent": (False, True)}      # (free, a reaction)
 BARE = ("flat", "number", "plain")     # package 97: words without a frame
 FLAT_NS = ("flat", "number", "dash", "arrow", "square")      # buttons without the thick edge of a key
@@ -79,10 +80,17 @@ class Button(QPushButton):
         return self.closer(f)
 
     def closer(self, f):
-        """The letters of a skin are a little wider: a word that would be cut stands closer (package 97), never smaller."""
+        """The letters of a skin are a little wider: a word that would be cut stands closer (package 97); not enough = one px smaller, never
+        under the least text."""
         if skins.now() is not None:
-            wide, room, n = QFontMetrics(f).horizontalAdvance(self.short or self.text()), self.width() - sum(self.sides()), len(self.short or self.text())
+            words = self.short or self.text()
+            wide, room, n = QFontMetrics(f).horizontalAdvance(words), self.width() - sum(self.sides()) - 1, len(words)
             if wide > room and n:
+                if (room - wide) / n < CLOSEST and f.pixelSize() > SMALLEST:
+                    f.setPixelSize(f.pixelSize() - 1)
+                    wide = QFontMetrics(f).horizontalAdvance(words)
+                    if wide <= room:
+                        return f
                 f.setLetterSpacing(QFont.AbsoluteSpacing, max(CLOSEST, (room - wide) / n - 0.02))
         return f
 

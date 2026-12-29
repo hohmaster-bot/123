@@ -23,6 +23,7 @@ PX = NEW["px"]
 DOWN, UP, LEFT, RIGHT, PLAY = "\u25be", "\u25b4", "\u25c0", "\u25b6", "\u25b8"
 DOT = " \u00b7 "
 LINES = (14, 19)                       # px at 100 %: the word and the number of a cell
+WORD_LINE = 16                         # px at 100 %: the word over a number between two arrows
 REPEAT_AFTER, REPEAT = 400, 90         # ms: a held arrow
 
 
@@ -268,6 +269,7 @@ class Stepper(QWidget):
         self.lay.setSpacing(1 if near else max(1, round(4 * scale)))
         for b in (self.minus, self.plus):
             b.setFixedWidth(px(scale, "arrow_w"))
+        self.value.setFixedHeight(px(scale, "arrow_h"))              # package 97: the line is as high in every font
         if least:
             self.value.setMinimumWidth(round(least * scale))
 

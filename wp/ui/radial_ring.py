@@ -115,9 +115,7 @@ def box_of(menu, i, span):
 
 def _cell(menu, p, i, k, span, way):
     lit = i == menu.lit_index and k == menu.lit_way
-    p.setBrush(menu._color("accent" if lit else "surface", menu.alpha))
-    p.setPen(QPen(menu._color("control_outline"), LINE, Qt.DashLine if way.dim else Qt.SolidLine))
-    p.drawPath(_path(menu, span))
+    menu.wedge(p, _path(menu, span), lit, way.dim)
     ink = menu._color("accent_text" if lit else "muted" if way.dim else "text")
     quiet = menu._color("accent_text" if lit else "warning" if way.dim else "muted")
     if halved(menu, i):

@@ -79,6 +79,7 @@ def build(win):
         group.addAction(a)
     v.addSeparator()
     _act(win, v, "second_strip", lambda: __import__("wp.ui.bottom_strip", fromlist=["x"]).toggle_second(win), True)
+    _act(win, v, "setup", lambda: __import__("wp.ui.setup_window", fromlist=["x"]).open_setup(win))      # package 97 B
     _act(win, v, "theme_editor", lambda: __import__("wp.ui.theme_editor", fromlist=["open_editor"]).open_editor(win))
     _act(win, v, "editor", lambda on: win.session.set_editor_mode(bool(on)), True)   # package 34
     group = QActionGroup(win)                      # package 94: the two main screens
@@ -169,7 +170,7 @@ def retranslate(win, tr):
     for screen in (sp.NEW, sp.OLD):
         win.actions["screen." + screen].setText(tr("menu.screen." + screen))
         win.actions["screen." + screen].setChecked(sp.shown(win) == screen)
-    for key in ("new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
+    for key in ("new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor", "setup",
                 "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices",
                 "statuses", "character_sheet", "next_creature", "second_strip", "designs", "design_load", "lite", "about", "program_folder"):
         win.actions[key].setText(tr("menu." + key))

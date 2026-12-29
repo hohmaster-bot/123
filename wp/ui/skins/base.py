@@ -184,7 +184,7 @@ class Skin:
             self.draw(p, self.shape(r), "key_edge_main" if st.main else "confirm_fill" if st.armed else "key_edge")
         path = self.shape(face)
         fill = (self.q("confirm_fill") if st.armed else self.solid(face, st.over) if st.main else self.lit(face) if st.on else self.body(face, st.over))
-        self.draw(p, path, fill, None if st.on else self.q("text") if st.over and not st.main else self.rim(face), 1.1)
+        self.draw(p, path, fill, None if st.on else self.q("text") if st.over and not st.main else self.rim(face), 2 if st.over else 1.1)
         self.edge(p, path, face, st)
         if st.on:
             self.shine(p, path, face)

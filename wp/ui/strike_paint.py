@@ -135,9 +135,7 @@ def _at(menu, far, degrees):
 
 def _part(menu, p, inner, outer, span, text, lit, dim, strong=False):
     """An outer part with one word: "+5", "Damage", "+1d8"."""
-    p.setBrush(menu._color("accent" if lit else "background", menu.alpha))
-    p.setPen(QPen(menu._color("accent" if strong else "control_outline"), LINE, Qt.DashLine if dim else Qt.SolidLine))
-    p.drawPath(slice_of(menu, inner, outer, span))
+    menu.wedge(p, slice_of(menu, inner, outer, span), lit, dim, strong, token="background")
     ink = menu._color("accent_text" if lit else "muted" if dim else "text")
     c, wide, lines = word_place(menu, inner, outer, span, text, lit)
     high = QFontMetrics(_font(menu, bold=lit)).height()
@@ -172,12 +170,10 @@ def _cell(menu, p, i, cell, face):
     here = s.zone == sw.CELL and s.cell == i
     more = menu.is_more(cell)
     span, lit, dim = sw.span(d, i), here and s.part == sw.BOTH or here and more, bool(cell.why)
-    p.setBrush(menu._color("accent", menu.alpha) if lit else menu._color("surface", int(menu.alpha * HALF_AIR)))
-    p.setPen(QPen(menu._color("control_outline"), LINE, Qt.DashLine if dim else Qt.SolidLine))
     halves = sw.half_spans(d, i, cell)
     end = d.big if halves else d.halves
     if not face:
-        p.drawPath(slice_of(menu, d.inner, end, span))
+        menu.wedge(p, slice_of(menu, d.inner, end, span), lit, dim, air=HALF_AIR)
         words = _words(menu, cell)
         for part, where in halves.items():
             _part(menu, p, d.big, d.halves, where, words[part], here and s.part == part, dim)
@@ -224,12 +220,10 @@ def _ring(menu, p):
 
 def _middle(menu, p):
     d, c = menu.disc, menu.centre
-    p.setBrush(menu._color("surface" if menu.again else "muted", menu.alpha))
-    p.setPen(QPen(menu._color("control_outline"), LINE))
-    p.drawEllipse(menu._circle(d.mid - LINE))
+    menu.wedge(p, menu.disc_path(d.mid - LINE), token="surface" if menu.again else "muted")
     if not menu.again:                 # as every wheel: the middle cancels
         arm = CROSS * d.scale
-        p.setPen(QPen(menu._color("background"), LINE + 1, Qt.SolidLine, Qt.RoundCap))
+        p.setPen(QPen(menu.cross_ink(), LINE + 1, Qt.SolidLine, Qt.RoundCap))
         p.drawLine(QPointF(c.x() - arm, c.y() - arm), QPointF(c.x() + arm, c.y() + arm))
         p.drawLine(QPointF(c.x() - arm, c.y() + arm), QPointF(c.x() + arm, c.y() - arm))
         return
@@ -244,9 +238,7 @@ def _middle(menu, p):
     for key, box in places.items():
         cut = QPainterPath()
         cut.addRect(box)
-        p.setBrush(menu._color("accent" if key == part else "surface", menu.alpha))
-        p.setPen(QPen(menu._color("control_outline"), LINE))
-        p.drawPath(whole.intersected(cut))
+        menu.wedge(p, whole.intersected(cut), key == part)
     words = _words(menu, cell)
     for n, x in enumerate(parts):      # the words stand nearer to the bar, where the circle is wide
         box = places[x]

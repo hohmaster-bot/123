@@ -265,6 +265,7 @@ class NewIdentity(hb.IdentityBlock):
             c.setFixedHeight(high)
         for c in self.steps.values():
             c.stepper.set_scale(scale, least=20, near=self.tight)
+            c.word.setFixedHeight(round(nk.WORD_LINE * scale))          # package 97: as high in every font
         self.steps[COMFORT].setVisible(not self.tight)
         fixed = {self.load: "load_w", self.round: "round_w"} if not self.tight else {}
         fixed.update({c: "step_w" for c in self.steps.values()} if not self.tight else {})

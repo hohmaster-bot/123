@@ -34,9 +34,12 @@ def new_character(win):
     return open_draft(win, draft) if go else None
 
 
-def first_start(win):
+def first_start(win, setup=False):
     """No character at all: the creation window before the program window; closed without a character, the program
-    starts with the demo as before."""
+    starts with the demo as before. setup = no settings either (package 97 B): first the window that sets the program up."""
+    if setup:
+        from wp.ui.setup_window import open_setup
+        open_setup(win, first=True)
     from wp.ui.app import start_character
     dlg = new_character(win)
     if dlg is not None and not win.quiet:

@@ -117,9 +117,9 @@ class CornerLite(LiteWindow):
     # ------------------------------------------------------------ show
     def apply_look(self):
         prof, theme = self.profile(), self.win.theme()
-        opacity = prof.get("opacity") or CORNERS["opacity"]
-        if self.mode.passing:
-            opacity = min(opacity, CORNERS["opacity_through"])
+        opacity = prof.get("opacity") or (theme["overlay_opacity"] if theme.get("skin") else CORNERS["opacity"])
+        if self.mode.passing:                        # package 97: a skin says itself how pale its glass may be with every number still readable
+            opacity = min(opacity, theme.get("overlay_through") or CORNERS["opacity_through"])
         theme = look.over_game(self.win, theme, opacity)
         self.scale = float(prof.get("scale", PERCENT)) / PERCENT
         self.colors = look.tokens(self.win, theme, scale=self.scale)

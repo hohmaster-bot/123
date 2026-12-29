@@ -218,7 +218,8 @@ def _sizes(toks, shell, scale, density):
     for name, side in (("", pad + border), ("_small", float(out["pad_small"]) + border)):      # package 97: the ends of a painted button lie in its padding
         end = min(float(shell["skin_end_px"]), side)
         out["skin_end" + name], out["skin_pad" + name] = _px(end), _px(side - end)
-    out["control_all"] = _px(float(out["control"]) - SIDES)
+    if "line_label" in out:                       # a title of a skin is as high as that of the plain styles, whatever its letters are
+        out["title_line"] = _px(float(out["line_label"]) - 1)
     out["scroll_bar"] = _px(shell["scroll_bar_px"] * max(scale, 1.0))
     return out
 
@@ -274,4 +275,7 @@ def lite_qss(toks, opacity, sizes):
     """The rules of the Lite mode over the same style (package 75): the plate of `opacity` percent, the sizes of section 9."""
     rgb = ", ".join(str(int(toks["surface"][i:i + SIDES], HEX)) for i in RGB_AT)
     own = dict(toks, plate="rgba(%s, %d%%)" % (rgb, int(opacity)), **{"lite_" + k: str(v) for k, v in sizes.items()})
-    return NEWLINE + _render(_json(TEMPLATE)["lite"], own)
+    rules = _json(TEMPLATE)["lite"]
+    if toks.get("skin"):                         # package 97: the plate is painted; its square must not look out behind it
+        rules = rules + _json(TEMPLATE)["skin"][:1]
+    return NEWLINE + _render(rules, own)

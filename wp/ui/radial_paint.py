@@ -13,6 +13,7 @@ from wp.app import small_card as sc
 from wp.ui import card_paint
 from wp.ui import icons as ui_icons
 from wp.ui import radial_ring as ring_ui
+from wp.ui import skins
 from wp.ui import slot_icons as si
 from wp.ui import stamp
 
@@ -120,6 +121,23 @@ class Shown:
             dx = self.ring.centres[i][0]
         return 0 if dx > 0 else self.area.width() - width
 
+    def wedge(self, p, path, lit=False, dim=False, strong=False, token="surface", air=1.0):
+        """A part of a wheel: in the look of the skin, else the colour `token` (lit = the accent) with a line, dashed = it cannot be pressed."""
+        if skins.now() is not None:
+            return skins.now().slice(p, path, lit, dim, strong, self.alpha)
+        p.setBrush(self._color("accent", self.alpha) if lit else self._color(token, int(self.alpha * air)))
+        p.setPen(QPen(self._color("accent" if strong else "control_outline"), LINE, Qt.DashLine if dim else Qt.SolidLine))
+        return p.drawPath(path)
+
+    def cross_ink(self):
+        """The cross of the middle: dark on the grey of the plain styles, light on the glass of a skin."""
+        return self._color("background" if skins.now() is None else "text")
+
+    def disc_path(self, r):
+        path = QPainterPath()
+        path.addEllipse(self._circle(r))
+        return path
+
     def _color(self, token, alpha=None):
         c = QColor(self.colors.get(token, "#808080"))
         if alpha is not None:
@@ -180,9 +198,7 @@ class Shown:
 
     def _sector(self, p, i):
         st, lit = self.states[i], i == self.lit_index
-        p.setBrush(self._color("accent", self.alpha) if lit else self._color("surface", int(self.alpha * HALF_AIR)))
-        p.setPen(QPen(self._color("control_outline"), LINE))
-        p.drawPath(self.sector(i))
+        self.wedge(p, self.sector(i), lit, air=HALF_AIR)
         box = self.plate(i)
         ink = self._color("accent_text" if lit else "muted" if st.dim else "text")
         side = PIC * self.ring.content[0] / geo.CONTENT_W
@@ -195,13 +211,11 @@ class Shown:
 
     def _middle(self, p):
         """The grey centre with a cross: a release or a click here cancels."""
-        p.setBrush(self._color("muted", self.alpha))
-        p.setPen(QPen(self._color("control_outline"), LINE))
-        p.drawEllipse(self._circle(self.ring.inner - LINE))
+        self.wedge(p, self.disc_path(self.ring.inner - LINE), token="muted")
         if self.again is not None:         # package 87A: what was pressed last on this menu
             return self._again(p)
         arm, c = CROSS * self.scale, self.centre
-        p.setPen(QPen(self._color("background"), LINE + 1, Qt.SolidLine, Qt.RoundCap))
+        p.setPen(QPen(self.cross_ink(), LINE + 1, Qt.SolidLine, Qt.RoundCap))
         p.drawLine(QPointF(c.x() - arm, c.y() - arm), QPointF(c.x() + arm, c.y() + arm))
         p.drawLine(QPointF(c.x() - arm, c.y() + arm), QPointF(c.x() + arm, c.y() - arm))
 
@@ -209,9 +223,7 @@ class Shown:
         cell, r, c = self.again[0], self.again_radius(), self.centre
         tr, session = self.win.tr, self.win.session
         st = qc.state(session, tr, session.setting("language"), cell)
-        p.setBrush(self._color("accent" if self.on_again else "surface", self.alpha))
-        p.setPen(QPen(self._color("control_outline"), LINE))
-        p.drawEllipse(QPointF(c.x(), c.y()), r, r)
+        self.wedge(p, self.disc_path(r), self.on_again)
         side = min(PIC * self.scale, r)
         self._picture(p, QRectF(c.x() - side / 2, c.y() - side / 2, side, side), st,
                       self._color("accent_text" if self.on_again else "text"))
@@ -229,9 +241,12 @@ class Shown:
             return
         title, text = self.detail()
         radius = float(self.colors.get("radius", 4))
-        p.setBrush(self._color("surface", self.alpha))
-        p.setPen(QPen(self._color("control_outline"), 1))
-        p.drawRoundedRect(rect, radius, radius)
+        if skins.now() is not None:
+            skins.now().sheet(p, rect.toRect(), "plate", self.devicePixelRatioF())
+        else:
+            p.setBrush(self._color("surface", self.alpha))
+            p.setPen(QPen(self._color("control_outline"), 1))
+            p.drawRoundedRect(rect, radius, radius)
         inner = rect.adjusted(PAD, PAD, -PAD, -PAD)
         head = QFontMetrics(self._font("label", True))
         p.setFont(self._font("label", True))

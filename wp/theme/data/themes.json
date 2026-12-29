@@ -501,7 +501,8 @@
    "border_width": 1,
    "icon_style": "outline",
    "overlay_opacity": 86,
-   "tube_gloss": 30
+   "tube_gloss": 30,
+   "overlay_through": 80
   },
   {
    "id": "neon",
@@ -647,7 +648,8 @@
    "border_width": 1,
    "icon_style": "outline",
    "overlay_opacity": 86,
-   "tube_gloss": 30
+   "tube_gloss": 30,
+   "overlay_through": 80
   },
   {
    "id": "parchment",
@@ -862,7 +864,8 @@
     "ac_armor": "#90a4ae",
     "ac_flat": "#c878d8",
     "ac_natural": "#bcaaa4"
-   }
+   },
+   "overlay_through": 80
   }
  ]
 }

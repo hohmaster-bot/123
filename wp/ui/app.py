@@ -203,6 +203,7 @@ def main(argv=None):
         app.commitDataRequest.connect(lambda _m: trace.closing())
     broken = upkeep.broken_files(user)     # package 90: the first write replaces them (a copy is kept), so asked now
     session = Session(chars, user)
+    fresh = not session.app.values and not broken and not other        # package 97 B: nobody has chosen anything here yet
     report.watch(session)
     win = MainWindow(session)
     sys.excepthook = _hook(win, report, base, app)
@@ -211,7 +212,7 @@ def main(argv=None):
     first = not session.list_characters()      # package 82 B1: the very first start: the creation window
     if first:
         from wp.ui import creation_start
-        creation_start.first_start(win)
+        creation_start.first_start(win, setup=fresh)
     else:
         start_character(win)
     later = upkeep.newer_files(user)       # package 80: settings / catalogs of a newer version
