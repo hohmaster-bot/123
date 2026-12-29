@@ -112,7 +112,7 @@ def _metamagic(ch, fid, up):
 @command
 def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, from_item=False,
                overload=None, penalty_balance=0, spid="", metamagic="", metamagic_up=None, on_self=(),
-               self_ticks=None, self_end="", actions=None, ticks=(), stored="", on_creatures=(), rows=()):
+               self_ticks=None, self_end="", actions=None, ticks=(), stored="", on_creatures=(), rows=(), calls=None):
     """Cast: mana/slot, balance, overload (formula or typed value), concentration DC.
     mana_cost None = the circle table (magic.CIRCLE_MANA). Mage, circle 1+: the armor spell penalty
     (spell_view) is added; penalty_balance = the part of it paid with balance (the rest with mana).
@@ -133,7 +133,8 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     spell, else its casting time (cast_actions).
     Package 91: ticks may change the price and keep the spell in a thing; stored = the status that holds this spell: it is
     let out for one action, without mana, balance and overload (cast_more.py).
-    Package 95: on_creatures = the ids of the own creatures that get the statuses `rows` of the spell too; one price."""
+    Package 95: on_creatures = the ids of the own creatures that get the statuses `rows` of the spell too; one price.
+    calls = the creatures it calls: {"entry", "count", "rounds"}."""
     if actions is not None and int(actions) < 0:
         raise CommandError("actions below 0", "out_of_range", values=(actions, 0, None), min=0)
     other, sp = "", None                       # package 80: what a cast spends instead of mana                                 # package 80: what a cast spends instead of mana
@@ -208,6 +209,10 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     if names:
         info["on_self"] = ", ".join(names)
         summary += ", on self: %s" % info["on_self"]
+    if calls:
+        new, names = cast_more.call(new, calls)
+        info["calls"] = ", ".join(names)
+        summary += ", calls: %s" % info["calls"]
     if on_creatures:
         new, names, more = cast_more.on_creatures(new, spid, on_creatures, rows)
         info["on_creatures"], warnings = ", ".join(names), tuple(warnings) + tuple(more)

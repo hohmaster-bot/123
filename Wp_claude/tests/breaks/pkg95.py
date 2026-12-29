@@ -1,4 +1,5 @@
 """Package 95: the breaks of the message of several lines, and of what the package adds after it."""
+M, X = ("ui/test_p95_call.py",), ("ui/test_p95_beasts.py",)
 L, C = ("ui/test_p95_lines.py",), ("ui/test_p95_cast.py",)
 ENTRIES = [
     dict(id="p95-one", file="wp/roll20/page.py", old="    if text.startswith(ONE):\n", new="    if False:\n", suites=L, rule="[OWNER 28 Dec 23:38] ONE message of several lines"),
@@ -14,4 +15,9 @@ ENTRIES = [
     dict(id="p95-distance", file="wp/app/spell_distance.py", old='int(m["more"]) * (int(level) // int(m["per"] or 1))', new='int(m["more"]) * int(level) // int(m["per"] or 1)', suites=C,
          rule="95.2: +5 ft for every WHOLE 2 levels"),
     dict(id="p95-tabs", file="wp/ui/data/layout_spec.json", old='"tab_columns": 4', new='"tab_columns": 8', suites=C, rule="N1: two rows of four"),
+    dict(id="p95-calls", file="wp/app/creature_view.py", old='for by in e.get("called_by") or () if by.get("spell") == eid)', new='for by in e.get("called_by") or ())', suites=M,
+         rule="6: a spell calls ONLY its creatures"),
+    dict(id="p95-bound", file="wp/app/creature_view.py", old='if called or not e.get("called_by")]', new="]", suites=M, rule="6: the list of a bound animal does not show them"),
+    dict(id="p95-chosen", file="wp/ui/ns_beasts.py", old="now = self.chosen.get(key) if self.chosen.get(key) in ids else key", new="now = key", suites=X,
+         rule="4: the numbers are those of the chosen one"),
 ]

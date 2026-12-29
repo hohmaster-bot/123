@@ -225,7 +225,7 @@ def block(ch, cr):
                        "charges": None if f.usage is None else (f.usage.charges_current, f.usage.charges_max)}
                       for f in cr.feats)
     statuses = tuple({"id": s.sid, "name": s.name, "active": ef.is_effective(s), "mark": ef.mark_of(s),
-                      "rounds": s.remaining if s.active and s.duration == ef.TICKS else None, "note": s.note}
+                      "rounds": s.remaining if s.active and s.duration == ef.TICKS else None, "note": s.note, "stacks": s.stacks}
                      for s in cr.statuses)
     companion = None
     if cr.tier == stt.COMPANION:

@@ -210,7 +210,7 @@ def give_creature(win, tr, session, run):
     acts["new"] = menu.addAction(tr("creature.new") + "...")
     acts["new"].triggered.connect(lambda _=False: open_creature_form(
         win, lambda _command, fields: run("gift", do="create_creature", params={"fields": fields}), session=session))
-    for e, _src in cv.templates(session):
+    for e, _src in cv.templates(session, called=False):
         if "fid" not in e:
             acts[e["id"]] = menu.addAction(e["name"])
             acts[e["id"]].triggered.connect(lambda _=False, x=e: run("gift", do="summon_from_template", params={"entry": x}))

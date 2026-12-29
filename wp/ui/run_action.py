@@ -27,12 +27,16 @@ NAME = "name"                          # ClassActive.choose: a word the player t
 
 # ------------------------------------------------------------------ spells
 def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=None, how=None, name="",
-         actions=None, both=False, stored="", who=None):
+         actions=None, both=False, stored="", who=None, calls=None):
     """(the offer, the result) of a cast through the core (one command: journal, undo); the result shows the core numbers
     and the warnings. Package 54: metamagic = a metamagic feat (the raised circle and cost); not enough mana = refused.
     Package 75 (owner): the buffs of the spell start in the same command; a spell that can go to somebody else asks
     "On myself?" (no = only the cost). rows / how: the statuses and their end chosen already ("+ Status": no question); package 95 N3 (the owner, 28 Dec): a cast is on the hero himself and asks nothing; who = (ids: spell_reach.HERO,
     OTHER = somebody of another player, a creature); both = the roll to hit and the damage in one text."""
+    if win is not None and spid and calls is None and not stored:
+        from wp.ui import call_ui
+        if call_ui.ask(win, run, spid, dict(metamagic=metamagic, up=up, actions=actions)):
+            return ui_data.cast_offer(session, spid=spid), None              # the card asks which one and casts itself
     ticks = () if stored else tw.ticks_of(session)         # package 87A2: "for this spell", then they are off again
     keeps = tw.keeps(session.character, ticks)             # package 91: the spell goes into a thing: nothing starts, nothing is thrown
     o = ui_data.cast_offer(session, spid=spid, circle=circle, metamagic=metamagic, metamagic_up=up, ticks=ticks, stored=stored)
@@ -58,6 +62,8 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
         params["ticks"] = ticks
     if stored:
         params["stored"] = stored
+    if calls:
+        params["calls"] = calls
     moment = st.spell(tr, session.character, spid, ticks, metamagic) if spid and not keeps else None
     row = moment.hits[0].row if moment is not None else {}
     throws = bool(row) and (bool(row["hit"]) or row["at_once"])         # package 91: "every round" is thrown by its button

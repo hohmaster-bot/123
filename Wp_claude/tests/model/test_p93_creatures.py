@@ -120,7 +120,7 @@ def _shipped():
 
 # 6 personal drones and the artillery drone are cards; the doll and the scout are moved by the owner's actions; the doll of combat 2
 S.case("shipped", "every shipped creature: 3 and 1, or the number of its text",
-       ({(3, 1, True): 8, (3, 1, False): 7, (0, 1, False): 2, (2, 1, True): 1}, {"mekh_mine", "mekh_scout"}, {"mekh_doll"}))(_shipped)
+       ({(3, 1, True): 27, (3, 1, False): 7, (0, 1, False): 2, (2, 1, True): 1}, {"mekh_mine", "mekh_scout"}, {"mekh_doll"}))(_shipped)
 
 if __name__ == "__main__":
     if "--table" in sys.argv:

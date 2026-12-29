@@ -287,14 +287,15 @@ class NewCreature(cc.CreatureCard):
         lay.addStretch(1)
 
     def _status_row(self, b, lay):
+        from wp.ui import ns_beasts as nb
         tr = self.tr_
         grid = nk.Grid()
         grid.set_scale(self.scale)
         grid.put(nk.label(tr("status.on_hero_of"), "title"))
         for st in b["statuses"]:
-            text = st["name"] + st["mark"] + ("" if st["rounds"] is None else nk.DOT + str(st["rounds"]))
+            text = nb.status_text(st)
             grid.put(self._button("status:" + st["id"], text if st["active"] else tr("creature.status_off", name=text),
-                                  lambda x=st: self.status_menu(x), st["note"]))
+                                  lambda x=st: nb.status_card(self.win, self.run, self.cid, x["id"], self.buttons["status:" + x["id"]]), st["note"]).dress(lk.OPEN))
         plus = self._button("status_add", tr("layout.status.add"), self.add_status)
         plus.dress(lk.OPEN)
         grid.put(plus)

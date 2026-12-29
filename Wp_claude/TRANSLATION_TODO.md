@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5484)
+## Лишние ключи (нигде не нужны) (5494)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -239,6 +239,12 @@
 - `btype.shield`
 - `btype.size`
 - `btype.trait`
+- `call.count`
+- `call.go`
+- `call.hours`
+- `call.none`
+- `call.rounds`
+- `call.title`
 - `card.ability.damage`
 - `card.ability.drain`
 - `card.ability.restore`
@@ -2464,6 +2470,7 @@
 - `journal.cmd.creature_press`
 - `journal.cmd.creature_start_status`
 - `journal.cmd.creature_status_rounds`
+- `journal.cmd.creature_status_stacks`
 - `journal.cmd.creature_take`
 - `journal.cmd.creature_throw`
 - `journal.cmd.creature_toggle_active`
@@ -3376,6 +3383,9 @@
 - `notes.title`
 - `ns.attack`
 - `ns.bare`
+- `ns.beasts.actions`
+- `ns.beasts.number`
+- `ns.beasts.off`
 - `ns.both`
 - `ns.bring_back`
 - `ns.does.aggressive`

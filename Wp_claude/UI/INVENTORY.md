@@ -8,7 +8,7 @@
 
 ## Итоги
 
-Всего элементов: **1652**. Окон и диалогов открыто при съёмке: 81. Всего команд: 288.
+Всего элементов: **1652**. Окон и диалогов открыто при съёмке: 81. Всего команд: 289.
 
 ### По местам
 
@@ -2458,7 +2458,7 @@
 
 ## Команды (всё, что меняет персонажа)
 
-Всего команд: 288, из них без прямого вызова из окна: 40. «Имя не встречается в коде окна»: команду вызывает общий код (каталог, редактор записей) или кнопки для неё нет вовсе.
+Всего команд: 289, из них без прямого вызова из окна: 40. «Имя не встречается в коде окна»: команду вызывает общий код (каталог, редактор записей) или кнопки для неё нет вовсе.
 
 | Команда | Что пишет в журнал | Частота | Куда идёт | Откуда вызывается |
 |---|---|---|---|---|
@@ -2527,16 +2527,17 @@
 | `creature_attack` | атака «» | в бою | Область вкладок (закреплённые) | creature_play.py, creature_rolls.py |
 | `creature_charge` | заряды = | в бою | Область вкладок (закреплённые) | creature_card.py |
 | `creature_count` | штук, осталось | в бою | Область вкладок (закреплённые) | creature_ref.py |
-| `creature_damage` | Урон существу | в бою | Область вкладок (закреплённые) | creature_card.py, creature_play.py, ns_creature.py |
+| `creature_damage` | Урон существу | в бою | Область вкладок (закреплённые) | creature_card.py, creature_play.py, ns_beasts.py, ns_creature.py |
 | `creature_dismiss` | Убрано | в бою | Область вкладок (закреплённые) | creature_ref.py |
-| `creature_drop_status` | статус убран | в бою | Область вкладок (закреплённые) | creature_card.py |
-| `creature_end_status` | статус закончен | в бою | Область вкладок (закреплённые) | creature_card.py |
+| `creature_drop_status` | статус убран | в бою | Область вкладок (закреплённые) | creature_card.py, ns_beasts.py |
+| `creature_end_status` | статус закончен | в бою | Область вкладок (закреплённые) | creature_card.py, ns_beasts.py |
 | `creature_follow` | снова как в способности | в бою | Область вкладок (закреплённые) | creature_card.py |
 | `creature_give` | «» отдано | в бою | Область вкладок (закреплённые) | creature_play.py |
-| `creature_heal` | Лечение существа | в бою | Область вкладок (закреплённые) | creature_card.py, ns_creature.py |
+| `creature_heal` | Лечение существа | в бою | Область вкладок (закреплённые) | creature_card.py, ns_beasts.py, ns_creature.py |
 | `creature_press` |  | в бою | Область вкладок (закреплённые) | creature_rolls.py |
-| `creature_start_status` | статус включён | в бою | Область вкладок (закреплённые) | creature_card.py |
-| `creature_status_rounds` | статус — осталось | в бою | Область вкладок (закреплённые) | creature_card.py |
+| `creature_start_status` | статус включён | в бою | Область вкладок (закреплённые) | creature_card.py, ns_beasts.py |
+| `creature_status_rounds` | статус — осталось | в бою | Область вкладок (закреплённые) | creature_card.py, ns_beasts.py |
+| `creature_status_stacks` | статус — × | в бою | Область вкладок (закреплённые) | ns_beasts.py |
 | `creature_take` | «» забрано | в бою | Область вкладок (закреплённые) | creature_card.py |
 | `creature_throw` |  | в бою | Область вкладок (закреплённые) | creature_rolls.py |
 | `creature_toggle_active` | Существо | в бою | Область вкладок (закреплённые) | creature_card.py, tab_summons.py |

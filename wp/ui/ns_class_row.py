@@ -286,7 +286,7 @@ def _beast(block, c):
 
     def templates(call):
         tr, win = block.tr, block.win
-        rows = [(e["id"], e.get("name", e["id"]), e) for e in ui_data.catalog_all(block.session, "summon_templates")]
+        rows = [(e["id"], e.get("name", e["id"]), e) for e in ui_data.catalog_all(block.session, "summon_templates") if not e.get("called_by")]
 
         def pick(entry):
             r = block.run("choose_beast", entry=entry)

@@ -4191,6 +4191,9 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - Sources of a card: its special abilities (Feat records: text, charges, effects), its ACTIVE statuses (Status
   records), and for a companion its equipped inventory items (armor bonus + item effects). Stacking as on the sheet.
 - HP: damage / heal / set by hand; 0 or below = red, never removed; a heal stops at the HP max.
+- A summoning spell of circle 1 [OWNER 2026-12-28 19:21, package 95]: its «Каст» offers ONLY the creatures of its list (`called_by`); 1d3 is thrown by
+  the player and typed in; the rounds = the caster level; Mount: 2 hours a level = no rounds, until switched off. One cast = one price, one undo.
+  Test: caster level 6, Summon Monster I, the dog: mana -1, HP 6, 6 rounds.
 - Lifetime: rounds (0 = none). The zero-initiative tick lowers the rounds left of every ACTIVE creature with a
   lifetime; at 0 the card becomes inactive and a reminder note is added (Q361: the reminder is a trigger note
   "summon_ended" with the creature name). Switched on again with no rounds left, it gets its full lifetime (Q362).

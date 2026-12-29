@@ -6,7 +6,8 @@ given to them as a stand-in character (wp/model/creature_live.py) and what they 
   attacks, its statuses for N attacks. creature_throw(cid, what, name): any other throw, a line of the combat log.
 - creature_attack(free=True): an attack out of turn (package 93): its reaction, no penalty, no place in the row.
 - set_creature_actions(cid, left), set_creature_reactions(cid, left), set_creature_row(cid, count): by hand.
-- creature_add_status / creature_start_status / creature_end_status / creature_drop_status / creature_status_rounds.
+- creature_add_status / creature_start_status / creature_end_status / creature_drop_status / creature_status_rounds /
+  creature_status_stacks.
 - creature_count(cid, delta), creature_dismiss(cid): the pieces of a reference card and the card itself put away (nothing
   is lost with it: the ability makes it again); any other card is removed in the editor mode only.
 - creature_follow(cid, name): a change made by hand over the ability of the card is taken back ("" = all of them).
@@ -204,6 +205,12 @@ def creature_drop_status(ch, cid="", sid=""):
 @command
 def creature_status_rounds(ch, cid="", sid="", rounds=0):
     return _status(ch, cid, "creature_status_rounds", "set_status_duration", sid=sid, remaining=int(rounds))
+
+
+@command
+def creature_status_stacks(ch, cid="", sid="", stacks=1):
+    """How many times the status hangs on it (package 95): the same numbers as for the hero."""
+    return _status(ch, cid, "creature_status_stacks", "set_status_stacks", sid=sid, stacks=int(stacks))
 
 
 @command

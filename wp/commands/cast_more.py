@@ -102,6 +102,17 @@ def on_creatures(ch, spid, cids, rows):
     return ch, names, warnings
 
 
+def call(ch, calls):
+    """The creatures a cast calls (package 95): {"entry", "count", "rounds" (0 = until ended)}; with the cast one record and one undo."""
+    names = []
+    for _n in range(int(calls.get("count", 1))):
+        entry = dict(calls["entry"], rounds=int(calls.get("rounds", 0)))
+        r = REGISTRY["summon_from_template"](ch, entry=entry)
+        ch = r.state
+        names.append(entry["name"])
+    return ch, names
+
+
 def on_self(ch, spid, rows, ticks, end):
     """(the character, the names of the statuses on it now, the warnings) of the statuses a cast starts."""
     names, warnings = [], ()

@@ -1,11 +1,14 @@
 """What the window shows of the creatures (package 89A), Qt-free: the cards of the view "summons", their order in the strip,
 the picture and the words of a line. No number is counted here."""
+import re
+
 from wp.app import creature_rolls as cr
 from wp.app import number_cards as nc
 from wp.app import small_card as sc
 from wp.i18n import numbers as num
 from wp.settings import images
 
+CATALOG = "catalog:"
 SAMPLES = ("\u041e\u0431\u0440\u0430\u0437\u0435\u0446: ", "Sample: ")      # how the samples of the catalogs begin
 
 COMPANION, REFERENCE = "companion", "reference"
@@ -195,15 +198,24 @@ def unbound(session):
 
 def animals(session):
     """The samples of the catalogs to bind."""
-    return tuple(e for e, _origin in templates(session) if "fid" not in e)
+    return tuple(e for e, _origin in templates(session, called=False) if "fid" not in e)
 
 
-def templates(session):
-    """((entry, where it comes from), ...) of "Call...": the cards of the abilities, then the templates of the catalogs."""
+def called(session, spell):
+    """((entry, how many: "1", "1d3"), ...) of the creatures this spell calls (package 95: `called_by` of the templates)."""
+    eid = spell.source[len(CATALOG):] if spell.source.startswith(CATALOG) else spell.spid
+    from wp.catalog import store as cs
+    return tuple((e, str(by.get("count") or "1")) for e, _layer in cs.merged(session.catalog("summon_templates"))
+                 for by in e.get("called_by") or () if by.get("spell") == eid)
+
+
+def templates(session, called=True):
+    """((entry, where it comes from), ...) of "Call...": the cards of the abilities, then the templates of the catalogs; called = also the
+    ones only a spell calls (never offered as a bound animal)."""
     ch = session.character
     out = [({"fid": f.fid, "key": c.cid, "name": c.name}, f.title) for f in ch.feats for c in f.creatures] if ch else []
     from wp.catalog import store as cs
-    rows = [(e, e.get("origin", "")) for e, _layer in cs.merged(session.catalog("summon_templates"))]
+    rows = [(e, e.get("origin", "")) for e, _layer in cs.merged(session.catalog("summon_templates")) if called or not e.get("called_by")]
     return tuple(out) + tuple(sorted(rows, key=lambda r: (bool(r[0].get("sample")), str(r[0].get("name", "")).lower())))
 
 
@@ -238,3 +250,25 @@ def speed_key(tr, name):
 def damage_types():
     from wp.app import strikes
     return strikes.damage_types()
+
+
+# ------------------------------------------------------------------ what a spell calls (package 95)
+HOURS = re.compile(r"(\d+)\s*hours?\s*/\s*level", re.I)
+
+
+def lasting(session, spell):
+    """(the rounds of what a spell calls = the caster level, the hours when its card says hours a level, else 0)."""
+    from wp.model import classes as klass
+    level, m = klass.caster_level(session.character), HOURS.search(str(spell.duration or ""))
+    return level, int(m.group(1)) * level if m else 0
+
+
+def most_called(count):
+    """The most a throw like "1d3" calls."""
+    from wp.core import dice as dc
+    return dc.parse(count).count * dc.parse(count).size if dc.valid(count) else 1
+
+
+def template_words(e):
+    """The hover of a template: its numbers, then its text."""
+    return "\n".join(x for x in ("%s: %s" % (a.get("name", ""), a.get("text", "")) for a in e.get("attacks") or ()) if x) + "\n" + str(e.get("text") or "")

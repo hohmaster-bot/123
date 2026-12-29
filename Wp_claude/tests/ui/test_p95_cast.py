@@ -31,7 +31,7 @@ def wizard(beasts=2):
         KEPT.extend((s, w, s.character))
     s, w, start = KEPT
     s.character = replace(start, mana=Pool(24, 24), actions_current=9)
-    for e, _src in cv.templates(s)[:beasts]:
+    for e, _src in cv.templates(s, called=False)[:beasts]:
         assert s.dispatch("summon_from_template", entry=e).ok
     w.blocks["tabs"].select("spells")
     w.character_changed()

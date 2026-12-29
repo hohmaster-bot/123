@@ -211,12 +211,12 @@ S.case("save-load", "the cards (simple and companion) survive save / load", (Tru
 
 
 def _catalog():
-    return (len(TEMPLATES), all(e.get("sample") for e in TEMPLATES.values()),
-            sorted({e["tier"] for e in TEMPLATES.values()}))
+    shapes = [e for e in TEMPLATES.values() if not e.get("called_by")]
+    return (len(shapes), all(e.get("sample") for e in shapes), sorted({e["tier"] for e in shapes}), len(TEMPLATES) - len(shapes))
 
 
-S.case("templates", "the template catalog: 3 SAMPLE entries, simple and companion",
-       (3, True, ["companion", "simple"]))(_catalog)
+S.case("templates", "the template catalog: 3 SAMPLE entries, simple and companion; package 95: 19 real creatures of the summoning spells",
+       (3, True, ["companion", "simple"], 19))(_catalog)
 
 if __name__ == "__main__":
     sys.exit(S.run())

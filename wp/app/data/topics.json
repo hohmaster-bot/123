@@ -1426,6 +1426,12 @@
    "combat",
    "log"
   ],
+  "creature_status_stacks": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
   "creature_count": [
    "summons",
    "statuses",

@@ -173,6 +173,1870 @@
    "gear": true,
    "proficiency": "легкая попона",
    "text": "Образец спутника: числа от уровня владельца, атака от ББА, попона дает КД через источники."
+  },
+  {
+   "id": "sm_dire_rat",
+   "name": "Лютая крыса",
+   "name_en": "Dire Rat",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв монстра I / Призыв союзника природы I",
+   "called_by": [
+    {
+     "spell": "summon_monster_i",
+     "count": "1"
+    },
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    }
+   ],
+   "cr": "1/3",
+   "size_pf": "small",
+   "hit_dice": "1d8",
+   "hp_max": "5",
+   "ac": "14",
+   "touch": "14",
+   "flat_footed": "11",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 3,
+    "size": 1
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "10",
+    "dex": "17",
+    "con": "13",
+    "int": "2",
+    "wis": "13",
+    "cha": "4"
+   },
+   "saves": {
+    "fort": "3",
+    "ref": "5",
+    "will": "1"
+   },
+   "cmb": "-1",
+   "cmd": "12",
+   "speeds": {
+    "land": "40",
+    "climb": "20",
+    "swim": "20"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +1, 1d4 и болезнь",
+     "kind": "melee",
+     "bonus": "1",
+     "damage": "1d4"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Лазание",
+     "bonus": "11"
+    },
+    {
+     "name": "Восприятие",
+     "bonus": "4"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "11"
+    },
+    {
+     "name": "Плавание",
+     "bonus": "11"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение, нюх"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Болезнь (гнилая лихорадка)",
+     "text": "Укус: Стойкость КС 11; начало через 1d3 дня; раз в день 1d3 урона Лвк и 1d3 урона Тел; лечится 2 успешными спасбросками подряд."
+    },
+    {
+     "id": "ab2",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Призыв монстра I»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Маленький, ПО 1/3. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Маленький, ПО 1/3. Призванный живет 1 раунд за уровень заклинателя. Размер: Маленький.",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Dire%20Rat",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ],
+   "size": "small"
+  },
+  {
+   "id": "sm_dog",
+   "name": "Собака",
+   "name_en": "Dog",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв монстра I / Призыв союзника природы I",
+   "called_by": [
+    {
+     "spell": "summon_monster_i",
+     "count": "1"
+    },
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    }
+   ],
+   "cr": "1/3",
+   "size_pf": "small",
+   "hit_dice": "1d8",
+   "hp_max": "6",
+   "ac": "13",
+   "touch": "12",
+   "flat_footed": "12",
+   "ac_parts": {
+    "natural": 1,
+    "dex": 1,
+    "size": 1
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "13",
+    "dex": "13",
+    "con": "15",
+    "int": "2",
+    "wis": "12",
+    "cha": "6"
+   },
+   "saves": {
+    "fort": "4",
+    "ref": "3",
+    "will": "1"
+   },
+   "cmb": "0",
+   "cmd": "11",
+   "speeds": {
+    "land": "40"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +2, 1d4+1",
+     "kind": "melee",
+     "bonus": "2",
+     "damage": "1d4+1"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Акробатика",
+     "bonus": "1"
+    },
+    {
+     "name": "Восприятие",
+     "bonus": "8"
+    },
+    {
+     "name": "Выживание",
+     "bonus": "1"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение, нюх"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Прыжки и след",
+     "text": "Акробатика +9 в прыжках, Выживание +5, когда идет по следу нюхом."
+    },
+    {
+     "id": "ab2",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Призыв монстра I»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Маленький, ПО 1/3. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Маленький, ПО 1/3. Призванный живет 1 раунд за уровень заклинателя. Размер: Маленький.",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Dog",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ],
+   "size": "small"
+  },
+  {
+   "id": "sm_dolphin",
+   "name": "Дельфин",
+   "name_en": "Dolphin",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв монстра I / Призыв союзника природы I",
+   "called_by": [
+    {
+     "spell": "summon_monster_i",
+     "count": "1"
+    },
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    }
+   ],
+   "cr": "1/2",
+   "size_pf": "medium",
+   "hit_dice": "2d8",
+   "hp_max": "11",
+   "ac": "13",
+   "touch": "12",
+   "flat_footed": "11",
+   "ac_parts": {
+    "natural": 1,
+    "dex": 2,
+    "size": 0
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "12",
+    "dex": "15",
+    "con": "13",
+    "int": "2",
+    "wis": "13",
+    "cha": "6"
+   },
+   "saves": {
+    "fort": "4",
+    "ref": "5",
+    "will": "1"
+   },
+   "cmb": "2",
+   "cmd": "14",
+   "speeds": {
+    "swim": "80"
+   },
+   "attacks": [
+    {
+     "name": "Удар телом",
+     "text": "Удар телом +3, 1d4+1",
+     "kind": "melee",
+     "bonus": "3",
+     "damage": "1d4+1"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Восприятие",
+     "bonus": "9"
+    },
+    {
+     "name": "Плавание",
+     "bonus": "13"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "слепое зрение 120 фт., сумеречное зрение"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Задержка дыхания",
+     "text": "Задерживает дыхание на число минут, равное 6 x Тел. Призывать только в воду."
+    },
+    {
+     "id": "ab2",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Призыв монстра I»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Средний, ПО 1/2. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Средний, ПО 1/2. Призванный живет 1 раунд за уровень заклинателя. Размер: Средний.",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Dolphin",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ],
+   "size": "medium"
+  },
+  {
+   "id": "sm_eagle",
+   "name": "Орел",
+   "name_en": "Eagle",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв монстра I / Призыв союзника природы I",
+   "called_by": [
+    {
+     "spell": "summon_monster_i",
+     "count": "1"
+    },
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    }
+   ],
+   "cr": "1/2",
+   "size_pf": "small",
+   "hit_dice": "1d8",
+   "hp_max": "5",
+   "ac": "14",
+   "touch": "13",
+   "flat_footed": "12",
+   "ac_parts": {
+    "natural": 1,
+    "dex": 2,
+    "size": 1
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "10",
+    "dex": "15",
+    "con": "12",
+    "int": "2",
+    "wis": "15",
+    "cha": "7"
+   },
+   "saves": {
+    "fort": "3",
+    "ref": "4",
+    "will": "2"
+   },
+   "cmb": "-1",
+   "cmd": "11",
+   "speeds": {
+    "land": "10",
+    "fly": "80"
+   },
+   "attacks": [
+    {
+     "name": "Коготь",
+     "text": "2 x коготь +3, 1d4",
+     "kind": "melee",
+     "bonus": "3",
+     "damage": "1d4"
+    },
+    {
+     "name": "Укус",
+     "text": "Укус +3, 1d4",
+     "kind": "melee",
+     "bonus": "3",
+     "damage": "1d4"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Полет",
+     "bonus": "8"
+    },
+    {
+     "name": "Восприятие",
+     "bonus": "10"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Призыв монстра I»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Маленький, ПО 1/2. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Маленький, ПО 1/2. Призванный живет 1 раунд за уровень заклинателя. Размер: Маленький.",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Eagle",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ],
+   "size": "small"
+  },
+  {
+   "id": "sm_fire_beetle",
+   "name": "Огненный жук",
+   "name_en": "Fire Beetle",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв монстра I / Призыв союзника природы I",
+   "called_by": [
+    {
+     "spell": "summon_monster_i",
+     "count": "1"
+    },
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    }
+   ],
+   "cr": "1/3",
+   "size_pf": "small",
+   "hit_dice": "1d8",
+   "hp_max": "4",
+   "ac": "12",
+   "touch": "11",
+   "flat_footed": "12",
+   "ac_parts": {
+    "natural": 1,
+    "dex": 0,
+    "size": 1
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "10",
+    "dex": "11",
+    "con": "11",
+    "wis": "10",
+    "cha": "7"
+   },
+   "saves": {
+    "fort": "2",
+    "ref": "0",
+    "will": "0"
+   },
+   "cmb": "-1",
+   "cmd": "9",
+   "speeds": {
+    "land": "30",
+    "fly": "30"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +1, 1d4",
+     "kind": "melee",
+     "bonus": "1",
+     "damage": "1d4"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Полет",
+     "bonus": "-2"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение; Восприятие +0"
+    },
+    {
+     "name": "Иммунитет",
+     "value": "воздействия на разум (безмозглый)"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Свечение",
+     "text": "Светится: свет в радиусе 10 фт."
+    },
+    {
+     "id": "ab2",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Призыв монстра I»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Маленький, ПО 1/3. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Маленький, ПО 1/3. Призванный живет 1 раунд за уровень заклинателя. Размер: Маленький.",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Fire%20Beetle",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ],
+   "size": "small"
+  },
+  {
+   "id": "sm_poison_frog",
+   "name": "Ядовитая лягушка",
+   "name_en": "Poisonous Frog",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв монстра I / Призыв союзника природы I",
+   "called_by": [
+    {
+     "spell": "summon_monster_i",
+     "count": "1"
+    },
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    }
+   ],
+   "cr": "1/2",
+   "size_pf": "tiny",
+   "hit_dice": "1d8",
+   "hp_max": "4",
+   "ac": "13",
+   "touch": "13",
+   "flat_footed": "12",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 1,
+    "size": 2
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "2",
+    "dex": "12",
+    "con": "11",
+    "int": "1",
+    "wis": "9",
+    "cha": "10"
+   },
+   "saves": {
+    "fort": "2",
+    "ref": "3",
+    "will": "-1"
+   },
+   "cmb": "-1",
+   "cmd": "5",
+   "speeds": {
+    "land": "10",
+    "swim": "20"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +3, 1 и яд",
+     "kind": "melee",
+     "bonus": "3",
+     "damage": "1"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Акробатика",
+     "bonus": "5"
+    },
+    {
+     "name": "Восприятие",
+     "bonus": "3"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "13"
+    },
+    {
+     "name": "Плавание",
+     "bonus": "9"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Яд",
+     "text": "Укус или ранение: Стойкость КС 10; каждый раунд, 6 раундов; урон 1d2 Тел; лечится 1 успешным спасброском."
+    },
+    {
+     "id": "ab2",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Призыв монстра I»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Очень маленький (Tiny), ПО 1/2. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Очень маленький (Tiny), ПО 1/2. Призванный живет 1 раунд за уровень заклинателя. Размер: Очень маленький (Tiny).",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Poison%20Frog",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ]
+  },
+  {
+   "id": "sm_pony",
+   "name": "Пони",
+   "name_en": "Pony",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв монстра I / Призыв союзника природы I / Скакун (Mount)",
+   "called_by": [
+    {
+     "spell": "summon_monster_i",
+     "count": "1"
+    },
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    },
+    {
+     "spell": "mount",
+     "count": "1"
+    }
+   ],
+   "cr": "1/2",
+   "size_pf": "medium",
+   "hit_dice": "2d8",
+   "hp_max": "13",
+   "ac": "11",
+   "touch": "11",
+   "flat_footed": "10",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 1,
+    "size": 0
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "13",
+    "dex": "13",
+    "con": "14",
+    "int": "2",
+    "wis": "11",
+    "cha": "4"
+   },
+   "saves": {
+    "fort": "5",
+    "ref": "4",
+    "will": "0"
+   },
+   "cmb": "2",
+   "cmd": "13",
+   "speeds": {
+    "land": "40"
+   },
+   "attacks": [
+    {
+     "name": "Копыто",
+     "text": "2 x копыто -3, 1d3",
+     "kind": "melee",
+     "bonus": "-3",
+     "damage": "1d3"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Восприятие",
+     "bonus": "5"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение, нюх"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Смирный",
+     "text": "Без боевой дрессировки копыта - вторичная атака (штраф уже учтен)."
+    },
+    {
+     "id": "ab2",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Призыв монстра I»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Средний, ПО 1/2. Призванный живет 1 раунд за уровень заклинателя. Через «Скакун» - 2 часа за уровень.",
+   "text": "Средний, ПО 1/2. Призванный живет 1 раунд за уровень заклинателя. Через «Скакун» - 2 часа за уровень. Размер: Средний.",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Pony",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ],
+   "size": "medium"
+  },
+  {
+   "id": "sm_viper",
+   "name": "Гадюка",
+   "name_en": "Viper",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв монстра I / Призыв союзника природы I",
+   "called_by": [
+    {
+     "spell": "summon_monster_i",
+     "count": "1"
+    },
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    }
+   ],
+   "cr": "1/2",
+   "size_pf": "tiny",
+   "hit_dice": "1d8",
+   "hp_max": "3",
+   "ac": "16",
+   "touch": "15",
+   "flat_footed": "13",
+   "ac_parts": {
+    "natural": 1,
+    "dex": 3,
+    "size": 2
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "4",
+    "dex": "17",
+    "con": "8",
+    "int": "1",
+    "wis": "13",
+    "cha": "2"
+   },
+   "saves": {
+    "fort": "1",
+    "ref": "5",
+    "will": "1"
+   },
+   "cmb": "1",
+   "cmd": "8",
+   "speeds": {
+    "land": "20",
+    "climb": "20",
+    "swim": "20"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +5, 1d2-2 и яд",
+     "kind": "melee",
+     "bonus": "5",
+     "damage": "1d2-2"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Лазание",
+     "bonus": "11"
+    },
+    {
+     "name": "Восприятие",
+     "bonus": "9"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "15"
+    },
+    {
+     "name": "Плавание",
+     "bonus": "11"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение, нюх"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Яд",
+     "text": "Укус или ранение: Стойкость КС 9; каждый раунд, 6 раундов; урон 1d2 Тел; лечится 1 успешным спасброском."
+    },
+    {
+     "id": "ab2",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Призыв монстра I»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Очень маленький (Tiny), ПО 1/2. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Очень маленький (Tiny), ПО 1/2. Призванный живет 1 раунд за уровень заклинателя. Размер: Очень маленький (Tiny).",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Viper",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ]
+  },
+  {
+   "id": "sm_giant_centipede",
+   "name": "Гигантская многоножка",
+   "name_en": "Giant Centipede",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв союзника природы I",
+   "called_by": [
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    }
+   ],
+   "cr": "1/2",
+   "size_pf": "medium",
+   "hit_dice": "1d8",
+   "hp_max": "5",
+   "ac": "14",
+   "touch": "12",
+   "flat_footed": "12",
+   "ac_parts": {
+    "natural": 2,
+    "dex": 2,
+    "size": 0
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "9",
+    "dex": "15",
+    "con": "12",
+    "wis": "10",
+    "cha": "2"
+   },
+   "saves": {
+    "fort": "3",
+    "ref": "2",
+    "will": "0"
+   },
+   "cmb": "-1",
+   "cmd": "11",
+   "speeds": {
+    "land": "40",
+    "climb": "40"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +2, 1d6-1 и яд",
+     "kind": "melee",
+     "bonus": "2",
+     "damage": "1d6-1"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Лазание",
+     "bonus": "10"
+    },
+    {
+     "name": "Восприятие",
+     "bonus": "4"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "10"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "темное зрение 60 фт."
+    },
+    {
+     "name": "Иммунитет",
+     "value": "воздействия на разум (безмозглый)"
+    },
+    {
+     "name": "Подножка",
+     "value": "нельзя сбить с ног"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Яд",
+     "text": "Укус или ранение: Стойкость КС 13; каждый раунд, 6 раундов; урон 1d3 Лвк; лечится 1 успешным спасброском."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Средний, ПО 1/2. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Средний, ПО 1/2. Призванный живет 1 раунд за уровень заклинателя. Размер: Средний.",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Giant%20Centipede"
+   ],
+   "size": "medium"
+  },
+  {
+   "id": "sm_mite",
+   "name": "Гремлин-клещ (майт)",
+   "name_en": "Mite (gremlin)",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв союзника природы I",
+   "called_by": [
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    }
+   ],
+   "cr": "1/4",
+   "size_pf": "small",
+   "hit_dice": "1d6",
+   "hp_max": "3",
+   "ac": "12",
+   "touch": "12",
+   "flat_footed": "11",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 1,
+    "size": 1
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "8",
+    "dex": "13",
+    "con": "11",
+    "int": "8",
+    "wis": "13",
+    "cha": "8"
+   },
+   "saves": {
+    "fort": "0",
+    "ref": "3",
+    "will": "3"
+   },
+   "cmb": "-2",
+   "cmd": "9",
+   "speeds": {
+    "land": "20",
+    "climb": "20"
+   },
+   "attacks": [
+    {
+     "name": "Кинжал",
+     "text": "Кинжал +0, 1d3-1 (крит 19-20)",
+     "kind": "melee",
+     "bonus": "0",
+     "damage": "1d3-1",
+     "crit_range": 19
+    },
+    {
+     "name": "Дротик",
+     "text": "Дротик +2, 1d3-1",
+     "kind": "ranged",
+     "bonus": "2",
+     "damage": "1d3-1"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Лазание",
+     "bonus": "7"
+    },
+    {
+     "name": "Обращение с животными",
+     "bonus": "0"
+    },
+    {
+     "name": "Восприятие",
+     "bonus": "5"
+    },
+    {
+     "name": "Верховая езда",
+     "bonus": "2"
+    },
+    {
+     "name": "Ловкость рук",
+     "bonus": "9"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "13"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "темное зрение 120 фт., сумеречное зрение, нюх"
+    },
+    {
+     "name": "СУ",
+     "value": "2/холодное железо"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Ненависть",
+     "text": "+1 к атаке по гуманоидам-дварфам и гномам."
+    },
+    {
+     "id": "ab2",
+     "name": "Заклинательные способности (УЗ 1)",
+     "text": "Фокусы (prestidigitation) - без ограничений; Рок (doom, КС 10) - раз в день."
+    },
+    {
+     "id": "ab3",
+     "name": "Чутье на паразитов",
+     "text": "Как дикая эмпатия друида, только на паразитов (+4)."
+    },
+    {
+     "id": "ab4",
+     "name": "Светобоязнь",
+     "text": "Чувствителен к яркому свету."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Маленький, ПО 1/4. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Маленький, ПО 1/4. Призванный живет 1 раунд за уровень заклинателя. Размер: Маленький.",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Mite"
+   ],
+   "size": "small"
+  },
+  {
+   "id": "sm_stirge",
+   "name": "Стирж (кровосос)",
+   "name_en": "Stirge",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв союзника природы I",
+   "called_by": [
+    {
+     "spell": "summon_nature_s_ally_i",
+     "count": "1"
+    }
+   ],
+   "cr": "1/2",
+   "size_pf": "tiny",
+   "hit_dice": "1d10",
+   "hp_max": "5",
+   "ac": "16",
+   "touch": "16",
+   "flat_footed": "12",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 4,
+    "size": 2
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "3",
+    "dex": "19",
+    "con": "10",
+    "int": "1",
+    "wis": "12",
+    "cha": "6"
+   },
+   "saves": {
+    "fort": "2",
+    "ref": "6",
+    "will": "1"
+   },
+   "cmb": "3",
+   "cmd": "9",
+   "speeds": {
+    "land": "10",
+    "fly": "40"
+   },
+   "attacks": [
+    {
+     "name": "Касание",
+     "text": "Касание +7 (вцепляется)",
+     "kind": "melee",
+     "bonus": "7",
+     "damage": "",
+     "touch": true
+    }
+   ],
+   "skills": [
+    {
+     "name": "Полет",
+     "bonus": "8"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "16"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "темное зрение 60 фт., сумеречное зрение, нюх; Восприятие +1"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Вцепляется",
+     "text": "Попав касанием, захватывает цель: КД 12 (без Лвк), +8 к удержанию захвата (БМЗ +11)."
+    },
+    {
+     "id": "ab2",
+     "name": "Пьет кровь",
+     "text": "Вцепившись, в конце своего хода наносит 1 урона Тел. Выпив 4, отцепляется и улетает."
+    },
+    {
+     "id": "ab3",
+     "name": "Заразный",
+     "text": "Тот, у кого пили кровь, с шансом 10% заражается гнилой лихорадкой, слепящей болезнью или подобной."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Очень маленький (Tiny), ПО 1/2. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Очень маленький (Tiny), ПО 1/2. Призванный живет 1 раунд за уровень заклинателя. Размер: Очень маленький (Tiny).",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Stirge"
+   ]
+  },
+  {
+   "id": "sm_bat",
+   "name": "Летучая мышь",
+   "name_en": "Bat",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Малый призыв монстра / Малый призыв союзника",
+   "called_by": [
+    {
+     "spell": "summon_minor_monster",
+     "count": "1d3"
+    },
+    {
+     "spell": "summon_minor_ally",
+     "count": "1d3"
+    }
+   ],
+   "cr": "1/8",
+   "size_pf": "diminutive",
+   "hit_dice": "1d8",
+   "hp_max": "2",
+   "ac": "16",
+   "touch": "16",
+   "flat_footed": "14",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 2,
+    "size": 4
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "1",
+    "dex": "15",
+    "con": "6",
+    "int": "2",
+    "wis": "14",
+    "cha": "5"
+   },
+   "saves": {
+    "fort": "0",
+    "ref": "4",
+    "will": "2"
+   },
+   "cmb": "-2",
+   "cmd": "3",
+   "speeds": {
+    "land": "5",
+    "fly": "40"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +6, 1d3-5",
+     "kind": "melee",
+     "bonus": "6",
+     "damage": "1d3-5"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Полет",
+     "bonus": "16"
+    },
+    {
+     "name": "Восприятие",
+     "bonus": "6"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "слепое чутье 20 фт., сумеречное зрение"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Малый призыв монстра»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Крошечный (Diminutive), ПО 1/8. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Крошечный (Diminutive), ПО 1/8. Призванный живет 1 раунд за уровень заклинателя. Размер: Крошечный (Diminutive).",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Bat",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ]
+  },
+  {
+   "id": "sm_lizard",
+   "name": "Ящерица",
+   "name_en": "Lizard",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Малый призыв монстра / Малый призыв союзника",
+   "called_by": [
+    {
+     "spell": "summon_minor_monster",
+     "count": "1d3"
+    },
+    {
+     "spell": "summon_minor_ally",
+     "count": "1d3"
+    }
+   ],
+   "cr": "1/6",
+   "size_pf": "tiny",
+   "hit_dice": "1d8",
+   "hp_max": "3",
+   "ac": "14",
+   "touch": "14",
+   "flat_footed": "12",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 2,
+    "size": 2
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "3",
+    "dex": "15",
+    "con": "8",
+    "int": "1",
+    "wis": "12",
+    "cha": "2"
+   },
+   "saves": {
+    "fort": "1",
+    "ref": "4",
+    "will": "1"
+   },
+   "cmb": "0",
+   "cmd": "6",
+   "speeds": {
+    "land": "20",
+    "climb": "20"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +4, 1d4-4",
+     "kind": "melee",
+     "bonus": "4",
+     "damage": "1d4-4"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Акробатика",
+     "bonus": "10"
+    },
+    {
+     "name": "Лазание",
+     "bonus": "10"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "14"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение; Восприятие +1"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Малый призыв монстра»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Очень маленький (Tiny), ПО 1/6. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Очень маленький (Tiny), ПО 1/6. Призванный живет 1 раунд за уровень заклинателя. Размер: Очень маленький (Tiny).",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Lizard",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ]
+  },
+  {
+   "id": "sm_monkey",
+   "name": "Обезьяна",
+   "name_en": "Monkey",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Малый призыв монстра / Малый призыв союзника",
+   "called_by": [
+    {
+     "spell": "summon_minor_monster",
+     "count": "1d3"
+    },
+    {
+     "spell": "summon_minor_ally",
+     "count": "1d3"
+    }
+   ],
+   "cr": "1/4",
+   "size_pf": "tiny",
+   "hit_dice": "1d8",
+   "hp_max": "4",
+   "ac": "14",
+   "touch": "14",
+   "flat_footed": "12",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 2,
+    "size": 2
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "3",
+    "dex": "15",
+    "con": "10",
+    "int": "2",
+    "wis": "12",
+    "cha": "5"
+   },
+   "saves": {
+    "fort": "2",
+    "ref": "4",
+    "will": "1"
+   },
+   "cmb": "0",
+   "cmd": "6",
+   "speeds": {
+    "land": "30",
+    "climb": "30"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +4, 1d3-4",
+     "kind": "melee",
+     "bonus": "4",
+     "damage": "1d3-4"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Акробатика",
+     "bonus": "10"
+    },
+    {
+     "name": "Лазание",
+     "bonus": "10"
+    },
+    {
+     "name": "Восприятие",
+     "bonus": "5"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Малый призыв монстра»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Очень маленький (Tiny), ПО 1/4. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Очень маленький (Tiny), ПО 1/4. Призванный живет 1 раунд за уровень заклинателя. Размер: Очень маленький (Tiny).",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Monkey",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ]
+  },
+  {
+   "id": "sm_rat",
+   "name": "Крыса",
+   "name_en": "Rat",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Малый призыв монстра / Малый призыв союзника",
+   "called_by": [
+    {
+     "spell": "summon_minor_monster",
+     "count": "1d3"
+    },
+    {
+     "spell": "summon_minor_ally",
+     "count": "1d3"
+    }
+   ],
+   "cr": "1/4",
+   "size_pf": "tiny",
+   "hit_dice": "1d8",
+   "hp_max": "4",
+   "ac": "14",
+   "touch": "14",
+   "flat_footed": "12",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 2,
+    "size": 2
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "2",
+    "dex": "15",
+    "con": "11",
+    "int": "2",
+    "wis": "13",
+    "cha": "2"
+   },
+   "saves": {
+    "fort": "2",
+    "ref": "4",
+    "will": "1"
+   },
+   "cmb": "0",
+   "cmd": "6",
+   "speeds": {
+    "land": "15",
+    "climb": "15",
+    "swim": "15"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +4, 1d3-4",
+     "kind": "melee",
+     "bonus": "4",
+     "damage": "1d3-4"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Лазание",
+     "bonus": "10"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "18"
+    },
+    {
+     "name": "Плавание",
+     "bonus": "10"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение, нюх; Восприятие +1"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Малый призыв монстра»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Очень маленький (Tiny), ПО 1/4. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Очень маленький (Tiny), ПО 1/4. Призванный живет 1 раунд за уровень заклинателя. Размер: Очень маленький (Tiny).",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Rat",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ]
+  },
+  {
+   "id": "sm_raven",
+   "name": "Ворон",
+   "name_en": "Raven",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Малый призыв монстра / Малый призыв союзника",
+   "called_by": [
+    {
+     "spell": "summon_minor_monster",
+     "count": "1d3"
+    },
+    {
+     "spell": "summon_minor_ally",
+     "count": "1d3"
+    }
+   ],
+   "cr": "1/6",
+   "size_pf": "tiny",
+   "hit_dice": "1d8",
+   "hp_max": "3",
+   "ac": "14",
+   "touch": "14",
+   "flat_footed": "12",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 2,
+    "size": 2
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "2",
+    "dex": "15",
+    "con": "8",
+    "int": "2",
+    "wis": "15",
+    "cha": "7"
+   },
+   "saves": {
+    "fort": "1",
+    "ref": "4",
+    "will": "2"
+   },
+   "cmb": "0",
+   "cmd": "6",
+   "speeds": {
+    "land": "10",
+    "fly": "40"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +4, 1d3-4",
+     "kind": "melee",
+     "bonus": "4",
+     "damage": "1d3-4"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Полет",
+     "bonus": "6"
+    },
+    {
+     "name": "Восприятие",
+     "bonus": "6"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Малый призыв монстра»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Очень маленький (Tiny), ПО 1/6. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Очень маленький (Tiny), ПО 1/6. Призванный живет 1 раунд за уровень заклинателя. Размер: Очень маленький (Tiny).",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Raven",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ]
+  },
+  {
+   "id": "sm_toad",
+   "name": "Жаба",
+   "name_en": "Toad",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Малый призыв монстра / Малый призыв союзника",
+   "called_by": [
+    {
+     "spell": "summon_minor_monster",
+     "count": "1d3"
+    },
+    {
+     "spell": "summon_minor_ally",
+     "count": "1d3"
+    }
+   ],
+   "cr": "1/8",
+   "size_pf": "diminutive",
+   "hit_dice": "1d8",
+   "hp_max": "2",
+   "ac": "15",
+   "touch": "15",
+   "flat_footed": "14",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 1,
+    "size": 4
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "1",
+    "dex": "12",
+    "con": "6",
+    "int": "1",
+    "wis": "15",
+    "cha": "4"
+   },
+   "saves": {
+    "fort": "0",
+    "ref": "3",
+    "will": "2"
+   },
+   "cmb": "-3",
+   "cmd": "2",
+   "speeds": {
+    "land": "5"
+   },
+   "attacks": [],
+   "skills": [
+    {
+     "name": "Восприятие",
+     "bonus": "5"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "21"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение, нюх"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Не атакует",
+     "text": "Атак нет."
+    },
+    {
+     "id": "ab2",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Малый призыв монстра»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Крошечный (Diminutive), ПО 1/8. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Крошечный (Diminutive), ПО 1/8. Призванный живет 1 раунд за уровень заклинателя. Размер: Крошечный (Diminutive).",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Toad",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ]
+  },
+  {
+   "id": "sm_weasel",
+   "name": "Ласка",
+   "name_en": "Weasel",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Малый призыв монстра / Малый призыв союзника",
+   "called_by": [
+    {
+     "spell": "summon_minor_monster",
+     "count": "1d3"
+    },
+    {
+     "spell": "summon_minor_ally",
+     "count": "1d3"
+    }
+   ],
+   "cr": "1/2",
+   "size_pf": "tiny",
+   "hit_dice": "1d8",
+   "hp_max": "4",
+   "ac": "15",
+   "touch": "14",
+   "flat_footed": "13",
+   "ac_parts": {
+    "natural": 1,
+    "dex": 2,
+    "size": 2
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "3",
+    "dex": "15",
+    "con": "10",
+    "int": "2",
+    "wis": "12",
+    "cha": "5"
+   },
+   "saves": {
+    "fort": "2",
+    "ref": "4",
+    "will": "1"
+   },
+   "cmb": "0",
+   "cmd": "6",
+   "speeds": {
+    "land": "20",
+    "climb": "20"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +4, 1d3-4 и вцепляется",
+     "kind": "melee",
+     "bonus": "4",
+     "damage": "1d3-4"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Акробатика",
+     "bonus": "10"
+    },
+    {
+     "name": "Лазание",
+     "bonus": "10"
+    },
+    {
+     "name": "Высвобождение",
+     "bonus": "3"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "14"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение, нюх; Восприятие +1"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Вцепляется",
+     "text": "Попав укусом, сразу захватывает цель и каждый раунд сам наносит урон укуса."
+    },
+    {
+     "id": "ab2",
+     "name": "Небесный / исчадный",
+     "text": "Призван заклинанием «Малый призыв монстра»: если вы добрый, он небесный, если злой - исчадный, нейтральный выбирает. Мировоззрение как у вас. Получает: темное зрение 60 фт.; небесный - сопротивление кислоте, холоду и электричеству 5, исчадный - холоду и огню 5; СЗ = ПО + 5; раз в день быстрым действием кара (небесный - злых, исчадный - добрых): модификатор Хар (если положительный) к броску атаки и +1 к урону за кость хитов по этой цели, пока она жива."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Очень маленький (Tiny), ПО 1/2. Призванный живет 1 раунд за уровень заклинателя.",
+   "text": "Очень маленький (Tiny), ПО 1/2. Призванный живет 1 раунд за уровень заклинателя. Размер: Очень маленький (Tiny).",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Weasel",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Celestial",
+    "https://www.aonprd.com/MonsterTemplates.aspx?ItemName=Fiendish"
+   ]
+  },
+  {
+   "id": "sm_horse",
+   "name": "Лошадь (легкая)",
+   "name_en": "Horse (light)",
+   "sample": false,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Скакун (Mount)",
+   "called_by": [
+    {
+     "spell": "mount",
+     "count": "1"
+    }
+   ],
+   "cr": "1",
+   "size_pf": "large",
+   "hit_dice": "2d8",
+   "hp_max": "15",
+   "ac": "11",
+   "touch": "11",
+   "flat_footed": "9",
+   "ac_parts": {
+    "natural": 0,
+    "dex": 2,
+    "size": -1
+   },
+   "loses_dex": true,
+   "stats": {
+    "str": "16",
+    "dex": "14",
+    "con": "17",
+    "int": "2",
+    "wis": "13",
+    "cha": "7"
+   },
+   "saves": {
+    "fort": "6",
+    "ref": "5",
+    "will": "1"
+   },
+   "cmb": "5",
+   "cmd": "17",
+   "speeds": {
+    "land": "50"
+   },
+   "attacks": [
+    {
+     "name": "Копыто",
+     "text": "2 x копыто -2, 1d4+1",
+     "kind": "melee",
+     "bonus": "-2",
+     "damage": "1d4+1"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Восприятие",
+     "bonus": "6"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Чувства",
+     "value": "сумеречное зрение, нюх"
+    }
+   ],
+   "abilities": [
+    {
+     "id": "ab1",
+     "name": "Смирный",
+     "text": "Без боевой дрессировки копыта - вторичная атака (штраф уже учтен)."
+    }
+   ],
+   "rounds": 0,
+   "notes": "Большой, ПО 1. Скакун: 2 часа за уровень заклинателя.",
+   "text": "Большой, ПО 1. Скакун: 2 часа за уровень заклинателя. Размер: Большой.",
+   "source_url": [
+    "https://aonprd.com/MonsterDisplay.aspx?ItemName=Horse"
+   ],
+   "size": "large"
   }
  ]
 }

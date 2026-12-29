@@ -20529,6 +20529,7 @@
    "files": [
     "wp/ui/creature_card.py",
     "wp/ui/creature_play.py",
+    "wp/ui/ns_beasts.py",
     "wp/ui/ns_creature.py"
    ],
    "frequency": "combat",
@@ -20547,7 +20548,8 @@
   {
    "id": "creature_drop_status",
    "files": [
-    "wp/ui/creature_card.py"
+    "wp/ui/creature_card.py",
+    "wp/ui/ns_beasts.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -20556,7 +20558,8 @@
   {
    "id": "creature_end_status",
    "files": [
-    "wp/ui/creature_card.py"
+    "wp/ui/creature_card.py",
+    "wp/ui/ns_beasts.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -20584,6 +20587,7 @@
    "id": "creature_heal",
    "files": [
     "wp/ui/creature_card.py",
+    "wp/ui/ns_beasts.py",
     "wp/ui/ns_creature.py"
    ],
    "frequency": "combat",
@@ -20602,7 +20606,8 @@
   {
    "id": "creature_start_status",
    "files": [
-    "wp/ui/creature_card.py"
+    "wp/ui/creature_card.py",
+    "wp/ui/ns_beasts.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -20611,7 +20616,17 @@
   {
    "id": "creature_status_rounds",
    "files": [
-    "wp/ui/creature_card.py"
+    "wp/ui/creature_card.py",
+    "wp/ui/ns_beasts.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_status_stacks",
+   "files": [
+    "wp/ui/ns_beasts.py"
    ],
    "frequency": "combat",
    "target": "tabs",
