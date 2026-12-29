@@ -112,7 +112,7 @@ def _():
     empty.retranslate()
     a = w.actions["character_sheet"]
     return (a.shortcut().toString(), a in w.menus["view"].actions(), dlg.windowTitle(),
-            len(dlg.findChildren(QAbstractButton)), empty.actions["character_sheet"].isEnabled())
+            len([b for b in dlg.findChildren(QAbstractButton) if b is not dlg.pdf]), empty.actions["character_sheet"].isEnabled())
 
 
 for _cid in CASES:
@@ -146,7 +146,7 @@ for _cid in CASES:
         dlg = OPEN[cid][2]
         bad = []
         for lab in dlg.findChildren(QLabel):
-            if re.search(r"[A-Za-z]{2,}", re.sub(r"\b[IVX]+\b", "", lab.text())):
+            if re.search(r"[A-Za-z]{2,}", re.sub(r"\b([IVX]+|CMB|CMD)\b", "", lab.text())):      # package 94B: the abbreviations of the owner
                 bad.append(lab.text())
         for _sid, w in dlg.rows:
             tip = re.sub(r"https?://\S+", "", w.toolTip())         # the owner's links inside a text

@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5726)
+## Лишние ключи (нигде не нужны) (5758)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -413,6 +413,7 @@
 - `char_sheet.rules_classic`
 - `char_sheet.section.abilities`
 - `char_sheet.section.attack_abilities`
+- `char_sheet.section.attacks`
 - `char_sheet.section.class_abilities`
 - `char_sheet.section.defence_abilities`
 - `char_sheet.section.drives`
@@ -3537,11 +3538,42 @@
 - `ns.group_tab.things`
 - `ns.group_tab.training`
 - `ns.group_tab.training.short`
+- `ns.hero.abilities`
+- `ns.hero.add_own`
+- `ns.hero.can_choose`
+- `ns.hero.choose`
+- `ns.hero.chosen`
+- `ns.hero.class_magic`
+- `ns.hero.conditions`
+- `ns.hero.cooldown`
+- `ns.hero.languages`
+- `ns.hero.link`
+- `ns.hero.numbers`
+- `ns.hero.on`
+- `ns.hero.own`
+- `ns.hero.own_class`
+- `ns.hero.speed`
+- `ns.hero.type`
 - `ns.hidden`
 - `ns.hit_and_damage`
 - `ns.hits`
 - `ns.left_log`
 - `ns.left_resources`
+- `ns.life.brands`
+- `ns.life.for_ever`
+- `ns.life.got`
+- `ns.life.injuries`
+- `ns.life.kind`
+- `ns.life.level`
+- `ns.life.points`
+- `ns.life.principle`
+- `ns.life.quest`
+- `ns.life.quest.done`
+- `ns.life.quest.open`
+- `ns.life.quirk.active`
+- `ns.life.quirk.burned`
+- `ns.life.rating`
+- `ns.life.take`
 - `ns.load_of`
 - `ns.main_more`
 - `ns.more_n`

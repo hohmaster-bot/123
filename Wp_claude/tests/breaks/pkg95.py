@@ -1,5 +1,6 @@
 """Package 95: the breaks of the message of several lines, and of what the package adds after it."""
 T = ("ui/test_p95_things.py",)
+H = ("ui/test_p95_hero.py",)
 N = ("ui/test_p95_creation.py",)
 K = ("ui/test_p95_catalog.py",)
 R = ("ui/test_p95_training.py",)
@@ -41,6 +42,11 @@ ENTRIES = [
          rule="95.7 [OWNER]: the main numbers of a race stand in its row"),
     dict(id="p95-was", file="wp/ui/creation_window.py", old="            self.base = numbers(self.session)\n", new="            self.base = {}\n", suites=N, rule="95.7: was -> is"),
     dict(id="p95-bright", file="wp/ui/creation_window.py", old='cp.PRIMARY if last else ""', new="cp.PRIMARY", suites=N, rule="95.7: only 'next' is bright, 'Create' on the last step"),
+    dict(id="p95-one-place", file="wp/ui/ns_hero.py", old=" and not of_race(found[r[0]]) and not of_class(found[r[0]])", new="", suites=H,
+         rule="95: an ability stands in ONE place"),
+    dict(id="p95-fold", file="wp/ui/ns_rows.py", old="        self.unfolded ^= {key}\n", new="", suites=H, rule="95.5: one row for each ability, its text folded"),
+    dict(id="p95-four", file="wp/ui/sheet_window.py", old="four = is_new(self.win) and", new="four = False and", suites=H, rule="95.8: four columns, everything on one screen"),
+    dict(id="p95-injury-price", file="wp/ui/ns_life.py", old='"enabled": have >= need[sv]', new='"enabled": True', suites=H, rule="a price that cannot be paid = grey"),
     dict(id="p95-ask-back", file="wp/ui/ns_confirm.py", old="        app.installEventFilter(self) if on else app.removeEventFilter(self)\n", new="", suites=R,
          rule="95.6 [OWNER]: a press beside takes the question back"),
 ]

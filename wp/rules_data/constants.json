@@ -217,9 +217,8 @@
    "wp/ui/ns_beasts.py": {"ANY_WIDTH": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "ACROSS": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_downtime.py": {"WIDTHS": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "ROW": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_training.py": {"WIDTHS": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
-   "wp/ui/creation_basics.py": {"SCORE_WIDTH": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "TWO_FROM": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/creation_frame.py": {"AIR": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "LINES": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
-   "wp/ui/creation_window.py": {"NOW_FROM": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
+   "wp/ui/ns_rows.py": {"IN_ROW": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_spells.py": {"WIDTHS": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "HEADS": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "LEAST_ACTIONS": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/cast_ui.py": {"KEYS": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "DEAF_S": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/app/roll_line.py": {"MOST_NAMES": "package 95R, the look and the reading of a throw: px, names in a label, the limit of a field, the bonus of the check line (UI, not a rule)"},
@@ -345,13 +344,13 @@
     "wp/ui/creation_gift.py": {"MOST": "package 89A, the windows of a creature: no limit of a width (Qt)", "LONG": "package 87B, the gifts in the creation window: px, field limits; not rules", "POINTS_MAX": "package 87B, the gifts in the creation window: px, field limits; not rules", "LEAST": "package 87B, the gifts in the creation window: px, field limits; not rules", "FIRST": "package 87B, the gifts in the creation window: px, field limits; not rules", "AIR": "package 87B, the gifts in the creation window: px, field limits; not rules"},
     "wp/ui/creation_add.py": {"CIRCLE_MAX": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/ui/creation_bar.py": {"PAD": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
-    "wp/ui/creation_basics.py": {"NOTES_ROWS": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_basics.py": {"SCORE_WIDTH": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "TWO_FROM": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "NOTES_ROWS": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/ui/creation_drafts_view.py": {"COLUMNS": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/ui/creation_pick.py": {"CARD_WIDTH": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "DIE_SIZES": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "LIST_WIDTH": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "NUMBER_MAX": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/ui/creation_things.py": {"FOOD_MAX": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "SHOWN": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/ui/creation_training.py": {"RECEIPT_FROM": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "RECEIPT_WIDTH": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "TILES_MOST": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "TILE_WIDTH": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/ui/creation_widgets.py": {"SIGNS": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
-    "wp/ui/creation_window.py": {"COLUMN": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "LEAST": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_window.py": {"NOW_FROM": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "COLUMN": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "LEAST": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/app/paths.py": {
       "LONG": "signs: a longer folder path gets the long form of Windows (files, not a rule; package 80)"
     },
@@ -487,7 +486,7 @@
     "wp/app/status_add.py": {
      "LIMIT": "the rows of one page of the dialog (UI, not a rule; package 72)"
     },
-    "wp/ui/sheet_window.py": {
+    "wp/ui/sheet_window.py": {"LIST_LEAST": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "QWIDGETSIZE_MAX": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", 
       "COLUMN_GAP": "px between the two columns of a section of the sheet (UI layout; package 66)",
       "NAME_COLUMNS": "the names stand in two columns (UI layout; package 66)"
     },
@@ -818,6 +817,8 @@
    "wp/ui/ns_downtime.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_side.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "3": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_training.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
+   "wp/ui/ns_life.py": {"88": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
+   "wp/ui/ns_rows.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_spells.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/app/spell_reach.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_after.py": {"2": "package 95R, the look and the reading of a throw: px, names in a label, the limit of a field, the bonus of the check line (UI, not a rule)"},

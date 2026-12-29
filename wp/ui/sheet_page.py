@@ -9,6 +9,9 @@ tip (a ready hover of a row without a number), mark ("" / "advanced" / "speciali
 from collections import namedtuple
 
 from wp.app import gear_data as gd, number_tips as nt, quick_more
+from wp.app import attack_rows as ar
+from wp.app import roll_text as rt
+from wp.app import skill_rows as sr
 from wp.i18n import numbers as num
 from wp.ui import gear_logic as gl
 from wp.ui import params_logic as pl
@@ -17,11 +20,14 @@ from wp.ui import tab_logic as tl
 Row = namedtuple("Row", "label value number name tip mark", defaults=("", "", "", "", ""))
 Section = namedtuple("Section", "sid title column rows")
 FULL, LEFT, RIGHT, NAMES = "full", "left", "right", "names"      # names = full width, two columns of names
-ORDER = ("title", "drives", "abilities", "parameters", "saves", "skills", "fight", "fight_numbers", "attack_abilities",
+ORDER = ("title", "drives", "abilities", "parameters", "saves", "skills", "fight", "fight_numbers", "attacks", "attack_abilities",
          "defence_abilities", "gear", "feats", "racials", "class_abilities", "quirks")
 COLUMN = {"title": FULL, "drives": FULL, "abilities": LEFT, "parameters": LEFT, "saves": LEFT, "skills": LEFT,
-          "fight": RIGHT, "fight_numbers": RIGHT, "attack_abilities": RIGHT, "defence_abilities": RIGHT, "gear": RIGHT,
+          "fight": RIGHT, "fight_numbers": RIGHT, "attacks": RIGHT, "attack_abilities": RIGHT, "defence_abilities": RIGHT, "gear": RIGHT,
           "feats": NAMES, "racials": NAMES, "class_abilities": NAMES, "quirks": NAMES}
+FOUR = (("title", "abilities", "parameters"), ("saves", "fight", "fight_numbers", "attacks"),
+        ("skills", "gear", "attack_abilities", "defence_abilities"), ("drives", "class_abilities", "racials", "feats", "quirks"))      # package 95.8: four columns
+LONG = ("skills", "gear", "attacks", "drives", "class_abilities", "racials", "feats", "attack_abilities", "defence_abilities", "quirks")
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
 SHEET = "sheet:"                       # the prefix of the numbers of wp/model/sheet_sources.py
 RACE, CLASS, TEMPLATE = "race:", "class:", "template:"
@@ -131,7 +137,9 @@ def _skill(r, name, with_mark=True):
 
 
 def _skills(r):
-    return [_skill(r, n) for n in r.bonus]
+    """The others by the alphabet, then the knowledge, then the crafts (package 95 [OWNER])."""
+    part = lambda n: next((i for i, p in enumerate(sr.PARTS) if p and n.startswith(p)), 0)       # noqa: E731
+    return sorted((_skill(r, n) for n in r.bonus), key=lambda x: (part(x.number.split(":", 1)[1]), x.label.lower()))
 
 
 def _fight(r):
@@ -146,6 +154,11 @@ def _fight_numbers(r):
             Row(r.t("hit_dice"), r.t("dice", n=xp["level"], die=xp["hit_die"]), tip=r.tr(
                 "hp_rolls.tip", rolls=", ".join(str(x) for x in xp["hp_rolls"]), die=xp["hit_die"])),
             r.stat("attack_melee"), r.stat("attack_ranged")]
+
+
+def _attacks(r):
+    """The attacks with their damage: "+7 . 1d6+2"."""
+    return [Row(a["name"] or r.tr("attack.unarmed"), "%s \u00b7 %s" % (pl.signed(a["to_hit"]), rt.damage_formula(r.tr, a))) for a in ar.rows(r.s) if "to_hit" in a]
 
 
 def _attack_abilities(r):
@@ -221,7 +234,7 @@ def _quirks(r):
 
 
 ROWS = {"title": _title, "drives": _drives, "abilities": _abilities, "parameters": _parameters, "saves": _saves,
-        "skills": _skills, "fight": _fight, "fight_numbers": _fight_numbers, "attack_abilities": _attack_abilities,
+        "skills": _skills, "fight": _fight, "fight_numbers": _fight_numbers, "attacks": _attacks, "attack_abilities": _attack_abilities,
         "defence_abilities": _defence_abilities, "gear": _gear, "feats": _feats(""), "racials": _feats("race:"),
         "class_abilities": _feats(CLASS), "quirks": _quirks}
 
