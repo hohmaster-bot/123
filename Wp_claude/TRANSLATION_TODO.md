@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5623)
+## Лишние ключи (нигде не нужны) (5653)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -3481,6 +3481,12 @@
 - `ns.does.aggressive`
 - `ns.does.aimed`
 - `ns.does.attack`
+- `ns.doll.body`
+- `ns.doll.hands`
+- `ns.doll.head`
+- `ns.doll.legs`
+- `ns.doll.near`
+- `ns.doll.unarmed`
 - `ns.fight_log`
 - `ns.find`
 - `ns.group.always`
@@ -3536,6 +3542,14 @@
 - `ns.skills.rest`
 - `ns.skills.stat_tip`
 - `ns.skills.untrained`
+- `ns.slot.camp_tools`
+- `ns.slot.companion`
+- `ns.slot.craft_tools`
+- `ns.slot.gloves`
+- `ns.slot.left_hand`
+- `ns.slot.magic_components`
+- `ns.slot.right_hand`
+- `ns.slot.worship_item`
 - `ns.spells.actions`
 - `ns.spells.actions_own`
 - `ns.spells.actions_title`
@@ -3572,6 +3586,22 @@
 - `ns.tab.maneuvers`
 - `ns.techniques_of`
 - `ns.techniques_tip`
+- `ns.things.buffs`
+- `ns.things.catalog`
+- `ns.things.do.equip`
+- `ns.things.do.hands`
+- `ns.things.do.take`
+- `ns.things.do.use`
+- `ns.things.drop_bag`
+- `ns.things.from_bag`
+- `ns.things.lie`
+- `ns.things.new_base_item`
+- `ns.things.new_item`
+- `ns.things.none`
+- `ns.things.nothing_fits`
+- `ns.things.tab.base`
+- `ns.things.tab.inventory`
+- `ns.things.tab.pouch`
 - `ns.with`
 - `number.attack_melee`
 - `number.attack_ranged`

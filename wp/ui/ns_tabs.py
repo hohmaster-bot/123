@@ -5,12 +5,14 @@ knows (a new one) stands at the end. The page of the characteristics stands in n
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
 
+from wp.i18n import numbers as num
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui.layout_spec import SPEC
 from wp.ui.work_tabs import TabsBlock
 
 GROUPS = SPEC["screen_new"]["tab_groups"]
+COUNTED = ("inventory", "pouch", "base")
 CROSS = "\u2715"
 COLUMNS, IN_CARDS = SPEC["screen_new"]["tab_columns"], tuple(SPEC["screen_new"]["tab_in_cards"])
 PAGE_COLUMNS = max(len(tabs) for _g, tabs in GROUPS)      # the pages of a group: one row
@@ -29,7 +31,8 @@ class Panel(QFrame):
 
 class NewTabs(TabsBlock):
     PAGES_OWN = {"skills": ("wp.ui.ns_skills", "NewSkills"), "spells": ("wp.ui.ns_spells", "NewSpells"),
-                 "summons": ("wp.ui.ns_beasts", "NewSummons")}
+                 "summons": ("wp.ui.ns_beasts", "NewSummons"), "inventory": ("wp.ui.ns_things", "NewBag"),
+                 "pouch": ("wp.ui.ns_things", "NewPouch"), "base": ("wp.ui.ns_things", "NewBase"), "doll": ("wp.ui.ns_things", "NewDoll")}
 
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
@@ -160,7 +163,7 @@ class NewTabs(TabsBlock):
         return got
 
     def picked(self, tab):
-        if not self.narrow:                    # a narrow window has the panel instead of the whole window
+        if not self.narrow and tab not in self.PAGES_OWN:      # a narrow window has the panel instead; the new pages fit into their column
             super().picked(tab)
 
     def show_tab(self, tab):
@@ -207,8 +210,17 @@ class NewTabs(TabsBlock):
             b.short = tr("ns.group_tab.training.short") if tr and g == "training" else ""
             b.setChecked(g == gid and not (self.narrow and self.shut))
         for t, b in self.page_buttons.items():
-            b.setText(tr("tab." + t) if tr else t)
+            b.setText(self.page_words(t) if tr else t)
             b.setChecked(t == self.tab)
+
+    def page_words(self, tab):
+        """"Unload 4 / 10": the places of the things say how full they are."""
+        s = self.session
+        if tab not in COUNTED or s is None or s.character is None:
+            return self._tr("tab." + tab)
+        v = s.view("items")
+        used, most = {"pouch": v["gear"]["pouch"][:2], "base": v["gear"]["base"][:2]}.get(tab) or (v["load"]["carried_l"], v["load"]["heavy_max_l"])
+        return self._tr("ns.things.tab." + tab, used=num.plain(used), most=num.plain(most))
 
     # ------------------------------------------------------------ show
     def retranslate(self, tr):

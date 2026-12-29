@@ -1,0 +1,313 @@
+"""The things of the new main screen (package 95.3; the drawings ergo_things.html, ergo_things_places.html): the bag, the unload and the base as rows
+(picture, name, one short effect, the number between arrows, ONE main button by the kind of the thing) and the doll as two columns of cells from
+head to foot. The card of a thing has everything else. The former tables stay alive out of sight: their commands and buttons are used."""
+from PySide6.QtCore import QEvent, Qt
+from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QSizePolicy, QVBoxLayout, QWidget
+
+from wp.app import does
+from wp.app import gear_data as gd
+from wp.ui import arms_menu
+from wp.ui import components as cp
+from wp.ui import gear_logic as gl
+from wp.ui import icons as ui_icons
+from wp.ui import ns_card as nc
+from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
+from wp.ui import quick_drag
+from wp.ui.tab_base import BasePage
+from wp.ui.tab_doll import DollPage
+from wp.ui.tab_gear import InventoryPage, gl_view
+from wp.ui.tab_pouch import PouchPage
+
+NAME, COUNT, MAIN, PICTURE = 124, 24, 96, 18      # px at 100 %
+ROW, CELL = 32, 27
+MAIN_KEYS = ("use", "take", "equip", "hands", "activate")
+BODY = (("head", ("head", "eyes", "modifier", "neck")), ("body", ("shoulders", "back", "armor", "chest", "body")),
+        ("hands", ("right_hand", "left_hand", "gloves", "fingers")), ("legs", ("belt", "belt_pouch", "legs", "feet")),
+        ("near", ("magic_components", "worship_item", "camp_tools", "craft_tools", "companion", "pet")))
+
+
+class ThingRows:
+    """The rows in the place of the table; a mixin before one of the former pages."""
+    FIND = False
+
+    def __init__(self, block):
+        super().__init__(block)
+        self.kept, self.finding = {}, ""
+        for b in self.rule_buttons:              # a long line of words never makes the page wider than its place
+            b.setMinimumWidth(1)
+        self.summary.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        self.away = QWidget(self)
+        self.away.hide()
+        for w in [self.table, self.empty] + list(self.buttons.values()):
+            w.setParent(self.away)
+        self.find = QLineEdit()
+        self.find.setProperty("ns", "field")
+        self.find.textChanged.connect(self.look_for)
+        self.find.setVisible(self.FIND)
+        self.inner = QWidget()
+        self.inner.setObjectName("list_inner")
+        self.lines = QVBoxLayout(self.inner)
+        self.lines.setContentsMargins(0, 0, 0, 0)
+        self.area = QScrollArea()
+        self.area.setObjectName("list_area")
+        self.area.setWidgetResizable(True)
+        self.area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.area.setWidget(self.inner)
+        self.low = QHBoxLayout()
+        self.layout().addWidget(self.find)
+        self.layout().addWidget(self.area, 1)
+        self.layout().addLayout(self.low)
+        self.low_buttons = {}
+        for key, main in self.LOW:
+            b = self.low_buttons[key] = nk.Button("", "b", cp.PRIMARY if main else "")
+            b.clicked.connect(lambda _=False, k=key: self.low_press(k))
+            self.low.addWidget(b, 1)
+
+    def look_for(self, text):
+        self.finding = text.strip().lower()
+        self._show()
+
+    def low_press(self, key):
+        if key == "catalog":
+            from wp.ui.page_window import open_page
+            w = open_page(self.block.win, "catalogs")
+            if hasattr(w.page, "open_kind"):
+                w.page.open_kind("items")
+            return w
+        if key == "from_bag":
+            return self.from_bag()
+        return self.page_act(key)
+
+    def place(self):
+        return {"pouch": gd.POUCH, "base": gd.BASE}.get(self.TAB, gd.BAG)
+
+    def from_bag(self):
+        """What of the bag may lie here; a press puts it in."""
+        s, key = self.session, "to_pouch" if self.TAB == "pouch" else "to_base"
+        gear = s.view("items")["gear"]
+        rows = [it for it in gl.in_place(s.character.items, gear, gd.BAG) if key in gl.applicable(it, gear, gl_view(s, it.iid))]
+        return nc.actions(self.block.win, self.low_buttons["from_bag"], self._tr("ns.things.from_bag"),
+                          [(it.iid, gl.name_text(it), lambda i=it: self.item_act(key, i)) for it in rows], "" if rows else self._tr("ns.things.nothing_fits"))
+
+    # ------------------------------------------------------------ the rows
+    def put_rows(self, tr, s, items, more=None):
+        super().put_rows(tr, s, items, more)
+        self.fill_rows(tr, s, items)
+
+    def sections(self, items, gear):
+        """((title or "", things), ...): in the bag first what can be used or put on."""
+        s = self.session
+        return (("", sorted(items, key=lambda it: self.main_key(it, gear, s) == "")),)
+
+    def main_key(self, it, gear, s):
+        fit = gl.applicable(it, gear, gl_view(s, it.iid))
+        return next((k for k in MAIN_KEYS if k in fit), "")
+
+    def fill_rows(self, tr, s, items):
+        gear, scale = s.view("items")["gear"], lk.INK["scale"]
+        cp.drop_focus(self.inner)
+        nk.clear(self.lines)
+        self.kept = {}
+        self.lines.setSpacing(max(1, nk.px(scale, "between_y") // 2))
+        self.low.setSpacing(nk.px(scale, "between_x"))
+        self.find.setPlaceholderText(tr("ns.find"))
+        for key, b in self.low_buttons.items():
+            b.setText(tr("ns.things." + key))
+        shown = [it for it in items if self.finding in it.name.lower()]
+        for title, part in self.sections(shown, gear):
+            if title:
+                self.lines.addWidget(nk.label(tr(title), "title"))
+            for it in part:
+                self.lines.addWidget(self.row_of(tr, s, it, gear))
+        if not shown:
+            self.lines.addWidget(nk.label(tr("ns.things.none"), "word"))
+        self.lines.addStretch(1)
+
+    def row_of(self, tr, s, it, gear):
+        scale, kept = lk.INK["scale"], self.kept.setdefault(it.iid, {})
+        w = QWidget()
+        w.setObjectName("list_inner")
+        w.setFixedHeight(round(ROW * scale))
+        lay = QHBoxLayout(w)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(nk.px(scale, "between_x"))
+        name = kept["name"] = nk.Button(gl.name_text(it), "b", look=lk.OPEN)
+        name.sign = ""
+        nk.paint(name, "left", True)
+        colors, toks = self.colors(s), ui_icons.tokens(self.block.win, s)[0]
+        spent = it.iid in gear["spent"]
+        name.setIcon(ui_icons.item_icon(s, it, gear, toks, round(PICTURE * scale), colors["muted" if spent else "text"]))
+        name.setIconSize(ui_icons.size(round(PICTURE * scale)))
+        name.setToolTip(self.hover(s, it, gear))
+        name.setFixedWidth(round((NAME + PICTURE) * scale))
+        name.clicked.connect(lambda _=False, x=it: self.open_card(x))
+        name.asked.connect(lambda x=it: self.open_card(x))
+        quick_drag.source(self.block.win, name, lambda _pos, i=it.iid: quick_drag.cells(self.block.win, "item", i))
+        lay.addWidget(name)
+        lay.addWidget(nk.Elided("; ".join(does.parts(tr, s.character, it, does.statuses(s))), "word"), 1)
+        fit = gl.applicable(it, gear, gl_view(s, it.iid))
+        text = gl.charges_text(gear, it.iid)
+        if "minus" in fit or "plus" in fit:
+            step = kept["count"] = nk.Stepper(lambda n, x=it: self.item_act("plus" if n > 0 else "minus", x), "line")
+            step.put(text)
+            step.set_scale(scale, least=COUNT, near=True)
+            lay.addWidget(step)
+        elif text:
+            lay.addWidget(nk.label(text, "line"))
+        key = self.main_key(it, gear, s)
+        if key:
+            words = ("gear.deactivate" if it.activated else "gear.activate") if key == "activate" else "ns.things.do." + key
+            b = kept["main"] = nk.Button(tr(words), "b")
+            b.clicked.connect(lambda _=False, k=key, x=it: self.item_act(k, x))
+            b.setFixedWidth(round(MAIN * scale))
+            lay.addWidget(b)
+        else:
+            empty = QWidget()
+            empty.setFixedWidth(round(MAIN * scale))
+            lay.addWidget(empty)
+        return w
+
+    def pick(self, iid):
+        """A press on a stamp: the row of the thing gets the focus."""
+        if iid not in self.kept:
+            return False
+        self.kept[iid]["name"].setFocus()
+        self.area.ensureWidgetVisible(self.kept[iid]["name"])
+        return True
+
+
+class NewBag(ThingRows, InventoryPage):
+    FIND = True
+    LOW = (("catalog", True), ("new_item", False), ("drop_bag", False))
+
+    def show_data(self, tr, s):
+        super().show_data(tr, s)
+        self.low_buttons["drop_bag"].setText(self.buttons["drop_bag"].text())
+        self.low_buttons["drop_bag"].setToolTip(tr("gear.drop_bag_hint"))
+
+
+class NewPouch(ThingRows, PouchPage):
+    LOW = (("from_bag", True), ("catalog", False))
+
+    def sections(self, items, gear):
+        return (("", list(items)),)
+
+
+class NewBase(ThingRows, BasePage):
+    """First the things that only lie here, then the buffs of the base."""
+    LOW = (("from_bag", True), ("new_base_item", False))
+
+    def sections(self, items, gear):
+        buffs = [it for it in items if it.base_buff]
+        things = [it for it in items if not it.base_buff]
+        return tuple(x for x in (("ns.things.lie", things), ("ns.things.buffs", buffs)) if x[1])
+
+
+class NewDoll(DollPage):
+    """All places at once, from head to foot; a filled one is brighter; a press = its card with what can be done."""
+
+    def __init__(self, block):
+        super().__init__(block)
+        self.cells, self.titles = {}, {}
+        self.body = QWidget()
+        self.body.setObjectName("list_inner")
+        col = self.col = QVBoxLayout(self.body)
+        col.setContentsMargins(0, 0, 0, 0)
+        for part, entries in BODY:
+            t = self.titles[part] = nk.label("", "title")
+            g = nk.Grid(2)
+            for e in entries:
+                b = self.cells[e] = nk.Button("", "b", look=lk.OPEN)
+                b.sign = ""
+                nk.paint(b, "left", True)
+                b.tail_strong = True
+                b.clicked.connect(lambda _=False, x=e: self.click(x))
+                b.asked.connect(lambda x=e: self.click(x))
+                g.put(b)
+            col.addWidget(t)
+            col.addWidget(g)
+            self.titles[part + ":grid"] = g
+        rest = [e for e in gd.ENTRY_IDS if e not in self.cells]           # a place this drawing does not know stands at the end
+        self.more = nk.Grid(2)
+        for e in rest:
+            b = self.cells[e] = nk.Button("", "b", look=lk.OPEN)
+            b.sign = ""
+            nk.paint(b, "left", True)
+            b.clicked.connect(lambda _=False, x=e: self.click(x))
+            self.more.put(b)
+        col.addWidget(self.more)
+        self.more.setVisible(bool(rest))
+        col.addStretch(1)
+        self.area = QScrollArea()
+        self.area.setObjectName("list_area")
+        self.area.setWidgetResizable(True)
+        self.area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.area.setWidget(self.body)
+        self.away = QWidget(self)
+        self.away.hide()
+        self.scroll.setParent(self.away)
+        self.summary.setParent(self.away)
+        self.keep.setParent(None)
+        self.keep_button = nk.Button("", "b")
+        self.keep_button.clicked.connect(lambda _=False: arms_menu.ask_keep(self.block.win, self.run))
+        self.unarmed_button = nk.Button("", "b", look=lk.OPEN)
+        self.unarmed_button.clicked.connect(lambda _=False: self.unarmed())
+        low = QHBoxLayout()
+        low.addWidget(self.keep_button, 1)
+        low.addWidget(self.unarmed_button, 1)
+        self.layout().addWidget(self.area, 1)
+        self.layout().addLayout(low)
+
+    def show_data(self, tr, s):
+        super().show_data(tr, s)
+        scale, v = lk.INK["scale"], s.view("items")
+        gear, items = v["gear"], {it.iid: it for it in s.character.items}
+        self.col.setSpacing(max(1, round(3 * scale)))
+        for part, _entries in BODY:
+            self.titles[part].setText(tr("ns.doll." + part))
+            g = self.titles[part + ":grid"]
+            g.lay.setHorizontalSpacing(nk.px(scale, "between_x"))
+            g.lay.setVerticalSpacing(max(1, round(3 * scale)))
+        for e, b in self.cells.items():
+            it = items.get(self.held.get(e, ""))
+            word = tr("ns.slot." + e) if tr("ns.slot." + e) != "ns.slot." + e else tr("slot." + e)
+            b.setText(word)
+            b.setFixedHeight(round(CELL * scale))
+            b.tail = it.name if it is not None else tr("load.of", values=tuple(gear["pouch"])[:2]) if e == gd.POUCH_SLOT else "\u2014"
+            room = max(1, b.width() - b.fontMetrics().horizontalAdvance(word) - lk.size(PICTURE))
+            b.tail = b.fontMetrics().elidedText(b.tail, Qt.ElideRight, room) if b.width() > MAIN else b.tail
+            nk.paint(b, "filled", it is not None or None)
+            nk.paint(b, "quiet", None if it is not None or e == gd.POUCH_SLOT else True)
+            b.setToolTip(self.hover(s, it, gear) if it is not None else tr("gear.slot_pouch_hint" if e == gd.POUCH_SLOT else "gear.slot_empty_hint"))
+            b.setAccessibleName("%s: %s" % (word, b.tail))
+            b.update()
+        self.keep_button.setText(tr("arms.keep"))
+        self.keep_button.setToolTip(tr("arms.keep_tip"))
+        self.keep_button.setEnabled(any(self.held.get(e) for e in gd.HAND_ENTRIES))
+        self.unarmed_button.setText(tr("ns.doll.unarmed"))
+        self.unarmed_button.setVisible(bool(self.ready_tiles))
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if event.oldSize().width() != event.size().width() and self._tr is not None and self.session is not None and self.session.character is not None:
+            self.show_data(self._tr, self.session)
+
+    def unarmed(self):
+        """The fists: always ready; the base one and its copies."""
+        found = [(iid, t.item.text(), lambda i=iid: self.click_ready(i)) for iid, t in self.ready_tiles.items()]
+        return nc.actions(self.block.win, self.unarmed_button, self._tr("gear.ready"), found)
+
+    def popup(self, menu):
+        """What the former menu offers, as the card of the place."""
+        at = next((self.cells[e] for e in self.cells if self.cells[e].hasFocus() or self.cells[e].underMouse()), self.unarmed_button)
+        return nc.of_menu(self.block.win, at, "", menu)
+
+    def pick(self, iid):
+        b = next((self.cells[e] for e, i in self.rows if i == iid and e in self.cells), None)
+        if b is not None:
+            b.setFocus()
+        return b is not None
+
+    def eventFilter(self, obj, event):
+        return False if event.type() == QEvent.Resize else super().eventFilter(obj, event)

@@ -803,6 +803,7 @@
     }
   },
   "inline": {
+   "wp/ui/ns_things.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "3": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_catalog_card.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "3": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_catalog.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_beasts.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "30": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)"},
@@ -837,7 +838,7 @@
    "wp/ui/ns_resources.py": {"10": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "50": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "4": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "16777215": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "2": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "46": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "5": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "3": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "6": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
    "wp/ui/ns_statuses.py": {"30": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "2": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
    "wp/ui/ns_strip.py": {"2": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "6": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
-   "wp/ui/ns_tabs.py": {"300": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
+   "wp/ui/ns_tabs.py": {"2": "package 95, the new screen: px, places in a row, a time or a limit of the interface (UI, not a rule)", "300": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
    "wp/ui/ns_techniques.py": {"6": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "5": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "2": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "3": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
    "wp/ui/undo_keys.py": {"1000": "milliseconds of a second"},
     "wp/core/formula.py": {"2": "package 89B: the fewest arguments of at(level, value, ...)"},

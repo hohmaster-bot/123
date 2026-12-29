@@ -9145,9 +9145,9 @@
    "note": "Лечение, урон по балансу, урон характеристике с вкладки «Характеристики»"
   },
   {
-   "id": "window:AmountDialog/AmountDialog.button[ОК]",
+   "id": "window:AmountDialog/AmountDialog.button[Отмена]",
    "area": "window:AmountDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "AmountDialog",
    "file": "wp/ui/dialogs.py",
@@ -9157,9 +9157,9 @@
    "note": "Лечение, урон по балансу, урон характеристике с вкладки «Характеристики»"
   },
   {
-   "id": "window:AmountDialog/AmountDialog.button[Отмена]",
+   "id": "window:AmountDialog/AmountDialog.button[Применить]",
    "area": "window:AmountDialog",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "AmountDialog",
    "file": "wp/ui/dialogs.py",
@@ -9229,9 +9229,9 @@
    "note": ""
   },
   {
-   "id": "window:BonusDialog/BonusDialog.button[ОК]",
+   "id": "window:BonusDialog/BonusDialog.button[Отмена]",
    "area": "window:BonusDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "BonusDialog",
    "file": "wp/ui/mastery_panel.py",
@@ -9241,9 +9241,9 @@
    "note": ""
   },
   {
-   "id": "window:BonusDialog/BonusDialog.button[Отмена]",
+   "id": "window:BonusDialog/BonusDialog.button[Применить]",
    "area": "window:BonusDialog",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "BonusDialog",
    "file": "wp/ui/mastery_panel.py",
@@ -9385,9 +9385,9 @@
    "note": ""
   },
   {
-   "id": "window:ChoicesDialog/ChoicesDialog.button[ОК]",
+   "id": "window:ChoicesDialog/ChoicesDialog.button[Отмена]",
    "area": "window:ChoicesDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "ChoicesDialog",
    "file": "wp/ui/dialogs.py",
@@ -9397,9 +9397,9 @@
    "note": ""
   },
   {
-   "id": "window:ChoicesDialog/ChoicesDialog.button[Отмена]",
+   "id": "window:ChoicesDialog/ChoicesDialog.button[Применить]",
    "area": "window:ChoicesDialog",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "ChoicesDialog",
    "file": "wp/ui/dialogs.py",
@@ -9721,9 +9721,9 @@
    "note": "Круг заклинания при покупке из каталога"
   },
   {
-   "id": "window:CircleDialog/CircleDialog.button[*]",
+   "id": "window:CircleDialog/CircleDialog.button[Добавить]",
    "area": "window:CircleDialog",
-   "label": "OK",
+   "label": "Добавить",
    "kind": "button",
    "owner": "CircleDialog",
    "file": "wp/ui/tab_spells.py",
@@ -9745,9 +9745,9 @@
    "note": "Круг заклинания при покупке из каталога"
   },
   {
-   "id": "window:ClassMagicDialog/ClassMagicDialog.button[*]",
+   "id": "window:ClassMagicDialog/ClassMagicDialog.button[Отмена]",
    "area": "window:ClassMagicDialog",
-   "label": "OK",
+   "label": "Отмена",
    "kind": "button",
    "owner": "ClassMagicDialog",
    "file": "wp/ui/tab_class.py",
@@ -9757,9 +9757,9 @@
    "note": "Вкладка «Класс»"
   },
   {
-   "id": "window:ClassMagicDialog/ClassMagicDialog.button[Отмена]",
+   "id": "window:ClassMagicDialog/ClassMagicDialog.button[Сохранить]",
    "area": "window:ClassMagicDialog",
-   "label": "Отмена",
+   "label": "Сохранить",
    "kind": "button",
    "owner": "ClassMagicDialog",
    "file": "wp/ui/tab_class.py",
@@ -9829,9 +9829,9 @@
    "note": "Вкладка «Класс»"
   },
   {
-   "id": "window:CounterDialog/CounterDialog.button[ОК]",
+   "id": "window:CounterDialog/CounterDialog.button[Отмена]",
    "area": "window:CounterDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "CounterDialog",
    "file": "wp/ui/account_block.py",
@@ -9841,9 +9841,9 @@
    "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
   },
   {
-   "id": "window:CounterDialog/CounterDialog.button[Отмена]",
+   "id": "window:CounterDialog/CounterDialog.button[Применить]",
    "area": "window:CounterDialog",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "CounterDialog",
    "file": "wp/ui/account_block.py",
@@ -12445,9 +12445,9 @@
    "note": "Окно профилей дизайна (пакет 75)"
   },
   {
-   "id": "window:DurabilityDialog/DurabilityDialog.button[ОК]",
+   "id": "window:DurabilityDialog/DurabilityDialog.button[Отмена]",
    "area": "window:DurabilityDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "DurabilityDialog",
    "file": "wp/ui/item_dialogs.py",
@@ -12457,9 +12457,9 @@
    "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
-   "id": "window:DurabilityDialog/DurabilityDialog.button[Отмена]",
+   "id": "window:DurabilityDialog/DurabilityDialog.button[Применить]",
    "area": "window:DurabilityDialog",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "DurabilityDialog",
    "file": "wp/ui/item_dialogs.py",
@@ -12517,9 +12517,9 @@
    "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
-   "id": "window:EditPopup/EditPopup.button[ОК]",
+   "id": "window:EditPopup/EditPopup.button[Отмена]",
    "area": "window:EditPopup",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "EditPopup",
    "file": "wp/ui/dialogs.py",
@@ -12529,9 +12529,9 @@
    "note": "Исправление числа щелчком по колбе"
   },
   {
-   "id": "window:EditPopup/EditPopup.button[Отмена]",
+   "id": "window:EditPopup/EditPopup.button[Применить]",
    "area": "window:EditPopup",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "EditPopup",
    "file": "wp/ui/dialogs.py",
@@ -13417,90 +13417,6 @@
    "note": "Форма записи"
   },
   {
-   "id": "window:FormDialog:pools/FormDialog.cancel_button",
-   "area": "window:FormDialog:pools",
-   "label": "Отмена",
-   "kind": "button",
-   "owner": "FormDialog",
-   "file": "wp/ui/form_dialog.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:pools/FormDialog.save_button",
-   "area": "window:FormDialog:pools",
-   "label": "Сохранить",
-   "kind": "button",
-   "owner": "FormDialog",
-   "file": "wp/ui/form_dialog.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:pools/FormDialog.widgets.*",
-   "area": "window:FormDialog:pools",
-   "label": "Название",
-   "kind": "text",
-   "owner": "FormDialog",
-   "file": "wp/ui/form_dialog.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:pools/TableField.add_button",
-   "area": "window:FormDialog:pools",
-   "label": "+ строка",
-   "kind": "button",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:pools/TableField.list[*]",
-   "area": "window:FormDialog:pools",
-   "label": "потратить / восстановить / перелить",
-   "kind": "list",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:pools/TableField.remove_button",
-   "area": "window:FormDialog:pools",
-   "label": "- строка",
-   "kind": "button",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:pools/TableField.table",
-   "area": "window:FormDialog:pools",
-   "label": "Название, Вид, Число, Источник, Цель, Курс, В обе стороны, О",
-   "kind": "table",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
    "id": "window:FormDialog:sheet/FormDialog.cancel_button",
    "area": "window:FormDialog:sheet",
    "label": "Отмена",
@@ -13573,9 +13489,9 @@
    "note": "Форма записи"
   },
   {
-   "id": "window:HpRollsDialog/HpRollsDialog.button[ОК]",
+   "id": "window:HpRollsDialog/HpRollsDialog.button[Отмена]",
    "area": "window:HpRollsDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "HpRollsDialog",
    "file": "wp/ui/dialogs.py",
@@ -13585,9 +13501,9 @@
    "note": "Открывается от полоски опыта"
   },
   {
-   "id": "window:HpRollsDialog/HpRollsDialog.button[Отмена]",
+   "id": "window:HpRollsDialog/HpRollsDialog.button[Применить]",
    "area": "window:HpRollsDialog",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "HpRollsDialog",
    "file": "wp/ui/dialogs.py",
@@ -14017,9 +13933,9 @@
    "note": "Строка уровня стиля (пакет 83)"
   },
   {
-   "id": "window:LineForm/LineForm.button[ОК]",
+   "id": "window:LineForm/LineForm.button[Отмена]",
    "area": "window:LineForm",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "LineForm",
    "file": "wp/ui/group_boxes.py",
@@ -14029,9 +13945,9 @@
    "note": "Строка уровня стиля (пакет 83)"
   },
   {
-   "id": "window:LineForm/LineForm.button[Отмена]",
+   "id": "window:LineForm/LineForm.button[Сохранить]",
    "area": "window:LineForm",
-   "label": "Отмена",
+   "label": "Сохранить",
    "kind": "button",
    "owner": "LineForm",
    "file": "wp/ui/group_boxes.py",
@@ -14151,7 +14067,7 @@
   {
    "id": "window:LongCodeDialog/LongCodeDialog.close_button",
    "area": "window:LongCodeDialog",
-   "label": "ОК",
+   "label": "Закрыть",
    "kind": "button",
    "owner": "LongCodeDialog",
    "file": "wp/ui/share_ui.py",
@@ -14185,9 +14101,9 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
-   "id": "window:ManeuverForm/ManeuverForm.button[ОК]",
+   "id": "window:ManeuverForm/ManeuverForm.button[Отмена]",
    "area": "window:ManeuverForm",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "ManeuverForm",
    "file": "wp/ui/group_boxes.py",
@@ -14197,9 +14113,9 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
-   "id": "window:ManeuverForm/ManeuverForm.button[Отмена]",
+   "id": "window:ManeuverForm/ManeuverForm.button[Сохранить]",
    "area": "window:ManeuverForm",
-   "label": "Отмена",
+   "label": "Сохранить",
    "kind": "button",
    "owner": "ManeuverForm",
    "file": "wp/ui/group_boxes.py",
@@ -14365,9 +14281,9 @@
    "note": ""
   },
   {
-   "id": "window:MasteryEdit/MasteryEdit.button[ОК]",
+   "id": "window:MasteryEdit/MasteryEdit.button[Отмена]",
    "area": "window:MasteryEdit",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "MasteryEdit",
    "file": "wp/ui/records_dialog.py",
@@ -14377,9 +14293,9 @@
    "note": ""
   },
   {
-   "id": "window:MasteryEdit/MasteryEdit.button[Отмена]",
+   "id": "window:MasteryEdit/MasteryEdit.button[Применить]",
    "area": "window:MasteryEdit",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "MasteryEdit",
    "file": "wp/ui/records_dialog.py",
@@ -14425,9 +14341,9 @@
    "note": "Окно после конца миссии (пакет 84)"
   },
   {
-   "id": "window:NewCharacter/NewCharacter.button[ОК]",
+   "id": "window:NewCharacter/NewCharacter.button[Отмена]",
    "area": "window:NewCharacter",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "NewCharacter",
    "file": "wp/ui/new_character.py",
@@ -14437,9 +14353,9 @@
    "note": "Новый персонаж: имя и вид окна (пакет 76)"
   },
   {
-   "id": "window:NewCharacter/NewCharacter.button[Отмена]",
+   "id": "window:NewCharacter/NewCharacter.button[Создать]",
    "area": "window:NewCharacter",
-   "label": "Отмена",
+   "label": "Создать",
    "kind": "button",
    "owner": "NewCharacter",
    "file": "wp/ui/new_character.py",
@@ -14557,9 +14473,9 @@
    "note": ""
   },
   {
-   "id": "window:NumberDialog/NumberDialog.button[ОК]",
+   "id": "window:NumberDialog/NumberDialog.button[Отмена]",
    "area": "window:NumberDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "NumberDialog",
    "file": "wp/ui/item_dialogs.py",
@@ -14569,9 +14485,9 @@
    "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
-   "id": "window:NumberDialog/NumberDialog.button[Отмена]",
+   "id": "window:NumberDialog/NumberDialog.button[Применить]",
    "area": "window:NumberDialog",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "NumberDialog",
    "file": "wp/ui/item_dialogs.py",
@@ -15505,9 +15421,9 @@
    "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
   },
   {
-   "id": "window:OptionsDialog/OptionsDialog.button[ОК]",
+   "id": "window:OptionsDialog/OptionsDialog.button[Отмена]",
    "area": "window:OptionsDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "OptionsDialog",
    "file": "wp/ui/options_dialog.py",
@@ -15517,9 +15433,9 @@
    "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
   },
   {
-   "id": "window:OptionsDialog/OptionsDialog.button[Отмена]",
+   "id": "window:OptionsDialog/OptionsDialog.button[Сохранить]",
    "area": "window:OptionsDialog",
-   "label": "Отмена",
+   "label": "Сохранить",
    "kind": "button",
    "owner": "OptionsDialog",
    "file": "wp/ui/options_dialog.py",
@@ -15565,9 +15481,9 @@
    "note": "Строка организации (пакет 84)"
   },
   {
-   "id": "window:OrgLineForm/OrgLineForm.button[ОК]",
+   "id": "window:OrgLineForm/OrgLineForm.button[Отмена]",
    "area": "window:OrgLineForm",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "OrgLineForm",
    "file": "wp/ui/org_boxes.py",
@@ -15577,9 +15493,9 @@
    "note": "Строка организации (пакет 84)"
   },
   {
-   "id": "window:OrgLineForm/OrgLineForm.button[Отмена]",
+   "id": "window:OrgLineForm/OrgLineForm.button[Сохранить]",
    "area": "window:OrgLineForm",
-   "label": "Отмена",
+   "label": "Сохранить",
    "kind": "button",
    "owner": "OrgLineForm",
    "file": "wp/ui/org_boxes.py",
@@ -15637,9 +15553,9 @@
    "note": "Строка организации (пакет 84)"
   },
   {
-   "id": "window:OwnAbilityDialog/OwnAbilityDialog.button[*]",
+   "id": "window:OwnAbilityDialog/OwnAbilityDialog.button[Отмена]",
    "area": "window:OwnAbilityDialog",
-   "label": "OK",
+   "label": "Отмена",
    "kind": "button",
    "owner": "OwnAbilityDialog",
    "file": "wp/ui/own_ability_dialog.py",
@@ -15649,9 +15565,9 @@
    "note": "Вкладка «Класс»"
   },
   {
-   "id": "window:OwnAbilityDialog/OwnAbilityDialog.button[Отмена]",
+   "id": "window:OwnAbilityDialog/OwnAbilityDialog.button[Сохранить]",
    "area": "window:OwnAbilityDialog",
-   "label": "Отмена",
+   "label": "Сохранить",
    "kind": "button",
    "owner": "OwnAbilityDialog",
    "file": "wp/ui/own_ability_dialog.py",
@@ -17091,7 +17007,7 @@
   {
    "id": "window:PasteDialog/PasteDialog.ok_button",
    "area": "window:PasteDialog",
-   "label": "ОК",
+   "label": "Вставить",
    "kind": "button",
    "owner": "PasteDialog",
    "file": "wp/ui/share_ui.py",
@@ -17149,9 +17065,9 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
-   "id": "window:PointsDialog/PointsDialog.button[*]",
+   "id": "window:PointsDialog/PointsDialog.button[Добавить]",
    "area": "window:PointsDialog",
-   "label": "OK",
+   "label": "Добавить",
    "kind": "button",
    "owner": "PointsDialog",
    "file": "wp/ui/creation_gift.py",
@@ -17893,9 +17809,9 @@
    "note": "Что будет в ячейке (пакет 74)"
   },
   {
-   "id": "window:QuickItemDialog/QuickItemDialog.button[ОК]",
+   "id": "window:QuickItemDialog/QuickItemDialog.button[Отмена]",
    "area": "window:QuickItemDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "QuickItemDialog",
    "file": "wp/ui/quick_item.py",
@@ -17905,9 +17821,9 @@
    "note": "Вкладки «Инвентарь» и «Разгрузка»"
   },
   {
-   "id": "window:QuickItemDialog/QuickItemDialog.button[Отмена]",
+   "id": "window:QuickItemDialog/QuickItemDialog.button[Применить]",
    "area": "window:QuickItemDialog",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "QuickItemDialog",
    "file": "wp/ui/quick_item.py",
@@ -18085,9 +18001,9 @@
    "note": "Пулы, атаки, приёмы"
   },
   {
-   "id": "window:RollDialog/RollDialog.button[ОК]",
+   "id": "window:RollDialog/RollDialog.button[Отмена]",
    "area": "window:RollDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "RollDialog",
    "file": "wp/ui/dialogs.py",
@@ -18097,9 +18013,9 @@
    "note": "Открывается от полоски опыта"
   },
   {
-   "id": "window:RollDialog/RollDialog.button[Отмена]",
+   "id": "window:RollDialog/RollDialog.button[Применить]",
    "area": "window:RollDialog",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "RollDialog",
    "file": "wp/ui/dialogs.py",
@@ -18181,9 +18097,9 @@
    "note": "Числа правил (ответ Q460)"
   },
   {
-   "id": "window:ShortRestDialog/ShortRestDialog.button[ОК]",
+   "id": "window:ShortRestDialog/ShortRestDialog.button[Отмена]",
    "area": "window:ShortRestDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "ShortRestDialog",
    "file": "wp/ui/rest_dialog.py",
@@ -18193,9 +18109,9 @@
    "note": "Короткий отдых"
   },
   {
-   "id": "window:ShortRestDialog/ShortRestDialog.button[Отмена]",
+   "id": "window:ShortRestDialog/ShortRestDialog.button[Применить]",
    "area": "window:ShortRestDialog",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "ShortRestDialog",
    "file": "wp/ui/rest_dialog.py",
@@ -18229,9 +18145,9 @@
    "note": "Короткий отдых"
   },
   {
-   "id": "window:SizeDialog/SizeDialog.button[ОК]",
+   "id": "window:SizeDialog/SizeDialog.button[Отмена]",
    "area": "window:SizeDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "SizeDialog",
    "file": "wp/ui/quick_panel.py",
@@ -18241,9 +18157,9 @@
    "note": "Число ячеек и рядов, только в режиме редактора (пакет 74)"
   },
   {
-   "id": "window:SizeDialog/SizeDialog.button[Отмена]",
+   "id": "window:SizeDialog/SizeDialog.button[Сохранить]",
    "area": "window:SizeDialog",
-   "label": "Отмена",
+   "label": "Сохранить",
    "kind": "button",
    "owner": "SizeDialog",
    "file": "wp/ui/quick_panel.py",
@@ -18349,9 +18265,9 @@
    "note": "Окно особой атаки (пакет 83)"
   },
   {
-   "id": "window:SpecialDialog/SpecialDialog.button[ОК]",
+   "id": "window:SpecialDialog/SpecialDialog.button[Отмена]",
    "area": "window:SpecialDialog",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "SpecialDialog",
    "file": "wp/ui/special_dialog.py",
@@ -18361,9 +18277,9 @@
    "note": "Окно особой атаки (пакет 83)"
   },
   {
-   "id": "window:SpecialDialog/SpecialDialog.button[Отмена]",
+   "id": "window:SpecialDialog/SpecialDialog.button[Сохранить]",
    "area": "window:SpecialDialog",
-   "label": "Отмена",
+   "label": "Сохранить",
    "kind": "button",
    "owner": "SpecialDialog",
    "file": "wp/ui/special_dialog.py",
@@ -18517,9 +18433,9 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
-   "id": "window:StanceForm/StanceForm.button[ОК]",
+   "id": "window:StanceForm/StanceForm.button[Отмена]",
    "area": "window:StanceForm",
-   "label": "ОК",
+   "label": "Отмена",
    "kind": "button",
    "owner": "StanceForm",
    "file": "wp/ui/group_boxes.py",
@@ -18529,9 +18445,9 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
-   "id": "window:StanceForm/StanceForm.button[Отмена]",
+   "id": "window:StanceForm/StanceForm.button[Применить]",
    "area": "window:StanceForm",
-   "label": "Отмена",
+   "label": "Применить",
    "kind": "button",
    "owner": "StanceForm",
    "file": "wp/ui/group_boxes.py",
@@ -20348,6 +20264,7 @@
    "id": "catalog_add",
    "files": [
     "wp/ui/creation_pick.py",
+    "wp/ui/ns_catalog.py",
     "wp/ui/share_ui.py",
     "wp/app/creation.py",
     "wp/app/creation_gifts.py",
@@ -20366,6 +20283,7 @@
    "files": [
     "wp/ui/creation_pick.py",
     "wp/ui/creation_things.py",
+    "wp/ui/ns_catalog.py",
     "wp/app/creation.py",
     "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
@@ -20490,6 +20408,7 @@
   {
    "id": "creature_apply_status",
    "files": [
+    "wp/ui/run_action.py",
     "wp/app/status_add.py"
    ],
    "frequency": "combat",
@@ -20787,6 +20706,7 @@
   {
    "id": "edit_entry",
    "files": [
+    "wp/ui/ns_catalog_card.py",
     "wp/ui/run_action.py",
     "wp/ui/status_window.py",
     "wp/ui/tab_catalogs.py",
@@ -22711,7 +22631,6 @@
   "window:FormDialog:feats",
   "window:FormDialog:items",
   "window:FormDialog:items_unarmed",
-  "window:FormDialog:pools",
   "window:FormDialog:sheet",
   "window:FormDialog:skills",
   "window:HpRollsDialog",

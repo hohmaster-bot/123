@@ -249,8 +249,11 @@ class DollPage(GearPage):
         self.menu = menu
         win = self.block.win
         if win is not None and not win.quiet:
-            menu.popup(self.cursor().pos())
+            self.popup(menu)
         return menu
+
+    def popup(self, menu):
+        menu.popup(self.cursor().pos())
 
     def _put_rows(self, entry, items):
         s = self.session

@@ -1,4 +1,5 @@
 """Package 95: the breaks of the message of several lines, and of what the package adds after it."""
+T = ("ui/test_p95_things.py",)
 K = ("ui/test_p95_catalog.py",)
 M, X = ("ui/test_p95_call.py",), ("ui/test_p95_beasts.py",)
 L, C = ("ui/test_p95_lines.py",), ("ui/test_p95_cast.py",)
@@ -27,4 +28,6 @@ ENTRIES = [
          rule="C4: the whole name first, then its beginning"),
     dict(id="p95-refused", file="wp/ui/ns_catalog_card.py", old="        main.setEnabled(why is None)\n", new="", suites=K, rule="C2: refused = the main button is grey"),
     dict(id="p95-whom", file="wp/ui/ns_catalog_card.py", old='cid = self.whom if cv.card(page.session, self.whom) is not None else ""', new='cid = ""', suites=K, rule="C11: a status for the chosen creature"),
+    dict(id="p95-main-thing", file="wp/ui/ns_things.py", old='return next((k for k in MAIN_KEYS if k in fit), "")', new='return ""', suites=T, rule="95.3: ONE main button by the kind of the thing"),
+    dict(id="p95-doll-all", file="wp/ui/ns_things.py", old='("legs", ("belt", "belt_pouch", "legs", "feet")),', new='("legs", ("belt",)),', suites=T, rule="95.3: the places from head to foot in their parts"),
 ]
