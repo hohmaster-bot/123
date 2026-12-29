@@ -5,6 +5,8 @@ small button "to another". A place without a number stays empty: the columns nev
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
 
+from wp.app import catalog_spells as cs
+from wp.app import catalog_words as cw
 from wp.app import roll_line as rl
 from wp.app import roll_lines as rls
 from wp.app import roll_read as rr
@@ -426,7 +428,8 @@ class NewSpells(SpellsPage):
             o = self.offer(sp)
             why = self.why(o)
             card.head(sp.name, "" if why else tr("ns.spells.mana", n=self.price(o, sp)))
-            facts = [tr("tabs_page.spells.circle", n=sp.circle), sp.school, sp.casting_time, self.distance(sp), sp.duration]
+            facts = [tr("tabs_page.spells.circle", n=sp.circle), self.school_word(tr, sp), cw.cast_time(tr, sp.casting_time), self.distance(sp),
+                     cw.lasts(tr, s.character, sp.duration) if sp.duration else ""]
             card.note(nk.DOT.join(x for x in facts if x))
             card.note(rls.spell_line(tr, s.character, sp))
             for key, text in sd.card(sp):
@@ -456,6 +459,11 @@ class NewSpells(SpellsPage):
                 wheel.append(("circle", tr("wheel.to"), lambda: quick_drag.to_wheel(win, at, found[0])))
             card.line(*(wheel + [("picture", tr("spell_picture.choose"), lambda: spell_picture.choose(win, sp.spid, sp.name))]))
         return nc.show(win, fill, at)
+
+    @staticmethod
+    def school_word(tr, sp):
+        key = "spell_school." + cs.school({"school": sp.school})
+        return tr(key).lower() if tr(key) != key else sp.school
 
     def select_spell(self, spid):
         """What the keys and the former actions work on while the rows are seen."""

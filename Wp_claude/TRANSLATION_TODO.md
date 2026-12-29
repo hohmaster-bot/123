@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5781)
+## Лишние ключи (нигде не нужны) (5796)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -2440,6 +2440,9 @@
 - `identity.level`
 - `identity.no_class`
 - `identity.portrait`
+- `injury_name.heavy`
+- `injury_name.light`
+- `injury_name.medium`
 - `items.use`
 - `journal.add_note`
 - `journal.cmd.activate_item`
@@ -2977,12 +2980,24 @@
 - `lang.ru`
 - `lasts.concentration`
 - `lasts.day`
+- `lasts.day.few`
+- `lasts.day.many`
+- `lasts.day.one`
 - `lasts.each`
 - `lasts.hour`
+- `lasts.hour.few`
+- `lasts.hour.many`
+- `lasts.hour.one`
 - `lasts.instantaneous`
 - `lasts.minute`
+- `lasts.minute.few`
+- `lasts.minute.many`
+- `lasts.minute.one`
 - `lasts.permanent`
 - `lasts.round`
+- `lasts.round.few`
+- `lasts.round.many`
+- `lasts.round.one`
 - `layer.armor`
 - `layer.base`
 - `layer.circumstance`

@@ -1,6 +1,6 @@
 """What a step of the combat log changed, in short words (package 84 L). The same words name what a press did and what
 "cancel" gives back: both are the difference of two characters. Most important first. `tr(key, **params)`."""
-from wp.app import journal_text
+from wp.app import injury_words, journal_text
 from wp.commands import action_cmds, reaction_cmds
 from wp.commands.strike_cmds import DAMAGE
 from wp.core import effects as ef
@@ -97,8 +97,8 @@ def changes(tr, a, b):
         _delta(tr, out, "pain", dv.pain_total(a), dv.pain_total(b))
         _delta(tr, out, "morale", dv.morale_bonus(a), dv.morale_bonus(b))
         gone, came, _changed = _named(a.injuries, b.injuries, lambda j: j.jid)
-        out += [tr("fight.change.injury_off", name=j.name) for j in gone]
-        out += [tr("fight.change.injury_on", name=j.name) for j in came]
+        out += [tr("fight.change.injury_off", name=injury_words.shown(tr, j.name)) for j in gone]
+        out += [tr("fight.change.injury_on", name=injury_words.shown(tr, j.name)) for j in came]
         if a.combat_round != b.combat_round and a.in_combat and b.in_combat:
             out.append(tr("fight.change.round", old=a.combat_round, new=b.combat_round))
         if a.in_combat != b.in_combat:

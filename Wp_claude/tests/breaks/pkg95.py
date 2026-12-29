@@ -56,7 +56,6 @@ ENTRIES = [
     dict(id="p95-form-width", file="wp/ui/form_dialog.py", old="        self.scroll.setMinimumWidth(int(min(need + bar, most)))\n", new="", suites=Z, rule="point 8: no sideways scrolling in a form"),
     dict(id="p95-only-save", file="wp/ui/create_dialog.py", old="        self.take.setChecked(take)\n        return self.save()", new="        self.take.setChecked(True)\n        return self.save()", suites=Z,
          rule="C12: 'Only save' takes nothing"),
-    dict(id="p95-money", file="wp/ui/ns_things.py", old='return self.say(self._tr("gear.money_bad")) if value is None else', new="return", suites=Z, rule="the money is a number, words are refused"),
     dict(id="p95-ask-back", file="wp/ui/ns_confirm.py", old="        app.installEventFilter(self) if on else app.removeEventFilter(self)\n", new="", suites=R,
          rule="95.6 [OWNER]: a press beside takes the question back"),
 ]

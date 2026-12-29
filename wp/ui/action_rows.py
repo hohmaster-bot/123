@@ -6,7 +6,7 @@ the tabs "Downtime", "Injuries", "Base" and "Training"; the list is wp/app/data/
 the commands (wp/app/actions.py)."""
 from PySide6.QtWidgets import QComboBox, QLabel, QPushButton, QVBoxLayout, QWidget
 
-from wp.app import actions
+from wp.app import actions, injury_words
 from wp.ui import components as cp
 from wp.ui.action_table import reason, run_command
 from wp.ui.flow_layout import FlowLayout, flow_policy
@@ -128,7 +128,7 @@ class ActionRows(QWidget):
         box.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         box.setMinimumContentsLength(SEEN_LETTERS)
         for j in s.character.injuries:
-            box.addItem(tr("downtime.injury", name=j.name or j.jid, n=j.heal_rating), j.jid)
+            box.addItem(tr("downtime.injury", name=injury_words.shown(tr, j.name) or j.jid, n=j.heal_rating), j.jid)
         at = max(0, box.findData(self.injury))
         box.setCurrentIndex(at)
         self.injury = box.currentData() or ""

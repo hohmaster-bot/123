@@ -18,6 +18,7 @@ from typing import Any, NamedTuple, Optional, Tuple
 from wp.app import change_text
 from wp.commands import action_cmds
 from wp.app import effect_text as et
+from wp.app import injury_words
 from wp.app import status_end as se
 from wp.app import status_window as sw
 from wp.core import effects as ef
@@ -103,7 +104,8 @@ def items(session):
     if state is not None:
         out.append(Item(STATE, state.name, sk.INJURY, STATE, data=state))
     have = {s.sid: s for s in ch.statuses}
-    rows = (_item(e) for e in session.view("statuses")["container"].entries)
+    named = lambda x: x._replace(name=injury_words.said(session, x.name)) if x.what == INJURY else x       # noqa: E731
+    rows = (named(_item(e)) for e in session.view("statuses")["container"].entries)
     return tuple(out) + tuple(i._replace(standing=i.what == STATUS and i.key in have and standing(ch, have[i.key], i.kind),
                                          addon=i.what == STATUS and i.key in have and bool(have[i.key].strike.get("addon")))
                               for i in rows)

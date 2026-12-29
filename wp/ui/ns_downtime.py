@@ -5,7 +5,7 @@ numbers: a dry run (wp/app/actions.py)."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
 
-from wp.app import actions
+from wp.app import actions, injury_words
 from wp.i18n import numbers as num
 from wp.ui import action_rows as ar
 from wp.ui import components as cp
@@ -138,7 +138,7 @@ class NewDowntime(DowntimePage):
             pick = kept["injury"] = nk.Button(self.injury_words(tr, s.character), "b", look=lk.OPEN)
             nk.paint(pick, "left", True)
             pick.clicked.connect(lambda _=False: nc.actions(self.block.win, pick, tr("ns.down.injury"), [
-                (j.jid, tr("downtime.injury", name=j.name or j.jid, n=j.heal_rating), lambda j=j: self.pick(j.jid)) for j in s.character.injuries]))
+                (j.jid, tr("downtime.injury", name=injury_words.shown(tr, j.name) or j.jid, n=j.heal_rating), lambda j=j: self.pick(j.jid)) for j in s.character.injuries]))
             lay.addWidget(pick, 1)
         else:
             source = ar.why_text(tr, act, actions.parts(s, act))
@@ -158,7 +158,7 @@ class NewDowntime(DowntimePage):
 
     def injury_words(self, tr, ch):
         j = next(j for j in ch.injuries if j.jid == self.injury)
-        return tr("downtime.injury", name=j.name or j.jid, n=j.heal_rating)
+        return tr("downtime.injury", name=injury_words.shown(tr, j.name) or j.jid, n=j.heal_rating)
 
     def pick(self, jid):
         self.injury = jid

@@ -7323,5 +7323,20 @@
  "ns.things.food_w": "Вес одной штуки",
  "ns.things.food_bad": "Еда: нужны числа, например 5 и 0,5",
  "create.save_take": "Сохранить и взять",
- "create.save_only": "Только сохранить"
+ "create.save_only": "Только сохранить",
+ "lasts.round.one": "{n} раунд",
+ "lasts.round.few": "{n} раунда",
+ "lasts.round.many": "{n} раундов",
+ "lasts.minute.one": "{n} минута",
+ "lasts.minute.few": "{n} минуты",
+ "lasts.minute.many": "{n} минут",
+ "lasts.hour.one": "{n} час",
+ "lasts.hour.few": "{n} часа",
+ "lasts.hour.many": "{n} часов",
+ "lasts.day.one": "{n} день",
+ "lasts.day.few": "{n} дня",
+ "lasts.day.many": "{n} дней",
+ "injury_name.light": "Лёгкая травма",
+ "injury_name.medium": "Средняя травма",
+ "injury_name.heavy": "Тяжёлая травма"
 }

@@ -11,6 +11,7 @@ from wp.app import spell_distance as sdi
 from wp.app import spell_throws as spt
 from wp.app import status_add as sa
 from wp.app import ui_data
+from wp.i18n import i18n
 
 TIP = 600                              # signs of a hover
 FOLDED, SHUT = "\u25be", "\u25b8"
@@ -182,7 +183,7 @@ def packs(ctx, rows):
 
 
 # ------------------------------------------------------------------ the card
-def _time(tr, text):
+def cast_time(tr, text):
     """The casting time in the words of the program; unknown = the original."""
     key = "cast_time." + " ".join(str(text or "").lower().split(";")[0].split()).replace(" ", "_")
     return tr(key) if tr(key) != key else str(text or "")
@@ -198,10 +199,8 @@ def lasts(tr, ch, text):
     if not m:
         return words
     n, unit, each, _end = m.groups()
-    unit = "lasts." + UNIT.get(unit.lower(), unit.lower())
-    if not each:
-        return tr(unit, n=n)
-    return tr("lasts.each", one=tr(unit, n=n), all=tr(unit, n=int(n) * klass.caster_level(ch)))
+    said = lambda k: tr("lasts.%s.%s" % (UNIT.get(unit.lower(), unit.lower()), i18n.plural_form(k, "ru")), n=k)       # noqa: E731
+    return tr("lasts.each", one=said(int(n)), all=said(int(n) * klass.caster_level(ch))) if each else said(int(n))
 
 
 def numbers(ctx, row):
@@ -210,7 +209,7 @@ def numbers(ctx, row):
     if row.kind == SPELLS:
         from wp.app import roll_lines as rls
         save = rls.save_words(tr, e.get("save"), harmless=True)
-        out = [(tr("ns.cat.dist"), sdi.shown(tr, ctx.s, e)), (tr("ns.cat.duration"), lasts(tr, ctx.ch, e.get("duration"))), (tr("ns.cat.time"), _time(tr, e.get("casting_time"))),
+        out = [(tr("ns.cat.dist"), sdi.shown(tr, ctx.s, e)), (tr("ns.cat.duration"), lasts(tr, ctx.ch, e.get("duration"))), (tr("ns.cat.time"), cast_time(tr, e.get("casting_time"))),
                (tr("ns.cat.save"), tr("ns.cat.no_save") if save is None else save or str(e.get("save") or ""))]
         return tuple(x for x in out if x[1])
     if row.kind in COMPARED:

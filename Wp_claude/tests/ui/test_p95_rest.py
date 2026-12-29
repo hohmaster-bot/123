@@ -167,6 +167,15 @@ def _():
     return uneven, bars, unfolded
 
 
+@S.case("lasts", "durations in plain words: '1 minute', not 'minutes: 1' (caster level 6)", [
+    "1 \u043c\u0438\u043d\u0443\u0442\u0430", "2 \u0447\u0430\u0441\u0430", "1 \u0440\u0430\u0443\u043d\u0434 \u0437\u0430 \u0443\u0440\u043e\u0432\u0435\u043d\u044c, \u0432\u0441\u0435\u0433\u043e 6 \u0440\u0430\u0443\u043d\u0434\u043e\u0432",
+    "\u043c\u0433\u043d\u043e\u0432\u0435\u043d\u043d\u043e"])
+def _():
+    from wp.app import catalog_words as cw
+    s, w, _p = hero("wizard20", "spells")
+    return [cw.lasts(w.tr, s.character, x) for x in ("1 minute", "2 hours", "1 round/level", "instantaneous")]
+
+
 TICK = {"at_cast": {"dc": "1"}}
 if __name__ == "__main__":
     sys.exit(S.run())

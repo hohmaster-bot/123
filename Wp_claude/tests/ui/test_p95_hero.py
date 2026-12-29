@@ -103,6 +103,18 @@ def _():
     return two, len(s.character.injuries), p.downtime.isVisible()
 
 
+@S.case("words", "an injury the program named itself is said in Russian everywhere: the row 'On the hero', the downtime, the log", ([], True))
+def _():
+    from wp.app import status_list as sl
+    s, w, _p, _feat = hero("downtime")
+    s.character = replace(s.character, attention=1)
+    w.character_changed()
+    nsk.settle(1)
+    p = w.blocks["tabs"].pages["downtime"]
+    texts = [i.name for i in sl.items(s)] + [p.kept["attention_str_heal"]["text"].full]
+    return [t for t in texts if "light" in t], any(w.tr("injury_name.light") == t for t in texts)
+
+
 @S.case("drives", "a drive: its level at the edge, the quest text and the buttons inside", (True, True))
 def _():
     s, w, p, _feat = hero("drives")

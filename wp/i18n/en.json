@@ -7323,5 +7323,20 @@
  "ns.things.food_w": "Weight of one",
  "ns.things.food_bad": "Food: numbers are needed, for example 5 and 0.5",
  "create.save_take": "Save and take",
- "create.save_only": "Only save"
+ "create.save_only": "Only save",
+ "lasts.round.one": "{n} rd",
+ "lasts.round.few": "{n} rd",
+ "lasts.round.many": "{n} rd",
+ "lasts.minute.one": "{n} min",
+ "lasts.minute.few": "{n} min",
+ "lasts.minute.many": "{n} min",
+ "lasts.hour.one": "{n} h",
+ "lasts.hour.few": "{n} h",
+ "lasts.hour.many": "{n} h",
+ "lasts.day.one": "{n} d",
+ "lasts.day.few": "{n} d",
+ "lasts.day.many": "{n} d",
+ "injury_name.light": "Light injury",
+ "injury_name.medium": "Medium injury",
+ "injury_name.heavy": "Heavy injury"
 }
