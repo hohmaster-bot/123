@@ -20,6 +20,7 @@ from wp.model import derived_view as dv  # noqa: E402
 from wp.model import stats_view as stv  # noqa: E402
 from wp.model import strike as stk  # noqa: E402
 from wp.model.character import AttackRecord, Character, Item  # noqa: E402
+from wp.model.maneuver_records import Maneuver, Special  # noqa: E402
 
 S = Suite("test_p98g_feats")
 FEATS = {e["id"]: e for e in cs.load_shipped("feats").entries}
@@ -105,6 +106,15 @@ def _():
     ch = pair(buy(hero(4), "two_weapon_fighting", "power_attack"))
     ch = dispatch(ch, "activate_status", sid="power_attack").state
     return tuple(sum(stk.number(s, "flat") for s in stk.chosen(ch, ch, ar.target_of(r))) for r in [row(ch)] + rows(ch, "off"))
+
+
+@S.case("grip of a pair", "a technique with two weapons of one kind, Power Attack at BAB 4: the first +4, the second is the other hand: +2", (4, 2))
+def _():
+    ch = dispatch(buy(hero(4), "power_attack"), "activate_status", sid="power_attack").state
+    ch = replace(ch, items=ch.items + (sword(wkind="k"), sword("d", "left", wkind="k")),
+                 maneuvers=ch.maneuvers + (Maneuver(mid="p", name="P", special=Special(pair_kinds=("any",))),))
+    m = next(r for r in ar.rows(Of(ch)) if r["id"] == "p")
+    return tuple(sum(stk.number(s, "flat") for s in stk.chosen(ch, ch, ar.target_of(r, "p"))) for r in (m["rows"][0], m["seconds"][0]))
 
 
 def shielded(ch, held=True, **more):
