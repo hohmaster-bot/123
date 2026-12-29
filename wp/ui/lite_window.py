@@ -120,6 +120,7 @@ class Plate(QWidget):
 
 class LiteWindow(QWidget):
     look = "panels"                    # wp/ui/lite_pick.py
+    disposed = False
 
     def __init__(self, mode):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
@@ -140,6 +141,18 @@ class LiteWindow(QWidget):
 
     def end(self):
         self.hide()
+
+    def dispose(self):
+        """Another look came: this window is really gone, nothing of it listens any more."""
+        self.disposed = True
+        self.end()
+        self.session.unsubscribe(self.on_topics)
+        keeper, roll = getattr(self.win, "creatures", None), getattr(self.win, "roll20", None)
+        if keeper is not None and keeper.lite_strip is not None and self.isAncestorOf(keeper.lite_strip):
+            keeper.lite_strip = None
+        if roll is not None:
+            roll.marks = [b for b in roll.marks if not self.isAncestorOf(b)]
+        self.deleteLater()
 
     def show_passing(self):
         """The clicks go through or come back."""
@@ -294,9 +307,9 @@ class LiteWindow(QWidget):
         return self.fixed or QGuiApplication.primaryScreen().availableGeometry()
 
     def adapt_soon(self):
-        if not self.waiting:
+        if not self.waiting and not self.disposed:
             self.waiting = True
-            QTimer.singleShot(0, self._adapt_now)
+            QTimer.singleShot(0, self, self._adapt_now)
 
     def _adapt_now(self):
         self.waiting = False

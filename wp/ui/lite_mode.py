@@ -50,6 +50,7 @@ class LiteMode(QObject):
         self.hotkeys.pressed.connect(self.hotkey)
         self.holder = hold_keys.Holder(lambda: self.hotkeys.api)      # package 79: a held key = its menu
         self.tray = Tray(self)
+        lite_pick.tell_keys(win)
 
     # ------------------------------------------------------------ start and stop
     def start(self):
@@ -97,7 +98,7 @@ class LiteMode(QObject):
         """The full window instead of Lite."""
         if not self.on:
             return False
-        self.holder.drop()
+        self.drop_wheel()
         self._mouse(False)
         self.on = False
         QApplication.instance().removeEventFilter(self)
@@ -127,7 +128,7 @@ class LiteMode(QObject):
         if not self.on:
             return False
         self.folded = not self.folded if on is None else bool(on)
-        self.holder.drop()
+        self.drop_wheel()
         self.lite.refresh_all()
         self.sync()
         return True
@@ -158,20 +159,28 @@ class LiteMode(QObject):
 
     def relook(self):
         """The setting "which Lite" changed while Lite is on: the other window comes."""
+        lite_pick.tell_keys(self.win)
         if self.on and lite_pick.shown(self.win) != self.lite.look:
-            old = self.lite
+            self.drop_wheel()
+            old, fixed = self.lite, self.lite.fixed
             self.lite = lite_pick.window(self)
             if self.lite is not old:
-                old.end()
                 self.lite.begin()
-                self.lite.fixed = old.fixed
+                self.lite.fixed = fixed
                 self.lite.show()
+                self._mouse(self.passing)              # a new window of Windows knows nothing of the clicks through
             self.lite.apply_look()
             self.sync()
 
     def rest(self):
         """The window "Everything else" of the parts at the corners."""
         return self.on and not self.folded and self.lite.look != lite_pick.PANELS and self.lite.open_rest()
+
+    def drop_wheel(self):
+        """An open wheel goes, also one that was opened by a press on its name."""
+        self.holder.drop()
+        if getattr(self.win, "radial", None) is not None:
+            self.win.radial.cancel()
 
     def open_wheel(self, mid):
         """A press on the name of a wheel: it stays open for a click."""
@@ -238,6 +247,7 @@ class LiteMode(QObject):
 
     def sync(self):
         """The keys and the icon of the state of now; a key that another program holds is named once."""
+        lite_pick.tell_keys(self.win)
         wanted = self.asked = {} if self.paused else self.wanted()
         taken = self.hotkeys.set(wanted)
         if taken != self.taken and not self.paused:

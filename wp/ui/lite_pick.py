@@ -27,15 +27,20 @@ def news(win):
     return win.session.setting(SETTING) == AUTO and shown(win) == PANELS and not win.quiet
 
 
+def tell_keys(win):
+    """The table of the keys: the parts at the corners have no pages, one window with the tabs (wp/app/key_table.py)."""
+    win.session.lite_corners = shown(win) != PANELS
+
+
 def window(mode):
     """The window of the look of now; the kept one while the look is the same."""
     look, lite = shown(mode.win), mode.lite
-    mode.win.session.lite_corners = look != PANELS             # the keys: this Lite has no pages (wp/app/key_table.py)
+    tell_keys(mode.win)
     if lite is not None and (lite.look == PANELS) == (look == PANELS):
         lite.look = look
         return lite
     if lite is not None:
-        lite.end()
+        lite.dispose()
     if look == PANELS:
         from wp.ui.lite_window import LiteWindow
         return LiteWindow(mode)

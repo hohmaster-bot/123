@@ -8,6 +8,7 @@ from PySide6.QtGui import QPainter, QRegion
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from wp.app import class_row as cr
+from wp.app import quick_cells as qc
 from wp.app import key_table as kt
 from wp.app import state_facts as sf
 from wp.i18n import numbers as num
@@ -403,6 +404,7 @@ class Buttons(Row):
             card.head(tr("lite.menu"))
             if self.engine["resources"].supply:
                 card.button("stocks", tr("lite.corner.stocks"), lambda: self.stocks(at)).dress(lk.OPEN)
+            card.button("quick", tr("layout.lite.quick"), lambda: self.quick(at)).dress(lk.OPEN)
             card.button("arms", tr("arms.button"), lambda: near(self.win, at, combat.arms_card)).dress(lk.OPEN)
             card.button("moves", tr("move.button"), lambda: near(self.win, at, combat.moves_card)).dress(lk.OPEN)
             card.button("rest", tr("tab.rest"), lambda: near(self.win, at, combat.rest_card)).dress(lk.OPEN)
@@ -410,6 +412,28 @@ class Buttons(Row):
             card.rule()
             for key in ("full", "fold", "editor", "settings", "exit"):
                 card.button("mode:" + key, mode.name(key), lambda k=key: mode.act(k), tip=mode.tip(key))
+        return nc.show(self.win, fill, at)
+
+    def quick(self, at):
+        """The cells of the quick panel: the same cells, the same presses as with their keys."""
+        tr, s = self.win.tr, self.session
+        lang = s.setting("language")
+
+        def fill(card):
+            card.head(tr("layout.lite.quick"))
+            made = []
+            for i, cell in enumerate(qc.view(s)["layout"]):
+                st = qc.state(s, tr, lang, cell) if cell else None
+                if st is None:
+                    continue
+                b = card._button("cell:%d" % i, st.name, lambda n=i: self.lite.press_cell(n), tip=qc.hover(tr, cell, st))
+                b.tail = str(st.count or "")
+                made.append(b)
+            if made:
+                card.choices(made)
+            else:
+                card.note(tr("lite.corner.no_cells"), "line")
+                card.button("full", self.lite.mode.name("full"), lambda: self.lite.mode.act("full"))
         return nc.show(self.win, fill, at)
 
     def stocks(self, at):

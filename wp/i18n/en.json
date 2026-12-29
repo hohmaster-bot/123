@@ -7348,6 +7348,7 @@
  "lite.corner.close": "Close \"The rest\"",
  "lite.corner.through": "Through",
  "lite.corner.now": "Possible now: {n}",
+ "lite.corner.no_cells": "The cells are empty. Put something into them in the full window",
  "lite.corner.stocks": "Stocks and counters",
  "lite.corner.reaction": "R",
  "lite.corner.round_tip": "Right button: end the fight, the fight log",

@@ -96,6 +96,14 @@ def tail(session, key, number):
     return "%s = %d" % (number, m.strikes[0].total) if m is not None and m.strikes else number
 
 
+def of_creature(tr, session, cid):
+    """What the newest throw of this creature gave in this round: "Bite: 15 + 2 = 17, Hit"; "" = nothing was read (package 96, point 7)."""
+    if not on(session) or session.character is None:
+        return ""
+    found = [m for k, m in of(session).marks.items() if k[:2] == ("creature", cid)]
+    return "%s: %s" % (found[-1].name, text_of(tr, found[-1])) if found else ""
+
+
 def set_ac(session, value):
     of(session).ac = value
 
@@ -177,6 +185,7 @@ def arrived(tr, session, press, rolls):
             strikes.append(Strike(said(total, dice), total))
     m = Mark(tuple(strikes), tuple(more), press.lid, press.name, press.kind == ATTACK)
     if press.key and press.moment in (None, state.moment):       # a new round has begun since: only the log and the message
+        state.marks.pop(press.key, None)            # the newest one stands last
         state.marks[press.key] = m
     return m, tuple(threats)
 

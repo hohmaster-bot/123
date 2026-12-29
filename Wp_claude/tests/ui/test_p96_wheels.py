@@ -261,6 +261,31 @@ def _():
     return got, hero, lost, left, (s.character.mana.current, beast().temp_hp), rested
 
 
+@S.case("saved-list", "a list of wheels saved before package 96 gets the four new ones by itself; one the player deletes stays away", (10, 9, False))
+def _():
+    from wp.settings import radial_menus as rms
+    s, w = ranger()
+    old = {rms.FIELD: [m for m in rm.menus(s) if m["id"] in rms.FORMER]}
+    many = len(rms.kept(old))
+    w.session_settings("menu_delete", mid="creature_3")
+    left = [m["id"] for m in rm.menus(s)]
+    w.session_settings("menus_reset")
+    return many, len(left), "creature_3" in left
+
+
+@S.case("read-creature", "point 7: what the last throw of the wolf gave", "Bite: 15 + 2 = 17")
+def _():
+    s, w = ranger()
+    s.settings("settings_set", key="roll_read", value=True)
+    s.settings("settings_set", key="roll_target", value="roll20")
+    cid = cv.listed(s)[0]["head"]["id"]
+    rr.of(s).marks[("creature", cid, "0")] = rr.Mark((rr.Strike("15 + 2 = 17", 17),), (), 0, "Bite", True)
+    said = rr.of_creature(w.tr, s, cid)
+    s.settings("settings_set", key="roll_read", value=False)
+    s.settings("settings_set", key="roll_target", value="copy")
+    return said
+
+
 @S.case("shipped", "ten wheels are shipped, the former six keep their keys", (10, ["F1", "F2", "F3", "F4", "F5", "F6"]))
 def _():
     s, _w = ranger()

@@ -24,7 +24,7 @@ def untouched(session):
     prof = session.profile(MODE)
     shipped = [(p["id"], "", tuple(p["panels"])) for p in _lite._shipped()]
     mine = [(p["id"], str(p.get("name") or ""), tuple(p["panels"])) for p in _lite.pages(prof)]
-    return mine == shipped and not prof.get("plates")
+    return mine == shipped and not [k for k in prof.get("plates") or () if "@" not in k]      # "@" = a part of the new Lite, moved by hand
 
 
 def page_name(tr, page):

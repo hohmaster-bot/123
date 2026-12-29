@@ -273,6 +273,52 @@ def _():
     return clean, touched, first, second, pages
 
 
+@S.case("auto", "the check of 29 December: a part moved by hand is no change of the panels: 'by itself' still means the corners; the look taken off for good: "
+        "the former window is deleted and listens no more", (True, True, 0))
+def _():
+    s, w, m = lite()
+    s.settings("lite_place", plate=m.lite.place_id("corner:keys"), rect=[300, 300, 100, 0])
+    mine = ld.untouched(s)
+    s.settings("lite_place", plate="combat/life", rect=[1, 1, 100, 0])
+    other = not ld.untouched(s)
+    s.settings("lite_place_reset")
+    n = len(s._subscribers)
+    for look in ("panels", "corners") * 3:
+        s.settings("settings_set", key="lite_look", value=look)
+        m.relook()
+        nsk.settle(1)
+    return mine, other, len(s._subscribers) - n
+
+
+@S.case("wheel-goes", "a wheel opened by a press on its name goes when Lite is left or folded", (True, None, None))
+def _():
+    _s, w, m = lite()
+    m.open_wheel("skills")
+    there = w.radial is not None
+    m.fold()
+    first = w.radial
+    m.fold()
+    m.open_wheel("attacks")
+    m.leave()
+    return there, first, w.radial
+
+
+@S.case("quick", "the cells of the quick panel stand behind the button of the menu", (True, True))
+def _():
+    _s, w, m = lite()
+    ok = m.lite.show_kind("quick")
+    return ok, w.card is not None
+
+
+@S.case("key-table", "the key of 'The rest' stands in the table before Lite was ever entered", (True, False))
+def _():
+    from wp.app import key_table as kt
+    s, _w, m = lite()
+    m.leave()
+    acts = kt.actions(s)
+    return kt.REST in acts, any(a.startswith(kt.PAGE) for a in acts)
+
+
 @S.case("leave", "back in the full window its own blocks answer again; ten times there and back: the same", (True, True))
 def _():
     s, w, m = lite()

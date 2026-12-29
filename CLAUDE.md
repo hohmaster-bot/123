@@ -6,9 +6,9 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Package 95 (queue task 20) is done, version 2026.12.29.2, no installer. The new screen: `wp/ui/ns_*.py`, a page = a row of `ns_tabs.PAGES_OWN`;
-purchases `wp/app/training_lines.py`, rows with folded texts `ns_rows.py`, the creation `creation_frame.py`. Not tried in the real Roll20.
-Open Q701, Q702. Next: the queue (`.claude/queue.md`), task 30.
+Package 96 (queue task 30) is done, version 2026.12.29.3, no installer. The new Lite: `wp/ui/lite_corner.py` + `lite_parts.py`, `lite_fight.py`; its
+hidden blocks `lite_engine.py`; which Lite: `lite_pick.py`. Wheels: `beast_wheel.py`, `wheel_row.py`; two panels of tabs: `ns_second.py`.
+A grey button: `cp.grey`. Not tried in the real Roll20 nor with a real mouse. Open Q701-Q704. Next: the queue (`.claude/queue.md`), task 40.
 Older: `Wp_claude/ARCH/history.md` (grep the package). Here at most 5 lines; what is replaced goes there, a rule to work_rules.md.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)

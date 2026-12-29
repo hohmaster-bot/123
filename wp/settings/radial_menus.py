@@ -36,6 +36,8 @@ SOURCES = tuple(DATA["sources"])
 LIST = SOURCES[0]
 SHIPPED = tuple(DATA["menus"])
 SHIPPED_IDS = tuple(m["id"] for m in SHIPPED)
+KNOWN = "radial_known"                  # package 96: the shipped wheels this list has seen; one deleted by the player stays away
+FORMER = tuple(DATA["former"])          # those of the time before that field
 
 
 def _item(raw):
@@ -59,7 +61,12 @@ def _menu(raw):
 def kept(profile):
     """The menus of a classic layout profile; without the field: the shipped ones."""
     saved = (profile or {}).get(FIELD)
-    return [x for x in map(_menu, SHIPPED if saved is None else saved) if x]
+    if saved is None:
+        return [x for x in map(_menu, SHIPPED) if x]
+    known = (profile or {}).get(KNOWN) or FORMER
+    rows = [x for x in map(_menu, saved) if x]
+    have = {m["id"] for m in rows} | set(known)
+    return rows + [x for x in map(_menu, SHIPPED) if x and x["id"] not in have]      # a wheel the program got later comes by itself, once
 
 
 def _now(app):
@@ -74,7 +81,7 @@ def _find(rows, mid):
 
 
 def _save(app, rows, **info):
-    prof = dict(st.profile(app, MODE), **{FIELD: rows})
+    prof = dict(st.profile(app, MODE), **{FIELD: rows, KNOWN: list(SHIPPED_IDS)})
     return sc.SettingsResult(sc._with_profile(app, MODE, st.freeze(prof)), info)
 
 
@@ -200,5 +207,5 @@ def menus_reset(app):
     """The shipped menus, their keys as shipped, the keys of the own menus of this character gone."""
     for m in _now(app) + list(SHIPPED):
         app = ky.without(app, ky.MENU + m["id"])
-    prof = {k: v for k, v in st.profile(app, MODE).items() if k != FIELD}
+    prof = {k: v for k, v in st.profile(app, MODE).items() if k not in (FIELD, KNOWN)}
     return sc.SettingsResult(sc._with_profile(app, MODE, st.freeze(prof)), {})

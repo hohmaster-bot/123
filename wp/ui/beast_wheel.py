@@ -182,6 +182,9 @@ class BeastWheel(RadialMenu):
         high, wide = QFontMetrics(font).height(), 1.7 * d.middle
         sp._word(self, p, QRectF(c.x() - wide / 2, c.y() - high, wide, high), short_names([h["name"]])[0], font, self._color("text"))
         sp._word(self, p, QRectF(c.x() - wide / 2, c.y(), wide, high), num.of(h["hp"], h["hp_max"]), plain, self._color("text"))
+        last = rr.of_creature(self.win.tr, self.win.session, self.cid)
+        if last:
+            sp._word(self, p, QRectF(c.x() - wide * 0.4, c.y() + high, wide * 0.8, high), last.rpartition(": ")[2], plain, self._color("muted"))
 
 
 class SkillWheel(RadialMenu):

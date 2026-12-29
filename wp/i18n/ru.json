@@ -7348,6 +7348,7 @@
  "lite.corner.close": "Закрыть «Остальное»",
  "lite.corner.through": "Насквозь",
  "lite.corner.now": "Можно сейчас: {n}",
+ "lite.corner.no_cells": "Ячейки пока пусты. Положить в них что-нибудь можно в полном окне",
  "lite.corner.stocks": "Запасы и счётчики",
  "lite.corner.reaction": "Р",
  "lite.corner.round_tip": "Правая кнопка: закончить бой, лог боя",

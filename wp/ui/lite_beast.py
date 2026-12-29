@@ -4,6 +4,7 @@ thrown from here; the card stays open and shows the new numbers, a press beside 
 from PySide6.QtWidgets import QHBoxLayout, QWidget
 
 from wp.app import creature_view as cv
+from wp.app import roll_read as rr
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import creature_dots as dots
@@ -71,6 +72,9 @@ class BeastCard:
         self._hp(card, h)
         self._mind(card, b)
         self._attacks(card, b)
+        last = rr.of_creature(tr, self.win.session, self.cid)      # point 7: what its last throw gave
+        if last:
+            card.outer.addWidget(nk.Elided(last, "line"))
         self._statuses(card, b)
         saves = [self._button("save:" + k, name, lambda k=k: self.throw(lambda: play.save(self.win, self.host.run, self.cid, k)), tr("creature.throw_tip"))
                  for k, name, _n in cv.save_buttons(tr, b)]

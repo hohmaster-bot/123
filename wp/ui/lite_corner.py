@@ -48,7 +48,7 @@ class CornerLite(LiteWindow):
     def __init__(self, mode):
         super().__init__(mode)
         self.engine, self.rest_open, self.asked = Engine(self), False, False
-        self.parts = {}
+        self.parts, self.hero = {}, self.session.opened
         for kind in PARTS:
             part = self.parts[kind] = KINDS[kind](self)
             self.plates[ENGINE + kind] = CornerPlate(self, ENGINE + kind, part)
@@ -56,6 +56,8 @@ class CornerLite(LiteWindow):
     # ------------------------------------------------------------ on and off
     def begin(self):
         """Lite is shown: its blocks stand in the place of those of the sleeping window."""
+        if self.hero is not self.session.opened:
+            self.hero, self.asked, self.rest_open = self.session.opened, False, False
         self.engine.on()
 
     def end(self):
@@ -91,6 +93,9 @@ class CornerLite(LiteWindow):
 
     def show_kind(self, kind):
         tabs = self.engine["tabs"]
+        if kind == ld.QUICK:
+            menu = self.parts[MENU]
+            return bool(menu.quick(menu.buttons["more"]))
         return bool(kind in tabs.open_tabs() and tabs.select(kind))
 
     def open_rest(self, on=None):
@@ -156,6 +161,12 @@ class CornerLite(LiteWindow):
             return
         if tuple(topics) in (SETTINGS_TOPICS, EDITOR_TOPICS) or self.mode.folded:
             return super().on_topics(topics)
+        if self.hero is not self.session.opened:           # another hero: his own tab of last time
+            self.hero, self.asked = self.session.opened, False
+            if self.rest_open:
+                self.engine.refresh()
+                self.asked = True
+                self.parts[REST].begin()
         self.engine.refresh(topics if ALL not in topics else (ALL,))
         self._parts(topics)
         self.place()

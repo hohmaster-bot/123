@@ -5,6 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QScrollArea, QSizePolicy, QVBoxLayout, QWidget
 
 from wp.app import creature_view as cv
+from wp.app import roll_read as rr
 from wp.i18n import numbers as num
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
@@ -371,6 +372,9 @@ class NewCreature(cc.CreatureCard):
             r.setFixedWidth(nk.px(s, "technique_button"))
             row.addWidget(r)
         lay.addLayout(row)
+        last = rr.of_creature(tr, self.session, self.cid)
+        if last:
+            lay.addWidget(nk.Elided(last, "line"))
         if h["presses"]:
             grid = nk.Grid()
             grid.set_scale(s)
