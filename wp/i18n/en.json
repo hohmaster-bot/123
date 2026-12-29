@@ -194,8 +194,8 @@
  "effects.form.scope": "Attacks",
  "effects.form.search": "Find a target",
  "effects.form.situational": "Situational (text)",
- "effects.form.stacks": "Adds up with other DR",
- "effects.form.stacks_tip": "Without the tick only the biggest DR works; with it this DR is added to that one",
+ "effects.form.stacks": "Adds up with other sources",
+ "effects.form.stacks_tip": "Without the tick only the largest number works (DR, temporary HP); with it this one is added to it",
  "effects.dr_hint": "5 or 5/bludgeoning",
  "effects.form.target": "Target",
  "effects.form.value": "Value, formula or dice (1d6)",
@@ -7432,5 +7432,6 @@
  "cast.time_long": "Takes longer than a round: no actions are spent in a fight",
  "warning.cast_long": "The casting takes minutes or hours: usually too long for a fight. No actions were spent",
  "warning.cast_rounds": "The casting takes rounds: {values[0]}. Only this round was paid",
- "journal.tail.reactions": "; reactions {n}"
+ "journal.tail.reactions": "; reactions {n}",
+ "effects.temp_hint": "10 or 1d8 + level: the die is asked at the start"
 }

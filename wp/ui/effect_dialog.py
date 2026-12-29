@@ -171,10 +171,11 @@ class EffectDialog(SizedDialog, QDialog):
         self.target.setEditText(current if not t else (self.target.itemText(0) if self.target.count() else current))
 
     def _for_target(self, text):
-        """What only a DR has: the tick "adds up" and the way to write what goes through it."""
-        dr = etg.id_of(self.offers, text) == ee.DR
-        self.stacks.setVisible(dr)
-        self.value.setPlaceholderText(self.tr("effects.dr_hint") if dr else "")
+        """The tick "adds up" of a DR and of temporary HP; the way to write what goes through a DR, and the dice of temporary HP."""
+        target = etg.id_of(self.offers, text)
+        self.stacks.setVisible(target in (ee.DR, ee.TEMP_HP))
+        self.value.setPlaceholderText(self.tr({ee.DR: "effects.dr_hint", ee.TEMP_HP: "effects.temp_hint"}[target])
+                                      if target in (ee.DR, ee.TEMP_HP) else "")
 
     def _pick(self, row):
         if not 0 <= row < len(self.effects):

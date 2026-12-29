@@ -1,7 +1,7 @@
 """Combat commands: damage_to_balance, cast_spell, add_status, tick (a hit: hit_cmds.py)."""
 from dataclasses import replace
 
-from wp.commands import action_cmds, cast_more, changes, press_cmds
+from wp.commands import action_cmds, cast_more, changes, press_cmds, status_temp
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import damage as dm
 from wp.core import effects as ef, formula as fm
@@ -304,12 +304,8 @@ def _start(ch, st, ticks=None):
     started = ef.activate(st, ticks, cost)
     if started.duration == ef.TICKS and started.remaining <= 0:
         raise CommandError("status %s lasts N ticks: give the number of ticks (> 0)" % st.name, "status_lasts_n_ticks", values=(st.name,))
-    ch = changes.run(ch, started.one_shot, "status:" + started.sid, True)[0]      # the one-time part (packages 14 F, 73)
-    if ef.holds_temp_hp(started):
-        before = dv.temp_hp_total(ch)
-        gained = ef.apply_one_shot(started, before) - before
-        started = replace(started, temp_hp_left=started.temp_hp_left + max(0, gained))
-    else:
+    ch, started = status_temp.start(ch, started)      # the one-time part (packages 14 F, 73) and its temporary HP (queue task 40)
+    if not ef.holds_temp_hp(started):
         ch = replace(ch, temp_hp=ef.apply_one_shot(started, ch.temp_hp))
     if started.duration == ef.INSTANT:
         started = ef.deactivate(started)   # applied once; the entry stays in the container
@@ -320,12 +316,7 @@ def _refresh(ch, st, ticks=None):
     if not ef.can_activate(st):
         raise CommandError("no charges left: %s" % st.name, "no_charges_left", values=(st.name,))
     again = ef.activate(replace(st, active=False), ticks)
-    ch = changes.run(ch, again.one_shot, "status:" + again.sid, True)[0]
-    if ef.holds_temp_hp(again):
-        before = dv.temp_hp_total(ch)
-        gained = ef.apply_one_shot(replace(again, temp_hp_stacks=False), before) - before
-        again = replace(again, temp_hp_left=again.temp_hp_left + max(0, gained))
-    return ch, again
+    return status_temp.start(ch, again)
 
 
 def _put_status(ch, st):

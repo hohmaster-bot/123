@@ -16,7 +16,7 @@ from dataclasses import replace
 from wp.core import bonuses as bo
 from wp.core import dice as dc
 from wp.core import formula as fm
-from wp.core.effects import Effect
+from wp.core.effects import TEMP_HP, Effect
 
 CONST, STAT = "const:", "stat:"
 DAMAGE_PART = "damage_part:"           # package 73: one more part of the weapon damage (wp/model/damage_parts.py)
@@ -100,10 +100,13 @@ def _value(text):
 
 def _dice(target, text):
     """Package 73: "1d6" / "1d6+2" as the value of a damage target: (the dice, the flat part), else None."""
-    if not (target == bo.DAMAGE or target.startswith(DAMAGE_PART)) or not dc.valid(text):
+    if not (target in (bo.DAMAGE, TEMP_HP) or target.startswith(DAMAGE_PART)):
         return None
-    d = dc.parse(text)
-    return "%dd%d" % (d.count, d.size), d.bonus
+    dice, rest = dc.split(str(text or ""))             # queue task 40: the rest may be a formula ("1d10 + level")
+    if not dice or not dc.valid(dice):
+        return None
+    d = dc.parse(dice)
+    return "%dd%d" % (d.count, d.size), _value(rest)
 
 
 def _dr(target, text):
@@ -143,13 +146,13 @@ def build(form, old=None):
         note = dr[1] if dr else ""
     return replace(base, value=value, btype=btype, note=note, condition=cond, dice=dice[0] if dice else "",
                    situational=str(f.get("situational", "") or "").strip(), scope=scope,
-                   stacks=bool(f.get("stacks", base.stacks)) if target == DR else base.stacks)
+                   stacks=bool(f.get("stacks", base.stacks)) if target in (DR, TEMP_HP) else base.stacks)
 
 
 def form_of(e):
     value = str(e.value)
     if e.dice and dc.valid(e.dice):        # package 73: "1d6" and "1d6+2" are written as one value
-        value = e.dice + ("%+d" % e.value if isinstance(e.value, int) and e.value else "")
+        value = e.dice + (("%+d" % e.value if e.value else "") if isinstance(e.value, int) else " + " + str(e.value))
     if e.target == DR and e.note and value.isdigit():
         value += "/" + e.note
     return {"target": e.target, "value": value, "mode": REPLACE if e.note == REPLACE else "add",

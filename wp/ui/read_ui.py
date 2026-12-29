@@ -11,6 +11,7 @@ from wp.app import roll_lines as rls
 from wp.app import roll_read as rr
 from wp.app import roll_text as rt
 from wp.app import spell_reach as sreach
+from wp.app import temp_given
 from wp.i18n import abbreviations as ab
 from wp.roll20 import client as cl
 from wp.ui import components as cp
@@ -94,7 +95,7 @@ def _give(win, press, rolls):
     if kind == NOTE:
         r = session.into_step(step, "run_trigger_action", nid=nid, typed=sum(sum(dice) or n for n, dice in rolls))
     elif kind == TEMP:
-        r = session.into_step(step, "set_temp_hp", value=max(session.character.temp_hp, total))
+        r = temp_given.to_hero(session, getattr(session, "cast_for", ("", ()))[0], total, step)
     else:
         r = session.into_step(step, "restore", resource="hp", amount=max(0, total))
     said = win.tr("roll_read.temp" if kind == TEMP else "roll_read.healed", n=total)

@@ -208,12 +208,17 @@ def creature_status_rounds(ch, cid="", sid="", rounds=0):
 
 
 @command
-def creature_temp_hp(ch, cid="", value=0):
+def creature_temp_hp(ch, cid="", value=0, sid=""):
     """The temporary HP a spell gave to a creature by dice (Q698, package 96): as the hero's, damage takes them first, the short rest clears
-    them (RULES/resources.md)."""
+    them (RULES/resources.md). sid (queue task 40) = its status that gives them: they end with it."""
     cr, n = _find(ch, cid), int(value)
     if n < 0:
         raise CommandError("temporary HP are not below 0", "bad_amount", values=(value,))
+    if sid:
+        if not any(s.sid == sid and s.active for s in cr.statuses):
+            raise CommandError("status %s is not active" % sid, "status_not_active", values=(sid,))
+        cr = replace(cr, statuses=tuple(replace(s, temp_hp_left=max(s.temp_hp_left, n)) if s.sid == sid else s for s in cr.statuses))
+        return commit(_put(ch, cr), "creature_temp_hp", "%s = %d" % (cid, n), {"temp_hp": n})
     return commit(_put(ch, replace(cr, temp_hp=n)), "creature_temp_hp", "%s = %d" % (cid, n), {"temp_hp": n})
 
 

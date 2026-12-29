@@ -123,7 +123,7 @@ def short_rest(ch, spends=(), other_heal=0, extra_bp=0, keep_overcap=False):
     new = replace(new, temp_hp=0, statuses=tuple(replace(s, temp_hp_left=0) for s in new.statuses),
                   creatures=tuple(replace(c, temp_hp=0) if c.temp_hp else c for c in new.creatures))      # package 96
     new = replace(new, statuses=ef.end_at(new.statuses, ef.SHORT_REST))     # package 72: "until the short rest"
-    new = replace(new, temp_hp_spent=stg.value(new, dv.TEMP_HP_TARGET))     # own effect temp HP too (pkg 35)
+    new = replace(new, temp_hp_spent=sum(dv.temp_hp_own_max(new)))     # own effect temp HP too (pkg 35)
     new = pools.restore_by(new, pools.SHORT_REST)      # resource pools with restore "short_rest" (package 13 C)
     new = rst.guard(ch, rst.rest_hp(ch, new))           # rest HP switch, then restore blocks (package 14 F, G)
     new = us.recharge(new, us.SHORT_REST)               # usage charges (package 14 B)

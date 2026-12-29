@@ -9,7 +9,7 @@ The events fire by themselves in dispatch (commands/base.py: end_cycle -> cycle_
 """
 from dataclasses import replace
 
-from wp.commands import changes
+from wp.commands import changes, status_temp
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
 from wp.core import pain as pn
@@ -45,6 +45,9 @@ def _change(ch, n, typed):
     if n.action == changes.TYPED:
         if typed is None:
             raise CommandError("the action needs a typed number", "number_needed")
+        held = status_temp.rolled(ch, n, typed)
+        if held is not None:
+            return held
         return changes.apply(ch, n.target, changes.typed_total(n.amount, n.params.get("dice", ""), typed), n.source)
     if n.target in changes.NAMES and n.target not in ADJUSTED or n.target.startswith(
             (changes.SLOTS, changes.DAMAGE, changes.DRAIN)):

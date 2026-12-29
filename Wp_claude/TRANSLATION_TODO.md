@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5878)
+## Лишние ключи (нигде не нужны) (5885)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -328,6 +328,9 @@
 - `cast.spell_dc`
 - `cast.temp_put`
 - `cast.temp_skip`
+- `cast.time_actions`
+- `cast.time_long`
+- `cast.time_reactions`
 - `cast.title`
 - `cast.you`
 - `cast_tick.dc`
@@ -1822,6 +1825,7 @@
 - `effects.scope.all`
 - `effects.scope.melee`
 - `effects.scope.ranged`
+- `effects.temp_hint`
 - `effects.title`
 - `exchange.base`
 - `exchange.heal`
@@ -2888,6 +2892,7 @@
 - `journal.tail.gave`
 - `journal.tail.negative`
 - `journal.tail.paid`
+- `journal.tail.reactions`
 - `journal.undo`
 - `journal.value.activate.day`
 - `journal.value.activate.decade`
@@ -5750,6 +5755,8 @@
 - `warning.below_level`
 - `warning.block_outside_window`
 - `warning.block_under_minimum`
+- `warning.cast_long`
+- `warning.cast_rounds`
 - `warning.choice_needed`
 - `warning.device_again`
 - `warning.device_balance`

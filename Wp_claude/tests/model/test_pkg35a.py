@@ -111,16 +111,17 @@ def _own():
             sum(r["value"] for r in v["rows"] if r["counted"]), [r["id"] for r in v["rows"]])
 
 
-S.case("t-own", "owner Q229: button 3 + buff 4 = 7; + own row 5 = 12; the sources total is the OWN 3 + 5 = 8, the buff "
-       "4 is external (statuses block), rows add up to 8", (7, 12, 8, 4, 8, ["temp_button", "inner_fire"]))(_own)
+S.case("t-own", "owner 28 Dec 2026 (queue task 40; Q229 before): they do not add up: button 3, buff 4 -> 4; own row 5 -> 5; the "
+       "sources total is the larger OWN one, 5, the buff 4 is external (statuses block), rows add up to 5",
+       (4, 5, 5, 4, 5, ["temp_button", "inner_fire"]))(_own)
 
 
 def _damage():
     c = run(hero(temp_hp=3, statuses=(BUFF,)), ("source_add", {"number": "temp_hp", "name": "Inner fire", "value": 5}))
-    a = run(c, ("take_damage", {"amount": 6}))
+    a = run(c, ("take_damage", {"amount": 2}))
     b = run(a, ("take_damage", {"amount": 4}))
-    rest = run(a, ("short_rest", {}))              # own 2 still left: the rest clears it too
-    more = run(rest, ("source_add", {"number": "temp_hp", "name": "Second", "value": 2}))
+    rest = run(a, ("short_rest", {}))              # own 3 still left: the rest clears it too
+    more = run(rest, ("source_add", {"number": "temp_hp", "name": "Second", "value": 7}))
     va = src.view(a, "temp_hp")
     return ((a.temp_hp, a.temp_hp_spent, dv.temp_hp_own_effects(a), a.statuses[0].temp_hp_left, dv.temp_hp_total(a),
              a.hp_current),
@@ -129,10 +130,10 @@ def _damage():
             (dv.temp_hp_total(rest), rest.temp_hp_spent), dv.temp_hp_total(more))
 
 
-S.case("t-damage", "resources.md + Q239: 6 damage: button 3 first, then own 3 (spent 3; own 2 left), buff 4 untouched: "
-       "temp 12 - 6 = 6, HP stays 8 (the new hero's current); 4 more: own 2, then buff 2 -> 2 left, HP 8; sources after "
-       "the first hit: own 2 = rows 0 + 5 - 3; short rest clears all (spent = 5); a new own row +2 -> 7 - 5 = 2",
-       ((0, 3, 2, 4, 6, 8), (5, 0, 2, 2, 8), (2, 2), (0, 5), 2))(_damage)
+S.case("t-damage", "resources.md (queue task 40): button 3, own 5, buff 4 lie over each other: 2 damage: 1, 3 (spent 2), 2, together 3, "
+       "HP stays 8 (the new hero's current); 4 more: all are gone, HP 8 - 1 = 7; sources after the first hit: 3 = 5 - 2; the short "
+       "rest clears all (spent = 5); a new own row 7 -> 7 - 5 = 2",
+       ((1, 2, 3, 2, 3, 8), (5, 0, 0, 0, 7), (3, 3), (0, 5), 2))(_damage)
 S.case("t-stored", "pkg 35: temp_hp_spent is a stored base value (save / load keeps it); the target temp_hp is data",
        (True, True))(lambda: (
            (lambda ch: cio.loads(cio.dumps(ch)).temp_hp_spent == 3)(

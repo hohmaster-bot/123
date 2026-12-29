@@ -177,7 +177,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `creature_start_status(cid='', sid='')`
   - `creature_status_rounds(cid='', sid='', rounds=0)`
   - `creature_status_stacks(cid='', sid='', stacks=1)`
-  - `creature_temp_hp(cid='', value=0)` reasons: bad_amount
+  - `creature_temp_hp(cid='', value=0, sid='')` reasons: bad_amount, status_not_active
   - `creature_throw(cid='', what='', name='', attack=None)`
   - `damage_to_balance(amount=0)`
   - `follow_groups(entries=())`
@@ -552,7 +552,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `creature_start_status(cid='', sid='')`
   - `creature_status_rounds(cid='', sid='', rounds=0)`
   - `creature_status_stacks(cid='', sid='', stacks=1)`
-  - `creature_temp_hp(cid='', value=0)` reasons: bad_amount
+  - `creature_temp_hp(cid='', value=0, sid='')` reasons: bad_amount, status_not_active
   - `creature_throw(cid='', what='', name='', attack=None)`
   - `creature_toggle_active(cid='', active=None)`
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
@@ -1272,7 +1272,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `creature_start_status(cid='', sid='')`
   - `creature_status_rounds(cid='', sid='', rounds=0)`
   - `creature_status_stacks(cid='', sid='', stacks=1)`
-  - `creature_temp_hp(cid='', value=0)` reasons: bad_amount
+  - `creature_temp_hp(cid='', value=0, sid='')` reasons: bad_amount, status_not_active
   - `creature_throw(cid='', what='', name='', attack=None)`
   - `creature_toggle_active(cid='', active=None)`
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed

@@ -5,6 +5,7 @@ The entry keys are the Item field names; a card of armor says some of them under
 decode() raises ValueError / TypeError on a wrong shape."""
 import dataclasses
 
+from wp.core import dice as dc
 from wp.core import natural as na
 from wp.core import rerolls as rr
 from wp.core import resource_types as rt
@@ -20,6 +21,15 @@ TEXT_LISTS = ("groups", "tags", "variable")
 
 
 def effect(d):
+    """Queue task 40: a die in the value is no number: "1d10 + level", or {"dice": "1d10", "plus": "level", "max_plus": 10} of the
+    data = the dice and the formula of the rest (Effect.dice, value)."""
+    d = dict(d)
+    if isinstance(d.get("value"), dict):
+        v = d["value"]
+        plus = v.get("plus", 0)
+        d.update(dice=str(v["dice"]), value="min(%s, %s)" % (v["max_plus"], plus) if "max_plus" in v else plus)
+    elif isinstance(d.get("value"), str) and not d.get("dice"):
+        d["dice"], d["value"] = dc.split(d["value"])
     return Effect(**{k: tuple(v) if isinstance(v, (list, tuple)) else v for k, v in dict(d).items()})
 
 

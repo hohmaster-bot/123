@@ -122,8 +122,12 @@ class Effect:
         no bonus (wp/model/sheet_targets.py stat_set)."""
         return self.note == REPLACE and self.target.startswith(STAT_PREFIX)
 
+    def rolled(self):
+        """Temporary HP by dice: no number of the sheet, they are rolled at the start (core/temp_hp.py)."""
+        return bool(self.dice) and self.target == TEMP_HP
+
     def as_bonus(self, source="", context=None):
-        return bo.Bonus(0 if self.sets_stat() else self.resolve(context), self.btype, self.target, self.weapon, source,
+        return bo.Bonus(0 if self.sets_stat() or self.rolled() else self.resolve(context), self.btype, self.target, self.weapon, source,
                         tuple(str(c) for c in self.cells))
 
 
@@ -234,6 +238,16 @@ class Times(Effect):
         return super().nominal(context) * self.times
 
 
+@dataclass(frozen=True)
+class OfStacks(Effect):
+    """An effect whose formula reads "stacks", with the number of its status: every reader gets the right number (DR, sizes ...).
+    Made on read only, never saved."""
+    count: int = 1
+
+    def nominal(self, context=None):
+        return super().nominal(_Stacks(context, self.count))
+
+
 def times_of(status):
     """How many times the numbers of this status count."""
     n = status.stacks
@@ -249,7 +263,7 @@ def counted(e, n):
     dice = dc.times(e.dice, n)
     if isinstance(e.value, int) and e.stat_mod is None and e.value_source is None:
         return replace(e, value=e.value * n, dice=dice)
-    own = {f.name: getattr(e, f.name) for f in fields(Effect)}
+    own = _fields(e)
     own["dice"] = dice
     return Times(times=n, **own)
 
@@ -257,7 +271,17 @@ def counted(e, n):
 def effects_of(status):
     """The effects of a status as they count now: what every reader of the sheet takes."""
     n = times_of(status)
+    if uses_stacks(status):
+        return tuple(OfStacks(count=max(1, status.stacks), **_fields(e)) if STACKS in str(e.value) else e for e in status.effects)
     return status.effects if n == 1 else tuple(counted(e, n) for e in status.effects)
+
+
+def _fields(e):
+    return {f.name: getattr(e, f.name) for f in fields(Effect)}
+
+
+def stack_context(context, status):
+    return _Stacks(context, max(1, status.stacks))
 
 
 def tick_hp(status):

@@ -5,6 +5,7 @@ from dataclasses import replace
 
 from wp.core import pain as pn
 from wp.core import rest as rs
+from wp.core import temp_hp as thp
 from wp.core.damage import Absorber, Pool, Vitals
 from wp.core.magic import CasterState
 from wp.core.tick import TickState
@@ -50,20 +51,18 @@ def to_vitals(ch):
 
 
 def _spend_temp(ch, left):
-    """Split the remaining temp HP back: the "by button" pool is used first (Q23), then the own effect temp HP
-    (package 35, Q239: counted in temp_hp_spent), then statuses in order. -> (temp, own spent, statuses)."""
-    used = dv.temp_hp_total(ch) - left
-    take = min(used, ch.temp_hp)
-    temp = ch.temp_hp - take
-    used -= take
-    own = min(used, dv.temp_hp_own_effects(ch))
-    used -= own
-    statuses = []
-    for s in ch.statuses:
-        t = min(used, s.temp_hp_left) if s.active else 0
-        used -= t
-        statuses.append(replace(s, temp_hp_left=s.temp_hp_left - t) if t else s)
-    return temp, ch.temp_hp_spent + own, tuple(statuses)
+    """What the damage left of the temp HP put back to their sources (core/temp_hp.py): the ones that do not add up lie over each other
+    and lose the same, then the stacking ones in order. -> (temp, own spent, statuses)."""
+    own = dv.temp_hp_own_left(ch)
+    on = [s for s in ch.statuses if s.active and s.temp_hp_left]
+    ones, more = [s for s in on if not thp.adds(s)], [s for s in on if thp.adds(s)]
+    off, alone, adding = thp.spend(max(0, dv.temp_hp_total(ch) - left), [ch.temp_hp, own[0]] + [s.temp_hp_left for s in ones],
+                                   [own[1]] + [s.temp_hp_left for s in more])
+    (temp, _own, *left_ones), (own_more, *left_more) = alone, adding
+    now = dict(zip([s.sid for s in ones + more], left_ones + left_more))
+    spent = min(off, own[0]) + own[1] - own_more
+    return temp, ch.temp_hp_spent + spent, tuple(
+        replace(s, temp_hp_left=now[s.sid]) if s.sid in now and now[s.sid] != s.temp_hp_left else s for s in ch.statuses)
 
 
 def from_vitals(ch, v, pain_source=OVERFLOW):
@@ -171,12 +170,11 @@ def to_tick(ch):
 def from_tick(ch, t):
     """Statuses after the tick (expired ones inactive, their temp HP gone), then vitals.
     tick_all keeps the order and the number of entries."""
-    pairs = tuple(zip(ch.statuses, t.statuses))
+    temp, spent, hit = _spend_temp(ch, t.vitals.temp_hp)     # what ends now has taken its part of the damage
     statuses = tuple(after if not after.active else replace(after, temp_hp_left=before.temp_hp_left)
-                     for before, after in pairs)
-    gone = sum(before.temp_hp_left for before, after in pairs if before.active and not after.active)
-    base = replace(ch, statuses=statuses)
-    v = replace(t.vitals, temp_hp=max(0, t.vitals.temp_hp - gone))
+                     for before, after in zip(hit, t.statuses))
+    base = replace(ch, statuses=statuses, temp_hp=temp, temp_hp_spent=spent)
+    v = replace(t.vitals, temp_hp=dv.temp_hp_total(base))
     ch = from_vitals(base, v, pain_source="tick: balance overflow")
     pools = tuple(replace(p, current=t.pools.get(p.pid, p.current)) for p in ch.pools)
     return replace(ch, overload=t.overload, pools=pools)

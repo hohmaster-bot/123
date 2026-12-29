@@ -8,6 +8,7 @@ import time
 
 from wp.app import spell_reach as sr
 from wp.app import spell_throws as spt
+from wp.app import temp_given as tg
 from wp.i18n import numbers as num
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
@@ -15,7 +16,6 @@ from wp.ui import ns_look as lk
 from wp.ui import read_ui
 from wp.ui import run_action
 
-TEMP = "temp_hp"
 KEYS = 9                               # the digits of the keyboard
 DEAF_S = 0.25                          # presses so soon after the opening are the end of the press that opened it
 
@@ -27,7 +27,8 @@ def spell_of(win, spid):
 def cast(win, run, spid, who=(sr.HERO,), **more):
     """The result of the command."""
     sp = spell_of(win, spid)
-    r = run_action.cast(win, win.session, win.tr, run, spid, who=tuple(who), **more)[1]
+    with tg.silent(win.session, tg.throw_of(win.session.character, sp) is not None):
+        r = run_action.cast(win, win.session, win.tr, run, spid, who=tuple(who), **more)[1]
     if r is not None and r.ok and sr.HERO not in who and sr.OTHER in who:
         from wp.ui import roll_copy as rc
         rc.say(win, win.tr("cast.for_other", name=sp.name))
@@ -40,13 +41,12 @@ def temp_hp(win, sp, who=(sr.HERO,)):
     """Temporary HP by dice (Aid): nobody reads the throw = a small window for the number, the same step of the undo; Esc keeps the cast.
     Q698 (package 96): an own creature gets them too: a field for each one the spell went to; the reading of Roll20 fills in only the hero's."""
     session, tr = win.session, win.tr
-    found = next((g for g in spt.groups(session.character, sp)[:1] if spt.what(g) == TEMP), None)
+    found = tg.throw_of(session.character, sp)
     beasts = {cid: name for cid, name, _have, _most in sr.creatures(session) if cid in who}
     people = ([] if sr.HERO not in who or read_ui.possible(win) else [(sr.HERO, tr("cast.you"))]) + list(beasts.items())
     if found is None or not people:
         return None
     step = session.step_mark()
-    have = {c.cid: c.temp_hp for c in session.character.creatures}
 
     def fill(card):
         def put():
@@ -57,10 +57,7 @@ def temp_hp(win, sp, who=(sr.HERO,)):
             for k, text in typed.items():
                 if not text.isdigit():
                     continue
-                if k == sr.HERO:
-                    r = session.into_step(mark, "set_temp_hp", value=max(session.character.temp_hp, int(text)))
-                else:
-                    r = session.into_step(mark, "creature_temp_hp", cid=k, value=max(have[k], int(text)))
+                r = tg.to_hero(session, sp.spid, text, mark) if k == sr.HERO else tg.to_creature(session, sp.spid, k, text, mark)
                 mark = session.step_mark()
             win.character_changed()
             card.close()

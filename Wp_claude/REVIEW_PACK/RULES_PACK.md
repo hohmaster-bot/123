@@ -980,6 +980,7 @@ Mechanism: ARCH/mechanisms.md#rerolls.
 
 #### Stacking flags [OWNER]
 - Temp HP from buffs may or may not stack: per-effect flag. Same for DR, energy resistances, spell resistance.
+  [OWNER 2026-12-28] Without the flag the largest counts (resources.md "HP and temp HP"; DR 3 and 5 -> 5).
 - Duration is usually given in rounds.
 - Spells, abilities, racial abilities are editable: mark "is buff" in the editor; buff list is searchable for activation
   when the source is not pinned to the panel. No charges left -> cannot activate.
@@ -1939,7 +1940,14 @@ No class, class ability or pack of a class carries a rule set: every class is of
     An instant buff keeps nothing itself: its temp HP go to the "by button" pool (until the short rest);
   - "by button" (entered by hand): live until the SHORT rest; the end of combat does NOT clear them.
   The short rest clears all temp HP after its spends (rest.md).
-- Spend order (Q23, assumption): first the "by button" temp HP, then the buff temp HP (buffs in order).
+- [OWNER 2026-12-28, queue task 40; the old order of Q23 is REPLACED] Temporary HP from different sources do NOT add up: the largest
+  counts; only those whose text says that they stack are added to it (a flag of the effect "adds up", as for DR). The sources are
+  the typed ones, the own effects (abilities, things, manual rows) and every status. The ones that do not add lie over each
+  other: damage takes the same from each of them, so a smaller one does not come back after the larger is spent; then the
+  stacking ones pay. A status keeps its own number: when the larger one ends, what is left of the smaller counts again.
+  Tests: 5 and 8 -> 8; 8 and a stacking 3 -> 11; 8 and 5 after 4 damage -> 4 (4 and 1), the 8 ends -> 1. (model/test_p96r_temp)
+- Temporary HP by dice («1d10 + level»): the die is no number of the sheet. It is thrown with the spell, or asked when the status
+  starts; dice + the rest go to the status and end with it. Not typed = 0 and a reminder with a button.
 - HP can go below 0.
 
 #### Damage pipeline [OWNER]

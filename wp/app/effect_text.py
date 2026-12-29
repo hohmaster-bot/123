@@ -60,7 +60,7 @@ def effect(tr, ch, e):
         return tr("effect.said." + head, stat=_first(tr, ["stat." + tail]) or tail, n=e.value,
                   size=_first(tr, ["choice.size." + e.note]) or e.note, name=_named(ch, e.note or tail))
     kind = _first(tr, ["btype." + e.btype]) if e.btype not in ("", "flat") else None
-    num = (" ".join([value(e.dice)] + [value(e.value)] * bool(e.value)) if e.dice else   # package 73: "+1d6 +2"
+    num = (" ".join([value(e.dice)] + [value(_formula(tr, e.value))] * bool(e.value)) if e.dice else   # package 73: "+1d6 +2"
            value(_formula(tr, e.value))) if not e.stat_mod else "+" + tr("effect_target.stat_mod", stat=tr("stat." + e.stat_mod))
     tail = [x for x in (kind, e.dice, e.note) if x and (x != e.dice or e.stat_mod)]
     return "%s %s%s" % (target(tr, ch, e.target), num, " (%s)" % ", ".join(tail) if tail else "")

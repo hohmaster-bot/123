@@ -12,6 +12,8 @@ from dataclasses import dataclass
 from typing import Tuple
 
 _TEXT = re.compile(r"^\s*(?P<n>\d*)\s*[dD]\s*(?P<m>\d+)\s*(?:(?P<sign>[+-])\s*(?P<k>\d+))?\s*$")
+_TERM = re.compile(r"(?<![\w.])\d*[dD]\d+(?![\w.])")
+_WHOLE = re.compile(r"^-?[0-9]+$")
 _SOURCE = [random.SystemRandom()]     # package 84 B: the system's randomness, offline
 PERCENT = 100
 
@@ -45,6 +47,22 @@ def parse(text):
         raise DiceError("bad dice text %r (N and M must be 1 or more)" % (text,))
     bonus = int(m.group("k") or 0) * (-1 if m.group("sign") == "-" else 1)
     return Dice(count, size, bonus)
+
+
+def split(text):
+    """(the dice, the rest) of a number written with ONE added die: "1d10 + level" -> ("1d10", "level"), "1d6+2" -> ("1d6", 2);
+    no such die = ("", the text as it was)."""
+    s, depth = str(text), 0
+    for m in _TERM.finditer(s):
+        depth = s[:m.start()].count("(") - s[:m.start()].count(")")
+        before, after = s[:m.start()].strip(), s[m.end():].strip()
+        if depth or before[-1:] in tuple("-*/") or after[:1] in tuple("*/"):
+            continue
+        before = before[:-1].strip() if before.endswith("+") else before
+        after = after[1:].strip() if after.startswith("+") else after
+        rest = before + ("+" if before and after and not after.startswith("-") else "") + after
+        return m.group().strip(), int(rest) if _WHOLE.match(rest) else rest or 0
+    return "", text
 
 
 def times(text, n):

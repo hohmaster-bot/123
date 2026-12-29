@@ -207,12 +207,18 @@ def _pool(ch, pid):
 def _temp(ch):
     """Own temp HP (owner, package 35, Q229 closed): the "by button" pool, the effects of target temp_hp (manual
     rows, own feats / items) and the part damage already used; the temp HP of statuses (external buffs) are no rows:
-    view() gives them as "external" (shown in the statuses block)."""
-    rows = [stored_row("temp_button", ch.temp_hp)] + _target_rows(ch, "temp_hp", dv.TEMP_HP_TARGET)
-    if ch.temp_hp_spent:
-        own = sum(r["value"] for r in rows[1:] if r["counted"])
-        rows.append(stored_row("temp_spent", -min(ch.temp_hp_spent, own)))
-    return ch.temp_hp + dv.temp_hp_own_effects(ch), rows
+    view() gives them as "external" (shown in the statuses block). They do not add up: the largest counts, and the stacking ones
+    (queue task 40)."""
+    alone, adding = dv.temp_hp_own_left(ch)
+    stack = {src for src, e in blk.active_effects(ch) if e.target == dv.TEMP_HP_TARGET and e.stacks}
+    own = [r for r in _target_rows(ch, "temp_hp", dv.TEMP_HP_TARGET) if r["value"] or r["manual"]]
+    rows = [stored_row("temp_button", ch.temp_hp)] + own
+    most = max((r for r in own if r["on"] and r["id"] not in stack), key=lambda r: r["value"], default=None)
+    for r in rows:
+        r["counted"] = r["on"] and (r["id"] in stack or r is (rows[0] if ch.temp_hp >= alone else most))
+    total = max(ch.temp_hp, alone) + adding
+    spent = sum(r["value"] for r in rows if r["counted"]) - total
+    return total, rows + ([stored_row("temp_spent", -spent)] if spent else [])
 
 
 def _lines(ch, number, lines, bonuses, rule="combat.md"):

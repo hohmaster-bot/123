@@ -9,6 +9,7 @@ from wp.app import roll_text as rt
 from wp.app import typed_ask
 from wp.app import spell_reach as sreach
 from wp.app import spell_self
+from wp.app import temp_given
 from wp.app import status_end as se
 from wp.app import steps
 from wp.app import strikes as st
@@ -69,7 +70,9 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
     throws = bool(row) and (bool(row["hit"]) or row["at_once"])         # package 91: "every round" is thrown by its button
     both = both or throws and not row["hit"] and not st.apart(session)
     session.cast_for = (spid, tuple(who) if who is not None else (sreach.HERO,))
-    r = throw_ui.press(win, run, "cast_spell", params, moment if throws else None, both)
+    with temp_given.silent(session, win is not None and read_ui.possible(win)       # queue task 40: the number is read from the throw
+                           and temp_given.throw_of(session.character, next((x for x in session.character.spells if x.spid == spid), None)) is not None):
+        r = throw_ui.press(win, run, "cast_spell", params, moment if throws else None, both)
     if win is not None and r is not None and r.ok and spid and not keeps and not throws:
         rc.say_cast(win, before, next(x for x in before.spells if x.spid == spid), name)
     if r is not None and r.ok and ticks:

@@ -109,6 +109,7 @@ Mechanism: ARCH/mechanisms.md#rerolls.
 
 ## Stacking flags [OWNER]
 - Temp HP from buffs may or may not stack: per-effect flag. Same for DR, energy resistances, spell resistance.
+  [OWNER 2026-12-28] Without the flag the largest counts (resources.md "HP and temp HP"; DR 3 and 5 -> 5).
 - Duration is usually given in rounds.
 - Spells, abilities, racial abilities are editable: mark "is buff" in the editor; buff list is searchable for activation
   when the source is not pinned to the panel. No charges left -> cannot activate.

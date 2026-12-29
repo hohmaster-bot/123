@@ -21,6 +21,7 @@ from wp.core import bonuses as bo
 from wp.core import effects as ef
 from wp.core import formula as fm
 from wp.core import pain as pn
+from wp.core import temp_hp as thp
 from wp.core.triggers import TriggerNote
 from wp.model import body_view as body
 from wp.model import creature_ac as cac
@@ -223,7 +224,7 @@ def block(ch, cr):
             "balance": cr.balance_current, "balance_max": balance_max(ch, cr), "link": cr.link, "cr": cr.cr,
             "bond": getattr(cb.carrier(ch, cr), "title", ""), "morale_on": cr.morale_on, "pain_on": cr.pain_on, "pain": cr.pain,
             "morale": body.morale_bonus(ch),
-            "changed": cl.differs(ch, cr), "temp_hp": cr.temp_hp + sum(s.temp_hp_left for s in cr.statuses if s.active),
+            "changed": cl.differs(ch, cr), "temp_hp": thp.shown(cr.temp_hp, cr.statuses),
             "stats": {k: v for k, v in ((a, value(ctx, cr.stats.get(a, ""))) for a in ABILITIES) if v is not None}}
     defence = {**{k: n[k] for k in cac.KEYS}, "saves": n["saves"], "cmd": n["cmd"], "other": tuple((d.name, cl.dice(ctx, d.value)) for d in cr.defences if there(ctx, d)),
                "held": tuple(sorted(cg.held(ch, cr, ctx).items())) if cr.shares else ()}

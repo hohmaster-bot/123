@@ -14,6 +14,7 @@ from wp.core import effects as ef
 from wp.core import injuries as inj
 from wp.core import pain as pn
 from wp.core import skills as sk
+from wp.core import temp_hp as thp
 from wp.core import training as tr
 from wp.core import weapons as wpn
 from wp.core.damage import Pool
@@ -173,19 +174,34 @@ TEMP_HP_TARGET = "temp_hp"
 
 def temp_hp_own_effects(ch):
     """Own temp HP from effects (target temp_hp: manual source rows, own feats / items; owner, package 35, Q229
-    closed): the effect total minus the part damage already used (temp_hp_spent); never below 0."""
-    from wp.model import sheet_targets as stg
-    return max(0, stg.value(ch, TEMP_HP_TARGET) - ch.temp_hp_spent)
+    closed): the largest + the stacking ones, minus the part damage already used (temp_hp_spent); never below 0."""
+    return sum(temp_hp_own_left(ch))
+
+
+def temp_hp_own_max(ch):
+    """(the largest, the sum of the stacking ones) of the effects of target temp_hp with a plain number."""
+    ctx, blocked = context(ch), blk.blocked_types(ch, TEMP_HP_TARGET)
+    found = [(e.resolve(ctx), e.stacks) for _src, e in blk.active_effects(ch) if e.target == TEMP_HP_TARGET and not e.dice
+             and not ("any" in blocked or e.btype in blocked)]
+    return max([0] + [n for n, stacks in found if not stacks]), sum(n for n, stacks in found if stacks)
+
+
+def temp_hp_own_left(ch):
+    """The same after the damage: it takes the one that stands alone first (core/temp_hp.py)."""
+    alone, adding = temp_hp_own_max(ch)
+    return max(0, alone - ch.temp_hp_spent), max(0, adding - max(0, ch.temp_hp_spent - alone))
 
 
 def temp_hp_external(ch):
     """Temp HP held by active statuses (buffs: an external effect; shown in the statuses block, not as a source)."""
-    return sum(s.temp_hp_left for s in ch.statuses if s.active)
+    return thp.shown(0, ch.statuses)
 
 
 def temp_hp_total(ch):
-    """Temp HP "by button" + own effect temp HP + temp HP held by statuses with their own duration."""
-    return ch.temp_hp + temp_hp_own_effects(ch) + temp_hp_external(ch)
+    """Temp HP "by button", of the own effects and of the statuses: the largest counts, only stacking ones are added (queue task 40)."""
+    alone, adding = temp_hp_own_left(ch)
+    ones, more = thp.of_statuses(ch.statuses)
+    return thp.total([ch.temp_hp, alone] + ones, [adding] + more)
 
 
 def comfort_max(ch):
