@@ -194,6 +194,8 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `return_reaction(n=1)` reasons: nothing_spent
   - `set_addon_free(sid='', on=True)` reasons: not_found
   - `set_creature_actions(cid='', left=0)` reasons: out_of_range
+  - `set_creature_mind(cid='', morale=None, pain=None)`
+  - `set_creature_pain(cid='', value=0)` reasons: out_of_range
   - `set_creature_reactions(cid='', left=0)` reasons: out_of_range
   - `set_creature_row(cid='', count=0)`
   - `set_group_grants(wid='', entry=None)` reasons: bad_entry
@@ -617,6 +619,8 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
   - `set_creature_actions(cid='', left=0)` reasons: out_of_range
   - `set_creature_hp(cid='', value=0)` reasons: bad_amount
+  - `set_creature_mind(cid='', morale=None, pain=None)`
+  - `set_creature_pain(cid='', value=0)` reasons: out_of_range
   - `set_creature_reactions(cid='', left=0)` reasons: out_of_range
   - `set_creature_row(cid='', count=0)`
   - `set_drive_level(did='', level=0)`
@@ -803,7 +807,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `notebook` and on the commands that refresh every panel
 - returns: map
-- window: ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages.py
+- window: ui/layout_facts.py, ui/ns_life.py, ui/sheet_page.py, ui/tab_pages.py
 - `courts`: tuple[]
 - `drive_summary`: map
   - `distributed`: int
@@ -845,7 +849,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
-- window: app/class_row.py, app/creation_rows.py, app/creation_session.py, app/status_list.py, ui/cast_ui.py, ui/creation_pick.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/ns_head.py, ui/ns_resources.py, ui/pool_rows.py, ui/resources_block.py, ui/rest_dialog.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
+- window: app/class_row.py, app/creation_rows.py, app/creation_session.py, app/status_list.py, app/training_lines.py, ui/cast_ui.py, ui/creation_pick.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/ns_head.py, ui/ns_resources.py, ui/pool_rows.py, ui/resources_block.py, ui/rest_dialog.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
 - `account`: map
   - `attention`: int
   - `training`: int
@@ -1295,6 +1299,8 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
   - `set_creature_actions(cid='', left=0)` reasons: out_of_range
   - `set_creature_hp(cid='', value=0)` reasons: bad_amount
+  - `set_creature_mind(cid='', morale=None, pain=None)`
+  - `set_creature_pain(cid='', value=0)` reasons: out_of_range
   - `set_creature_reactions(cid='', left=0)` reasons: out_of_range
   - `set_creature_row(cid='', count=0)`
   - `set_drive_level(did='', level=0)`
@@ -1338,7 +1344,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: yes
 - refreshes on its topic `training` and on the commands that refresh every panel
 - returns: map
-- window: ui/dialogs.py, ui/header_block.py, ui/layout_facts.py, ui/lite_blocks.py, ui/ns_head.py, ui/sheet_page.py, ui/tab_downtime.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py, ui/xp_window.py
+- window: ui/dialogs.py, ui/header_block.py, ui/layout_facts.py, ui/lite_blocks.py, ui/ns_downtime.py, ui/ns_head.py, ui/ns_life.py, ui/sheet_page.py, ui/tab_downtime.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py, ui/xp_window.py
 - `attention`: int
 - `base_slots`: int
 - `comfort`: map

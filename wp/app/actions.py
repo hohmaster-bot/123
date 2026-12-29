@@ -65,6 +65,12 @@ def gain(session, act, craft=False):
     return abs(getattr(r.state, field) - getattr(ch, field))
 
 
+def after(session, act, field, injury="", craft=False):
+    """The field of the character after one press (it can be made: refusal() was None)."""
+    from wp.commands import dispatch
+    return getattr(dispatch(session.character, act["cmd"], **params(act, injury, craft)).state, field)
+
+
 def parts(session, act):
     """Where the number comes from: {"stat", "mod", "course", "least" (the least of the rule, when the ability is under
     it), "inside" (the course is added to the ability before the least and the factor)}; None = not by an ability."""

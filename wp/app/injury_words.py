@@ -4,6 +4,11 @@ from wp.core import injuries as inj
 from wp.i18n import i18n
 
 
+def price(severity):
+    """The pain an injury of this severity takes away: so much has to be there."""
+    return inj.SEVERITY[severity][0]
+
+
 def shown(tr, name):
     return tr("injury_name." + name) if name in inj.SEVERITY else name
 

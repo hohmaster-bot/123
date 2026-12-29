@@ -166,7 +166,6 @@ class NewDowntime(DowntimePage):
 
     def change(self, tr, s, act, craft, why):
         """"12 -> 8": the number of now and after one press (only now when it cannot be pressed)."""
-        from wp.commands import dispatch
         ch, field = s.character, "ov_craft" if craft else act["field"]
         if field == "heal":
             return self.injury_words(tr, ch)
@@ -174,7 +173,7 @@ class NewDowntime(DowntimePage):
             return ""
         show = ar.tenths if field == "base_points_tenths" else str
         now = show(getattr(ch, field))
-        return now if why else now + ARROW + show(getattr(dispatch(ch, act["cmd"], **actions.params(act, self.injury, craft)).state, field))
+        return now if why else now + ARROW + show(actions.after(s, act, field, self.injury, craft))
 
     @staticmethod
     def short_source(tr, s, act):

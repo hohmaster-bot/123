@@ -3,8 +3,7 @@ and comfort are spent in "Downtime" alone."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QWidget
 
-from wp.app import org_data
-from wp.core import injuries as inj
+from wp.app import injury_words, org_data
 from wp.i18n import numbers as num
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
@@ -30,7 +29,7 @@ class NewInjuries(HeroRows, InjuriesPage):
     def content(self, tr, s):
         words = {sv: tr("tabs_page.severity." + sv) for sv in SEVERITIES}
         self.title(tr("tabs_page.injuries.take"))
-        have, need = s.character.trauma, {sv: inj.SEVERITY[sv][0] for sv in SEVERITIES}
+        have, need = s.character.trauma, {sv: injury_words.price(sv) for sv in SEVERITIES}
         self.kept["take"] = self.buttons_line([(sv, tr("ns.life.take", name=words[sv].capitalize(), n=need[sv]), lambda sv=sv: self.run("add_injury", severity=sv), {
             "enabled": have >= need[sv], "tip": "" if have >= need[sv] else tr("ns.train.short", have=have, need=need[sv])}) for sv in SEVERITIES])
         self.title(tr("ns.life.injuries", n=len(self.rows)))

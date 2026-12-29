@@ -5305,6 +5305,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/ns_beasts.py:like:ask_text",
+   "area": "question",
+   "label": "Новое существо",
+   "kind": "ask_text",
+   "owner": "like",
+   "file": "wp/ui/ns_beasts.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/ns_face.py:choose:ask_path",
    "area": "question",
    "label": "Картинка существа",
@@ -5375,6 +5387,30 @@
    "target": "more",
    "duplicate": "",
    "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/quick_drag.py:new:ask_text",
+   "area": "question",
+   "label": "+ Новое колесо",
+   "kind": "ask_text",
+   "owner": "new",
+   "file": "wp/ui/quick_drag.py",
+   "frequency": "rare",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
+  },
+  {
+   "id": "question/wp/ui/quick_drag.py:to_wheel:ask_text",
+   "area": "question",
+   "label": "+ Новое колесо",
+   "kind": "ask_text",
+   "owner": "to_wheel",
+   "file": "wp/ui/quick_drag.py",
+   "frequency": "rare",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
   },
   {
    "id": "question/wp/ui/quick_panel.py:set_picture:ask_path",
@@ -19645,6 +19681,186 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.ability",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Способность",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.armor",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Доспех",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.base_buff",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Баф базы",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.buff",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Баф",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.consumable",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Расходник",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.debuff",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Дебаф",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.feat",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Черта",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.group",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Оружейная группа",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.poison",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Яд и другое",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.shield",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Щит",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.strike",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Усиление урона",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.style",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Стиль",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.thing",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Обычная вещь",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.worn",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Вещь на куклу",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.only_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Только сохранить",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ViewDialog:catalog:*/ViewDialog.pattern_button",
    "area": "window:ViewDialog:catalog:*",
    "label": "Выбрать из каталога...",
@@ -19659,20 +19875,8 @@
   {
    "id": "window:ViewDialog:catalog:*/ViewDialog.save_button",
    "area": "window:ViewDialog:catalog:*",
-   "label": "Сохранить в мой каталог",
+   "label": "Сохранить и взять",
    "kind": "button",
-   "owner": "ViewDialog",
-   "file": "wp/ui/create_dialog.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Создание своей вещи (пакет 79b)"
-  },
-  {
-   "id": "window:ViewDialog:catalog:*/ViewDialog.take",
-   "area": "window:ViewDialog:catalog:*",
-   "label": "И взять персонажу",
-   "kind": "check",
    "owner": "ViewDialog",
    "file": "wp/ui/create_dialog.py",
    "frequency": "setup",
@@ -19872,6 +20076,7 @@
    "id": "add_drive",
    "files": [
     "wp/ui/creation_history.py",
+    "wp/ui/ns_life.py",
     "wp/ui/tab_pages.py",
     "wp/app/creation.py"
    ],
@@ -19911,6 +20116,7 @@
   {
    "id": "add_injury",
    "files": [
+    "wp/ui/ns_life.py",
     "wp/ui/tab_pages.py"
    ],
    "frequency": "rare",
@@ -20495,7 +20701,8 @@
    "id": "create_creature",
    "files": [
     "wp/ui/creation_gift.py",
-    "wp/ui/creature_form.py"
+    "wp/ui/creature_form.py",
+    "wp/ui/ns_beasts.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -20810,6 +21017,7 @@
    "id": "edit_entry",
    "files": [
     "wp/ui/ns_catalog_card.py",
+    "wp/ui/ns_life.py",
     "wp/ui/run_action.py",
     "wp/ui/status_window.py",
     "wp/ui/tab_catalogs.py",
@@ -20996,6 +21204,7 @@
   {
    "id": "fire_trigger",
    "files": [
+    "wp/ui/ns_hero.py",
     "wp/ui/tab_pages2.py"
    ],
    "frequency": "combat",
@@ -21760,6 +21969,24 @@
    "note": ""
   },
   {
+   "id": "set_creature_mind",
+   "files": [
+    "wp/ui/ns_creature.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "set_creature_pain",
+   "files": [
+    "wp/ui/ns_creature.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
    "id": "set_creature_reactions",
    "files": [
     "wp/ui/creature_dots.py"
@@ -21821,6 +22048,7 @@
    "files": [
     "wp/ui/attack_list.py",
     "wp/ui/ns_abilities.py",
+    "wp/ui/ns_hero.py",
     "wp/ui/ns_techniques.py",
     "wp/ui/radial_window.py",
     "wp/ui/status_blocks.py",
@@ -21835,6 +22063,7 @@
    "id": "set_food",
    "files": [
     "wp/ui/item_dialogs.py",
+    "wp/ui/ns_things.py",
     "wp/app/creation.py",
     "wp/app/creation_session.py"
    ],
@@ -21855,6 +22084,7 @@
    "id": "set_held_by",
    "files": [
     "wp/ui/creation_pick.py",
+    "wp/ui/ns_hero.py",
     "wp/ui/tab_pages2.py",
     "wp/app/creation_session.py"
    ],
@@ -21945,6 +22175,7 @@
   {
    "id": "set_manual_condition",
    "files": [
+    "wp/ui/ns_hero.py",
     "wp/ui/status_list.py",
     "wp/ui/tab_pages2.py"
    ],
@@ -21978,6 +22209,7 @@
    "id": "set_money",
    "files": [
     "wp/ui/item_dialogs.py",
+    "wp/ui/ns_things.py",
     "wp/app/creation.py",
     "wp/app/creation_gifts.py",
     "wp/app/creation_session.py"
