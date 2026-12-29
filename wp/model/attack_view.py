@@ -219,7 +219,10 @@ def broken_bonuses(ch, item):
 
 
 def drum(ch, record, item):
+    from wp.model import attack_kind as akd
     out = list(dv.effect_bonuses(ch))
+    mine = [b for b in ef.bonuses_from(ch.statuses, dv.context(ch)) if b.target in ("attack_melee", "attack_ranged")]
+    out += [b for b in bo.for_kind(mine, akd.kind(record, item)) if b.target == bo.ATTACK]       # queue task 40
     out += _item_bonuses(ch, item)
     out += enchant_bonuses(ch, item)
     out += broken_bonuses(ch, item)

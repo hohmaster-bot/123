@@ -305,12 +305,14 @@
     {
      "target": "ac",
      "value": 1,
-     "btype": "insight"
+     "btype": "insight",
+     "note": "не действует, когда Ловкость не идёт в КД"
     },
     {
      "target": "save",
      "value": 1,
-     "btype": "insight"
+     "btype": "insight",
+     "note": "не действует, когда Ловкость не идёт в КД"
     }
    ],
    "text": "Статус заклинания «Precognition, Defensive»."

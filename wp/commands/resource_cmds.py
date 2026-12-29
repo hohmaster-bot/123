@@ -9,6 +9,7 @@ from wp.core import rest as rs
 from wp.commands import pool_cmds as pools
 from wp.commands.gear_cmds import LONG, SHORT, switch_off_items
 from wp.model import bridge
+from wp.model import creature_live as cl
 from wp.model import derived_view as dv
 from wp.model import blocks as blk
 from wp.model import ids
@@ -121,7 +122,7 @@ def short_rest(ch, spends=(), other_heal=0, extra_bp=0, keep_overcap=False):
         new = replace(new, bp_current=min(new.bp_current, cap))
     # rest.md [OWNER]: after the spends the short rest clears ALL temp HP
     new = replace(new, temp_hp=0, statuses=tuple(replace(s, temp_hp_left=0) for s in new.statuses),
-                  creatures=tuple(replace(c, temp_hp=0) if c.temp_hp else c for c in new.creatures))      # package 96
+                  creatures=tuple(cl.rested(new, c) for c in new.creatures))      # package 96, queue task 40
     new = replace(new, statuses=ef.end_at(new.statuses, ef.SHORT_REST))     # package 72: "until the short rest"
     new = replace(new, temp_hp_spent=sum(dv.temp_hp_own_max(new)))     # own effect temp HP too (pkg 35)
     new = pools.restore_by(new, pools.SHORT_REST)      # resource pools with restore "short_rest" (package 13 C)

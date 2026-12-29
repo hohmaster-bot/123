@@ -15,6 +15,7 @@ from wp.app import spell_distance as sdi  # noqa: E402
 from wp.app import spell_reach as sreach  # noqa: E402
 from wp.app import ui_data  # noqa: E402
 from wp.core.damage import Pool  # noqa: E402
+from wp.model import derived_view as dv  # noqa: E402
 from wp.ui import cast_ui  # noqa: E402
 from wp.ui import ns_kit as nk  # noqa: E402
 
@@ -139,9 +140,9 @@ def _():
     w.card.fields["n"].setText("9")
     w.card.buttons["put"].click()
     nsk.settle(1)
-    got = s.character.temp_hp
+    got = dv.temp_hp_total(s.character)            # queue task 40: held by the status of the spell
     s.undo()
-    return got, s.character.temp_hp, s.character.mana.current
+    return got, dv.temp_hp_total(s.character), s.character.mana.current
 
 
 @S.case("no mana", "no mana: 'Cast' is grey and says why; the cost still stands in its column", (False, True))

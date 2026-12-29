@@ -41,8 +41,10 @@ def _counted(before, ch, status):
 def rolled(ch, note, typed):
     if note.target != ef.TEMP_HP or not note.source.startswith(FROM):
         return None
-    st = next((s for s in ch.statuses if s.sid == note.source[len(FROM):] and s.active and ef.holds_temp_hp(s)), None)
-    if st is None:
-        return None
+    st = next((s for s in ch.statuses if s.sid == note.source[len(FROM):]), None)
+    if st is not None and not ef.holds_temp_hp(st):
+        return None                            # an instant one: the typed number, till the short rest
+    if st is None or not st.active:
+        return ch                              # it has ended: there is nothing left to hold them
     n = max(st.temp_hp_left, changes.typed_total(note.amount, note.params.get("dice", ""), typed))
     return replace(ch, statuses=tuple(replace(s, temp_hp_left=n) if s.sid == st.sid else s for s in ch.statuses))

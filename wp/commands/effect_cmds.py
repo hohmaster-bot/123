@@ -34,9 +34,12 @@ def _owner(ch, collection, oid):
     return key, rec
 
 
-def _effect(form, old=None):
+def _effect(form, old=None, collection=""):
     try:
-        return ef.build(form, old)
+        e = ef.build(form, old)
+        if e.rolled() and collection != "statuses":      # queue task 40: only the start of a status asks for the throw
+            raise CommandError("a die of temporary HP needs a status", "temp_dice_status_only")
+        return e
     except ef.EffectFormError as e:
         raise CommandError("%s %s" % (e.reason, ", ".join(e.values)), e.reason, values=e.values)
 
@@ -58,7 +61,7 @@ def _index(effects, index):
 def effect_add(ch, collection="", oid="", form=None, field=""):
     key, rec = _owner(ch, collection, oid)
     field = _field(collection, field)
-    e = _effect(form)
+    e = _effect(form, None, collection)
     new = _put(ch, collection, key, rec, field, tuple(getattr(rec, field)) + (e,))
     return commit(new, "effect_add", "%s %s %s" % (collection, oid, e.target), {"index": len(getattr(rec, field))})
 
@@ -69,7 +72,7 @@ def effect_change(ch, collection="", oid="", index=0, form=None, field=""):
     field = _field(collection, field)
     have = list(getattr(rec, field))
     i = _index(have, index)
-    have[i] = _effect(form, have[i])
+    have[i] = _effect(form, have[i], collection)
     return commit(_put(ch, collection, key, rec, field, have), "effect_change", "%s %s #%d" % (collection, oid, i))
 
 

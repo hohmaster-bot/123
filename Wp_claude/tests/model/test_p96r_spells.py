@@ -145,6 +145,50 @@ def _():
     return dfv.dr(all_of(15, "righteous_might")), sv.size(all_of(14, "enlarge_person", "legendary_proportions"))
 
 
+@S.case("again", "Aid cast again while it lasts: 5 + 6 = 11 thrown, 8 damage, then 2 + 6: 8, held by the status; it ends: 0", (11, 3, 8, 0, 0))
+def _():
+    from wp.commands import dispatch as d
+    def thrown(ch, n):
+        return d(ch, "run_trigger_action", nid=[x for x in ch.trigger_notes if not x.handled][-1].nid, typed=n).state
+    a = thrown(put(hero(6, "aid")), 5)
+    hit = d(a, "take_damage", amount=8).state
+    b = thrown(put(hit), 2)
+    return dv.temp_hp_total(a), dv.temp_hp_total(hit), dv.temp_hp_total(b), b.temp_hp, dv.temp_hp_total(d(b, "remove_status", sid=b.statuses[-1].sid).state)
+
+
+@S.case("saved before", "a hero of version .29.3 with Enlarge Person learned and on: opened now his copy is a buff of size: large; a row he changed stays", (0, "large", ()))
+def _():
+    import json
+    from wp.model.class_types import SpellStatus
+    from wp.storage import entry_fill
+    from wp.core import effects as ef
+    with open(entry_fill.PATH, encoding="utf-8") as f:
+        data = json.load(f)
+    row = data["spells"]["2026.12.29.4"]["enlarge_person"]["status_block"][0]
+    was = data["statuses"]["2026.12.29.4"]["spellauto_enlarge_person"]
+    ch = hero(6, "enlarge_person")
+    old = SpellStatus(**dict(row, text="words"))
+    on = ef.Status(was["name"], sid="e", source="spell:enlarge_person", effects=tuple(effect(e) for e in was["effects"]))
+    ch = replace(ch, spells=(replace(ch.spells[0], status_block=(old,)),), statuses=(on,))
+    got = entry_fill._filled_all(ch, "2026.12.29.3")
+    mine = entry_fill._filled_all(replace(ch, spells=(replace(ch.spells[0], status_block=(replace(old, rounds="7"),)),)), "2026.12.29.3")
+    return sps.on_cast(got.spells[0])[0], sv.size(got), sps.on_cast(mine.spells[0])
+
+
+@S.case("melee only", "a status with a bonus to melee attacks alone (Deadly Juggernaut) reaches the blow: 3 events = +3, a bow nothing", (3, 0))
+def _():
+    from wp.model.attack_view import drum
+    from wp.model.character import AttackRecord
+    ch = put(hero(6, "deadly_juggernaut"))
+    ch = dispatch(ch, "set_status_stacks", sid=ch.statuses[-1].sid, stacks=3).state
+    return tuple(bo.total(drum(ch, AttackRecord("r", "unarmed", "unarmed", kind=k), None), bo.ATTACK) for k in ("melee", "ranged"))
+
+
+@S.case("becomes large", "Frightful Aspect and Enlarge Person: two enlargements, the largest counts: large", "large")
+def _():
+    return sv.size(all_of(14, "frightful_aspect", "enlarge_person"))
+
+
 @S.case("no -1", "no status with a step of size writes the -1 to hit or the AC of the size beside it", [])
 def _():
     return [e["id"] for e in STATUSES.values() if any(x["target"] == "size_step" for x in e.get("effects", ()))

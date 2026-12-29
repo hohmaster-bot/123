@@ -2055,7 +2055,7 @@
   },
   {
    "id": "spellhand_burst_of_insight",
-   "name": "Всплеск озарения",
+   "name": "Всплеск интуиции",
    "name_en": "Burst Of Insight",
    "module": "classic",
    "made": "hand",
@@ -2388,9 +2388,8 @@
    "effects": [
     {
      "target": "ac",
-     "value": "min(5,1+max(0,level-2)/4)",
-     "btype": "deflection",
-     "situational": "пока все оружия не брошены"
+     "value": "max(0,min(5,1+max(0,level-2)/4)-events)",
+     "btype": "deflection"
     }
    ],
    "text": "Статус заклинания «Hedging Weapons»."
@@ -2984,6 +2983,12 @@
      "target": "skill:stealth",
      "value": 4,
      "btype": "flat"
+    },
+    {
+     "target": "miss_chance",
+     "value": 20,
+     "btype": "flat",
+     "note": "Шаг хамелеона (дальше 5 футов)"
     }
    ],
    "text": "Статус заклинания «Chameleon Stride»."
@@ -3115,6 +3120,11 @@
      "target": "damage",
      "value": "min(level,events)",
      "btype": "morale"
+    },
+    {
+     "target": "skill:animal_handling",
+     "value": "min(level,events)",
+     "btype": "competence"
     }
    ],
    "text": "Статус заклинания «Saddle Surge»."
@@ -7756,7 +7766,7 @@
   },
   {
    "id": "spellhand_resist_energy_fire",
-   "name": "Сопротивление энергии: огонь",
+   "name": "Огонь: сопротивление",
    "name_en": "Resist Energy",
    "module": "classic",
    "made": "hand",
@@ -7774,7 +7784,7 @@
   },
   {
    "id": "spellhand_resist_energy_cold",
-   "name": "Сопротивление энергии: холод",
+   "name": "Холод: сопротивление",
    "name_en": "Resist Energy",
    "module": "classic",
    "made": "hand",
@@ -7792,7 +7802,7 @@
   },
   {
    "id": "spellhand_resist_energy_electricity",
-   "name": "Сопротивление энергии: электричество",
+   "name": "Электричество: сопротивление",
    "name_en": "Resist Energy",
    "module": "classic",
    "made": "hand",
@@ -7810,7 +7820,7 @@
   },
   {
    "id": "spellhand_resist_energy_acid",
-   "name": "Сопротивление энергии: кислота",
+   "name": "Кислота: сопротивление",
    "name_en": "Resist Energy",
    "module": "classic",
    "made": "hand",
@@ -7828,7 +7838,7 @@
   },
   {
    "id": "spellhand_resist_energy_sonic",
-   "name": "Сопротивление энергии: звук",
+   "name": "Звук: сопротивление",
    "name_en": "Resist Energy",
    "module": "classic",
    "made": "hand",
@@ -7846,7 +7856,7 @@
   },
   {
    "id": "spellhand_resist_energy_communal_fire",
-   "name": "Общее сопротивление энергии: огонь",
+   "name": "Огонь: общее сопротивление",
    "name_en": "Resist Energy, Communal",
    "module": "classic",
    "made": "hand",
@@ -7864,7 +7874,7 @@
   },
   {
    "id": "spellhand_resist_energy_communal_cold",
-   "name": "Общее сопротивление энергии: холод",
+   "name": "Холод: общее сопротивление",
    "name_en": "Resist Energy, Communal",
    "module": "classic",
    "made": "hand",
@@ -7882,7 +7892,7 @@
   },
   {
    "id": "spellhand_resist_energy_communal_electricity",
-   "name": "Общее сопротивление энергии: электричество",
+   "name": "Электричество: общее сопротивление",
    "name_en": "Resist Energy, Communal",
    "module": "classic",
    "made": "hand",
@@ -7900,7 +7910,7 @@
   },
   {
    "id": "spellhand_resist_energy_communal_acid",
-   "name": "Общее сопротивление энергии: кислота",
+   "name": "Кислота: общее сопротивление",
    "name_en": "Resist Energy, Communal",
    "module": "classic",
    "made": "hand",
@@ -7918,7 +7928,7 @@
   },
   {
    "id": "spellhand_resist_energy_communal_sonic",
-   "name": "Общее сопротивление энергии: звук",
+   "name": "Звук: общее сопротивление",
    "name_en": "Resist Energy, Communal",
    "module": "classic",
    "made": "hand",

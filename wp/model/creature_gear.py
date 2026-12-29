@@ -55,8 +55,8 @@ def places(ch, cr, ctx, die=None):
     moves += [n for _e, n in _effects(ch, cr, ctx, sv.CATEGORY, sv.STEP)]
     if die is not None:
         moves += [n for e, n in _effects(ch, cr, ctx, sv.DIE) if sv.in_scope(e.scope, die)]
-    said = [cdv.LADDER.index(e.note) for e, n in _effects(ch, cr, ctx, sv.SIZE) if n and e.note in cdv.LADDER]
-    return _own_place(cr), max([_own_place(cr)] + said) + sv.net(moves)
+    moves += [max(0, cdv.LADDER.index(e.note) - _own_place(cr)) for e, n in _effects(ch, cr, ctx, sv.SIZE) if n and e.note in cdv.LADDER]
+    return _own_place(cr), _own_place(cr) + sv.net(moves)
 
 
 def bonuses(ch, cr, ctx):

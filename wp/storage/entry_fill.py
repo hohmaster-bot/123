@@ -82,10 +82,37 @@ def _feats(ch, feat, old, new):
     return feats_catalog.granted({f.fid for f in ch.feats}, fresh, store.load_shipped("feats").entries, feat.fid, feat.source)
 
 
+def _rows(block):
+    """A status block without its long texts: is it still the shipped one."""
+    return [(r.name, r.kind, r.rounds, r.status, r.escape_dc) for r in block]
+
+
+def _statuses(ch, app):
+    """Queue task 40: a status of a spell or of the catalog on the sheet whose effects are still the shipped old ones gets the new."""
+    changed = _changes(app, "statuses")
+    if not changed or not ch.statuses:
+        return ch
+    from wp.catalog import store
+    from wp.catalog.item_fields import effect
+    now, by_name = {e["id"]: e for e in store.load_shipped("statuses").entries}, {}
+    for eid, old in ((k, v) for k, v in changed.items() if k in now):
+        by_name.setdefault(old["name"], []).append((tuple(effect(e) for e in old["effects"]), tuple(effect(e) for e in now[eid].get("effects", ())), now[eid]))
+    out = []
+    for st in ch.statuses:
+        if st.source.startswith(("spell:", CATALOG)):
+            for was, new, entry in by_name.get(st.name, ()):
+                if st.effects == was:
+                    st = dataclasses.replace(st, effects=new, kind=entry.get("kind", st.kind), name=entry.get("name", st.name))
+                    break
+        out.append(st)
+    return dataclasses.replace(ch, statuses=tuple(out)) if tuple(out) != tuple(ch.statuses) else ch
+
+
 def _spells(ch, app):
     """The spells taken from the catalog: a field that is still what the old entry gave."""
     changed = _changes(app, "spells")
     from wp.catalog import store
+    from wp.model.spell_blocks import from_entry
     shipped, out = None, []
     for sp in ch.spells:
         eid = sp.source[len(CATALOG):] if sp.source.startswith(CATALOG) else ""
@@ -95,7 +122,9 @@ def _spells(ch, app):
             if "damage" in changed[eid] and not sp.damage:            # package 91: the dice of the description
                 from wp.commands.catalog_take_cmds import _damage
                 sp = dataclasses.replace(sp, damage=_damage(now))
-            sp = dataclasses.replace(sp, **{k: type(old)(now.get(k, type(old)())) for k, old in changed[eid].items() if k != "damage"
+            if "status_block" in changed[eid] and _rows(sp.status_block) == _rows(from_entry(changed[eid])):      # queue task 40
+                sp = dataclasses.replace(sp, status_block=from_entry(now))
+            sp = dataclasses.replace(sp, **{k: type(old)(now.get(k, type(old)())) for k, old in changed[eid].items() if k not in ("damage", "status_block")
                                             if getattr(sp, k) == old})
         out.append(sp)
     return dataclasses.replace(ch, spells=tuple(out)) if tuple(out) != tuple(ch.spells) else ch
@@ -207,7 +236,7 @@ def fill(ch, app):
 def _filled_all(ch, app):
     ch = _classes(ch, app) if app and ch.class_info is not None else ch
     ch = _things(_weapons(_groups(ch, app), app), app) if app else ch
-    ch = _spells(ch, app) if app and ch.spells else ch
+    ch = _statuses(_spells(ch, app) if ch.spells else ch, app) if app else ch
     changed = _changes(app) if app else {}
     if not changed:
         return ch

@@ -40,7 +40,7 @@ def on_cast(spell):
 def picks(spell):
     """((the index of the row, its word), ...): the cast starts ONE of them, the player says which ("fire")."""
     rows = spell_blocks.of(spell) if spell is not None else ()
-    return tuple((i, row.name.rpartition(": ")[-1]) for i, row in enumerate(rows) if row.pick)
+    return tuple((i, row.name.partition(": ")[0]) for i, row in enumerate(rows) if row.pick)
 
 
 def asks(spell):

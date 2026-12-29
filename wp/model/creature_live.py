@@ -23,7 +23,7 @@ SIGNS = (("+-", "-"), ("--", "+"), ("-+", "-"))
 DICE = re.compile(r"^\s*(\d*)\s*[dD]\s*(\d+)")
 STATE = ("cid", "hp_current", "rounds_left", "active", "statuses", "actions_used", "reactions_used", "attacks_made", "throws_made", "count",
          "balance_current", "link", "bond", "changed", "template", "lasted", "inventory", "notes",
-         "morale_on", "pain_on", "pain", "temp_hp")      # what a card holds itself, whatever its ability says
+         "morale_on", "pain_on", "pain", "temp_hp", "temp_hp_spent")      # what a card holds itself, whatever its ability says
 STAND = "stand"
 SPEED, LAND = "speed", "land"
 CHOICE = "@choice"
@@ -67,7 +67,7 @@ def own_mod(ctx, name):
     text = str(ctx.cr.stats.get(stat, "")).strip()
     if not text:
         return 0
-    more = sum(int(e.resolve(ctx)) for s in ctx.cr.statuses if ef.is_effective(s) for e in s.effects
+    more = sum(int(e.resolve(ctx)) for s in ctx.cr.statuses if ef.is_effective(s) for e in ef.effects_of(s)
                if e.target == "stat:" + stat) if ctx.cr.statuses else 0
     if ctx.cr.shares:                          # package 89B: the mode of the owner makes it stronger too
         from wp.model import creature_gear as cg
@@ -158,12 +158,27 @@ def stand(ch, cr, hp_max, balance_max):
     from wp.model import creature_gear as cg
     lift += cg.guards(ch, cr, ctx) if cr.shares else ()
     out = replace(out, templates=(Template(tid=STAND, name=STAND, effects=lift),) if lift else ())
-    return replace(out, hp_current=cr.hp_current, temp_hp=cr.temp_hp, balance_current=max(0, cr.balance_current),
+    return replace(out, hp_current=cr.hp_current, temp_hp=cr.temp_hp, temp_hp_spent=cr.temp_hp_spent, balance_current=max(0, cr.balance_current),
                    negative_state=nst.STABILIZED if cr.hp_current < 0 else None)
+
+
+def temp_hp(ch, cr):
+    """All its temporary HP: typed, held by its statuses, given by an effect with a plain number."""
+    from wp.model import derived_view as dv
+    return dv.temp_hp_total(stand(ch, cr, 0, 0))
+
+
+def rested(ch, cr):
+    """The short rest clears all of them (RULES/resources.md)."""
+    from wp.model import derived_view as dv
+    if not (cr.temp_hp or cr.statuses or cr.feats):
+        return cr
+    cr = replace(cr, temp_hp=0, statuses=tuple(replace(s, temp_hp_left=0) if s.temp_hp_left else s for s in cr.statuses))
+    return replace(cr, temp_hp_spent=sum(dv.temp_hp_own_max(stand(ch, cr, 0, 0))))
 
 
 def back(cr, st):
     """The creature after what happened to its stand-in."""
-    return replace(cr, hp_current=st.hp_current, temp_hp=st.temp_hp, statuses=st.statuses, feats=st.feats,
+    return replace(cr, hp_current=st.hp_current, temp_hp=st.temp_hp, temp_hp_spent=st.temp_hp_spent, statuses=st.statuses, feats=st.feats,
                    balance_current=st.balance_current if cr.balance else cr.balance_current)
 

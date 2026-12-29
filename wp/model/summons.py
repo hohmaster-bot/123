@@ -21,7 +21,6 @@ from wp.core import bonuses as bo
 from wp.core import effects as ef
 from wp.core import formula as fm
 from wp.core import pain as pn
-from wp.core import temp_hp as thp
 from wp.core.triggers import TriggerNote
 from wp.model import body_view as body
 from wp.model import creature_ac as cac
@@ -190,7 +189,7 @@ def attack_rows(ch, cr, bs, ctx, bab, raised=0):
             n = (n or 0) + bab
         elif n is not None and ready is None:
             n += raised                        # package 88: the BAB inside its number grows with the bond
-        base, more = n, bo.total(bs, bo.ATTACK)
+        base, more = n, bo.total(bo.for_kind(bs, a.kind), bo.ATTACK)
         burst = a.bursts or a.spends and n is None and bool(a.damage)      # no roll to hit: the damage itself uses it up
         out.append({"name": a.name, "text": a.text, "kind": a.kind, "bonus": None if n is None else n + more,
                     "damage": _damage(ch, cr, ctx, a) if ready is None and n is not None else cl.dice(ctx, a.damage), "base": base, "more": more if n is not None else 0,
@@ -232,7 +231,7 @@ def block(ch, cr):
             "balance": cr.balance_current, "balance_max": balance_max(ch, cr), "link": cr.link, "cr": cr.cr,
             "bond": getattr(cb.carrier(ch, cr), "title", ""), "morale_on": cr.morale_on, "pain_on": cr.pain_on, "pain": cr.pain,
             "morale": body.morale_bonus(ch),
-            "changed": cl.differs(ch, cr), "temp_hp": thp.shown(cr.temp_hp, cr.statuses),
+            "changed": cl.differs(ch, cr), "temp_hp": cl.temp_hp(ch, cr),
             "stats": {k: v for k, v in ((a, value(ctx, cr.stats.get(a, ""))) for a in ABILITIES) if v is not None}}
     defence = {**{k: n[k] for k in cac.KEYS}, "saves": n["saves"], "cmd": n["cmd"], "other": tuple((d.name, cl.dice(ctx, d.value)) for d in cr.defences if there(ctx, d)),
                "held": tuple(sorted(cg.held(ch, cr, ctx).items())) if cr.shares else ()}

@@ -135,6 +135,7 @@ class Creature:
     pain_on: bool = False              # package 95: its own pain acts on its rolls
     pain: int = 0                      # its own pain, a number of the player
     temp_hp: int = 0                   # package 96 (Q698): temporary HP a spell gave it by dice; till the short rest, like those of the hero
+    temp_hp_spent: int = 0             # queue task 40: used up of the temporary HP its effects give by a plain number
 
     def __post_init__(self):
         freeze_fields(self, ("ac_cells", "saves", "speeds", "stats", "pay"))

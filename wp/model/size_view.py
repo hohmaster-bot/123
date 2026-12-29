@@ -28,7 +28,8 @@ def in_scope(scope, kind):
 
 
 def moves(ch):
-    return [v for t in (CATEGORY, STEP) if stg._has(ch, t) for _src, v, _note in stg.entries(ch, t)]
+    out = [v for t in (CATEGORY, STEP) if stg._has(ch, t) for _src, v, _note in stg.entries(ch, t)]
+    return out + [max(0, place - base(ch)) for _src, place in _said(ch, False)]       # "becomes large" is an enlargement: the largest one counts
 
 
 def die_moves(ch, kind=""):
@@ -36,10 +37,17 @@ def die_moves(ch, kind=""):
     return [e.resolve(ctx) for _src, e in blk.active_effects(ch) if e.target == DIE and in_scope(e.scope, kind)]
 
 
+def _said(ch, own):
+    """(source, place) of the effects "size"; own = those of the templates of the hero, else of everything that passes."""
+    if not stg._has(ch, SIZE):
+        return []
+    mine = {t.tid for t in ch.templates}
+    return [(src, cdv.LADDER.index(note)) for src, v, note in stg.entries(ch, SIZE) if v and note in cdv.LADDER and (src in mine) == own]
+
+
 def base(ch):
-    """The place of the size before the steps: the race, or the larger one an effect says."""
-    said = [cdv.LADDER.index(note) for _src, v, note in stg.entries(ch, SIZE) if v and note in cdv.LADDER] if stg._has(ch, SIZE) else []
-    return max([cdv.LADDER.index(ch.size)] + said)
+    """The place of the own size: the race, or the larger one a template says."""
+    return max([cdv.LADDER.index(ch.size)] + [place for _src, place in _said(ch, True)])
 
 
 def placed(place):

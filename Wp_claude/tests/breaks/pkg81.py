@@ -39,8 +39,8 @@ ENTRIES = [
     # ------------------------------------------------------------ C: stacks, damage taken, Vulnerability
     dict(id="p81-stack-bonus", file=EF, old="out.extend(e.as_bonus(s.name, ctx) for e in effects_of(s))",
          new="out.extend(e.as_bonus(s.name, ctx) for e in s.effects)", suites=PC, rule="C1: a status x3 counts three times"),
-    dict(id="p81-stack-own", file=EF, old="    if n <= 1 or status.attacks or uses_stacks(status):",
-         new="    if n <= 1 or status.attacks:", suites=PC, rule="C1: a status that reads stacks itself is not multiplied again"),
+    dict(id="p81-stack-own", file=EF, old="        return super().nominal(_Stacks(context, self.count))\n",
+         new="        return super().nominal(_Stacks(context, self.count)) * max(1, self.count)\n", suites=PC, rule="C1: a status that reads stacks itself is not multiplied again"),
     dict(id="p81-stack-flags", file=EF, old="    if n == 1 or e.value == ALL or e.note == REPLACE or",
          new="    if n == 1 or e.note == REPLACE or", suites=PC, rule="C1: 'all' is no amount"),
     dict(id="p81-stack-tick", file="wp/core/tick.py", old="amount = max(0, -ef.tick_hp(s))", new="amount = max(0, -s.per_tick_hp)",

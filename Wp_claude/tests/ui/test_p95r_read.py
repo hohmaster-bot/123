@@ -254,6 +254,25 @@ def _():
     return have, s.character.temp_hp, rows == 1 and len(s.fight_lines()) == n
 
 
+@S.case("temporary HP of a cast", "queue task 40: the 9 that was read after the cast (1d10 + the fixed part) stands at the status, nobody asks beside it, "
+        "no reminder is left; one undo takes all of it", (9, 0, [], 0))
+def _():
+    from wp.model import derived_view as dv
+    from wp.ui import cast_ui
+    s, w, _saw, _axe = ready()
+    s.character = replace(s.character, caster="mana", class_id="", class_info=None, level=5)
+    sp = spell(s, w, "false_life")
+    r = cast_ui.cast(w, rc._run(w), sp)
+    assert r is not None and r.ok, r
+    if not w.roll20.worker.jobs:                   # the damage is thrown apart: its button
+        rc.throw_damage(w, rc._run(w), st.last(w.tr, s))
+    came(w, (9, (4,)))
+    ch = s.character
+    got = sum(x.temp_hp_left for x in ch.statuses if x.active), ch.temp_hp, [n.nid for n in ch.trigger_notes if not n.handled and n.target == "temp_hp"]
+    assert s.undo().ok
+    return got + (dv.temp_hp_total(s.character),)
+
+
 @S.case("undone", "the throw was undone, or its line cancelled, before the answer: nothing is written", (0, 0))
 def _():
     s, w, _saw, _axe = ready()

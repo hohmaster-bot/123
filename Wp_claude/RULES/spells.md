@@ -92,7 +92,7 @@ metamagic surcharge stays in mana (assumption, open question). Not enough = refu
 
 ## The statuses of the spells [OWNER 2026-12-28, queue task 40]
 - Every spell of circles 0-3 whose text gives numbers starts its status by the cast (339 spells from the audit tables; what stays
-  only words: `ergo/data/spells/left_out.tsv`: enchanting a chosen weapon, a choice at the cast, DR that is used up). Of the
+  only words: `spells/left_out.tsv` in the archive `ergo/data/prepared.zip`: enchanting a chosen weapon, a choice at the cast, DR that is used up). Of the
   circles above: Enlarge / Reduce Person Mass, Animal Growth, Righteous Might, Legendary Proportions, Frightful Aspect.
 - Bless: morale +1 to hit and to saves against fear. Aid: the same + temporary HP 1d8 + caster level (at most +10). They do not add up,
   nor with the morale scale (one kind, morale). Divine Favor: luck, +1 to hit and weapon damage for each 3 caster levels (+1

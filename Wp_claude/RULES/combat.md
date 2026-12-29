@@ -248,7 +248,8 @@ same tick. A free attack by a maneuver is not built.
 - [OWNER 2026-12-28, queue task 40] The size as an EFFECT = so many steps up or down (target "size_step"; "size_category" of package
   89B only up). Hit, AC, CMB, CMD and the dice of the weapons follow from the size alone: a status never writes "-1 to hit" beside
   it. The own size of the hero is no bonus: a large hero enlarged is huge. Several enlargements: the largest; the largest up and
-  the largest down are added with their signs. "Becomes large" (target "size") = the larger of it and the own size, then the steps.
+  the largest down are added with their signs. "Becomes large" (target "size") of a status is
+  an enlargement too: with Enlarge together still large; of a template it is the own size.
   Smaller than small = tiny: hit and AC +2, CMB and CMD -2 (Pathfinder; Q706). Beyond huge nothing changes any more (Q706).
   A creature: the numbers of its card are those of its own size, the difference is added; the first die of its blows changes.
   Tests: model/test_p96r_size: Enlarge on a medium hero of 10 / 10: hit -1, AC 8, CMB 2, CMD 11.

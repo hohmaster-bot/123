@@ -18,9 +18,10 @@ Everything else (on / off, end, change the rounds, delete) is the status contain
 import re
 from dataclasses import replace
 
-from wp.commands import changes
+from wp.commands import changes, status_temp
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
+from wp.core import temp_hp as thp
 from wp.model import spell_blocks
 
 CATALOG = "catalog:"
@@ -103,6 +104,10 @@ def _put_on(ch, st, ticks, chosen=False):
     if have is None:
         r = REGISTRY["add_status"](ch, status=st, ticks=ticks, active=True)
         return r.state, r.state.statuses[-1].sid
+    if have.active and thp.by_dice(have):      # cast again while it lasts: thrown again, the larger number stays (RULES/resources.md)
+        ch, have = status_temp.start(ch, have)
+        if have.duration != ef.TICKS and have.duration == st.duration:
+            return ch, have.sid
     if st.nominal_rounds or have.nominal_rounds or chosen:
         was = have
         ch, have = _synced(ch, have, st)

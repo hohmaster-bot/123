@@ -121,6 +121,36 @@ def _():
     return shown(ch), shown(go(ch, "creature_end_status", cid=cid, sid="aid"))
 
 
+@S.case("creature spent", "a plain effect 2 x level = 10 on a creature of 20 HP: 6 damage: 4 left, HP 20; 6 more: 0, HP 18; the short rest leaves 0 "
+        "of an Aid of 11", (10, (4, 20), (0, 18), 0))
+def _():
+    from wp.model import creature_live as cl
+    ch = go(hero(), "create_creature", fields={"name": "Bear", "tier": "simple", "hp_max": "20"})
+    at = lambda c: (cl.temp_hp(c, c.creatures[0]), c.creatures[0].hp_current)      # noqa: E731
+    one = go(ch, "creature_add_status", cid="cr1", status=effect(ef.Effect("temp_hp", "2*level")))
+    a = go(one, "creature_damage", cid="cr1", amount=6)
+    aid = go(go(ch, "creature_add_status", cid="cr1", status=status_from_entry(AID, "aid")), "creature_temp_hp", cid="cr1", value=11, sid="aid")
+    return at(one)[0], at(a), at(go(a, "creature_damage", cid="cr1", amount=6)), at(go(aid, "short_rest"))[0]
+
+
+@S.case("late", "the note answered after the status ended gives nothing", 0)
+def _():
+    ch = on(hero(), status_from_entry(AID, "aid"))
+    nid = ch.trigger_notes[-1].nid
+    return total(go(go(ch, "remove_status", sid="aid"), "run_trigger_action", nid=nid, typed=5))
+
+
+@S.case("dice thing", "a die of temporary HP in an ability or a thing is refused with a reason, never 0 without a word", "temp_dice_status_only")
+def _():
+    from wp.commands import CommandError
+    from wp.model.character import Item
+    ch = replace(hero(), items=(Item("ring", "Ring"),))
+    try:
+        go(ch, "effect_add", collection="items", oid="ring", form={"target": "temp_hp", "value": "1d10+level"})
+    except CommandError as e:
+        return e.reason
+
+
 @S.case("split", "the die is cut out of a sum; inside brackets or multiplied it is not cut (and is refused, never 0 without a word)",
         [("1d10", "level"), ("1d8", "min(10,level)"), ("1d6", 2), ("", "2*1d6"), ("", "min(1d6,level)")])
 def _():

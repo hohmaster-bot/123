@@ -14,7 +14,7 @@ Morale is a bonus of type "morale" on all rolls (skills, saves, attacks, maneuve
 CMB, damage), not on the lucky attack die, the crit die or AC.
 Type names follow the legacy list (modifiers.py, read only).
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Optional, Tuple
 
 # types
@@ -140,6 +140,12 @@ def stack(bonuses):
     for t in set(best) | set(worst):
         total += winner(best.get(t, 0), worst.get(t, 0))
     return total
+
+
+def for_kind(bonuses, kind):
+    """The bonuses of STATUSES to melee or ranged attacks alone ("attack_melee", "attack_ranged"; thrown = ranged) as bonuses to this hit."""
+    mine = "attack_melee" if kind in ("", "melee") else "attack_ranged"
+    return [replace(b, target=ATTACK) if b.target == mine else b for b in bonuses]
 
 
 def winner(bonus, penalty):

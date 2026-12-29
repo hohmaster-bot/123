@@ -22,7 +22,7 @@ ENTRIES = [
          new="    try:", suites=G, rule="B: a gift costs nothing"),
     dict(id="p87a2-spell-one-cell", file="wp/app/radial_ways.py", old='for i, group in enumerate(groups[:spt.MOST - len(out) + first]):',
          new='for i, group in enumerate(()):', suites=C, rule="C3: two circles for a spell with a roll to hit"),
-    dict(id="p87a2-old-teleport", file="wp/storage/entry_fill.py", old="    ch = _spells(ch, app) if app and ch.spells else ch\n", new="",
+    dict(id="p87a2-old-teleport", file="wp/storage/entry_fill.py", old="_statuses(_spells(ch, app) if ch.spells else ch, app)", new="_statuses(ch, app)",
          suites=C, rule="C2, D2: the spells of an older file learn the roll to hit and lose the mark of a movement"),
     dict(id="p87a2-step-moves", file="wp/commands/move_cmds.py", old="    new = mvt.moved(new) if w.moves else new\n",
          new="    new = mvt.moved(new)\n", suites=M, rule="D1: a step of 5 feet is no movement"),
