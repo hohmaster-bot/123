@@ -65,10 +65,13 @@ def spell(sp):
 
 
 def overload_actions(sp):
-    """X of the overload (RULES/classes_magic.md: the casting time in actions). A reaction and minutes have no number of
-    actions there: the usual one (open question Q705)."""
-    price = of(getattr(sp, "casting_time", ""))
-    return int(rd.const("actions.standard")) if price.reactions or price.long else price.actions
+    """X of the overload (RULES/classes_magic.md: the casting time in actions). An immediate spell has its own number in
+    the data (1), minutes and hours count as a standard action (Q705)."""
+    text = getattr(sp, "casting_time", "")
+    price, own = of(text), read(text)[0].get("overload")
+    if own is not None:
+        return int(own)
+    return int(rd.const("actions.standard")) if price.long else price.actions
 
 
 def said(price):

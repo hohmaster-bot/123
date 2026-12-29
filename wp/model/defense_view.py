@@ -131,9 +131,9 @@ def modifier(ch, dtype):
 
 
 def spell_resistance(ch):
-    """Package 85: an SR marked "replace" (a brand) replaces a smaller one and never adds."""
-    alone = [int(v) for _src, v, note in stg.entries(ch, SR) if note == REPLACE]
-    return max([0, stg.value(ch, SR) - sum(alone)] + alone)
+    """Like the DR (Q709): the largest one, plus those that are marked as stacking. "replace" (a brand) never adds."""
+    ctx = dv.context(ch)
+    return _total([(src, e.resolve(ctx), e.note, e.stacks and e.note != REPLACE) for src, e in blk.active_effects(ch) if e.target == SR])
 
 
 def defense_view(ch):

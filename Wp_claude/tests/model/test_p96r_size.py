@@ -27,6 +27,8 @@ STATUS = {
     "jaw": (E("weapon_die_step", 2, scope="natural"),), "hollow": (E("weapon_die_step", -1, scope="melee_natural"),),
     "bark": (E("natural_armor_enhancement", "min(5,2+max(0,level-3)/3)", "enhancement"),),
     "bear": (E("natural_armor_enhancement", 2, "enhancement"),), "hide": (E("ac", 2, "natural"),),
+    "growth": (E("natural_armor_bonus", 2, "natural"),), "legend": (E("natural_armor_bonus", 6, "natural"),),
+    "sr12": (E("spell_resistance", 12),), "sr15": (E("spell_resistance", 15),), "sr_more": (E("spell_resistance", 3, stacks=True),),
 }
 
 
@@ -118,6 +120,29 @@ def _():
     ch = hero("medium", "hide", "bark")
     at = lambda n: dv.ac(replace(ch, level=n))                  # noqa: E731
     return dv.ac(ch), dv.ac(on(ch, "bear")), at(12), at(20), dv.ac(ch, "touch"), dv.ac(hero("medium", "bark"))
+
+
+@S.case("natural-spell", "[Q710] own natural armor 2 and Animal Growth 2: AC 14 (was 12); with Legendary Proportions the larger: 10 + 2 + 6 = 18; with "
+        "Barkskin (2 at level 5) 20; touch 10; without own natural armor 12", (14, 18, 20, 10, 12))
+def _():
+    both = hero("medium", "hide", "growth", "legend")
+    return (dv.ac(hero("medium", "hide", "growth")), dv.ac(both), dv.ac(on(both, "bark")), dv.ac(both, "touch"), dv.ac(hero("medium", "growth")))
+
+
+@S.case("natural-data", "[Q710] the three spells of the catalog give it this way", (2, 6, 6))
+def _():
+    import json
+    from _runner import ROOT
+    with open(os.path.join(ROOT, "wp", "catalog", "data", "statuses", "spells_hand.json"), encoding="utf-8") as f:
+        got = {e["id"]: {x["target"]: x["value"] for x in e.get("effects", ())} for e in json.load(f)["entries"]}
+    return tuple(got["spellhand_" + n].get("natural_armor_bonus") for n in ("animal_growth", "legendary_proportions", "frightful_aspect"))
+
+
+@S.case("sr", "[Q709] spell resistance 12 and 15: 15, not 27; one that is marked as stacking (3) is added: 18", (15, 18))
+def _():
+    from wp.model import defense_view as dfv
+    ch = hero("medium", "sr12", "sr15")
+    return dfv.spell_resistance(ch), dfv.spell_resistance(on(ch, "sr_more"))
 
 
 CARD = {"name": "Wolf", "tier": "simple", "hp_max": "13", "ac": "14", "cmb": "2", "cmd": "14",

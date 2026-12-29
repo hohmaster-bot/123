@@ -7462,6 +7462,7 @@
  "effects.temp_hint": "10 или 1d8 + level: куб спросят при включении",
  "effect_target.size_step": "Размер, шагов",
  "effect_target.weapon_die_step": "Куб оружия, шагов",
+ "effect_target.natural_armor_bonus": "Натуральный доспех сверх своего",
  "effect_target.natural_armor_enhancement": "Усиление натурального доспеха",
  "effects.scope.natural": "природные атаки",
  "effects.scope.melee_natural": "ближний бой и природные атаки",

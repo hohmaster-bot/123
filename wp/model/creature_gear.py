@@ -24,6 +24,7 @@ RESIST, DR, SR, MOVE, PERCENT = "resist:", "dr", "spell_resistance", "move:", "p
 HELD = (RESIST, DR, SR, MOVE)
 MEDIUM = "medium"
 HIDE = "natural_armor_enhancement"
+HIDE_BONUS = "natural_armor_bonus"      # Q710: a spell that gives natural armor
 FIRST_DIE = re.compile(r"\b\d+d\d+\b")
 
 
@@ -70,8 +71,8 @@ def bonuses(ch, cr, ctx):
 
 
 def natural_more(ch, cr, ctx):
-    """The enhancement of its natural armor: the largest one, on top of the number of the card."""
-    return max([0] + [n for _e, n in _effects(ch, cr, ctx, HIDE)])
+    """The enhancement of its natural armor and the natural armor of a spell: the largest of each, on top of the number of the card."""
+    return sum(max([0] + [n for _e, n in _effects(ch, cr, ctx, target)]) for target in (HIDE, HIDE_BONUS))
 
 
 def sized(ch, cr, ctx, text, kind=sv.NATURAL):

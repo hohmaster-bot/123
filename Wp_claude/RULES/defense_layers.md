@@ -19,6 +19,9 @@ flat, natural.
   natural armor (the largest of things and effects) inside the layer "natural"; two enhancements do not add up, the larger counts;
   not at the touch. Barkskin = +2, +1 for each 3 caster levels above 3, at most +5 at 12. Test: own 2, level 5 -> +2 = 4 (AC 14);
   level 12 -> +5 = 7 (AC 17); model/test_p96r_size.
+- [Q710, queue task 60] The natural armor a spell gives (target "natural_armor_bonus": Animal Growth 2, Legendary Proportions 6, Frightful
+  Aspect 6) is added to the own natural armor too; two such spells do not add up, the larger counts; not at the touch.
+  Test: own 2 and Animal Growth -> 4 (AC 14); with Legendary Proportions 2 + 6 = 8 (AC 18).
 
 ## Penalties, dodge, flat [OWNER, packages 4-5]
 - No negative layers. Every negative part is a penalty and lowers the base.

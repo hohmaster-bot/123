@@ -8366,7 +8366,7 @@
      "btype": "size"
     },
     {
-     "target": "ac",
+     "target": "natural_armor_bonus",
      "value": 2,
      "btype": "natural"
     },
@@ -8442,7 +8442,7 @@
      "btype": "size"
     },
     {
-     "target": "ac",
+     "target": "natural_armor_bonus",
      "value": 6,
      "btype": "natural"
     },
@@ -8487,7 +8487,7 @@
      "btype": "size"
     },
     {
-     "target": "ac",
+     "target": "natural_armor_bonus",
      "value": 6,
      "btype": "natural"
     },

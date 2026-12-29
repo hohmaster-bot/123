@@ -275,6 +275,7 @@ def ac_input(ch, flank_drops_shield=True, shield_enabled=True):
     parry = acm.base_parry(grades.armor(ch), ch.level, grades.shield(ch)) + rec.passive(ch, "parry") + stg.value(ch, "parry")
     return acm.AcInput(dex_mod=ability_mod(ch, "dex"), armor=armor_bonus(ch), parry=parry,
                        natural=max([it.natural for it in eq] or [0]), natural_more=max(0, stg.value(ch, "natural_armor_enhancement")),
+                       natural_bonus=max([0] + [n for _src, n, _note in stg.entries(ch, "natural_armor_bonus")]),
                        shield=0 if stg.value(ch, "shield_off") > 0 else shield_bonus(ch),
                        size_mod=size_mod(ch), max_dex=min(caps) + stg.value(ch, "max_dex") if caps else None,
                        overloaded=heavy_load(ch), shield_enabled=shield_enabled, touch_armor=touch_armor(ch),

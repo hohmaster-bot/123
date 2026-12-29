@@ -34,6 +34,7 @@ class AcInput:
     parry: int = 0                 # parry value (same type as armor)
     natural: int = 0
     natural_more: int = 0          # queue task 40: the enhancement of the natural armor, added to the largest natural armor
+    natural_bonus: int = 0         # Q710: the natural armor of a spell (Animal Growth), added to the own one as well
     shield: int = 0
     size_mod: int = 0
     max_dex: Optional[int] = None  # armor max Dex, None = no cap
@@ -172,6 +173,7 @@ def layer_parts(inp, use_parry=False, use_shield=True, lose_dex=False, touch=Fal
                          + bo.stack([b for b in items if b.btype == bo.ENHANCEMENT]))
         elif t == bo.NATURAL:
             values[t] = bo.stack([b for b in items if b.btype == t]) + (0 if touch or _blocked(inp, bo.ENHANCEMENT) else inp.natural_more)
+            values[t] += 0 if touch or _blocked(inp, bo.NATURAL) else inp.natural_bonus
         else:
             values[t] = bo.stack([b for b in items if b.btype == t])
     # untyped: positives to "flat", negatives to the penalty; other types without a layer (sacred,

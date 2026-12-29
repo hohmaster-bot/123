@@ -1,8 +1,8 @@
 {
  "format": "wipefinder.cast_times",
- "note": "Queue task 40, point 1 [OWNER 28 Dec 2026]: the price of a cast in a fight = its casting time. words = the beginnings of the words of a casting time (the original texts and the words the program shows); the first word found in the text wins. preset = a price of the constant actions.cost_presets; reactions = paid with a reaction; free = nothing; long = no price in a fight, only said. RULES/combat.md \"The price of a cast\".",
+ "note": "Queue task 40, point 1 [OWNER 28 Dec 2026]: the price of a cast in a fight = its casting time. words = the beginnings of the words of a casting time (the original texts and the words the program shows); the first word found in the text wins. preset = a price of the constant actions.cost_presets; reactions = paid with a reaction; overload = X of the overload where the price in actions says nothing (without it: a standard action; Q705); free = nothing; long = no price in a fight, only said. RULES/combat.md \"The price of a cast\".",
  "kinds": [
-  {"id": "immediate", "words": ["immediate", "немедл"], "reactions": 1},
+  {"id": "immediate", "words": ["immediate", "немедл"], "reactions": 1, "overload": 1},
   {"id": "swift", "words": ["swift", "shift", "быстр"], "preset": "shift"},
   {"id": "move", "words": ["move", "движ"], "preset": "move"},
   {"id": "standard", "words": ["standard", "стандарт"], "preset": "standard"},

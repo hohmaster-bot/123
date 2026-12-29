@@ -37,10 +37,10 @@ def spent(text, spell=None, **cast):
 for cid, text, want in (
         ("standard", "1 standard action", (2, 0, 4, ())), ("round", "1 round", (3, 0, 6, ())), ("full", "1 full-round action", (3, 0, 6, ())),
         ("swift", "1 swift action", (1, 0, 2, ())), ("move", "1 move action", (1, 0, 2, ())), ("free", "1 free action", (0, 0, 0, ())),
-        ("immediate", "1 immediate action", (0, 1, 4, ())), ("minutes", "10 minutes", (0, 0, 4, ("cast_long",))),
+        ("immediate", "1 immediate action", (0, 1, 2, ())), ("minutes", "10 minutes", (0, 0, 4, ("cast_long",))),
         ("hours", "8 hours", (0, 0, 4, ("cast_long",))), ("rounds", "3 rounds", (3, 0, 6, ("cast_rounds",))),
         ("empty", "", (2, 0, 4, ()))):
-    S.case(cid, "a cantrip (overload = twice the actions): " + (text or "no casting time"), want)(lambda text=text: spent(text))
+    S.case(cid, "a cantrip (overload = twice the actions, an immediate one counts 1, minutes 2: Q705): " + (text or "no casting time"), want)(lambda text=text: spent(text))
 
 
 @S.case("own", "the number of the spell and the one typed for this cast win over the casting time", ((1, 0), (0, 0)))

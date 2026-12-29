@@ -7462,6 +7462,7 @@
  "effects.temp_hint": "10 or 1d8 + level: the die is asked at the start",
  "effect_target.size_step": "Size, steps",
  "effect_target.weapon_die_step": "Weapon die, steps",
+ "effect_target.natural_armor_bonus": "Natural armor on top of the own",
  "effect_target.natural_armor_enhancement": "Enhancement of natural armor",
  "effects.scope.natural": "natural attacks",
  "effects.scope.melee_natural": "melee and natural attacks",
