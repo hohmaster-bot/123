@@ -32,6 +32,10 @@ Every session reads CLAUDE.md, so it holds only what every task needs. Read here
 | A button of the new screen has ONE of six looks (`nk.Button(look=...)`, `wp/ui/ns_look.py`); signs are drawn, never letters | 94B |
 | What the screen remembers for a hero: `wp/ui/hero_memory.py` (char_settings), no step of the undo | 94B |
 | Abbreviations only from `wp/i18n/abbreviations.json`; a text of the catalog shown outside `nk` widgets goes through `abbreviations.shown` | 94B |
+| A cast goes through `cast_ui.cast(win, run, spid, who)`; who = the hero, another, ids of creatures: one command, one undo | 95 |
+| The end of a window = `ok_box.buttons(tr, word)`: a button names its action, never "OK" (test_p95_cast "no OK") | 95 |
+| A page of the new screen = `ns_tabs.PAGES_OWN`; the former page stays for the former screen | 95 |
+| A message with line breaks for Roll20 is made by `roll_lines.finish` alone | 95 |
 | Every throw goes through `roll_copy.put`; its look is made in `wp/app/roll_line.py` / `roll_text.py` (`d20`, `number_box`), never a "/r" by hand; a new place = a line in `tests/ui/test_p95r_look.py` EVERY | 95R |
 | A suite with exact lines of the old look imports `tests/core/old_rolls.py` | 95R |
 | Signs of the page of Roll20 only in `wp/roll20/data/page.json`; what leaves the page are numbers (`page.py` READER) | 95R |
