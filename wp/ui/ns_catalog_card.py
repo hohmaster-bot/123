@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QScrollArea, QVBoxLayout
 from wp.app import catalog_columns as cc
 from wp.app import catalog_spells as cs
 from wp.app import catalog_words as cw
+from wp.app import create as cr
 from wp.app import creature_view as cv
 from wp.app import gear_data
 from wp.app import org_data
@@ -15,6 +16,7 @@ from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
+from wp.ui import create_dialog as cd
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
@@ -206,7 +208,11 @@ class EntryCard(Sheet):
         page, tr = self.page, self.page._tr
         keys = [k for k in MORE if not (k == "to_self" and self.row.kind != SPELLS) and not (k == "effects" and self.row.kind not in ui_data.effect_catalog_kinds())]
         keys += [k for k in FILES if page.session.editor_mode and not (k == "class_card" and self.row.kind != "classes")]
-        return nc.actions(page.block.win, self.buttons["more"], self.row.name, [(k, tr("tabs_page.catalogs." + k), lambda k=k: page.press(k)) for k in keys])
+        rows = [(k, tr("tabs_page.catalogs." + k), lambda k=k: page.press(k)) for k in keys]
+        kind, eid, win = self.row.kind, self.row.id, page.block.win
+        if cr.view_of(kind, self.row.entry):                   # package 99: an own one made of any entry
+            rows.insert(0, ("same", tr("own.same"), lambda: cd.same_as(win, kind, eid)))
+        return nc.actions(win, self.buttons["more"], self.row.name, rows)
 
     # ------------------------------------------------------------ a status: for whom
     def _status(self, tr, s, row):

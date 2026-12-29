@@ -151,11 +151,11 @@ def _keep(new, old, names):
     return replace(new, **{n: getattr(old, n) for n in names})
 
 
-def _merged(have, want, key, kept):
+def _merged(have, want, key, kept, source=SOURCE):
     out, seen = [], set()
     for x in have:
         k = getattr(x, key)
-        if not x.source.startswith(SOURCE):
+        if not x.source.startswith(source):
             out.append(x)
         elif k in want:
             seen.add(k)

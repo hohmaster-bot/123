@@ -89,7 +89,7 @@ def build(win):
     _act(win, v, "designs", lambda: __import__("wp.ui.design_dialog", fromlist=["x"]).open_designs(win))   # package 75
     _act(win, v, "design_load", lambda: __import__("wp.ui.design_dialog", fromlist=["x"]).load(win))
     _act(win, v, "notes", lambda: __import__("wp.ui.notes_dialog", fromlist=["x"]).open_notes(win))   # package 39
-    for key, page in (("settings", "settings"), ("catalog", "catalogs")):     # package 36 P1.3: top menus
+    for key, page in (("settings", "settings"), ("catalog", "catalogs"), ("own", "own")):     # package 36 P1.3: top menus
         a = QAction(win)
         a.triggered.connect(lambda _=False, pg=page: __import__("wp.ui.page_window", fromlist=["x"]).open_page(win, pg))
         bar.addAction(a)
@@ -167,6 +167,7 @@ def retranslate(win, tr):
     win.actions["editor"].setChecked(bool(getattr(win.session, "editor_mode", False)))
     win.actions["top.settings"].setText(tr("menu.settings"))
     win.actions["top.catalog"].setText(tr("menu.catalog"))
+    win.actions["top.own"].setText(tr("menu.own"))
     for screen in (sp.NEW, sp.OLD):
         win.actions["screen." + screen].setText(tr("menu.screen." + screen))
         win.actions["screen." + screen].setChecked(sp.shown(win) == screen)

@@ -151,6 +151,10 @@ class SpecialFields:
         own = status if kind == sf.OWN_STATUS else {}
         self.own_status = dict(own)
         self.status_name = QLineEdit(str(own.get("name", "")))
+        self.status_whom = QComboBox()                     # package 99: somebody else = the text and the timer
+        for w in ("", "others"):
+            self.status_whom.addItem(tr("press_status.whom." + (w or "self")), w)
+        self.status_whom.setCurrentIndex(max(0, self.status_whom.findData(own.get("whom") or "")))
         self.status_name.setPlaceholderText(tr("special.form.status_name"))
         self.status_rounds = _spin(own.get("full_ticks", 0), 0, special=tr("special.form.until_ended"))
         self.status_attacks = _spin(own.get("attacks", 0), 0, special=tr("special.form.any_attacks"))
@@ -221,6 +225,7 @@ class SpecialFields:
         add(tr("special.form.give_balance"), self.give_balance)
         add(tr("special.form.give_balance_max"), self.give_balance_max)
         add(tr("special.form.status"), _row(self.status, self.status_name, self.status_rounds, self.status_attacks))
+        add(tr("press_status.whom"), self.status_whom)
         add(tr("special.form.scope"), self.status_scope)
         add("", self.status_round)
         add("", self.status_moves)
@@ -270,6 +275,7 @@ class SpecialFields:
             for w in (self.status_name, self.status_rounds, self.status_attacks, self.status_effects):
                 w.setVisible(own)
             self.more.form.setRowVisible(self.status_scope, own and self.status_attacks.value() > 0)
+            self.more.form.setRowVisible(self.status_whom, own)
             self.more.form.setRowVisible(self.status_round, own)
             self.more.form.setRowVisible(self.status_moves, own)
             self.dc.setEnabled(bool(self.save.currentData()))
@@ -285,12 +291,14 @@ class SpecialFields:
             return {}
         rounds = self.status_rounds.value()
         out = {k: v for k, v in self.own_status.items()      # what the form does not show stays (package 85)
-               if k not in ("full_ticks", "attacks", "attack_scope", "this_round", "ends_on_move")}
+               if k not in ("full_ticks", "attacks", "attack_scope", "this_round", "ends_on_move", "whom")}
         ends = out.get("duration", "")
         out.update(id=sf.OWN_STATUS, name=name, effects=self.status_effects.value()["effects"],
                    duration="ticks" if rounds else ends if ends not in ("", "ticks") else "infinite")
         if rounds:
             out["full_ticks"] = rounds
+        if self.status_whom.currentData():
+            out["whom"] = self.status_whom.currentData()
         if self.status_attacks.value():
             out["attacks"] = self.status_attacks.value()
             if self.status_scope.currentData():

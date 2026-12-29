@@ -5,6 +5,7 @@ The entry keys are the Item field names; a card of armor says some of them under
 decode() raises ValueError / TypeError on a wrong shape."""
 import dataclasses
 
+from wp.catalog import technique_rows
 from wp.core import dice as dc
 from wp.core import natural as na
 from wp.core import rerolls as rr
@@ -79,7 +80,7 @@ DECODE = {"effects_off": lambda v: tuple(effect(d) for d in (v or ())),
           "effects_on": lambda v: tuple(effect(d) for d in (v or ())),
           "on_use": one_shots, "damage_parts": damage_parts, "throws": damage_parts, "pools": rt.grants_from_data,
           "natural_attacks": na.from_data, "rerolls": rr.from_data, "triggers": _triggers,
-          "qualification_abilities": _abilities, "usage": _usage}
+          "qualification_abilities": _abilities, "usage": _usage, "maneuvers": lambda v: technique_rows.records(v)}
 
 
 def decode(name, value):
@@ -114,7 +115,7 @@ def _row(rec, keep=()):
 ENCODE = {"effects_off": lambda v: [_row(e) for e in v], "effects_on": lambda v: [_row(e) for e in v],
           "on_use": one_shot_rows, "damage_parts": lambda v: [_row(p) for p in v],
           "throws": lambda v: [_row(p) for p in v], "pools": rt.grants_to_data,
-          "natural_attacks": na.to_data,
+          "natural_attacks": na.to_data, "maneuvers": lambda v: [technique_rows.row(m) for m in v],
           "rerolls": lambda v: [{"id": r.rrid, "name": r.name, "charges": r.charges_max, "recharge": r.recharge}
                                 for r in v],
           "triggers": lambda v: [_row(t, keep=("tid",)) for t in v],

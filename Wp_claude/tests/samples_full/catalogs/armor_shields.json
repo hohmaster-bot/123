@@ -1,7 +1,7 @@
 {
  "kind": "armor_shields",
  "format": 1,
- "app": "2026.12.29.7",
+ "app": "2026.12.30.1",
  "title": "Mine",
  "counter": 7,
  "retired": [
@@ -19,6 +19,7 @@
    "id": "own_full",
    "name": "word_name",
    "sample": true,
+   "from_friend": true,
    "short_name": "word_short_name",
    "source": "word_source",
    "name_i18n": {
@@ -121,6 +122,10 @@
    "triggers": [
     "word"
    ],
+   "maneuvers": [
+    "word"
+   ],
+   "maneuvers_on": true,
    "rerolls": [
     "word"
    ],

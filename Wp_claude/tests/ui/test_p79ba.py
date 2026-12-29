@@ -87,7 +87,7 @@ def _():
     d = open_view(w, "weapon")
     main = dict(cr.layout("weapon", d.fields))["main"]
     every = [k for _n, keys in cr.layout("weapon", d.fields) for k in keys if not k.startswith("@")]
-    have = [f.key for f in d.fields if f.key not in ("effects_off", "effects_on", "usage")]
+    have = [f.key for f in d.fields if f.key not in ("effects_off", "effects_on", "usage", "maneuvers")]       # each stands as its box
     return (d.sections["main"].opened() and not d.sections["extra"].opened() and not d.sections["all"].opened()
             and "name_en" not in main and set(have) <= set(every) and len(every) == len(set(every)))
 

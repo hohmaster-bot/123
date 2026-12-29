@@ -299,8 +299,11 @@ def open_form(win, form, oid="", title="", path=""):
     """Open the form of the sheet / a record / a catalog entry (only in the editor mode, owner decision 2; package
     52: the short forms of the player's own items and abilities also in play; package 79b: an entry with a view of its
     type is edited by it, wp/ui/create_dialog.py)."""
+    from wp.app import own_things
     if form in PLAY_FORMS and win.session.character is not None:
         pass
+    elif form.startswith(forms.CATALOG) and oid and own_things.is_own(win.session, form[len(forms.CATALOG):], oid):
+        pass                                   # package 99: the player's own entry, in the play too
     elif not getattr(win.session, "editor_mode", False) or win.session.character is None and not form.startswith(
             forms.CATALOG):
         return None

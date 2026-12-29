@@ -5,10 +5,12 @@ from dataclasses import replace
 from wp.catalog import feats_catalog as fcat
 from wp.catalog import item_fields as itf
 from wp.commands.base import CommandError
+from wp.model import press_status
 from wp.model.character import Feat
 from wp.model.class_types import ClassActive
 
 CATALOG = "catalog:"
+PRESSED = "_press"                     # the end of the id of the status a button gives
 
 
 def next_id(ch, entry):
@@ -37,13 +39,18 @@ def feat(ch, entry, cost):
             new = tuple(make("", d, source) for d in entry.get(coll, ()) if d["id"] not in have)
             brought += ["%s:%s" % (coll, getattr(r, key)) for r in new]
             fields[coll] = getattr(ch, coll) + new
+        if press_status.given(entry.get("use_status")):            # package 99: its button puts a status on
+            sid = fid + PRESSED
+            actives = (replace(actives[0], add_status=sid),) + actives[1:] if actives else (ClassActive("use", t.name, "", "", add_status=sid),)
+            fields["statuses"] += (press_status.made(entry["use_status"], sid, source),)
+            brought.append("statuses:" + sid)
     except (KeyError, ValueError, TypeError, AttributeError) as e:
         raise CommandError("bad entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
     one = Feat(fid=fid, title=t.name, flags=t.flags, source=source, cost=cost, effects=t.effects,
                granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools,
                natural_attacks=t.natural_attacks, metamagic=t.metamagic, usage=usage, actives=actives, text=t.desc,
                moves=bool(entry.get("moves", False)), brought=tuple(brought), choice_kind=str(entry.get("choice", "")),
-               triggers=races._triggers(entry), choice_options=tuple(str(x) for x in entry.get("choice_options", ())))
+               triggers=races._triggers(entry), numbers=races._numbers(entry), at_start=bool(entry.get("at_start", False)), choice_options=tuple(str(x) for x in entry.get("choice_options", ())))
     return replace(ch, feats=ch.feats + (one,), **fields)
 
 

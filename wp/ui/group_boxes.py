@@ -121,7 +121,7 @@ class ManeuverForm(SizedDialog, QDialog):
         area.setWidget(page)
         outer.addWidget(area, 1)
         lay = QVBoxLayout(page)
-        form = QFormLayout()
+        form = self.lines = QFormLayout()
         lay.addLayout(form)
         self.name = QLineEdit(str(self.row.get("name", "")))
         form.addRow(tr("create.row.name"), self.name)

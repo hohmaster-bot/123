@@ -71,6 +71,7 @@
   {"id": "image_extensions", "domain": "app", "type": "list", "item": "string", "default": ["png", "jpg", "jpeg", "gif", "svg", "webp"], "group": "images"},
   {"id": "char_portrait", "domain": "character", "type": "string", "default": "", "group": "character"},
   {"id": "char_portrait_at", "domain": "character", "type": "list", "item": "int", "default": [50, 50], "group": "character"},
+  {"id": "own_left", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_left", "domain": "character", "type": "enum", "default": "resources", "allowed": ["resources", "log"], "group": "character"},
   {"id": "screen_skills", "domain": "character", "type": "enum", "default": "mine", "allowed": ["mine", "knowledge", "all"], "group": "character"},
   {"id": "screen_spells_loved", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},

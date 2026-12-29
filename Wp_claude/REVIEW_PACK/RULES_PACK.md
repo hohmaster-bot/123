@@ -3247,6 +3247,27 @@ NAME: Novice 1, Pupil 2, Amateur 3, Experienced 4, Specialist 1 = 5, Specialist 
   card when it has one, below 0 = a warning (items_tabs.md "Money").
   Old characters are not migrated (D1).
 
+#### Own things [OWNER 2026-12-29, package 99: "a beta of the builder exists, it only has to be finished"; ergo/ux3_prompt.txt]
+- The page "Mine" (the top menu) shows every entry of the player's own catalogs: all / the hero has / from friends, by kind. Own
+  entries are edited in the play too; shipped ones only in the editor mode.
+- A copy on the hero FOLLOWS its entry: after an edit it changes with it, one undo step. Its STATE stays: charges left, HP of the
+  thing, its place, how many, the picks, what was paid. A field the player changed by hand on the sheet stays as he made it.
+  A full thing stays full: 3 of 3 -> 5 of 5; 2 of 3 -> 2 of 5; 3 of 3 -> 1 of 1. Trainings, spells, statuses, things, feats and
+  abilities follow; weapon groups as before (weapons.md "A group follows its catalog"); creatures, classes, skills do not (Q729).
+- A hero who was not open then: at his opening a line offers "Update on the hero" (everything the entry says is taken) or "Leave".
+- An entry that came by a code has the mark "from a friend"; the mark does not travel on.
+- "Into mine": an own ability of the tab "Class" and a special attack made for one hero become a feat of the own catalog; the one of the
+  sheet stays apart. An own weapon made after a pattern counts as that weapon ("Counts as").
+- The card at the right of a form is computed on a copy of the hero with the commands of the program (`wp/app/own_card.py`): never a
+  second calculation. The crit is said as the throw that confirms (combat.md "Crit"). The checks warn, they never forbid.
+  Tests: model/test_p99_follow, ui/test_p99_forms, ui/test_p99_own, ui/test_p99_card.
+- The button of an own ability, and a special attack, may put a status on: on oneself (its effects count) or on somebody else (the text and
+  the timer only, no number of the hero changes). A thing that is used gives its status to the hero as before (Q731).
+- A thing (worn, held, or a base buff) may bring special attacks: they are on the sheet while it is, and only while it is activated when
+  it says so. Taken off = they go; the star and the uses left stay while they are there.
+- A growing number is an ordinary formula said in words: "from level N so much" = at(level, ...), "+1 for every 4 BAB" = bab / 4 rounded
+  down. Any other formula stays the text it is. Tests: model/test_p99_gives, ui/test_p99_gives_ui.
+
 #### Sources by design [OWNER, package 50, D-SRC / D-SRC2]
 - D-SRC (owner, package 50): "Поскольку все изменения чарника у нас имеют конкретный источник, крайне важно, чтобы они (источники) располагались в расе, классе, предметах, квирках и так далее (по списку). И чтобы изменения были именно там. ПО ДИЗАЙНУ."
 - D-SRC2 (owner, package 50): "В крайнем случае статусы. Если способности дают временные изменения, то они создают статус (баф) при применении. Если постоянный бонус, то он просто учитывается. Если включить / выключить, то это по сути баф, который при условиях работает."

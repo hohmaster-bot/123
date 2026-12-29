@@ -91,7 +91,7 @@
   [["main", "resources.button.take_damage"], ["main", "resources.button.heal"], ["button", "tab.rest"], ["button", "layout.act.rare"]]
  ],
  "state_cells": ["number.ot", "number.pain", "number.morale", "number.load"],
- "menu": ["menu.character", "menu.view", "menu.settings", "menu.rules", "menu.catalog", "menu.help"],
+ "menu": ["menu.character", "menu.view", "menu.settings", "menu.rules", "menu.catalog", "menu.own", "menu.help"],
  "sheet": {
   "min_w": 760, "pref_w": 900, "gap": 16, "line": 22, "head": 28, "pad": 12,
   "sections": [

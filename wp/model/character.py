@@ -126,8 +126,7 @@ class Item:
     durability: int = 0                # hardness (HD) typed by the author (base)
     hp: int = 0                        # item HP typed by the author (base)
     masterwork: bool = False           # (activated or not): weapon +1 to hit (enhancement), armor / shield skill penalty -1
-    enchant: int = 0                   # enchantment level N (gear.md): weapon +N attack/damage/lucky,
-                                       # armor/shield +N bonus; all: hardness +2N, item HP +N
+    enchant: int = 0                   # enchantment level N (gear.md): weapon +N attack/damage/lucky, armor/shield +N; all: hardness +2N, HP +N
     hp_current: Optional[int] = None   # CURRENT item HP (None = at max); see wp/model/items.py
     destroyed: bool = False            # HP went below 0: destroyed for good (grey, cannot be activated)
     damage_small2: str = ""            # double weapon: second row (the other end)
@@ -168,6 +167,8 @@ class Item:
     parry_hardness: int = 0            # package 93: its hardness is so much higher against the damage of a parry
     twf_trained: bool = False          # package 93: its two ends need no feat for two weapons
     hidden_techniques: Tuple[str, ...] = ()   # package 94: its techniques the player put away (commands/main_cmds.py)
+    maneuvers: Tuple[Maneuver, ...] = ()      # package 99: the special attacks it brings (model/thing_sources.py)
+    maneuvers_on: bool = False                # ... only while it is activated
 
 
 @dataclass(frozen=True)
@@ -268,8 +269,7 @@ class Feat:
     rerolls: Tuple[Reroll, ...] = ()   # package 38 (decision 7): reroll charges this carrier grants
     pools: Tuple[PoolGrant, ...] = ()  # package 68: the resources this carrier brings (model/pool_sources.py)
     natural_attacks: Tuple[NaturalAttack, ...] = ()   # package 76: claws, a tail ... (model/natural.py)
-    held_by: str = ""                  # package 36 (decision 14): feat:<id> / item:<id> / quirk:<id> / status:<id> /
-                                       # text:<what>; "" = nothing holds it
+    held_by: str = ""                  # package 36 (decision 14): feat:<id> / item:<id> / quirk:<id> / status:<id> / text:<what>; "" = nothing
     held_kept: bool = True             # a text holder: kept (the manual checkbox)
     text: str = ""                     # the ability text (race abilities; narrative rules are text only)
     needs: str = ""                    # package 36: the ability this one needs (a chain: fly -> good flight)

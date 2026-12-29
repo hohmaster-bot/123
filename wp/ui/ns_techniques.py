@@ -4,6 +4,7 @@ former list stands in these cards."""
 from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import QHBoxLayout, QWidget
 
+from wp.app import own_things
 from wp.app import icons as ic
 from wp.app import main_facts as mf
 from wp.app import main_rows as mr
@@ -16,6 +17,7 @@ from wp.ui import icons as ui_icons
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import ns_own
 from wp.ui import quick_drag
 from wp.ui import roll_copy as rc
 from wp.ui.form_dialog import open_form
@@ -122,6 +124,8 @@ def technique_entries(block, m, rid):
     cells = quick_drag.cells(win, "maneuver", mid)
     if cells:
         out.append(("quick", tr("quick.to_panel"), lambda: quick_drag.put(win, cells[0])))
+    if own_things.is_sheet_attack(block.session, mid):         # package 99: made for this hero only
+        out.append(("to_mine", tr("own.to_mine"), lambda: ns_own.to_mine(win, "technique", mid)))
     return out
 
 

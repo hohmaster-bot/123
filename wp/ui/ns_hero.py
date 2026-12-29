@@ -7,6 +7,7 @@ from wp.app import gear_data as cc
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import tab_logic as tl
+from wp.ui.ns_own import to_mine
 from wp.ui.ns_rows import CATALOG, HeroRows
 from wp.ui.pool_rows import actions_menu
 from wp.ui.tab_class import ClassPage, class_lines
@@ -179,7 +180,7 @@ class NewClass(AbilityRows, ClassPage):
         cp.grey(self.low_buttons["class_magic"], cc.class_magic(s) is not None, "no_magic")
 
     def own_buttons(self, tr, f):
-        out = [self.by_press("own_edit", tr("tabs_page.class.own_edit"))]
+        out = [self.by_press("own_edit", tr("tabs_page.class.own_edit")), ("to_mine", tr("own.to_mine"), lambda: to_mine(self.block.win, "ability", f.fid), {"tip": tr("own.to_mine_tip")})]
         st = self.toggle_status(f)
         if st is not None:
             out += [("toggle", tr("ns.hero.on"), lambda: self.press("toggle"), {"checked": st.active}), self.by_press("status_edit", tr("tabs_page.class.status_edit"))]

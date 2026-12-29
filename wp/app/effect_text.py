@@ -49,6 +49,13 @@ def _formula(tr, v):
     return str(v).replace("stacks", tr("effect.stacks")).replace("events", tr("effect.events"))
 
 
+def _number(tr, v):
+    """A growing number in words (package 99): "from level 5 +2", "+1 for every 4 BAB"; another formula as before."""
+    from wp.app import grow_words as gw
+    text = str(v)
+    return gw.words(tr, text) if gw.read(text) and ("at(" in text or "/" in text) else value(_formula(tr, v))
+
+
 def value(v):
     v = str(v)
     return v.replace("-", "\u2212", 1) if v.startswith("-") else v if v.startswith("+") else "+" + v
@@ -63,7 +70,7 @@ def effect(tr, ch, e):
                   size=_first(tr, ["choice.size." + e.note]) or e.note, name=_named(ch, e.note or tail))
     kind = _first(tr, ["btype." + e.btype]) if e.btype not in ("", "flat") else None
     num = (" ".join([value(e.dice)] + [value(_formula(tr, e.value))] * bool(e.value)) if e.dice else   # package 73: "+1d6 +2"
-           value(_formula(tr, e.value))) if not e.stat_mod else "+" + tr("effect_target.stat_mod", stat=tr("stat." + e.stat_mod))
+           _number(tr, e.value)) if not e.stat_mod else "+" + tr("effect_target.stat_mod", stat=tr("stat." + e.stat_mod))
     tail = [x for x in (kind, e.dice, e.note) if x and (x != e.dice or e.stat_mod)]
     return "%s %s%s" % (target(tr, ch, e.target), num, " (%s)" % ", ".join(tail) if tail else "")
 

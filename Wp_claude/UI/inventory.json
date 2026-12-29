@@ -3709,6 +3709,18 @@
    "note": "Окно (ответ Q458); ещё путь: «Ещё», когда вкладки не помещаются"
   },
   {
+   "id": "menu:bar/top.own",
+   "area": "menu:bar",
+   "label": "Моё",
+   "kind": "menu",
+   "owner": "menus",
+   "file": "wp/ui/menus.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Моё» (пакет 99)"
+  },
+  {
    "id": "menu:bar/top.settings",
    "area": "menu:bar",
    "label": "Настройки",
@@ -5359,6 +5371,18 @@
    "kind": "ask_int",
    "owner": "ask_own",
    "file": "wp/ui/ns_feats.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/ns_own.py:save_file:ask_path",
+   "area": "question",
+   "label": "Сохранить в файл...",
+   "kind": "ask_path",
+   "owner": "save_file",
+   "file": "wp/ui/ns_own.py",
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
@@ -9613,6 +9637,18 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ChooserDialog/ChooserDialog.buttons.attack",
+   "area": "window:ChooserDialog",
+   "label": "Особая атака",
+   "kind": "button",
+   "owner": "ChooserDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ChooserDialog/ChooserDialog.buttons.base_buff",
    "area": "window:ChooserDialog",
    "label": "Баф базы",
@@ -12925,12 +12961,24 @@
    "note": "Редактор эффектов записи"
   },
   {
-   "id": "window:EffectDialog/EffectDialog.value",
+   "id": "window:EffectDialog/GrowBox.button",
    "area": "window:EffectDialog",
-   "label": "Значение, формула или кубик (NdN)",
+   "label": "Растёт...",
+   "kind": "button",
+   "owner": "GrowBox",
+   "file": "wp/ui/grow_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Редактор эффектов записи"
+  },
+  {
+   "id": "window:EffectDialog/GrowBox.line",
+   "area": "window:EffectDialog",
+   "label": "",
    "kind": "text",
-   "owner": "EffectDialog",
-   "file": "wp/ui/effect_dialog.py",
+   "owner": "GrowBox",
+   "file": "wp/ui/grow_box.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
@@ -13691,6 +13739,54 @@
    "target": "editor",
    "duplicate": "",
    "note": "Форма записи"
+  },
+  {
+   "id": "window:GrowDialog/GrowDialog.button[Отмена]",
+   "area": "window:GrowDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "GrowDialog",
+   "file": "wp/ui/grow_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Растущее число эффекта (пакет 99)"
+  },
+  {
+   "id": "window:GrowDialog/GrowDialog.button[Сохранить]",
+   "area": "window:GrowDialog",
+   "label": "Сохранить",
+   "kind": "button",
+   "owner": "GrowDialog",
+   "file": "wp/ui/grow_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Растущее число эффекта (пакет 99)"
+  },
+  {
+   "id": "window:GrowDialog/GrowDialog.kind",
+   "area": "window:GrowDialog",
+   "label": "С такого уровня столько / N за каждые столько",
+   "kind": "list",
+   "owner": "GrowDialog",
+   "file": "wp/ui/grow_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Растущее число эффекта (пакет 99)"
+  },
+  {
+   "id": "window:GrowDialog/GrowDialog.number[*]",
+   "area": "window:GrowDialog",
+   "label": "",
+   "kind": "number",
+   "owner": "GrowDialog",
+   "file": "wp/ui/grow_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Растущее число эффекта (пакет 99)"
   },
   {
    "id": "window:HpRollsDialog/HpRollsDialog.button[Отмена]",
@@ -16333,6 +16429,102 @@
    "note": "Дерево черт (задание 60 очереди)"
   },
   {
+   "id": "window:PageWindow:own/OwnPage.find",
+   "area": "window:PageWindow:own",
+   "label": "Найти своё",
+   "kind": "text",
+   "owner": "OwnPage",
+   "file": "wp/ui/ns_own.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Своё: список, карточка, код для друга (пакет 99)"
+  },
+  {
+   "id": "window:PageWindow:own/OwnPage.kinds.",
+   "area": "window:PageWindow:own",
+   "label": "Всё",
+   "kind": "button",
+   "owner": "OwnPage",
+   "file": "wp/ui/ns_own.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Своё: список, карточка, код для друга (пакет 99)"
+  },
+  {
+   "id": "window:PageWindow:own/OwnPage.make_button",
+   "area": "window:PageWindow:own",
+   "label": "Создать",
+   "kind": "button",
+   "owner": "OwnPage",
+   "file": "wp/ui/ns_own.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Своё: список, карточка, код для друга (пакет 99)"
+  },
+  {
+   "id": "window:PageWindow:own/OwnPage.paste_button",
+   "area": "window:PageWindow:own",
+   "label": "Вставить код",
+   "kind": "button",
+   "owner": "OwnPage",
+   "file": "wp/ui/ns_own.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Своё: список, карточка, код для друга (пакет 99)"
+  },
+  {
+   "id": "window:PageWindow:own/OwnPage.table",
+   "area": "window:PageWindow:own",
+   "label": "N, N, N",
+   "kind": "table",
+   "owner": "OwnPage",
+   "file": "wp/ui/ns_own.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Своё: список, карточка, код для друга (пакет 99)"
+  },
+  {
+   "id": "window:PageWindow:own/Strip.parts.all",
+   "area": "window:PageWindow:own",
+   "label": "Все",
+   "kind": "button",
+   "owner": "Strip",
+   "file": "wp/ui/ns_parts.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Своё: список, карточка, код для друга (пакет 99)"
+  },
+  {
+   "id": "window:PageWindow:own/Strip.parts.friends",
+   "area": "window:PageWindow:own",
+   "label": "От друзей",
+   "kind": "button",
+   "owner": "Strip",
+   "file": "wp/ui/ns_parts.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Своё: список, карточка, код для друга (пакет 99)"
+  },
+  {
+   "id": "window:PageWindow:own/Strip.parts.hero",
+   "area": "window:PageWindow:own",
+   "label": "У героя",
+   "kind": "button",
+   "owner": "Strip",
+   "file": "wp/ui/ns_parts.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Своё: список, карточка, код для друга (пакет 99)"
+  },
+  {
    "id": "window:PageWindow:rest/RestPage.buttons.long",
    "area": "window:PageWindow:rest",
    "label": "Долгий отдых",
@@ -18961,6 +19153,18 @@
    "note": "Окно особой атаки (пакет 83)"
   },
   {
+   "id": "window:SpecialDialog/SpecialDialog.button[Сохранить и ещё похожее]",
+   "area": "window:SpecialDialog",
+   "label": "Сохранить и ещё похожее",
+   "kind": "button",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
    "id": "window:SpecialDialog/SpecialDialog.button[Сохранить]",
    "area": "window:SpecialDialog",
    "label": "Сохранить",
@@ -19597,6 +19801,54 @@
    "note": "Редактор тем"
   },
   {
+   "id": "window:ViewDialog:catalog:*/AttacksBox.add_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Добавить особую атаку",
+   "kind": "button",
+   "owner": "AttacksBox",
+   "file": "wp/ui/attack_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/AttacksBox.change_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "AttacksBox",
+   "file": "wp/ui/attack_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/AttacksBox.list",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "",
+   "kind": "table",
+   "owner": "AttacksBox",
+   "file": "wp/ui/attack_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/AttacksBox.remove_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Убрать",
+   "kind": "button",
+   "owner": "AttacksBox",
+   "file": "wp/ui/attack_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ViewDialog:catalog:*/CostBox.kind",
    "area": "window:ViewDialog:catalog:*",
    "label": "Что тратит",
@@ -19759,6 +20011,54 @@
    "kind": "button",
    "owner": "OrgLinesBox",
    "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/PressStatusBox.name",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Название статуса",
+   "kind": "text",
+   "owner": "PressStatusBox",
+   "file": "wp/ui/press_status_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/PressStatusBox.rounds",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Раундов",
+   "kind": "number",
+   "owner": "PressStatusBox",
+   "file": "wp/ui/press_status_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/PressStatusBox.text",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Текст",
+   "kind": "text",
+   "owner": "PressStatusBox",
+   "file": "wp/ui/press_status_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/PressStatusBox.whom",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "На кого",
+   "kind": "list",
+   "owner": "PressStatusBox",
+   "file": "wp/ui/press_status_box.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
@@ -20055,7 +20355,7 @@
   {
    "id": "window:ViewDialog:catalog:*/TableField.table",
    "area": "window:ViewDialog:catalog:*",
-   "label": "Группа оружия",
+   "label": "Кубов, Куб d, + число, Тип",
    "kind": "table",
    "owner": "TableField",
    "file": "wp/ui/form_table.py",
@@ -20233,6 +20533,18 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.again_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Сохранить и ещё похожее",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ViewDialog:catalog:*/ViewDialog.cancel_button",
    "area": "window:ViewDialog:catalog:*",
    "label": "Отмена",
@@ -20260,6 +20572,18 @@
    "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.armor",
    "area": "window:ViewDialog:catalog:*",
    "label": "Доспех",
+   "kind": "button",
+   "owner": "ViewDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ViewDialog.kinds.attack",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Особая атака",
    "kind": "button",
    "owner": "ViewDialog",
    "file": "wp/ui/create_dialog.py",
@@ -20611,7 +20935,8 @@
     "wp/ui/run_action.py",
     "wp/ui/status_window.py",
     "wp/ui/strike_strip.py",
-    "wp/ui/tab_class.py"
+    "wp/ui/tab_class.py",
+    "wp/app/own_card.py"
    ],
    "frequency": "combat",
    "target": "statuses",
@@ -20759,6 +21084,7 @@
    "id": "add_status",
    "files": [
     "wp/ui/status_blocks.py",
+    "wp/app/own_card.py",
     "wp/app/sharing.py"
    ],
    "frequency": "combat",
@@ -21788,6 +22114,15 @@
    "note": "Можно положить в ячейку"
   },
   {
+   "id": "follow_entry",
+   "files": [
+    "wp/app/own_things.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
+  },
+  {
    "id": "follow_groups",
    "files": [
     "wp/app/group_follow.py"
@@ -22297,6 +22632,7 @@
     "wp/ui/resources_block.py",
     "wp/ui/tab_abilities.py",
     "wp/app/ability_hits.py",
+    "wp/app/own_card.py",
     "wp/app/pool_texts.py",
     "wp/app/data/forms.json"
    ],
@@ -22474,7 +22810,8 @@
   {
    "id": "set_char_setting",
    "files": [
-    "wp/ui/hero_memory.py"
+    "wp/ui/hero_memory.py",
+    "wp/app/own_things.py"
    ],
    "frequency": "editor",
    "target": "settings.extra",
@@ -23149,6 +23486,7 @@
     "wp/ui/spell_status_ui.py",
     "wp/ui/status_window.py",
     "wp/app/form_tables.py",
+    "wp/app/own_card.py",
     "wp/app/status_add.py",
     "wp/app/data/forms.json"
    ],
@@ -23581,6 +23919,7 @@
   "window:FormDialog:items_unarmed",
   "window:FormDialog:sheet",
   "window:FormDialog:skills",
+  "window:GrowDialog",
   "window:HpRollsDialog",
   "window:ItemCard",
   "window:LayoutEditor",
@@ -23597,6 +23936,7 @@
   "window:OwnAbilityDialog",
   "window:PageWindow:catalogs",
   "window:PageWindow:feats",
+  "window:PageWindow:own",
   "window:PageWindow:rest",
   "window:PageWindow:settings",
   "window:PageWindow:statuses",

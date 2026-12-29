@@ -13,18 +13,19 @@ VIEWS, CHOOSER = forms.DEF["views"], forms.DEF["chooser"]
 SPECIAL = "@"                              # a field "@name" is a widget of its own (wp/ui/create_boxes.py)
 EFFECTS = {"@effects": "effects", "@effects_off": "effects_off", "@effects_on": "effects_on"}
 USAGE, COST = "@usage", "@cost"
-BOX_FIELDS = {"@orglines": "lines"}       # package 84: a box whose field has another name
+BOX_FIELDS = {"@orglines": "lines", "@attacks": "maneuvers", "@press_status": "use_status"}       # package 84: a box whose field has another name
 MANEUVERS, STANCES = "@maneuvers", "@stances"       # "@lines" too (package 83 D1)
 WEAPONS = "weapons"
 SECTIONS = ("main", "effects", "use", "extra", "all")
-NOT_SEEDED = ("id", "sample", "name_en", "name_i18n", "source")     # of a pattern: the new entry is not it
-ANY_OF_KIND = ("ability", "feat", "buff", "debuff", "poison", "strike")     # every entry of the kind can be the pattern
+NOT_SEEDED = ("id", "sample", "name_en", "name_i18n", "source", "from_friend")     # of a pattern: the new entry is not it
+ANY_OF_KIND = ("ability", "feat", "attack", "buff", "debuff", "poison", "strike")     # every entry of the kind can be the pattern
 BY_KIND = {"race_abilities": "race_ability", "class_abilities": "class_ability", "classes": "class", "skills": "skill",
            "trainings": "training", "summon_templates": "summon", "weapons": "weapon", "spells": "spell",
            "organizations": "organization"}
 BASE_KIND_OF_ITEMS = "base"
 GROUP_LEVELS = wpn.MAX_LEVEL               # the levels a weapon group or a style is trained in
 pool_slug = ids.slug                       # the id of an own resource made in a form
+new_id = ids.make_id                       # (a name, the ids that are taken) -> an id of a row
 
 
 def view_of(kind, entry):
@@ -40,6 +41,8 @@ def view_of(kind, entry):
             return "consumable"
         return "worn" if entry.get("slot") else "thing"
     if kind == "feats":
+        if entry.get("maneuvers") and not entry.get("effects") and not entry.get("use_cost") and not entry.get("cost"):
+            return "attack"                    # package 99: nothing but a special attack
         return "ability" if entry.get("use_cost") else "feat"
     if kind == "statuses":
         if entry.get("strike"):                # package 87A: a switch of the damage

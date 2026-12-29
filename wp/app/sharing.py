@@ -24,7 +24,8 @@ with io.open(PATH, encoding="utf-8") as _f:
 
 GROUPS, STATUSES, ORGS = "weapon_groups", "statuses", "organizations"
 ITEM_KINDS = convert.ITEM_KINDS      # the kinds that become an item
-IGNORED = ("id", "sample", "source")    # not the content of an entry
+FRIEND = "from_friend"                 # package 99: the mark of an entry that came by a code
+IGNORED = ("id", "sample", "source", FRIEND)    # not the content of an entry
 # the formula texts of an entry, by the list they sit in
 FORMULA_ROWS = {"effects": ("value",), "effects_off": ("value",), "effects_on": ("value",), "pools": ("max", "start"),
                 "actions": ("amount",), "damage_parts": ("dice_count", "flat"), "damage": ("dice_count", "flat", "times"),
@@ -148,6 +149,9 @@ def linked_of(session, kind, entry, sheet=False):
         return new
 
     main = rewrite(kind, entry, follow)
+    main.pop(FRIEND, None)                     # whose it was is said by the one who gets it
+    for x in out:
+        x["entry"].pop(FRIEND, None)
     return main, out
 
 
@@ -256,7 +260,7 @@ def _added(session, kind, entry, linked):
             have = next((e["id"] for e, layer in cs.merged(layer_of(k))
                          if layer != cs.SHIPPED and _same(e, fields)), None)
         if have is None:
-            result = catalog_dispatch(layer_of(k), "catalog_add_entry", fields=fields)
+            result = catalog_dispatch(layer_of(k), "catalog_add_entry", fields=dict(fields, **{FRIEND: True}))
             layers[k] = result.state
             have = result.info["id"]
             added.append((k, have, incoming))

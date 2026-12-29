@@ -56,7 +56,7 @@ def _menus():
 
 S.case("m-menus", "owner P1.3: Settings and Catalog are top menus next to View and Help; their tabs are gone; the "
        "Settings window changes a setting (font 13); the Catalog window lists the 167 feats a literate character is offered (queue task 60: + 150; 15 shipped: package 54: + 9 metamagic feats; package 55: + Gramotnost', which package 83 A11 does not offer to a literate one)",
-       ((False, False), ["Character", "View", "Settings", "Rules", "Catalog", "Help"], 13, 167))(_menus)
+       ((False, False), ["Character", "View", "Settings", "Rules", "Catalog", "Mine", "Help"], 13, 167))(_menus)
 
 
 def _narrative():

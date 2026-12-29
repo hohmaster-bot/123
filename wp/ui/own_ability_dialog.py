@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QLine
 from wp.app import gear_data as cc
 from wp.ui.create_boxes import EffectsBox, Section, recharge_box
 from wp.ui.dialog_size import SizedDialog
+from wp.ui.press_status_box import PressStatusBox
 from wp.ui.strike_box import StrikeBox
 from wp.ui import ok_box
 
@@ -63,6 +64,10 @@ class OwnAbilityDialog(SizedDialog, QDialog):
         self.strike = StrikeBox(win, p.get("strike") or {})
         self.extra.form.addRow(self.strike)
         lay.addWidget(self.extra)
+        self.gives_part = Section(tr("press_status.title"), bool(p.get("gives")))       # package 99: only a button gives one
+        self.gives = PressStatusBox(win, p.get("gives") or {})
+        self.gives_part.form.addRow(self.gives)
+        lay.addWidget(self.gives_part)
         lay.addStretch(1)
         gap = lay.contentsMargins().left() + lay.contentsMargins().right()
         self.mode = _choice(tr, "class_tab.mode.", cc.MODES, p.get("mode", "permanent"))
@@ -107,6 +112,7 @@ class OwnAbilityDialog(SizedDialog, QDialog):
     def sync(self):
         """A price only for a button; its amount only for a counted price."""
         button = self.mode.currentData() == "active"
+        self.gives_part.setVisible(button)
         for w, on in ((self.price, button), (self.price_amount, button and self.price.currentData() != "")):
             w.setEnabled(on)
 
@@ -121,4 +127,5 @@ class OwnAbilityDialog(SizedDialog, QDialog):
                 "cost": self.cost.value(),
                 "number_name": self.number_name.text().strip(), "number_formula": self.number_formula.text().strip(),
                 "metamagic_circles": self.meta_circles.value(), "metamagic_effect": self.meta_effect.text().strip(),
-                "metamagic_damage_percent": self.meta_pct.value(), "strike": self.strike.value()["strike"]}
+                "metamagic_damage_percent": self.meta_pct.value(), "strike": self.strike.value()["strike"],
+                "gives": self.gives.value()["use_status"] if self.mode.currentData() == "active" else None}

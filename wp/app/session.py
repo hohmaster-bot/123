@@ -145,14 +145,17 @@ class Session(Steps, Designs):
         """A catalog command (wp/catalog/catalog_cmds.py) on the layers of a kind (package 38 P5): the user layer is
         saved at once (the shipped file is never written); a refusal is a result; the topic is "catalogs"."""
         from wp.catalog.catalog_cmds import catalog_dispatch
+        from wp.app import own_things
+        layers = self.catalog(kind)
         try:
-            result = catalog_dispatch(self.catalog(kind), command, **params)
+            result = catalog_dispatch(layers, command, **params)
             cs.save(result.state.user)
         except (CommandError, cs.CatalogError) as e:
             return DispatchResult(False, reason=getattr(e, "reason", "catalog_error"),
                                   params=dict(getattr(e, "params", {})), info={"text": str(e)})
         self._catalogs[kind] = result.state
         group_follow.follow(self, kind, params.get("eid"))
+        own_things.follow(self, kind, params.get("eid"), layers)      # package 99: the copy on the hero, one undo step
         for fn in self._subscribers:
             fn(self.CATALOG_TOPICS)
         return DispatchResult(True, topics=self.CATALOG_TOPICS, info=dict(result.info))

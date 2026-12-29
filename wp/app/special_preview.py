@@ -10,18 +10,23 @@ from wp.rules_data import rules as rd
 SHOWN = 6                              # lines of the preview at most (UI, not a rule)
 
 
-def preview(session, tr, mid, params):
+def made(session, tr, mid, params):
+    """(the hero with the record as the form says it, the record); CommandError, ValueError, TypeError as the command."""
     ch = session.character
+    if mid:
+        r = dispatch(ch, "edit_maneuver", mid=mid, **params) if params else None
+        new, one = (r.state if r is not None else ch), mid
+    else:
+        r = dispatch(ch, "add_maneuver", **dict(params, name=params.get("name") or tr("special.form.title")))
+        new, one = r.state, r.info["mid"]
+    return new, next(x for x in new.maneuvers if x.mid == one)
+
+
+def preview(session, tr, mid, params):
     try:
-        if mid:
-            r = dispatch(ch, "edit_maneuver", mid=mid, **params) if params else None
-            new, one = (r.state if r is not None else ch), mid
-        else:
-            r = dispatch(ch, "add_maneuver", **dict(params, name=params.get("name") or tr("special.form.title")))
-            new, one = r.state, r.info["mid"]
+        new, m = made(session, tr, mid, params)
     except (CommandError, ValueError, TypeError) as e:
         return str(e)
-    m = next(x for x in new.maneuvers if x.mid == one)
     with rd.using(new):
         row = ar.maneuver_row(new, mv.view_one(new, m))
     if not row["rows"]:

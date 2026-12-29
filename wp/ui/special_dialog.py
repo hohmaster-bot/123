@@ -1,18 +1,21 @@
 """The window "Special attack" of a record of the character (package 83 C4): from the menu of an attack, from the list
 of maneuvers and from the creation window. A live line at the bottom shows how it will be copied."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QScrollArea,
+from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QScrollArea,
                                QVBoxLayout, QWidget)
 
 from wp.app import create as cr
+from wp.app import own_card
 from wp.app import press_data as pd
 from wp.app import quick_cells as qc
 from wp.app import special_form as sf
 from wp.app import special_preview as sp_view
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import live_card
 from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
+from wp.ui.ns_side import SideCard
 from wp.ui.special_fields import SpecialFields
 from wp.ui import ok_box
 
@@ -28,7 +31,13 @@ class SpecialDialog(SizedDialog, QDialog):
         data = sf.data_of(m) if m is not None else dict(preset or {})
         self.data = data
         self.setWindowTitle(tr("special.form.title"))
-        outer = QVBoxLayout(self)
+        whole = QHBoxLayout(self)
+        outer = QVBoxLayout()
+        whole.addLayout(outer, 1)
+        self.side = SideCard()                 # package 99: how it will be, and what is wrong with it
+        self.side.setFixedWidth(live_card.side_width())
+        self.side.setVisible(live_card.room(self))
+        whole.addWidget(self.side)
         area, page = QScrollArea(), QWidget()
         area.setWidgetResizable(True)
         area.setFrameShape(QScrollArea.NoFrame)
@@ -67,6 +76,12 @@ class SpecialDialog(SizedDialog, QDialog):
         box = ok_box.buttons(tr, "save")
         box.accepted.connect(self.accept)
         box.rejected.connect(self.reject)
+        if save is None:                       # package 99: the next one filled in the same way
+            again = Word(tr("create.save_again"))
+            again.setToolTip(tr("create.save_again_tip"))
+            again.setAutoDefault(False)
+            again.clicked.connect(lambda _=False: self.save_again())
+            box.addButton(again, QDialogButtonBox.ActionRole)
         outer.addWidget(box)
         area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.area, self.page = area, page
@@ -138,7 +153,20 @@ class SpecialDialog(SizedDialog, QDialog):
 
     def live(self):
         if self.fields is not None:
-            self.preview.setText(sp_view.preview(self.session, self.tr_, self.mid, self.params()))
+            params = self.params()
+            self.preview.setText(sp_view.preview(self.session, self.tr_, self.mid, params))
+            self.got = own_card.technique(self.session, self.tr_, self.mid, params, self.name.text().strip())
+            self.side.show_card(self.win, lambda card: live_card.fill(card, self.tr_, self.got, numbers=False))
+
+    def save_again(self):
+        """Saved, and the next window is filled from it, the cursor in its name."""
+        before = {m.mid for m in self.session.character.maneuvers}
+        self.accept()
+        if self.result() != QDialog.Accepted:
+            return None
+        mid = self.mid or next((m.mid for m in self.session.character.maneuvers if m.mid not in before), "")
+        m = next((x for x in self.session.character.maneuvers if x.mid == mid), None)
+        return open_special(self.win, "", dict(sf.data_of(m), mid=""), session=self.session, done=self.done_) if m is not None else None
 
     def accept(self):
         if not self.name.text().strip():

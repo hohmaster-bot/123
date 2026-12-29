@@ -17,8 +17,11 @@ from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.form_dialog import FormDialog, label_of
+from wp.ui.live_card import LiveCard, room, side_width
 
 WORN = "worn"
+CARDS = ("weapons", "armor_shields", "items", "spells", "statuses", "feats")       # the forms with the live card at the right
+WIDE = 0.95                             # at most this part of the screen is the width of a form with its card (UI)
 ENCHANT = ("enchant", "activation_day", "activation_decade")
 HIGH = 0.9                              # at most this part of the screen is the height of the form (UI)
 
@@ -28,7 +31,7 @@ class ViewDialog(FormDialog):
         self.view, self.preset, self.kind = view, dict(preset or {}), cr.kind_of(view)
         self.entry = cr._entry(win.session, self.kind, oid) if oid else {}
         self.start = {} if oid else self.seeded(win, pattern)
-        self.note = None
+        self.note, self.seed_id = None, pattern
         super().__init__(win, forms.CATALOG + self.kind, oid,
                          title or win.tr("create.title", what=win.tr("create.type." + view)), path)
         tr = win.tr
@@ -47,10 +50,19 @@ class ViewDialog(FormDialog):
         self.foot.addWidget(self.take)
         self.enchant_note()
         self.only_button, self.kinds = None, None
+        self.want_take = bool(take)
         if not oid:
             self.save_button.setText(tr("create.save"))
             self.two_buttons(tr)
             self.strip_of_kinds(tr, path, take)
+        self.again_button = Word(tr("create.save_again"))
+        self.again_button.setToolTip(tr("create.save_again_tip"))
+        self.again_button.setAutoDefault(False)
+        self.again_button.clicked.connect(lambda _=False: self.save_again())
+        bar = self.layout().itemAt(self.layout().count() - 1).layout()
+        bar.insertWidget(bar.indexOf(self.cancel_button), self.again_button)
+        self.next_form = None
+        self.live = LiveCard(self) if self.kind in CARDS else None
 
     def enchant_note(self):
         """Package 99: "+N" of a weapon that nobody can activate would do nothing, silently."""
@@ -88,6 +100,28 @@ class ViewDialog(FormDialog):
         self.only_button.clicked.connect(lambda _=False: self.save_as(False))
         bar = self.layout().itemAt(self.layout().count() - 1).layout()
         bar.insertWidget(bar.indexOf(self.save_button) + 1, self.only_button)
+
+    def roomy(self):
+        """The card at the right takes its part of the screen."""
+        super().roomy()
+        if self.kind in CARDS and room(self):
+            wide = (self.screen() or QGuiApplication.primaryScreen()).availableGeometry().width() * WIDE
+            self.scroll.setMinimumWidth(int(min(self.scroll.minimumWidth(), wide - side_width())))
+
+    def entry_now(self):
+        """The entry as the fields say it now; FormError = a field that cannot be read."""
+        raws = self.raws()
+        named = str(raws.get("name", "")).strip()
+        values = forms._schema_types(self.kind, forms.parse_all(self.fields, dict(raws, name=named or "?")))
+        values["name"] = named                 # no name yet is no reason to show no numbers
+        return cr.compose(self.view, dict(self.entry) if self.oid else self.start, values, self.drafts())
+
+    def save_again(self):
+        """"Save and another similar one" (package 99): the next form is filled from the one just saved, the cursor in its name."""
+        if not (self.save_as(self.want_take) if not self.oid else self.save()):
+            return None
+        self.next_form = same_as(self.win, self.kind, self.oid or self.new_id, self.want_take)
+        return self.next_form
 
     def save_as(self, take):
         self.take.setChecked(take)
@@ -162,8 +196,8 @@ class ViewDialog(FormDialog):
             w = cb.CostBox(self.win, values, spell=self.kind == "spells")
             grid.addRow(tr("create.cost.title"), w)
         else:
-            from wp.ui import group_boxes, org_boxes, strike_box
-            boxes = dict(group_boxes.BOXES, **{"@orglines": org_boxes.OrgLinesBox, "@strike": strike_box.StrikeBox})
+            from wp.ui import attack_box, group_boxes, org_boxes, press_status_box, strike_box
+            boxes = dict(group_boxes.BOXES, **{"@attacks": attack_box.AttacksBox, "@press_status": press_status_box.PressStatusBox, "@orglines": org_boxes.OrgLinesBox, "@strike": strike_box.StrikeBox})
             w = boxes[key](self.win, values.get(boxes[key].field, ()))
             w.group = self.oid or ""           # package 83 D: the kinds and stances of a saved style
             grid.addRow(tr("create." + key[1:]), w)
@@ -179,7 +213,7 @@ class ViewDialog(FormDialog):
 
     def use_pattern(self, eid):
         """The fields filled from a catalog entry; the new entry has its own id and the name "<name> (own)"."""
-        self.start = self.seeded(self.win, eid)
+        self.start, self.seed_id = self.seeded(self.win, eid), eid
         self.fields = self.load_fields()
         self.scroll.setWidget(self.make_body())
         self.roomy()
@@ -237,13 +271,15 @@ class ViewDialog(FormDialog):
         return r
 
     def save_old(self):
-        self.results = list(forms.apply(self.session, self.form, self.raws(), self.oid))
         changed = {}
+        for _kind, (_command, fields) in forms.plan(self.session, self.form, self.raws(), self.oid):
+            changed.update({k: v for k, v in fields.items() if k != "eid"})
+        self.results = []
         for key, v in self.drafts().items():
             old = self.entry.get(key)
             if (v or None) != (old or None):
-                changed[key] = v if v is not None else {} if key in ("usage", "use_cost", "strike") else []
-        if changed and all(r.ok for r in self.results):
+                changed[key] = v if v is not None else {} if key in ("usage", "use_cost", "strike", "use_status") else []
+        if changed:                            # one command: the copy on the hero follows it in one undo step (package 99)
             self.results.append(self.session.catalog_command(self.kind, "catalog_edit_entry", eid=self.oid, **changed))
         if self.kind == "weapon_groups" and all(r.ok for r in self.results):
             self.results.extend(cr.refresh_group(self.session, self.oid))
@@ -346,9 +382,23 @@ def open_view(win, view, oid="", title="", path="", take=False, preset=None, pat
     return show(win, ViewDialog(win, view, oid, title, path, take, preset, pattern))
 
 
+def edit_own(win, kind, oid, title=""):
+    """The form of an own entry, in the play too (package 99): the one of its type, else the plain one."""
+    return edit_dialog(win, kind, oid, title) or show(win, FormDialog(win, forms.CATALOG + kind, oid, title))
+
+
+def same_as(win, kind, eid, take=False):
+    """"Make a similar one" (package 99): the form of a new entry, filled from this one."""
+    entry = cr._entry(win.session, kind, eid)
+    view = cr.view_of(kind, entry) if entry else ""
+    return open_view(win, view, take=take, pattern=eid) if view else None
+
+
 def edit_dialog(win, kind, oid, title=""):
-    """The form of the type of this entry, or None (a kind without a view keeps the plain form)."""
-    if not getattr(win.session, "editor_mode", False):
+    """The form of the type of this entry, or None (a kind without a view keeps the plain form). A shipped entry only in the editor mode,
+    the player's own ones always (package 99)."""
+    from wp.app import own_things
+    if not getattr(win.session, "editor_mode", False) and not own_things.is_own(win.session, kind, oid):
         return None
     entry = cr._entry(win.session, kind, oid)
     view = cr.view_of(kind, entry) if entry else ""

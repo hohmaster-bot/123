@@ -221,6 +221,12 @@
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed. folders: only drawings (px, shares, degrees).",
   "folders": {"wp/ui/skins/": "package 97: the painters of the skins, px and shares of the drawings (UI, not a rule)"},
   "named": {
+   "wp/ui/press_status_box.py": {"MANY": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)"},
+   "wp/ui/create_dialog.py": {"WIDE": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)", "HIGH": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)"},
+   "wp/app/own_card.py": {"ATTACKS": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)"},
+   "wp/ui/condition_box.py": {"RANGE": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)"},
+   "wp/ui/effect_dialog.py": {"HITS": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)"},
+   "wp/ui/live_card.py": {"WATCH": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)", "SIDE_W": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)", "LEAST_SCREEN": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)"},
    "wp/ui/setup_window.py": {"SAMPLE": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)"},
    "wp/ui/wheel_row.py": {"AIR": "package 96: px, degrees, columns or places of the interface (UI, not a rule)"},
    "wp/app/beast_wheel.py": {"BEYOND": "package 96: px, degrees, columns or places of the interface (UI, not a rule)", "MOST": "package 96: px, degrees, columns or places of the interface (UI, not a rule)"},

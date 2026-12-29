@@ -1041,6 +1041,9 @@
    "doll",
    "log"
   ],
+  "follow_entry": [
+   "all"
+  ],
   "follow_groups": [
    "resources",
    "maneuvers",

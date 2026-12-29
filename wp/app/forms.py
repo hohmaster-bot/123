@@ -235,7 +235,7 @@ def _catalog_fields(session, kind, eid, seed=None):
     out = []
     for f in schema.SCHEMAS[kind]:            # the common fields (name, short name ...) first
         name = f["name"]
-        if name in ("id", "effects", "sample") or name in DEF["catalog_hidden"].get(kind, ()):
+        if name in ("id", "effects", "sample", "from_friend") or name in DEF["catalog_hidden"].get(kind, ()):
             continue
         tab = _table(session, "catalog:" + kind, name, entry.get(name))
         if tab is not None:

@@ -79,6 +79,7 @@ S.case("flow", "decision 9: Effects on the feat Brave: add +2 attack (0 -> 2), c
 def _search():
     s, w = started("search")
     d = dialog(w)
+    d.numbers.setChecked(True)             # package 99: the numbers of the rules only on request
     d.search.setText("fight_")
     return [d.target.itemData(i) for i in range(d.target.count())]
 

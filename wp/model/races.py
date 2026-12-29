@@ -126,12 +126,15 @@ def ability_feat(rid, a, source=None):
 def _maneuver(rid, d, source=None):
     """A maneuver an ability brings (package 87A2)."""
     from wp.model.group_sources import _special
-    n, wait = int(d.get("charges") or 0), int(d.get("cooldown") or 0)       # queue task 60: cooldown 1 = once a round
-    return Maneuver(mid=str(d["id"]), name=str(d.get("name", d["id"])), description=str(d.get("text", "")),
+    n, wait = int(d.get("charges") or 0), int(d.get("cooldown") or d.get("cooldown_rounds") or 0)       # queue task 60: cooldown 1 = once a round
+    more = {k: int(d[k]) for k in ("damage", "cost_actions", "cost_balance", "cost_spirit", "required_level") if k in d}       # package 99
+    more.update({k: str(d[k]) for k in ("required_group", "tag_mode") if k in d}, required_tags=tuple(str(x) for x in d.get("required_tags", ())),
+                counts_attack=d.get("counts_attack"), effects=_effects(d))
+    return Maneuver(mid=str(d["id"]), name=str(d.get("name", d["id"])), description=str(d.get("text") or d.get("description") or ""),
                     to_hit=int(d.get("to_hit", 0)), actions=None if d.get("actions") is None else int(d["actions"]),
-                    cost_reactions=int(d.get("reactions") or 0), moves=bool(d.get("moves", False)),
+                    cost_reactions=int(d.get("reactions") or d.get("cost_reactions") or 0), moves=bool(d.get("moves", False)),
                     usage=Usage(n, n, str(d.get("recharge", "manual")), wait) if n or wait else None,
-                    special=_special(d.get("special")), source=source or source_of(rid), icon=str(d.get("icon", "")))
+                    special=_special(d.get("special")), source=source or source_of(rid), icon=str(d.get("icon", "")), **more)
 
 
 def _status(rid, d, source=None):

@@ -19,10 +19,11 @@ PAGES = {"settings": ("wp.ui.tab_settings", "SettingsPage"), "catalogs": ("wp.ui
          "statuses": ("wp.ui.status_window", "StatusWindowPage"),     # package 56: the status window
          "injuries": ("wp.ui.tab_pages", "InjuriesPage"),             # package 70 D: a click on OT
          "rest": ("wp.ui.tab_pages", "RestPage"),                     # package 70 E: "Rest" of the combat actions
+         "own": ("wp.ui.ns_own", "OwnPage"),                          # package 99: the player's own things
          "feats": ("wp.ui.ns_feats", "FeatsPage")}                    # queue task 60 A: the tree of the feats
 NEW_PAGES = {"catalogs": ("wp.ui.ns_catalog", "NewCatalog")}          # package 95: the pages of the new screen
-TITLES = {"injuries": "tab.injuries", "rest": "tab.rest", "feats": "ns.feats.title"}
-BIG = ("catalogs", "feats")            # they take the place beside the main window
+TITLES = {"injuries": "tab.injuries", "rest": "tab.rest", "feats": "ns.feats.title", "own": "own.title"}
+BIG = ("catalogs", "feats", "own")            # they take the place beside the main window
 NEWLINE = "\n"
 
 

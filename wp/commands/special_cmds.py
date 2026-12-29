@@ -20,6 +20,7 @@ from wp.model import rule_set
 from wp.model import special as spc
 from wp.model import usage as us
 from wp.model import weapon_props
+from wp.model import press_status
 from wp.rules_data import rules as rd
 
 SOURCE = "special:"
@@ -128,7 +129,8 @@ def _give_status(ch, m, info):
     if entry.get("attacks") and scope != ANY_ATTACKS and m.required_group:
         entry["attack_group"] = m.required_group
     stack = entry.pop("add_stack", False)          # package 85: pressed again = one stack more
-    st = status_cmds._built(entry, None, False, SOURCE + m.mid)
+    others = entry.pop("whom", "") == press_status.OTHERS       # package 99: the text and the timer, no number of the hero
+    st = status_cmds._built(entry, (entry.get("full_ticks") or None) if others else None, others, SOURCE + m.mid)
     have = status_cmds._same(ch, st)
     info["gave_status"] = st.name
     if have is None or not have.active:

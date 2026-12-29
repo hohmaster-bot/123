@@ -18,6 +18,7 @@ from wp.app import form_words
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui.condition_box import ConditionBox
+from wp.ui.grow_box import GrowBox
 from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 
@@ -50,9 +51,9 @@ class EffectDialog(SizedDialog, QDialog):
         self.search.textChanged.connect(self._filter)
         self.target = QComboBox()
         self.target.setEditable(True)
-        self.value, self.condition, self.situational = QLineEdit(), ConditionBox(win.tr, win.session), QLineEdit()
+        self.value, self.condition, self.situational = GrowBox(win), ConditionBox(win.tr, win.session), QLineEdit()
         self.hits = QListWidget()              # package 99: several fit = they are shown, none is taken silently
-        self.hits.setMaximumHeight(self.hits.fontMetrics().lineSpacing() * HITS + 2 * self.hits.frameWidth())
+        self.hits.setMaximumHeight(self.hits.fontMetrics().lineSpacing() * HITS + self.hits.frameWidth() + self.hits.frameWidth())
         self.hits.itemClicked.connect(lambda it: self.choose_hit(self.hits.row(it)))
         self.hits.itemActivated.connect(lambda it: self.choose_hit(self.hits.row(it)))
         self.hits.hide()
@@ -255,6 +256,7 @@ class EffectDialog(SizedDialog, QDialog):
         for key, lab in self.labels.items():
             lab.setText(tr("effects.form." + key))
         self.condition.retranslate(tr)
+        self.value.retranslate(tr)
         self.numbers.setText(tr("effects.form.numbers"))
         self.stacks.setText(tr("effects.form.stacks"))
         self.stacks.setToolTip(tr("effects.form.stacks_tip"))

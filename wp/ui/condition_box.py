@@ -25,7 +25,7 @@ class Row(QWidget):
             self.kind.addItem(tr("condition.as_is", text=arg), cw.AS_IS)
         self.choice, self.number, self.line = QComboBox(), QSpinBox(), QLineEdit()
         self.number.setRange(-RANGE, RANGE)
-        lay.addWidget(self.kind, 2)
+        lay.addWidget(self.kind, 1)
         for w in (self.choice, self.number, self.line):
             lay.addWidget(w, 1)
         self.kind.setCurrentIndex(self.kind.findData(kind))

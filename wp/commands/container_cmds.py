@@ -26,6 +26,7 @@ from wp.core.effects import Status
 from wp.core.resource_types import PoolGrant
 from wp.model import gear_view as gv
 from wp.model import ids
+from wp.model import press_status
 from wp.model import items as itm
 from wp.model import sheet_numbers as sn
 from wp.model import usage as us
@@ -160,7 +161,7 @@ def _checked_formula(text):
 def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, recharge="manual", number_name="",
                     number_formula="", metamagic_circles=0, metamagic_effect="", metamagic_damage_percent=100,
                     level=0, effects=(), resource_name="", resource_max="", resource_restore=us.LONG_REST, price="",
-                    price_amount=1, at_start=False, cost=0, moves=False, strike=None):
+                    price_amount=1, at_start=False, cost=0, moves=False, strike=None, gives=None):
     title = str(title).strip()
     if not title:
         raise CommandError("an ability needs a name", "name_required")
@@ -203,7 +204,10 @@ def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, rech
             spend = "grant:%s:%d" % (rid, price_amount)
         elif price in ("balance", "spirit", "mana"):
             spend = "res:%s:%d" % (price, price_amount)
-        actives = (ClassActive(fid, title, str(text), spend, hover=tuple(n.nid for n in numbers)),)
+        sid = ids.make_id(title + " press", [s.sid for s in statuses] + [fid]) if press_status.given(gives) else ""      # package 99
+        actives = (ClassActive(fid, title, str(text), spend, hover=tuple(n.nid for n in numbers), add_status=sid),)
+        if sid:
+            statuses, brought = statuses + (press_status.made(gives, sid, "feat:" + fid),), ("statuses:" + sid,)
     if mode == "toggle":
         sid = ids.make_id(title + " on", [s.sid for s in ch.statuses] + [fid])
         statuses = ch.statuses + (Status(name=title, sid=sid, active=False, source="feat:" + fid,
