@@ -41,9 +41,9 @@ def view_of(kind, entry):
             return "consumable"
         return "worn" if entry.get("slot") else "thing"
     if kind == "feats":
-        if entry.get("maneuvers") and not entry.get("effects") and not entry.get("use_cost") and not entry.get("cost"):
+        if entry.get("maneuvers") and not entry.get("effects") and not entry.get("use_cost") and not entry.get("use_status") and not entry.get("cost"):
             return "attack"                    # package 99: nothing but a special attack
-        return "ability" if entry.get("use_cost") else "feat"
+        return "ability" if entry.get("use_cost") or entry.get("use_status") else "feat"
     if kind == "statuses":
         if entry.get("strike"):                # package 87A: a switch of the damage
             return "strike"

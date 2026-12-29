@@ -8048,5 +8048,6 @@
  "catalog.field.use_status": "Кнопка включает статус",
  "catalog.field.maneuvers_on": "Особые атаки только пока активировано",
  "form.field.maneuvers": "Особые атаки",
- "form.field.maneuvers_on": "Особые атаки только пока активировано"
+ "form.field.maneuvers_on": "Особые атаки только пока активировано",
+ "own.press": "кнопка: «{name}»{what}"
 }

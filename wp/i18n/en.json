@@ -8048,5 +8048,6 @@
  "catalog.field.use_status": "The button puts a status on",
  "catalog.field.maneuvers_on": "Special attacks only while activated",
  "form.field.maneuvers": "Special attacks",
- "form.field.maneuvers_on": "Special attacks only while activated"
+ "form.field.maneuvers_on": "Special attacks only while activated",
+ "own.press": "button: \"{name}\"{what}"
 }

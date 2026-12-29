@@ -10,6 +10,7 @@ import _ns_kit as nsk  # noqa: E402
 from _runner import Suite  # noqa: E402
 
 from wp.app import create as cr  # noqa: E402
+from wp.app import own_things as ot  # noqa: E402
 from wp.ui import create_dialog as cd  # noqa: E402
 from wp.ui.effect_dialog import EffectDialog  # noqa: E402
 from wp.ui.own_ability_dialog import OwnAbilityDialog  # noqa: E402
@@ -49,7 +50,8 @@ def _():
     return hidden, shown, st.name, st.full_ticks
 
 
-@S.case("entry", "the same fields in the type Ability; on another the effects are not asked", ("others", True, None))
+@S.case("entry", "the same fields in the type Ability; on another the effects are not asked; opened again it is the same form; the page says it",
+        ("others", True, None, "Blinded", ("ability", True)))
 def _():
     s, w = window()
     d = cd.open_view(w, "ability")
@@ -60,7 +62,11 @@ def _():
     pick(box.whom, "others")
     hidden = box.effects.isHidden()
     assert d.save_as(False), d.message.text()
-    return cr._entry(s, "feats", d.new_id)["use_status"]["whom"], hidden, empty
+    again = cd.edit_own(w, "feats", d.new_id)
+    name = again.boxes["@press_status"].name.text()
+    again.reject()
+    row = next(r for r in ot.rows(s, w.tr) if r.id == d.new_id)
+    return cr._entry(s, "feats", d.new_id)["use_status"]["whom"], hidden, empty, name, (row.group, "Blinded" in row.says)
 
 
 @S.case("grow", "It grows: from level 1 so much, from 5 so much; opened again the rows are filled; an unknown formula stays as it is when closed",

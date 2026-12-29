@@ -6,9 +6,9 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Package 98G (queue task 65) is done, version 2026.12.29.7, no installer. 156 feats: window `wp/ui/ns_feats.py`, what they count
-`wp/model/feat_marks.py`, rules `RULES/training.md` "Feats that count". Rules of the week: `ARCH/work_rules.md` (97, 98F, 98G).
-Not tried in the real Roll20 nor with a real mouse. Open Q701-Q704, Q711-Q718, Q720-Q724. Next: the queue (`.claude/queue.md`), task 70.
+Package 99 (queue task 70) is done, version 2026.12.30.1, no installer. Own things: page `wp/ui/ns_own.py`, copies follow their entries
+`wp/commands/entry_follow.py`, card `wp/app/own_card.py`, rules `RULES/catalog.md` "Own things"; a cast of one round `RULES/combat.md`.
+Not tried in the real Roll20 nor with a real mouse. Open Q701-Q704, Q711-Q718, Q720-Q732. Next: the queue (`.claude/queue.md`), task 80.
 Older: `Wp_claude/ARCH/history.md` (grep the package). Here at most 5 lines; what is replaced goes there, a rule to work_rules.md.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)

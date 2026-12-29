@@ -1,7 +1,8 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: release. The owner named it «1.0 Демо» (package 81); the inner version stays the date.
-Now: 98G, done (queue task 65: the feats that were text count; version 2026.12.29.7, no installer; report `Wp_claude/tests/PACKAGE98G_REPORT.md`; open Q720-Q724). Next: task 70 of the queue.
+Now: 99, done (queue task 70: a cast of one round and the overload of a cast; the builder of own things: the traps of the forms, the page "Mine", copies that follow, the live card; version 2026.12.30.1, no installer; report `Wp_claude/tests/PACKAGE99_REPORT.md`; open Q725-Q732). Next: task 80 of the queue.
+Before it: 98G, done (queue task 65: the feats that were text count; version 2026.12.29.7, no installer; report `Wp_claude/tests/PACKAGE98G_REPORT.md`; open Q720-Q724).
 Before it: 98F, done (queue task 60: the tree of 156 feats, "Sell" and "Repair", Q705-Q710; version 2026.12.29.6, no installer; report `Wp_claude/tests/PACKAGE98F_REPORT.md`; open Q715-Q718, Q720).
 Before it: 97, done (queue task 50: six styles, three of them painted; the window of the first setup; no cut words; version 2026.12.29.5, no installer; report `Wp_claude/tests/PACKAGE97_REPORT.md`; open Q711-Q714). AT THE NEXT INSTALLER: check that the fonts and pictures of the skins (wp/theme/data/fonts, skins) are really in the packed program.
 Before it: 96R (task 40: the rules behind the buttons; Q705-Q710 answered in 98F), 96 (task 30: Lite as small parts, wheels; open Q703, Q704). Reports `Wp_claude/tests/PACKAGE96R_REPORT.md`, `PACKAGE96_REPORT.md`.

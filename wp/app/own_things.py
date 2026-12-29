@@ -9,6 +9,7 @@ import zlib
 from collections import namedtuple
 
 from wp.app import create as cr
+from wp.app import effect_editor as ee
 from wp.app import effect_text as et
 from wp.app import sharing
 from wp.app import ui_data
@@ -31,7 +32,7 @@ def group_of(kind, e):
     if kind == "feats":
         if cr.view_of(kind, e) == "attack":
             return "attack"
-        return "ability" if e.get("use_cost") or e.get("actives") else "feat"
+        return "ability" if e.get("use_cost") or e.get("use_status") or e.get("actives") else "feat"
     return _BY_KIND.get(kind, "other")
 
 
@@ -54,7 +55,6 @@ def is_sheet_attack(session, mid):
 
 
 def _effects(session, tr, e):
-    from wp.app import effect_editor as ee
     out = []
     for field in ("effects", "effects_off", "effects_on"):
         out += [et.effect(tr, session.character, x) for x in ee.draft_effects(e.get(field) or ())]
@@ -75,6 +75,10 @@ def says(session, tr, kind, e):
     out += _effects(session, tr, e)
     out += [str(p.get("name")) for f in ("statuses", "maneuvers", "actives", "pools") for p in e.get(f) or () if isinstance(p, dict) and p.get("name")
             and p.get("name") != e.get("name")]
+    press = e.get("use_status") or {}
+    if press.get("name"):                      # package 99: what its button puts on
+        inside = ", ".join(et.effect(tr, session.character, x) for x in ee.draft_effects(press.get("effects") or ()))
+        out.append(tr("own.press", name=press["name"], what=": " + inside if inside else ""))
     n = (e.get("usage") or {}).get("charges") if isinstance(e.get("usage"), dict) else 0
     if n:
         out.append(tr("own.charges", n=n))

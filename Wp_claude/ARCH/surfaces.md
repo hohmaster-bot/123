@@ -268,3 +268,4 @@ The whole description: ARCH/creation.md.
 later from View > "Set up for me...". It owns no setting: style, font_size, ui_scale (Auto = the setting is absent), abbreviations, roll_target,
 roll_read. Skip / Esc puts back what was stored when it opened. The example is a real MainWindow (preview, never shown) with the demo hero in
 `example-tmp` beside the settings, removed on leaving. Its size is not remembered: a stored size would be a setting. Tests: ui/test_p97_setup.py.
+- Package 99: the top menu "Mine" = the page `own` (`wp/ui/ns_own.py`) in a PageWindow: search, all / the hero has / from friends, the kinds with counts, the list, the card. The forms of things, spells, statuses and feats and the window of a special attack have the live card at the right (`wp/ui/live_card.py`) on a screen from 1000 px at 100 %; on a narrower one the form stands alone. The line over the board (`hint_bar.py`) offers old copies when a hero is opened.

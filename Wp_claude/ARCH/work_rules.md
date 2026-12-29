@@ -52,6 +52,12 @@ Every session reads CLAUDE.md, so it holds only what every task needs. Read here
 | A frame with a background = `skins.sheet.Sheet`, a button outside the grid = `ns_button.Word` (never a bare QPushButton in a new window); a part of a wheel = `menu.wedge`; after a change of a painter or a skin colour `tools/make_skin_images.py`; look at a new window in one special style too | 97 |
 | The price of a feat = `wp/model/feat_needs.py` (the entry + 50 for each need not met), never the bare `cost`; a feat brings `statuses`, `maneuvers`, `actives` by `commands/feat_take.py`; a new feat of the tree = its entry + a line in `feats_tree_catalog.json` | 98F |
 | What a feat gives beyond a plain bonus = a flag or a target read in `wp/model/feat_marks.py`, never the id of the feat; a feat that asks something = `choice` in its entry; the strikes of the other hand = `attack_rows.offs(rows, i)`, never "the next row" | 98G |
+| A new field of an entry that becomes a record: is it STATE of the hero? Then its name goes into `entry_follow.STATE`, else an edit of the entry wipes it (test_p99_follow "state") | 99 |
+| An edit of an own entry = ONE `catalog_edit_entry` through `Session.catalog_command`: the copy follows there, one undo step | 99 |
+| The card of a form = `own_card.card` (a copy of the hero, the commands, the views); a new check = a row of `own_card.check` + its words `own.check.<id>` | 99 |
+| A condition is chosen by `condition_box.ConditionBox`, its words `condition.<id>`; a new condition of the core = `effect_form` + `condition_words` | 99 |
+| What a thing puts on the sheet by itself = `model/thing_sources.py` (like `group_sources.py`), never by the command that wears it | 99 |
+| The overload of a cast = `cast_time.overload_actions`, 0 outside a fight; a test of the overload starts a fight first | 99 |
 | What a thing cost = `gear_data.worth`; what the shop does with it now = `gear_data.trade` | 98F |
 | A style is offered through `theme_logic.names / fill`, never a list of its own | 97 |
 | Presses of one control within 1.5 s are one step: `session.join_next(key)` before the command | 94B |

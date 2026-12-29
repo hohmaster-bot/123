@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (6132)
+## Лишние ключи (нигде не нужны) (6133)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -4066,6 +4066,7 @@
 - `own.num.sr`
 - `own.num.temp_hp`
 - `own.paste`
+- `own.press`
 - `own.same`
 - `own.stale`
 - `own.take`
