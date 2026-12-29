@@ -163,8 +163,9 @@ class HeroRows:
             self.lines.addWidget(w)
         return out
 
-    def row(self, key, name, tail="", text="", buttons=(), depth=0, tip=""):
-        """One row: the name, what matters most at its right edge; unfolded: the text and buttons() of the row."""
+    def row(self, key, name, tail="", text="", buttons=(), depth=0, tip="", side=(), under=None):
+        """One row: the name, what matters most at its right edge; unfolded: the text and buttons() of the row. side = widgets that stay at
+        the right of the name; under = a thin widget below the name."""
         b = nk.Button(INDENT * depth + name, "b", look=lk.OPEN)
         on = key in self.unfolded
         b.sign, b.tail = lk.DOWN if on else lk.RIGHT, str(tail)
@@ -174,7 +175,7 @@ class HeroRows:
         b.setAccessibleName("%s, %s" % (name, tail) if tail else name)
         for signal in (b.clicked, b.asked):
             signal.connect(lambda *_a: self.turn(key))
-        self.lines.addWidget(b)
+        self.lines.addWidget(self.beside(self.above(b, under) if under is not None else b, side) if side or under is not None else b)
         kept = self.kept[key] = {"name": b}
         if on:
             if text:
@@ -182,6 +183,30 @@ class HeroRows:
             made = [(k, t, lambda f=f, x=key: self.on_row(x, f), more) for k, t, f, more in (buttons() if callable(buttons) else buttons)]
             kept.update(self.buttons_line(made))
         return b
+
+    @staticmethod
+    def above(first, second):
+        w = QWidget()
+        w.setObjectName("list_inner")
+        lay = QVBoxLayout(w)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(1)
+        lay.addWidget(first)
+        lay.addWidget(second)
+        return w
+
+    @staticmethod
+    def beside(first, others):
+        """first as wide as there is room, the others at its right."""
+        w = QWidget()
+        w.setObjectName("list_inner")
+        lay = QHBoxLayout(w)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(nk.px(lk.INK["scale"], "between_x"))
+        lay.addWidget(first, 1)
+        for x in others:
+            lay.addWidget(x)
+        return w
 
     def turn(self, key):
         self.picked = key

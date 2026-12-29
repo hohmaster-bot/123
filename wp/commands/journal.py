@@ -45,7 +45,7 @@ KIND = {
              "set_character_name", "take_org", "edit_org", "tick_org_line", "remove_org", "set_item_org",
              "set_mastery", "remove_mastery", "set_mastery_pick", "set_weapon_use", "set_weapon_continues", "set_group_grants",
                "follow_groups", "follow_entry", "change_options", "factory_choice"),
-    "notebook": ("add_note", "change_lens", "set_drive_level", "burn_quirk"),
+    "notebook": ("add_note", "change_lens", "set_drive_level", "drive_to_level", "burn_quirk"),
     "note": ("journal_note",),
     "template": ("add_template", "remove_template", "take_template", "drop_template", "choose_template"),
     "settings": ("set_rule_setting", "reset_rule_setting", "set_char_setting", "reset_char_setting",

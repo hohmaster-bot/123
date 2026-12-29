@@ -563,6 +563,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `delete_trigger_note(nid='')`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
+  - `drive_to_level(did='', level=0, dtype='', name='', free=False)`
   - `drop_hands(hid='')`
   - `edit_counter(cid='', **fields)` reasons: unknown_fields
   - `edit_creature(cid='', fields=None)` reasons: creature_needs_name
@@ -734,6 +735,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `delete_status(sid='')`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
+  - `drive_to_level(did='', level=0, dtype='', name='', free=False)`
   - `edit_counter(cid='', **fields)` reasons: unknown_fields
   - `edit_maneuver(mid='', **fields)`
   - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
@@ -812,13 +814,16 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `notebook` and on the commands that refresh every panel
 - returns: map
-- window: ui/layout_facts.py, ui/ns_life.py, ui/sheet_page.py, ui/tab_pages.py
+- window: app/story_rows.py, ui/layout_facts.py, ui/ns_life.py, ui/sheet_page.py, ui/tab_pages.py
 - `courts`: tuple[]
 - `drive_summary`: map
   - `distributed`: int
+  - `down_cost`: int
+  - `max`: int
   - `reminders`: tuple[]
   - `start_points`: int
   - `text`: str
+  - `up_cost`: int
 - `drives`: tuple[]
 - `journal_notes`: int
 - `lenses`: tuple[]
@@ -837,6 +842,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `convert_attention(n=1, craft=False)` reasons: no_attention, not_enough_attention_have
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
+  - `drive_to_level(did='', level=0, dtype='', name='', free=False)`
   - `edit_drive(did='', **fields)` reasons: unknown_field
   - `end_cycle()`
   - `journal_note(text='')` reasons: note_needs_text
@@ -941,6 +947,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `delete_status(sid='')`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
+  - `drive_to_level(did='', level=0, dtype='', name='', free=False)`
   - `edit_counter(cid='', **fields)` reasons: unknown_fields
   - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
   - `end_cycle()`
@@ -1284,6 +1291,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `delete_trigger_note(nid='')`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
+  - `drive_to_level(did='', level=0, dtype='', name='', free=False)`
   - `edit_creature(cid='', fields=None)` reasons: creature_needs_name
   - `edit_drive(did='', **fields)` reasons: unknown_field
   - `end_cycle()`
@@ -1350,7 +1358,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: yes
 - refreshes on its topic `training` and on the commands that refresh every panel
 - returns: map
-- window: ui/dialogs.py, ui/header_block.py, ui/layout_facts.py, ui/lite_blocks.py, ui/ns_downtime.py, ui/ns_head.py, ui/ns_life.py, ui/sheet_page.py, ui/tab_downtime.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py, ui/xp_window.py
+- window: ui/dialogs.py, ui/header_block.py, ui/layout_facts.py, ui/lite_blocks.py, ui/ns_downtime.py, ui/ns_head.py, ui/sheet_page.py, ui/tab_downtime.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py, ui/xp_window.py
 - `attention`: int
 - `base_slots`: int
 - `comfort`: map
@@ -1397,6 +1405,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `damage_to_balance(amount=0)`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
+  - `drive_to_level(did='', level=0, dtype='', name='', free=False)`
   - `edit_experience_entry(xid='', amount=None, note=None)`
   - `edit_level_history(lid='', **fields)` reasons: unknown_field
   - `end_cycle()`

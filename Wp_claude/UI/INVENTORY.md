@@ -8,7 +8,7 @@
 
 ## Итоги
 
-Всего элементов: **1743**. Окон и диалогов открыто при съёмке: 84. Всего команд: 296.
+Всего элементов: **1743**. Окон и диалогов открыто при съёмке: 84. Всего команд: 297.
 
 ### По местам
 
@@ -2564,7 +2564,7 @@
 
 ## Команды (всё, что меняет персонажа)
 
-Всего команд: 296, из них без прямого вызова из окна: 42. «Имя не встречается в коде окна»: команду вызывает общий код (каталог, редактор записей) или кнопки для неё нет вовсе.
+Всего команд: 297, из них без прямого вызова из окна: 39. «Имя не встречается в коде окна»: команду вызывает общий код (каталог, редактор записей) или кнопки для неё нет вовсе.
 
 | Команда | Что пишет в журнал | Частота | Куда идёт | Откуда вызывается |
 |---|---|---|---|---|
@@ -2578,7 +2578,7 @@
 | `add_feat` | Взята черта | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
 | `add_injury` | Травма | редко | Вкладки в «Ещё». Травмы | ns_life.py, tab_pages.py |
 | `add_maneuver` | Добавлен приём | редактор | Только режим редактора. Пулы, атаки, приёмы | creation_specials.py, special_dialog.py, special_preview.py |
-| `add_note` | Добавлена запись блокнота | редко | Вкладки в «Ещё». Нарратив | tab_narrative.py, creation.py, creation_gifts.py |
+| `add_note` | Добавлена запись блокнота | редко | Вкладки в «Ещё». Нарратив | ns_life.py, tab_narrative.py, creation.py, creation_gifts.py |
 | `add_own_ability` | Добавлена своя способность | настройка | Область вкладок (закреплённые). Класс, раса, черты | creation_abilities.py, tab_class.py, creation_rows.py |
 | `add_own_item` | Добавлен свой предмет | редко | Область вкладок (закреплённые). Инвентарь и кукла | quick_item.py, tab_base.py, creation_session.py |
 | `add_pool` | Добавлен пул | редактор | Только режим редактора. Пулы, атаки, приёмы | records_dialog.py, demo.json |
@@ -2595,7 +2595,7 @@
 | `attention_to_training` | Внимание в тренировку | редко | Вкладки в «Ещё». Тренировка и внимание | purchases.json |
 | `bond_creature` | Связь с животным | редко | Область вкладок (закреплённые). Связь с животным, вкладка «Класс» (пакет 88) | bond_block.py |
 | `burn_ov` | Сгорели неистраченные ОВ | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
-| `burn_quirk` | Причуда | редко | Вкладки в «Ещё». Нарратив | tab_narrative.py |
+| `burn_quirk` | Причуда | редко | Вкладки в «Ещё». Нарратив | ns_life.py, tab_narrative.py |
 | `buy_ability` | Покупка характеристики | редко | Вкладки в «Ещё». Тренировка и внимание | selftest.py, tab_training.py, creation_gifts.py, creation_offers.py, creation_rows.py, training_lines.py, purchases.json |
 | `buy_armor_grade` | Покупка владения доспехами | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_rows.py, grade_words.py, training_lines.py, purchases.json |
 | `buy_attention_course` | Покупка курса внимания | редко | Вкладки в «Ещё». Тренировка и внимание | action_rows.py, ns_downtime.py, tab_training.py, creation_gifts.py, creation_offers.py, creation_rows.py, training_lines.py, purchases.json |
@@ -2619,7 +2619,7 @@
 | `catalog_buy` | Покупка | редко | Вкладки в «Ещё». Каталог | creation_pick.py, creation_things.py, ns_catalog.py, ns_feats.py, creation.py, creation_gifts.py, creation_offers.py, creation_rows.py, creation_session.py |
 | `change_counter` | Счётчик | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py, ns_resources.py |
 | `change_item_charges` | Количество или заряды:, осталось | в бою | Область вкладок (закреплённые). Заряды расходника (пакет 69) | ns_resources.py, tab_gear.py |
-| `change_lens` | Линза | редко | Вкладки в «Ещё». Тренировка и внимание | tab_narrative.py |
+| `change_lens` | Линза | редко | Вкладки в «Ещё». Тренировка и внимание | ns_life.py, tab_narrative.py |
 | `change_options` | Собрано заново | редко | Область вкладок (закреплённые) | options_dialog.py |
 | `change_state` |  | в бою | Панель действий боя. Новый экран (пакет 94) | ns_head.py |
 | `choose_beast` | Шаблон зверя | в бою | Панель действий боя. Новый экран (пакет 94Б) | ns_class_row.py |
@@ -2655,6 +2655,7 @@
 | `delete_trigger_note` | Напоминание удалено | редко | Напоминания (центр) | status_blocks.py |
 | `drive_buy_down` | Драйв понижен выкупом | редко | Вкладки в «Ещё». Драйвы | tab_pages.py |
 | `drive_buy_up` | Драйв повышен выкупом | редко | Вкладки в «Ещё». Драйвы | tab_pages.py |
+| `drive_to_level` | Драйв: = | редко | НЕТ МЕСТА (вопрос) | ns_life.py |
 | `drop_hands` | Набор забыт | в бою | Панель действий боя. Кнопка «Сменить оружие» и наборы рук (пакет 87B) | arms_menu.py |
 | `drop_template` | Шаблон убран | редко | Область вкладок (закреплённые) | template_block.py |
 | `edit_ability` | Изменена характеристика | редактор | Только режим редактора. Числа листа | tab_abilities.py, creation.py, sheet_form.py, demo.json |
@@ -2712,8 +2713,8 @@
 | `remove_attack` | Атака удалена | редактор | Только режим редактора. Пулы, атаки, приёмы | records_dialog.py |
 | `remove_counter` | Счётчик удалён | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py, ns_resources.py |
 | `remove_creature` | Существо удалено | редко | Область вкладок (закреплённые). Кнопка «Призвать...» вкладки существ (пакет 89А) | creature_card.py |
-| `remove_drive` | Драйв удалён | редко | Вкладки в «Ещё». Драйвы | tab_pages.py |
-| `remove_entry` | Запись удалена | редактор | Только режим редактора. Записи листа | tab_narrative.py, sheet_form.py |
+| `remove_drive` | Драйв удалён | редко | Вкладки в «Ещё». Драйвы | ns_life.py, tab_pages.py |
+| `remove_entry` | Запись удалена | редактор | Только режим редактора. Записи листа | ns_life.py, tab_narrative.py, sheet_form.py |
 | `remove_experience_entry` | Запись опыта удалена | редактор | Только режим редактора. Числа листа | xp_window.py |
 | `remove_feat` | Черта удалена | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
 | `remove_injury` | Травма снята | редко | Вкладки в «Ещё». Травмы | tab_pages.py |
@@ -2727,7 +2728,7 @@
 | `remove_pool` | Пул удалён | редактор | Только режим редактора. Пулы, атаки, приёмы | records_dialog.py |
 | `remove_qualification_ability` | Способность квалификации удалена | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
 | `remove_status` | Статус закончен | в бою | Статусы (центр) | ns_attacks.py, run_action.py, status_window.py, strike_strip.py, tab_class.py, focus_ask.py |
-| `remove_taken` | Убрано взятое | редактор | Только режим редактора. Записи листа | status_list.py, tab_pages.py |
+| `remove_taken` | Убрано взятое | редактор | Только режим редактора. Записи листа | ns_life.py, status_list.py, tab_pages.py |
 | `remove_template` | Шаблон удалён | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
 | `repair_item` | Починено: (− денег) | редко | Вкладки в «Ещё» | имя не встречается в коде окна |
 | `reset_char_setting` | Настройка персонажа сброшена | редактор | Настройки: Дополнительно. Числа правил | имя не встречается в коде окна |
@@ -2768,9 +2769,9 @@
 | `set_creature_row` | атак в серии | в бою | Область вкладок (закреплённые) | creature_card.py, ns_creature.py |
 | `set_delete_when_empty` | Удалять, когда закончится | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | tab_gear.py, tab_pouch.py |
 | `set_drive_level` | Уровень драйва: = | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
-| `set_drive_level_note` | Заметка уровня драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
-| `set_drive_principle` | Принцип драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
-| `set_drive_quest` | Квест драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
+| `set_drive_level_note` | Заметка уровня драйва | редко | Вкладки в «Ещё». Драйвы | ns_life.py |
+| `set_drive_principle` | Принцип драйва | редко | Вкладки в «Ещё». Драйвы | ns_life.py |
+| `set_drive_quest` | Квест драйва | редко | Вкладки в «Ещё». Драйвы | ns_life.py |
 | `set_favorite` | Избранное | редко | Избранное (центр) | attack_list.py, ns_abilities.py, ns_hero.py, ns_techniques.py, radial_window.py, status_blocks.py, strike_wheel.py, tab_pages2.py |
 | `set_food` | Еда: шт. по б | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, ns_things.py, creation.py, creation_session.py |
 | `set_group_grants` | Группа «»: обновлено, что она даёт | редко | Вкладки в «Ещё» | create.py |

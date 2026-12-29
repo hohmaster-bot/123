@@ -21026,6 +21026,7 @@
   {
    "id": "add_note",
    "files": [
+    "wp/ui/ns_life.py",
     "wp/ui/tab_narrative.py",
     "wp/app/creation.py",
     "wp/app/creation_gifts.py"
@@ -21192,6 +21193,7 @@
   {
    "id": "burn_quirk",
    "files": [
+    "wp/ui/ns_life.py",
     "wp/ui/tab_narrative.py"
    ],
    "frequency": "rare",
@@ -21517,6 +21519,7 @@
   {
    "id": "change_lens",
    "files": [
+    "wp/ui/ns_life.py",
     "wp/ui/tab_narrative.py"
    ],
    "frequency": "rare",
@@ -21858,6 +21861,15 @@
    "frequency": "rare",
    "target": "more",
    "note": "Драйвы"
+  },
+  {
+   "id": "drive_to_level",
+   "files": [
+    "wp/ui/ns_life.py"
+   ],
+   "frequency": "rare",
+   "target": "",
+   "note": ""
   },
   {
    "id": "drop_hands",
@@ -22432,6 +22444,7 @@
   {
    "id": "remove_drive",
    "files": [
+    "wp/ui/ns_life.py",
     "wp/ui/tab_pages.py"
    ],
    "frequency": "rare",
@@ -22441,6 +22454,7 @@
   {
    "id": "remove_entry",
    "files": [
+    "wp/ui/ns_life.py",
     "wp/ui/tab_narrative.py",
     "wp/app/sheet_form.py"
    ],
@@ -22567,6 +22581,7 @@
   {
    "id": "remove_taken",
    "files": [
+    "wp/ui/ns_life.py",
     "wp/ui/status_list.py",
     "wp/ui/tab_pages.py"
    ],
@@ -22956,21 +22971,27 @@
   },
   {
    "id": "set_drive_level_note",
-   "files": [],
+   "files": [
+    "wp/ui/ns_life.py"
+   ],
    "frequency": "rare",
    "target": "more",
    "note": "Драйвы"
   },
   {
    "id": "set_drive_principle",
-   "files": [],
+   "files": [
+    "wp/ui/ns_life.py"
+   ],
    "frequency": "rare",
    "target": "more",
    "note": "Драйвы"
   },
   {
    "id": "set_drive_quest",
-   "files": [],
+   "files": [
+    "wp/ui/ns_life.py"
+   ],
    "frequency": "rare",
    "target": "more",
    "note": "Драйвы"

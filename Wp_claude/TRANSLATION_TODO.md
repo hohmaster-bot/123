@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (6133)
+## Лишние ключи (нигде не нужны) (6175)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -2626,6 +2626,7 @@
 - `journal.cmd.delete_trigger_note`
 - `journal.cmd.drive_buy_down`
 - `journal.cmd.drive_buy_up`
+- `journal.cmd.drive_to_level`
 - `journal.cmd.drop_hands`
 - `journal.cmd.drop_template`
 - `journal.cmd.edit_ability`
@@ -3696,6 +3697,26 @@
 - `ns.down.least_of`
 - `ns.down.level`
 - `ns.down.with_course`
+- `ns.drive.again`
+- `ns.drive.asks`
+- `ns.drive.close`
+- `ns.drive.comfort`
+- `ns.drive.cost`
+- `ns.drive.free`
+- `ns.drive.gives`
+- `ns.drive.got`
+- `ns.drive.level_note`
+- `ns.drive.points`
+- `ns.drive.price`
+- `ns.drive.quest`
+- `ns.drive.quest_text`
+- `ns.drive.short`
+- `ns.drive.taboo`
+- `ns.drive.take`
+- `ns.drive.word.obsessed`
+- `ns.drive.word.quest`
+- `ns.drive.word.taboo`
+- `ns.drive.word.taken`
 - `ns.feats.again`
 - `ns.feats.all`
 - `ns.feats.bab`
@@ -3847,6 +3868,26 @@
 - `ns.spells.unlove`
 - `ns.star_off`
 - `ns.star_on`
+- `ns.story.add.court`
+- `ns.story.add.lens`
+- `ns.story.add.quest`
+- `ns.story.add.quirk`
+- `ns.story.add.story`
+- `ns.story.back`
+- `ns.story.card`
+- `ns.story.closed`
+- `ns.story.delete`
+- `ns.story.edit`
+- `ns.story.from.court`
+- `ns.story.from.drive`
+- `ns.story.from.lens`
+- `ns.story.giver`
+- `ns.story.level`
+- `ns.story.new.level`
+- `ns.story.new.max`
+- `ns.story.new.tier`
+- `ns.story.open`
+- `ns.story.tier`
 - `ns.tab.abilities`
 - `ns.tab.attacks`
 - `ns.tab.maneuvers`
@@ -5659,6 +5700,7 @@
 - `tabs_page.drives.empty`
 - `tabs_page.drives.new_name`
 - `tabs_page.drives.no_quest`
+- `tabs_page.drives.own`
 - `tabs_page.drives.quest`
 - `tabs_page.drives.quest_title`
 - `tabs_page.drives.summary`

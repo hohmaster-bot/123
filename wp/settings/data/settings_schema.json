@@ -79,6 +79,7 @@
   {"id": "screen_spells_folded", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_training_folded", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_downtime_folded", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
+  {"id": "screen_narrative_folded", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_more", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_kinds", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_second_tab", "domain": "character", "type": "string", "default": "", "group": "character"},

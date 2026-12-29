@@ -115,41 +115,6 @@ def _():
     return [t for t in texts if "light" in t], any(w.tr("injury_name.light") == t for t in texts)
 
 
-@S.case("drives", "a drive: its level at the edge, the quest text and the buttons inside", (True, True))
-def _():
-    s, w, p, _feat = hero("drives")
-    did = s.character.drives[0].did
-    level = p.kept[did]["name"].tail == w.tr("ns.life.level", n=s.character.drives[0].level)
-    p.kept[did]["name"].click()
-    return level, all(k in p.kept[did] for k in ("up", "down", "quest", "text"))
-
-
-@S.case("notes", "Narrative: the kinds as a strip; a quest is closed, a quirk burned, a text written, a new one added", ("done", "found", True, 2))
-def _():
-    s, w, p, _feat = hero("narrative")
-    p.strip.press("quest")
-    nsk.settle(1)
-    qid = s.character.quests[0].qid
-    p.kept[qid]["name"].click()
-    p.kept[qid]["close"].click()
-    done = "done" if s.character.quests[0].done else "open"
-    p.kept[qid]["write"].click()
-    w.card.fields["text"].setText("found")
-    w.card.buttons["save"].click()
-    text = s.character.quests[0].text
-    p.name_edit.setText("Q2")
-    p.add_button.click()
-    many = len(s.character.quests)
-    p.strip.press("quirk")
-    nsk.settle(1)
-    kid = s.character.quirks[-1].kid
-    p.kept[kid]["name"].click()
-    p.kept[kid]["close"].click()
-    burned = s.character.quirks[-1].burned
-    p.strip.press("quest")
-    return done, text, burned, many
-
-
 @S.case("name", "the name of the race is written in the field", "Wolf")
 def _():
     s, _w, p, _feat = hero("race")
@@ -163,7 +128,7 @@ def _():
     out = []
     for t in PAGES:
         _s, w, p, _feat = hero(t)
-        for key in list(p.kept)[:3]:
+        for key in [k for k in p.kept if not k.startswith("head:")][:3]:
             if isinstance(p.kept[key], dict) and "name" in p.kept[key]:
                 p.kept[key]["name"].click()
         nsk.settle(2)

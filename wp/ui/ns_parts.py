@@ -2,7 +2,7 @@
 two arrows with its name."""
 from PySide6.QtCore import QEvent, QSize, Qt
 from PySide6.QtGui import QPainter
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QSizePolicy
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QSizePolicy, QWidget
 
 from wp.ui import components as cp
 from wp.ui import ns_kit as nk
@@ -84,6 +84,56 @@ class Strip(QFrame):
 
     def minimumSizeHint(self):
         return QSize(1, super().minimumSizeHint().height())
+
+
+class Levels(Strip):
+    """The digits 0..N of a level (package 100, ux11_drives): those below the chosen one are filled. A press only asks: the strip shows what the
+    hero has, so a refusal changes nothing; the arrows of the keyboard move the focus and press nothing (a level costs comfort)."""
+    FILLED = 0.35
+
+    def __init__(self, on_pick):
+        super().__init__(on_pick, "digit")
+        self.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+
+    def sizeHint(self):
+        return QSize(self.minimumWidth(), self.minimumHeight())
+
+    def press(self, key):
+        self.choose(self.now)
+        if key != self.now:
+            self.on_pick(key)
+
+    def eventFilter(self, w, event):
+        if event.type() == QEvent.KeyPress and event.key() in (Qt.Key_Left, Qt.Key_Right):
+            keys = [k for k, b in self.parts.items() if b.isEnabled()]
+            at = next((i for i, k in enumerate(keys) if self.parts[k] is w), 0)
+            self.parts[keys[max(0, min(len(keys) - 1, at + (1 if event.key() == Qt.Key_Right else -1)))]].setFocus()
+            return True
+        return False
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        p, color = QPainter(self), lk.ink("accent")
+        color.setAlphaF(self.FILLED)
+        for key, b in self.parts.items():
+            if key < (self.now or 0):
+                p.fillRect(b.geometry(), color)
+        p.end()
+
+
+class Thin(QWidget):
+    """A thin bar: how far a counter has come; tone = the colour of its end."""
+
+    def __init__(self, part, tone=""):
+        super().__init__()
+        self.part, self.tone = max(0.0, min(1.0, float(part))), tone
+        self.setFixedHeight(lk.size(6))
+
+    def paintEvent(self, _event):
+        p = QPainter(self)
+        p.fillRect(self.rect(), lk.ink("trough"))
+        p.fillRect(0, 0, round(self.width() * self.part), self.height(), lk.ink({"bad": "stat_bad", "good": "stat_good"}.get(self.tone, "accent")))
+        p.end()
 
 
 class Facts(nk.Elided):

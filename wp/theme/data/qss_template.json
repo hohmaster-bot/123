@@ -339,6 +339,7 @@
    {"selector": "QPushButton[ns][look=\"pick\"]:checked", "declarations": [["background-color", "{thumb}"], ["color", "{thumb_text}"], ["font-weight", "600"], ["border", "2px solid {accent}"], ["min-height", "{grid_button_part_on}px"], ["max-height", "{grid_button_part_on}px"]]},
    {"selector": "QPushButton[ns][look=\"pick\"][ns=\"small\"]:checked", "declarations": [["min-height", "{grid_small_part_on}px"], ["max-height", "{grid_small_part_on}px"]]},
    {"selector": "QPushButton[ns][look=\"pick\"]:disabled", "declarations": [["border", "1px dashed {control_outline}"], ["color", "{disabled_text}"]]},
+   {"selector": "QPushButton[ns=\"digit\"][look=\"pick\"]:disabled", "declarations": [["border", "none"]]},
    {"selector": "QPushButton[ns][look=\"pick\"]:focus, QPushButton[ns][look=\"pick\"]:checked:focus", "declarations": [["border", "{focus_px}px solid {focus_ring}"]]},
    {"selector": "QPushButton[ns][look=\"lamp\"]", "declarations": [["border", "{border_width}px solid {control_outline}"], ["background-color", "{button_secondary}"], ["padding", "0px"]]},
    {"selector": "QPushButton[ns][look=\"lamp\"]:hover", "declarations": [["border-color", "{text}"]]},

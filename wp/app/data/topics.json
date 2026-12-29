@@ -394,6 +394,14 @@
    "statuses",
    "log"
   ],
+  "drive_to_level": [
+   "notebook",
+   "resources",
+   "maneuvers",
+   "training",
+   "statuses",
+   "log"
+  ],
   "edit_ability": [
    "all"
   ],
