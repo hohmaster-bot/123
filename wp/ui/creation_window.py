@@ -1,6 +1,6 @@
-"""The window "Creation of a character" (package 82; RULES/creation.md, ARCH/creation.md): a narrow column of step
-buttons on the left with "Preview" and "Create" under them, the step on the right with the numbers of the draft in a
-line at its bottom. The window works on a DraftSession: the parts of the program it reuses see it as the open session
+"""The window "Creation of a character" (package 82, the arrangement of package 95.7; RULES/creation.md, ARCH/creation.md): the
+steps at the left with what is chosen, the step in the middle with "back" and "next" under it, at the right "The hero now"
+and what is not done yet, "Try", "Create" (a small window: a line of numbers, the buttons under the steps). The window works on a DraftSession: the parts of the program it reuses see it as the open session
 of a window (messages, questions, texts), the program window behind keeps its own character."""
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QKeySequence, QShortcut
@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QFrame, QHBoxLayout, QPushBut
                                QWidget)
 
 from wp.app import creation as cr
+from wp.app import creation_facts as cf
 from wp.app import creation_view as cv
 from wp.app import module_view as mv
 from wp.i18n import names
@@ -15,11 +16,13 @@ from wp.app.creation_session import DraftSession, numbers
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
+from wp.ui.creation_frame import NowColumn, StepButton
 from wp.ui import undo_keys
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.window import MainWindow
 
-COLUMN = 210                           # px of the column of the steps at scale 1 (UI)
+COLUMN, NOW = 184, 230                 # px at scale 1: the column of the steps, "The hero now" (UI)
+NOW_FROM = 980                         # px at scale 1: a narrower window has no column "The hero now"
 LEAST = (1000, 640)                    # the first size of the window at scale 1 (UI)
 
 
@@ -52,6 +55,7 @@ class CreationWindow(SizedDialog, QDialog):
         self.created = ""              # the name of the character made here
         self.step, self.preview = 0, None
         self.seen = None               # the numbers before the last change
+        self.base = {}                 # the numbers when the step was opened
         self.page_windows = {}
         self.searches = {}             # the search field of a list by its tile: kept over rebuilds
         self.setWindowTitle(self.tr("creation.title"))
@@ -84,9 +88,7 @@ class CreationWindow(SizedDialog, QDialog):
         left = QVBoxLayout(self.column)
         self.buttons = []
         for i, sid in enumerate(cv.STEPS):
-            b = QPushButton()
-            b.setCheckable(True)
-            b.setAutoDefault(False)
+            b = StepButton()
             b.clicked.connect(lambda _=False, n=i: self.go(n))
             left.addWidget(b)
             self.buttons.append(b)
@@ -98,11 +100,15 @@ class CreationWindow(SizedDialog, QDialog):
         left.addWidget(self.module_label)
         left.addWidget(self.module_box)
         self.undo_button = cw.button("", self.undo, small=False)
-        left.addWidget(self.undo_button)
+        self.drafts_button = cw.button("", self.open_drafts, small=False)
+        left.addWidget(self.drafts_button)
         self.preview_button = cw.button("", self.open_preview, small=False)
-        self.create_button = cw.button("", self.create, kind=cp.PRIMARY, small=False)
-        left.addWidget(self.preview_button)
-        left.addWidget(self.create_button)
+        self.create_button = cw.button("", self.create, small=False)
+        self.tools = QWidget()                 # they stand under "The hero now", in a small window under the steps
+        tools = QVBoxLayout(self.tools)
+        tools.setContentsMargins(0, 0, 0, 0)
+        for b in (self.undo_button, self.preview_button, self.create_button):
+            tools.addWidget(b)
         row.addWidget(self.column)
         right = QVBoxLayout()
         row.addLayout(right, 1)
@@ -119,11 +125,42 @@ class CreationWindow(SizedDialog, QDialog):
         self.change = cw.label("", "")
         right.addWidget(self.numbers)
         right.addWidget(self.change)
+        foot = QHBoxLayout()
+        self.back_button = cw.button("", lambda: self.go(self.step - 1), small=False)
+        self.next_button = cw.button("", lambda: self.go(self.step + 1), kind=cp.PRIMARY, small=False)
+        foot.addWidget(self.back_button)
+        foot.addStretch(1)
+        foot.addWidget(self.next_button)
+        right.addLayout(foot)
+        self.now = NowColumn(self)
+        row.addWidget(self.now)
+        self.now.lay.addWidget(self.tools)
+        for w in (self.numbers, self.change):
+            w.hide()
         return root
+
+    def arrange(self):
+        """The third column while there is room for it."""
+        scale = asc.number(self.main.session)
+        wide = self.width() >= NOW_FROM * scale
+        self.now.setFixedWidth(int(NOW * scale))
+        if self.tools.parentWidget() is not (self.now if wide else self.column):
+            (self.now.lay if wide else self.column.layout()).addWidget(self.tools)
+        self.now.setVisible(wide)
+        self.numbers.setVisible(not wide)
+        self.change.setVisible(not wide)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "now"):
+            self.arrange()
 
     # ------------------------------------------------------------ steps
     def go(self, step):
-        self.step = max(0, min(len(self.pages) - 1, step))
+        step = max(0, min(len(self.pages) - 1, step))
+        if step != self.step or not self.base:
+            self.base = numbers(self.session)
+        self.step = step
         self.area.setCurrentIndex(self.step)
         self.session.section = cr.THINGS if cv.STEPS[self.step] == "things" else ""
         self.retitle()
@@ -150,7 +187,15 @@ class CreationWindow(SizedDialog, QDialog):
         self.undo_button.setText(self.tr("journal.undo"))
         self.undo_button.setToolTip(self.tr("creation.undo_tip"))
         self.preview_button.setText(self.tr("creation.preview"))
+        self.drafts_button.setText(self.tr("creation.drafts"))
+        self.drafts_button.setToolTip(self.tr("creation.drafts_tip"))
         self.create_button.setText(self.tr("creation.create"))
+        last, name = self.step == len(cv.STEPS) - 1, lambda i: self.tr("creation.steps." + cv.STEPS[i])      # noqa: E731
+        self.back_button.setVisible(self.step > 0)
+        self.next_button.setVisible(not last)
+        self.back_button.setText("\u25c0 " + name(max(0, self.step - 1)))
+        self.next_button.setText(name(min(len(cv.STEPS) - 1, self.step + 1)) + " \u25b6")
+        cp.kind(self.create_button, cp.PRIMARY if last else "")          # only the next thing to do is bright
 
     def extra(self, sid):
         ch = self.session.character
@@ -170,13 +215,11 @@ class CreationWindow(SizedDialog, QDialog):
         signs = {cv.DONE: cp.KINDS["signs"]["success"], cv.QUESTION: cp.KINDS["signs"]["warning"], cv.EMPTY: ""}
         for i, (sid, mark, words) in enumerate(cv.marks(self.tr, self.session)):
             b = self.buttons[i]
-            text = "%d. %s %s" % (i + 1, self.tr("creation.steps." + sid), signs[mark])
-            extra = self.extra(sid)
-            b.setText(text.rstrip() + ("\n" + extra if extra else ""))
+            b.put("%d. %s" % (i + 1, self.tr("creation.steps." + sid)), cf.chosen(self.tr, self.session, sid, self.extra), signs[mark])
             b.setToolTip(words)
             b.setChecked(i == self.step)
         scale = asc.number(self.main.session)
-        need = max([b.sizeHint().width() for b in self.buttons] + [self.create_button.sizeHint().width()])
+        need = max(b.sizeHint().width() for b in self.buttons)
         self.column.setFixedWidth(max(int(COLUMN * scale), need + self.column.layout().contentsMargins().left() * 2))
 
     def update_numbers(self):
@@ -186,6 +229,7 @@ class CreationWindow(SizedDialog, QDialog):
         if self.seen is not None and self.seen != now:
             self.change.setText(cv.change_text(self.tr, self.seen, now))
         self.seen = now
+        self.now.show_data(self.base, now)
 
     def undo(self):
         self.session.undo()
@@ -198,6 +242,13 @@ class CreationWindow(SizedDialog, QDialog):
         self.pages[self.step].refresh()
         self.update_column()
         self.update_numbers()
+
+    def open_drafts(self):
+        """This draft is kept, the list of the kept ones opens."""
+        from wp.ui.creation_start import new_character
+        main = self.main
+        self.close()
+        QTimer.singleShot(0, main, lambda: new_character(main))
 
     # ------------------------------------------------------------ preview, create, close
     def open_preview(self):

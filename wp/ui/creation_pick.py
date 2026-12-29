@@ -5,6 +5,7 @@ from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QRadioButton, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import creation as cr
+from wp.app import creation_facts as cf
 from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
 from wp.app import options_view as ov
@@ -15,12 +16,14 @@ from wp.ui import components as cp
 from wp.ui import creation_abilities
 from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
+from wp.ui import ns_kit as nk
+from wp.ui import ns_look as lk
 from wp.ui.dialogs import chosen_word
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.options_dialog import OptionRows
 
-LIST_WIDTH = 210                       # px of the list at scale 1 (UI)
-CARD_WIDTH = 440                       # px: the card beside the list is not narrower at scale 1 (UI)
+LIST_WIDTH = 338                       # px of the list at scale 1 (UI): the name and its main numbers
+CARD_WIDTH = 220                       # px: the card beside the list is not narrower at scale 1 (UI)
 NUMBER_MAX = 99                        # input limit of a typed class number (UI)
 DIE_SIZES = (4, 6, 8, 10, 12)          # the dice offered for an own class (UI; typed into hit_die)
 
@@ -29,6 +32,10 @@ class PickPage(cw.Page):
     """The frame of both steps: the list and the card."""
 
     shape = None                       # was the list above the card at the last build
+
+    def __init__(self, window):
+        super().__init__(window)
+        self.unfolded = set()          # the abilities whose text is seen
 
     def scale(self):
         return asc.number(self.win.main.session)
@@ -63,10 +70,21 @@ class PickPage(cw.Page):
         row.addWidget(card, 1)
         lay.addLayout(row)
 
-    def choice(self, text, chosen, on, focus):
-        b = cw.button(text, on, focus=focus)
+    def choice(self, text, chosen, on, focus, facts=""):
+        """The name at the left, its main numbers at the right edge."""
+        b = nk.Button(text, "b", look=lk.OPEN)
+        b.sign, b.tail = "", facts
+        nk.paint(b, "left", True)
+        nk.paint(b, "shown", chosen or None)
+        b.setAutoDefault(False)
         b.setCheckable(True)
         b.setChecked(chosen)
+        b.setProperty(cw.FOCUS, focus)
+        b.setAccessibleName("%s, %s" % (text, facts) if facts else text)
+        b.setToolTip(facts)
+        if self.shape:
+            b.setFixedWidth(int(LIST_WIDTH * self.scale()))
+        b.clicked.connect(lambda _=False: QTimer.singleShot(0, b, on))
         return b
 
     def run(self, command, **params):
@@ -97,9 +115,27 @@ class PickPage(cw.Page):
             lay.addWidget(combo)
 
     def ability(self, lay, entry, extra=""):
-        lay.addWidget(cw.label(str(entry.get("name") or entry["id"]) + (" - " + extra if extra else ""), "block_title"))
-        if entry.get("text") or entry.get("description"):
-            lay.addWidget(cw.label(str(entry.get("text") or entry.get("description"))))
+        """The name; a press unfolds its text (package 95.7), the page remembers what is unfolded."""
+        name, text = str(entry.get("name") or entry["id"]), str(entry.get("text") or entry.get("description") or "")
+        b = nk.Button(name, "b", look=lk.OPEN)
+        b.tail = extra
+        nk.paint(b, "left", True)
+        b.setAutoDefault(False)
+        b.setProperty(cw.FOCUS, "fold_" + entry["id"])
+        lay.addWidget(b)
+        if not text:
+            b.sign = ""
+            return
+        said = cw.label(text)
+        lay.addWidget(said)
+
+        def turn(on):
+            (self.unfolded.add if on else self.unfolded.discard)(entry["id"])
+            b.sign = lk.DOWN if on else lk.RIGHT
+            said.setVisible(on)
+            b.update()
+        turn(entry["id"] in self.unfolded)
+        b.clicked.connect(lambda _=False: turn(entry["id"] not in self.unfolded))
 
     def sign(self, ref):
         """[the mark of a gift] or []."""
@@ -137,9 +173,9 @@ class RacePage(PickPage):
                 others = True
                 lay.addWidget(cw.label(tr("creation.other_sets"), "muted"))
             lay.addWidget(self.choice(name, current.get("id") == rid, lambda x=rid: self.session.set_race(x),
-                                      "race_" + rid))
+                                      "race_" + rid, cf.race_facts(tr, self.session, rid)))
         lay.addWidget(self.choice(tr("creation.own_race"), bool(current.get("own")) and not current.get("id"),
-                                  lambda: self.session.set_race(own=self.tr("creation.own_race")), "race_own"))
+                                  lambda: self.session.set_race(own=self.tr("creation.own_race")), "race_own", tr("creation.fact.own")))
 
     def fill_card(self, lay):
         tr, current = self.tr, self.win.draft["race"]
@@ -168,7 +204,8 @@ class RacePage(PickPage):
         for choice in cv.race_data(self.session, "copy"):
             self.copy(inner, choice, of)
         for entry in free:
-            self.ability(inner, entry)
+            if entry.get("text") or entry.get("description"):      # the others are the numbers above
+                self.ability(inner, entry)
         if paid:
             box2, more = cw.frame(tr("creation.paid_traits"))
             lay.addWidget(box2)
@@ -250,9 +287,10 @@ class ClassPage(PickPage):
             if sample and not samples:
                 samples = True
                 lay.addWidget(cw.label(tr("creation.samples"), "muted"))
-            lay.addWidget(self.choice(name, current == cid, lambda x=cid: self.session.set_class(x), "class_" + cid))
+            lay.addWidget(self.choice(name, current == cid, lambda x=cid: self.session.set_class(x), "class_" + cid,
+                                      cf.class_facts(tr, self.session, cid)))
         lay.addWidget(self.choice(tr("creation.own_class"), current == "own_class", lambda: self.session.set_class(
-            "own_class", {"name": self.tr("creation.own_class"), "hit_die": DIE_SIZES[2]}), "class_own"))
+            "own_class", {"name": self.tr("creation.own_class"), "hit_die": DIE_SIZES[2]}), "class_own", tr("creation.fact.own")))
 
     def fill_card(self, lay):
         tr, choice = self.tr, self.win.draft["class"]

@@ -12,6 +12,7 @@ from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
+from wp.ui import ns_kit as nk
 from wp.ui import template_block
 from wp.ui.creation_add import AddView
 from wp.ui.creation_bar import PurseBar
@@ -19,6 +20,8 @@ from wp.ui.creation_bar import PurseBar
 TILE_WIDTH = 320                       # px: a tile is at least so wide at scale 100 % (the package text)
 TILES_MOST = 3                         # tiles in a row at most
 RECEIPT_FROM = 1300                    # px of the window at scale 1 from which the receipt stands on the right
+PRICE_WIDTH, GAP = 58, 5               # px at scale 1: the button of a price, between the parts of a row
+NAME_SHARE, STATE_SHARE = 3, 2         # how the name and the state share what the buttons leave
 RECEIPT_WIDTH = 270                    # px of the receipt column at scale 1
 
 
@@ -45,7 +48,7 @@ class TrainingPage(cw.Page):
 
     def build(self, lay):
         columns, wide = self.shape = self.layout_now()
-        for _hid, text in cv.hints(self.tr, self.session):
+        for _hid, text in cv.hints(self.tr, self.session) if self.win.now.isHidden() else ():      # else they stand in "Not done yet"
             lay.addWidget(cw.label(text, "muted"))
         free = template_block.choices(self.tr, self.session, self.choose_free,
                                       own=lambda: template_block.own_group(self.win, self.refresh))     # package 87C S3
@@ -172,12 +175,18 @@ class TrainingPage(cw.Page):
         lay = QVBoxLayout(out)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
-        parts = [cw.label(row.name, "row_label", False)]
+        line = QWidget()
+        cells = QHBoxLayout(line)
+        cells.setContentsMargins(0, 0, 0, 0)
+        cells.setSpacing(GAP)
+        name = nk.Elided(row.name, "line")
+        cells.addWidget(name, NAME_SHARE)
         if row.value:
-            parts.append(cw.label(row.value, "value", False))
-        for text in ("" if row.menu else row.mark, row.state):
-            if text:
-                parts.append(cw.label(text, "muted", False))
+            cells.addWidget(cw.label(row.value, "value", False))
+        said = nk.DOT.join(x for x in ("" if row.menu else row.mark, row.state) if x)
+        if said:
+            cells.addWidget(nk.Elided(said, "word"), STATE_SHARE)
+        parts = []
         sign = gb.mark(tr, self.win, self.session, rows.gifts_of(self.session, row))
         if sign is not None:
             parts.append(sign)
@@ -185,13 +194,11 @@ class TrainingPage(cw.Page):
             b = cw.button("\u2212", lambda: self.session.remove(row.minus), focus=key + "-", tip=tr("creation.minus"))
             parts.append(b)
         if row.plus is not None and not row.buy:
-            text = "+" if row.price is None else "+ %d" % row.price
-            parts.append(cw.button(text, lambda: self.run(row.plus), focus=key + "+", tip=tr("creation.plus"),
-                                   enabled=self.affordable(row.price)))
+            parts.append(self.price_button("+" if row.price is None else str(row.price), row, key, tr("creation.plus")))
         elif row.plus is not None:
-            text = tr("creation.buy") if row.price is None else tr("creation.buy_for", n=row.price)
-            parts.append(cw.button(text, lambda: self.run(row.plus), focus=key + "+",
-                                   enabled=self.affordable(row.price)))
+            free = row.price is None
+            parts.append(self.price_button(tr("creation.buy") if free else str(row.price), row, key,
+                                           "" if free else tr("creation.buy_for", n=row.price)))
         if row.given() is not None:
             command, params = row.given()
             parts.append(gb.of_purchase(tr, self.win, self.session, command, params, self.send, key + "g"))
@@ -203,10 +210,21 @@ class TrainingPage(cw.Page):
         if row.cross is not None:
             parts.append(cw.button("\u2715", lambda: self.session.remove(row.cross), focus=key + "x",
                                    tip=tr("creation.remove")))
-        lay.addWidget(cw.flow(*parts))
+        for w in parts:
+            cells.addWidget(w)
+        lay.addWidget(line)
         if row.detail:
             lay.addWidget(cw.label(row.detail, "muted"))
         return out
+
+    def price_button(self, text, row, key, tip):
+        """The price is the button (package 95.6): one column of them; too little = grey, with what is missing."""
+        can = self.affordable(row.price)
+        if not can:
+            tip = self.tr("ns.train.short", have=self.session.character.training, need=row.price)
+        b = cw.button(text, lambda: self.run(row.plus), focus=key + "+", tip=tip, enabled=can)
+        b.setFixedWidth(int(PRICE_WIDTH * self.scale()))
+        return b
 
     def affordable(self, price):
         return price is None or price <= self.session.character.training

@@ -5495,7 +5495,7 @@
 "creation.about.training": "Потратьте {~training.acc}: всё из одного кошелька, покупку можно убрать.",
 "creation.about.history": "Драйвы героя и его особенности.",
 "creation.about.things": "Оружие, доспехи и вещи; {~money.nom} - второй кошелёк.",
-"creation.preview": "Предпросмотр",
+"creation.preview": "Попробовать",
 "creation.create": "Создать",
 "creation.left": "осталось {n}",
 "creation.left_money": "осталось {n} {unit}",
@@ -7256,5 +7256,17 @@
  "settings.screen_training_folded": "Свёрнутые группы тренировки",
  "settings.screen_training_folded.desc": "Свёрнутые группы тренировки: запоминается для героя",
  "settings.screen_downtime_folded": "Свёрнутые группы даунтайма",
- "settings.screen_downtime_folded.desc": "Свёрнутые группы даунтайма: запоминается для героя"
+ "settings.screen_downtime_folded.desc": "Свёрнутые группы даунтайма: запоминается для героя",
+ "creation.now": "Герой сейчас",
+ "creation.not_done": "Ещё не сделано",
+ "creation.not_chosen.race": "не выбрана",
+ "creation.not_chosen.class": "не выбран",
+ "creation.story": "драйвов: {n}",
+ "creation.may_skip": "можно пропустить",
+ "creation.fact.die": "{~hp.nom} d{n}",
+ "creation.fact.mana": "{~mana.nom} {n}",
+ "creation.fact.own": "заполнить самому",
+ "creation.look": "Вид окна",
+ "creation.drafts": "Черновики",
+ "creation.drafts_tip": "Этот черновик сохранится, откроется список сохранённых"
 }

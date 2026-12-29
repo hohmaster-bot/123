@@ -1,5 +1,6 @@
 """Package 95: the breaks of the message of several lines, and of what the package adds after it."""
 T = ("ui/test_p95_things.py",)
+N = ("ui/test_p95_creation.py",)
 K = ("ui/test_p95_catalog.py",)
 R = ("ui/test_p95_training.py",)
 M, X = ("ui/test_p95_call.py",), ("ui/test_p95_beasts.py",)
@@ -36,6 +37,10 @@ ENTRIES = [
     dict(id="p95-short", file="wp/app/training_lines.py", old="if isinstance(price, int) and price > have else", new="if False else", suites=R,
          rule="95.6 [OWNER]: too little training = grey with 'there is 300, it takes 600'"),
     dict(id="p95-ask", file="wp/ui/ns_confirm.py", old="            return self.turn(True)\n", new="            pass\n", suites=R, rule="95.6 [OWNER]: the end of a cycle asks once"),
+    dict(id="p95-race-facts", file="wp/app/creation_facts.py", old='found["stat:" + a])) for a in ABILITIES if found', new='0)) for a in ABILITIES if found', suites=N,
+         rule="95.7 [OWNER]: the main numbers of a race stand in its row"),
+    dict(id="p95-was", file="wp/ui/creation_window.py", old="            self.base = numbers(self.session)\n", new="            self.base = {}\n", suites=N, rule="95.7: was -> is"),
+    dict(id="p95-bright", file="wp/ui/creation_window.py", old='cp.PRIMARY if last else ""', new="cp.PRIMARY", suites=N, rule="95.7: only 'next' is bright, 'Create' on the last step"),
     dict(id="p95-ask-back", file="wp/ui/ns_confirm.py", old="        app.installEventFilter(self) if on else app.removeEventFilter(self)\n", new="", suites=R,
          rule="95.6 [OWNER]: a press beside takes the question back"),
 ]

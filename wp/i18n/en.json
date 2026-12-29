@@ -5495,7 +5495,7 @@
 "creation.about.training": "Spend the {~training.nom}: everything from one purse, a purchase can be taken back.",
 "creation.about.history": "The drives of the character and the quirks.",
 "creation.about.things": "Weapons, armor and things; {~money.nom} is the second purse.",
-"creation.preview": "Preview",
+"creation.preview": "Try",
 "creation.create": "Create",
 "creation.left": "left {n}",
 "creation.left_money": "left {n} {unit}",
@@ -7256,5 +7256,17 @@
  "settings.screen_training_folded": "Folded groups of training",
  "settings.screen_training_folded.desc": "Folded groups of training: remembered for the hero",
  "settings.screen_downtime_folded": "Folded groups of downtime",
- "settings.screen_downtime_folded.desc": "Folded groups of downtime: remembered for the hero"
+ "settings.screen_downtime_folded.desc": "Folded groups of downtime: remembered for the hero",
+ "creation.now": "The hero now",
+ "creation.not_done": "Not done yet",
+ "creation.not_chosen.race": "not chosen",
+ "creation.not_chosen.class": "not chosen",
+ "creation.story": "drives: {n}",
+ "creation.may_skip": "may be skipped",
+ "creation.fact.die": "{~hp.nom} d{n}",
+ "creation.fact.mana": "{~mana.nom} {n}",
+ "creation.fact.own": "fill in yourself",
+ "creation.look": "Look",
+ "creation.drafts": "Drafts",
+ "creation.drafts_tip": "This draft is kept, the list of the kept ones opens"
 }

@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5714)
+## Лишние ключи (нигде не нужны) (5726)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1022,12 +1022,17 @@
 - `creation.delete`
 - `creation.delete_ask`
 - `creation.die`
+- `creation.drafts`
 - `creation.drafts_ask`
+- `creation.drafts_tip`
 - `creation.drive_level`
 - `creation.drives`
 - `creation.drives_left`
 - `creation.empty`
 - `creation.empty_tip`
+- `creation.fact.die`
+- `creation.fact.mana`
+- `creation.fact.own`
 - `creation.failed`
 - `creation.food`
 - `creation.food_bought`
@@ -1070,12 +1075,14 @@
 - `creation.level_training`
 - `creation.literacy`
 - `creation.literate`
+- `creation.look`
 - `creation.make_native`
 - `creation.mana_cost`
 - `creation.maneuver`
 - `creation.mark_done`
 - `creation.mark_empty`
 - `creation.max_circle`
+- `creation.may_skip`
 - `creation.minus`
 - `creation.money`
 - `creation.money.mz`
@@ -1104,6 +1111,9 @@
 - `creation.no_name`
 - `creation.no_race`
 - `creation.no_stat_change`
+- `creation.not_chosen.class`
+- `creation.not_chosen.race`
+- `creation.not_done`
 - `creation.not_proficient`
 - `creation.not_proficient_free`
 - `creation.not_spent`
@@ -1112,6 +1122,7 @@
 - `creation.notes`
 - `creation.notes_name`
 - `creation.nothing`
+- `creation.now`
 - `creation.num.ac`
 - `creation.num.bab`
 - `creation.num.balance`
@@ -1258,6 +1269,7 @@
 - `creation.steps.race`
 - `creation.steps.things`
 - `creation.steps.training`
+- `creation.story`
 - `creation.sub_name`
 - `creation.take`
 - `creation.take_back`

@@ -2,11 +2,12 @@
 rolled numbers given by a click or a drag), level and hit dice, training, money, notes and the kept drafts beside."""
 from PySide6.QtCore import QMimeData, Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QDrag
-from PySide6.QtWidgets import (QApplication, QComboBox, QDoubleSpinBox, QGridLayout, QLineEdit, QPlainTextEdit,
-                               QPushButton, QSpinBox)
+from PySide6.QtWidgets import (QApplication, QBoxLayout, QComboBox, QDoubleSpinBox, QGridLayout, QLineEdit, QPlainTextEdit,
+                               QPushButton, QSpinBox, QVBoxLayout)
 
 from wp.app import creation as cr
 from wp.app import creation_view as cv
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui import template_block
@@ -14,7 +15,9 @@ from wp.ui.new_character import looks
 
 MIME = "application/x-wipefinder-roll"
 SCORE_MAX, LEVEL_MAX, DIE_MAX, TRAINING_MAX, MONEY_MAX = 99, 99, 100, 1000000, 1000000   # input limits (UI)
-NOTES_ROWS = 4
+NOTES_ROWS = 2
+SCORE_WIDTH = 92                       # px at scale 1: the field of a score (UI)
+TWO_FROM = 540                         # px at scale 1: two columns of blocks (UI)
 
 
 class Chip(QPushButton):
@@ -66,6 +69,13 @@ class Slot(QPushButton):
         QTimer.singleShot(0, self, lambda: self.on(index))
 
 
+def narrow(box):
+    """A list never makes its column wider than its place."""
+    box.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+    box.setMinimumContentsLength(1)
+    return box
+
+
 def rolled_numbers(text):
     return [int(x) for x in str(text).replace(",", " ").split() if x.isdigit()]
 
@@ -74,6 +84,7 @@ class BasicsPage(cw.Page):
     def __init__(self, window):
         super().__init__(window)
         self.picked = None             # the index of the picked up rolled number
+        self.shape = None              # two columns at the last build?
 
     # ------------------------------------------------------------ changes
     def later(self, **values):
@@ -127,15 +138,29 @@ class BasicsPage(cw.Page):
         self.name_field.selectAll()
 
     # ------------------------------------------------------------ the page
+    def wide(self):
+        return self.width() >= TWO_FROM * asc.number(self.win.main.session)
+
+    def resized(self):
+        if self.shape is not None and self.wide() != self.shape:
+            QTimer.singleShot(0, self, self.refresh)
+
     def build(self, lay):
         draft = self.win.draft
         per = cr.rule_data(draft["rules"])
-        lay.addWidget(self._head(draft, per))
-        lay.addWidget(self._scores(draft, per))
+        self.shape = self.wide()
+        left, right = QVBoxLayout(), QVBoxLayout()
+        for box, side in ((self._head(draft, per), left), (self._scores(draft, per), right), (self._level(draft), left)):
+            side.addWidget(box)
         block = template_block.basics(self)     # package 87C S2
         if block is not None:
-            lay.addWidget(block)
-        lay.addWidget(self._level(draft))
+            right.addWidget(block)
+        for side in (left, right):
+            side.addStretch(1)
+        both = QBoxLayout(QBoxLayout.LeftToRight if self.shape else QBoxLayout.TopToBottom)      # package 95.7: no scrolling at 1100 x 700
+        both.addLayout(left, 1)
+        both.addLayout(right, 1)
+        lay.addLayout(both)
         lay.addWidget(self._notes(draft))
         self._drafts(lay)
         lay.addStretch(1)
@@ -158,7 +183,7 @@ class BasicsPage(cw.Page):
         grid.addWidget(cw.label(tr("creation.name")), 0, 0)
         grid.addWidget(name, 0, 1)
         grid.addWidget(cw.label(tr("creation.rules")), 1, 0)
-        grid.addWidget(rules, 1, 1)
+        grid.addWidget(narrow(rules), 1, 1)
         rows = looks(self.win)
         if len(rows) > 1:
             look = QComboBox()
@@ -166,9 +191,10 @@ class BasicsPage(cw.Page):
                 look.addItem(text, did)
             look.setCurrentIndex(max(0, look.findData(self.win.look)))
             look.setProperty(cw.FOCUS, "look")
+            look.setToolTip(tr("designs.new_ask"))
             look.activated.connect(lambda _=0: setattr(self.win, "look", look.currentData()))
-            grid.addWidget(cw.label(tr("designs.new_ask")), 2, 0)
-            grid.addWidget(look, 2, 1)
+            grid.addWidget(cw.label(tr("creation.look")), 2, 0)
+            grid.addWidget(narrow(look), 2, 1)
         grid.setColumnStretch(1, 1)
         lay.addLayout(grid)
         extra = []
@@ -203,7 +229,7 @@ class BasicsPage(cw.Page):
         view = self.session.view("sheet")["ability_table"]
         grid = QGridLayout()
         for col, key in enumerate(("creation.col_stat", "creation.col_typed", "creation.col_race", "creation.col_mod")):
-            grid.addWidget(cw.label(tr(key), "muted"), 0, col)
+            grid.addWidget(cw.label(tr(key), "muted", False), 0, col)
         for row, a in enumerate(cv.ABILITIES, 1):
             head = (Slot(tr("stat." + a), lambda i, x=a: self.give(x, i)) if rolled and per.get("rolls")
                     else cw.label(tr("stat." + a)))
@@ -214,6 +240,7 @@ class BasicsPage(cw.Page):
             spin.blockSignals(False)
             total = view[a]
             grid.addWidget(head, row, 0)
+            spin.setMaximumWidth(int(SCORE_WIDTH * asc.number(self.win.main.session)))
             grid.addWidget(spin, row, 1)
             grid.addWidget(cw.label(str(total["current"])), row, 2)
             grid.addWidget(cw.label("%+d" % total["mod"]), row, 3)

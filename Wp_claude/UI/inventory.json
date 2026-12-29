@@ -10371,7 +10371,7 @@
   {
    "id": "window:CreationWindow/CreationWindow.buttons.*",
    "area": "window:CreationWindow",
-   "label": "N. Основа",
+   "label": "N. Основа ",
    "kind": "button",
    "owner": "CreationWindow",
    "file": "wp/ui/creation_window.py",
@@ -10393,6 +10393,18 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/CreationWindow.drafts_button",
+   "area": "window:CreationWindow",
+   "label": "Черновики",
+   "kind": "button",
+   "owner": "CreationWindow",
+   "file": "wp/ui/creation_window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/CreationWindow.module_box",
    "area": "window:CreationWindow",
    "label": "Ранниаг и общие / Все / Классик",
@@ -10405,9 +10417,21 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/CreationWindow.next_button",
+   "area": "window:CreationWindow",
+   "label": "Раса ▶",
+   "kind": "button",
+   "owner": "CreationWindow",
+   "file": "wp/ui/creation_window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/CreationWindow.preview_button",
    "area": "window:CreationWindow",
-   "label": "Предпросмотр",
+   "label": "Попробовать",
    "kind": "button",
    "owner": "CreationWindow",
    "file": "wp/ui/creation_window.py",
