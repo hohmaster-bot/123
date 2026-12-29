@@ -123,6 +123,11 @@ def changes(tr, a, b):
     return tuple(out)
 
 
+def brief(tr, line, lang, ch):
+    """The same in the few words that fit into the column at the left; the result that was read says it all by itself."""
+    return line.note or (journal_text.brief(line.entries[0], lang, ch) if line.entries else "") or title(tr, line, lang, ch)
+
+
 def title(tr, line, lang, ch):
     """What was done, by the player's names: the journal line of the step."""
     text = journal_text.text(line.entries[0], lang, ch) if line.entries else journal_text.command_name(line.command, lang)

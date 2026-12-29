@@ -2,13 +2,14 @@
 an own resource, the price of the button, "show when a fight starts", a price in training). The same form on the tab
 "Class" and in the creation window; its params go to the command add_own_ability."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLineEdit, QPlainTextEdit,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QLineEdit, QPlainTextEdit,
                                QScrollArea, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import gear_data as cc
 from wp.ui.create_boxes import EffectsBox, Section, recharge_box
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.strike_box import StrikeBox
+from wp.ui import ok_box
 
 CHARGES_MAX = 1000                     # the spin box range (an input limit, not a rule)
 LEVELS = 20                            # the levels of a class (the class tables' length)
@@ -94,7 +95,7 @@ class OwnAbilityDialog(SizedDialog, QDialog):
         self.mode.currentIndexChanged.connect(lambda _=0: self.sync())
         self.price.currentIndexChanged.connect(lambda _=0: self.sync())
         self.sync()
-        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        box = ok_box.buttons(tr, "save")
         box.accepted.connect(self.accept)
         box.rejected.connect(self.reject)
         outer.addWidget(box)

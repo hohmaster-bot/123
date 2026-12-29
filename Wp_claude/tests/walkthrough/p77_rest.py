@@ -30,7 +30,7 @@ RICH = (("edit_sheet", {"training": 5000, "trauma": 9}), ("add_injury", {"severi
         ("add_note", {"kind": "quest", "name": SAMPLE}),
         ("add_own_ability", {"title": SAMPLE, "mode": "toggle", "charges_max": 3}),
         ("add_own_ability", {"title": SAMPLE + " 2", "mode": "active", "charges_max": 3}))
-ENDS = ("dialog.ok", "dialog.cancel")
+ENDS = ("do.save", "do.apply", "do.add", "do.create", "do.choose", "do.paste", "do.close", "dialog.cancel")
 ENTRY = "window:"
 
 

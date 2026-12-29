@@ -9,7 +9,7 @@ size changes only in the editor mode: the edges (drag) and the gear are there on
 host = the owner: .win, .run(command, **params) (runs and shows the result), .show_result(r), .say(text)."""
 from PySide6.QtCore import QPoint, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QKeySequence, QPainter, QShortcut
-from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel,
+from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QComboBox, QDialog, QFormLayout, QLabel,
                                QLineEdit, QMenu, QPlainTextEdit, QSpinBox, QTextEdit, QToolTip, QVBoxLayout, QWidget)
 
 from wp.app import quick_card as qcard
@@ -22,6 +22,7 @@ from wp.ui import quick_run
 from wp.ui import slot_icons as si
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.quick_cell import QuickCell
+from wp.ui import ok_box
 
 HANDLE = 24                            # px at 100 %: an edge to drag (the least press target)
 SMALL = 40                             # px at 100 %: the cell of a small window (12.3)
@@ -343,9 +344,7 @@ class SizeDialog(SizedDialog, QDialog):
         note.setObjectName("muted")
         note.setWordWrap(True)
         lay.addWidget(note)
-        self.buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        self.buttons.button(QDialogButtonBox.Ok).setText(tr("dialog.ok"))
-        self.buttons.button(QDialogButtonBox.Cancel).setText(tr("dialog.cancel"))
+        self.buttons = ok_box.buttons(tr, "save")
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
         lay.addWidget(self.buttons)

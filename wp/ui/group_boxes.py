@@ -2,7 +2,7 @@
 STYLE can give"): the list of maneuvers with a small form for one maneuver, the list of stances. Resources are the
 ordinary table "pools". Every box gives value() -> {catalog entry field: rows}."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel,
                                QLineEdit, QListWidget, QListWidgetItem, QMenu, QPlainTextEdit, QPushButton, QScrollArea, QSpinBox,
                                QVBoxLayout, QWidget)
 
@@ -16,6 +16,7 @@ from wp.ui import create_boxes as cb
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.dialogs import _Base
 from wp.ui.special_fields import SpecialFields
+from wp.ui import ok_box
 
 TEXT_ROWS = 4                           # the height of a text field in lines (UI, not a rule)
 LIST_ROWS = 6                           # how many rows a list shows before it scrolls (UI, not a rule)
@@ -140,9 +141,7 @@ class ManeuverForm(SizedDialog, QDialog):
         self.message = QLabel()
         self.message.setObjectName("message")
         outer.addWidget(self.message)
-        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        box.button(QDialogButtonBox.Ok).setText(tr("dialog.ok"))
-        box.button(QDialogButtonBox.Cancel).setText(tr("dialog.cancel"))
+        box = ok_box.buttons(tr, "save")
         box.accepted.connect(self.accept)
         box.rejected.connect(self.reject)
         outer.addWidget(box)
@@ -223,9 +222,7 @@ class LineForm(SizedDialog, QDialog):
         self.message = QLabel()
         self.message.setObjectName("message")
         outer.addWidget(self.message)
-        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        box.button(QDialogButtonBox.Ok).setText(tr("dialog.ok"))
-        box.button(QDialogButtonBox.Cancel).setText(tr("dialog.cancel"))
+        box = ok_box.buttons(tr, "save")
         box.accepted.connect(self.accept)
         box.rejected.connect(self.reject)
         outer.addWidget(box)

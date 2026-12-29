@@ -1,7 +1,7 @@
 """The window "Special attack" of a record of the character (package 83 C4): from the menu of an attack, from the list
 of maneuvers and from the creation window. A live line at the bottom shows how it will be copied."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit, QPushButton, QScrollArea,
+from PySide6.QtWidgets import (QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QPushButton, QScrollArea,
                                QVBoxLayout, QWidget)
 
 from wp.app import create as cr
@@ -13,6 +13,7 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.special_fields import SpecialFields
+from wp.ui import ok_box
 
 
 class SpecialDialog(SizedDialog, QDialog):
@@ -62,9 +63,7 @@ class SpecialDialog(SizedDialog, QDialog):
         self.message.setObjectName("message")
         self.message.setWordWrap(True)
         outer.addWidget(self.message)
-        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        box.button(QDialogButtonBox.Ok).setText(tr("dialog.ok"))
-        box.button(QDialogButtonBox.Cancel).setText(tr("dialog.cancel"))
+        box = ok_box.buttons(tr, "save")
         box.accepted.connect(self.accept)
         box.rejected.connect(self.reject)
         outer.addWidget(box)

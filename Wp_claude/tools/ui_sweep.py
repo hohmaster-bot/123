@@ -191,7 +191,7 @@ class Sweep(object):
 
     def ends(self):
         tr = self.win.tr
-        return {tr("dialog.ok"), tr("dialog.cancel")}
+        return {tr("do." + x) for x in ("save", "add", "create", "choose", "apply", "paste", "close", "call", "give", "load")} | {tr("dialog.cancel")}
 
     # ------------------------------------------------------------ the whole interface
     def blocks(self):

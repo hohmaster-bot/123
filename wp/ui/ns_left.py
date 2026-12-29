@@ -1,8 +1,8 @@
 """The lower part of the left column of the new main screen (package 94B, ux4 V5): the log of the fight (newest first, as many lines
 as fit, only in a fight) and "Now possible": up to three buttons at the bottom, the rest behind the last one."""
-from PySide6.QtCore import QRect, Qt
+from PySide6.QtCore import QEvent, QRect, Qt
 from PySide6.QtGui import QFontMetrics, QPainter
-from PySide6.QtWidgets import QVBoxLayout, QWidget
+from PySide6.QtWidgets import QToolTip, QVBoxLayout, QWidget
 
 from wp.app import fight_text
 from wp.ui import ns_kit as nk
@@ -23,16 +23,27 @@ class Lines(QWidget):
 
     def put(self, rows):
         self.rows = tuple(rows)
-        self.setAccessibleName("\n".join(w for _r, w, _off in self.rows[:MOST_NOW]))
+        self.setAccessibleName("\n".join(w for _r, w, _off, _whole in self.rows[:MOST_NOW]))
         self.update()
 
     def shown(self):
         return self.rows[:max(0, self.height() // max(1, self.high))]
 
+    def whole(self, y):
+        """The whole line under the mouse."""
+        at, rows = int(y) // max(1, self.high), self.shown()
+        return rows[at][-1] if 0 <= at < len(rows) else ""
+
+    def event(self, event):
+        if event.type() == QEvent.ToolTip:
+            QToolTip.showText(event.globalPos(), self.whole(event.pos().y()), self)
+            return True
+        return super().event(event)
+
     def paintEvent(self, _event):
         p, m, was = QPainter(self), QFontMetrics(self.font()), None
         x = lk.size(8) + lk.size(8)
-        for i, (number, words, off) in enumerate(self.shown()):
+        for i, (number, words, off, _whole) in enumerate(self.shown()):
             y = i * self.high
             if number != was:
                 p.setPen(lk.ink("muted"))
@@ -73,7 +84,7 @@ class FightLog(QWidget):
         self.head.setToolTip(tr("fight.button_tip"))
         rows = []
         for line in reversed(session.fight_lines()[-KEPT:]):
-            rows.append((line.round, line.note or fight_text.title(tr, line, lang, session.character), line.cancelled))
+            rows.append((line.round, fight_text.brief(tr, line, lang, session.character), line.cancelled, fight_text.title(tr, line, lang, session.character)))
         self.lines.put(rows)
 
 

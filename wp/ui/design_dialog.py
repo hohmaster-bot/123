@@ -6,12 +6,13 @@ uses it); "Load from it": the chosen design is COPIED over the design of the ope
 "Load the profile of a character...": another character or a saved design is picked. Never the things of a character. Every
 change is a settings command."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QDialog, QInputDialog, QLabel, QListWidget, QListWidgetItem, QPushButton, QVBoxLayout
+from PySide6.QtWidgets import QDialog, QLabel, QListWidget, QListWidgetItem, QPushButton, QVBoxLayout
 
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout
+from wp.ui import ok_box
 
 ROLE = Qt.UserRole
 KEYS = ("choose", "load", "copy", "rename", "delete")
@@ -21,8 +22,7 @@ def ask_name(win, text, now=""):
     """The name of a design; tests set win.answer_text."""
     if win.quiet:
         return getattr(win, "answer_text", "")
-    name, ok = QInputDialog.getText(win, win.tr("designs.title"), text, text=now)
-    return name if ok else ""
+    return ok_box.text(win, win.tr("designs.title"), text, now) or ""
 
 
 def sources(win):
@@ -42,7 +42,8 @@ def load(win):
     if win.quiet:
         name, ok = getattr(win, "answer_choice", ""), True
     else:
-        name, ok = QInputDialog.getItem(win, tr("menu.design_load"), tr("designs.load_ask"), list(rows), 0, False)
+        name = ok_box.item(win, tr("menu.design_load"), tr("designs.load_ask"), rows, "load")
+        ok = name is not None
     if not ok or name not in rows:
         return None
     return take(win, name, **rows[name])

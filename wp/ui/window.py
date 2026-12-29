@@ -25,6 +25,7 @@ from wp.ui import auto_scale as asc
 from wp.ui import ns_look
 from wp.ui import big_tabs, creature_strip, hold_keys, look, menus, note_marks, press_ask, qt_words, roll20_ui
 from wp.ui import components as cp
+from wp.ui import ok_box
 from wp.ui import screen_pick as sp
 from wp.ui import theme_logic as thl
 from wp.ui.board import GAP, Area
@@ -359,7 +360,7 @@ class MainWindow(QMainWindow):
     def message(self, text):
         self.messages.append(text)
         if not self.quiet:
-            QMessageBox.warning(self, self.tr("shell.error"), text)
+            ok_box.told(self, QMessageBox.Warning, self.tr("shell.error"), text)
 
     def refusal(self, err):
         self.message(i18n.text_for(err, self.lang()))
@@ -394,9 +395,8 @@ class MainWindow(QMainWindow):
         self.messages.append(label)
         if self.quiet:
             return getattr(self, "answer_text", default or "")
-        from PySide6.QtWidgets import QInputDialog
-        text, ok = QInputDialog.getText(self, title, label, text=default or "")
-        return text if ok else "" if default is None else None
+        text = ok_box.text(self, title, label, default or "")
+        return text if text is not None else "" if default is None else None
 
     def ask_int(self, title, label, default=0, lo=0, hi=None):
         """Package 55: a number prompt (an enemy-side number: the vulnerabilities of the target); None when closed;
@@ -404,9 +404,7 @@ class MainWindow(QMainWindow):
         self.messages.append(label)
         if self.quiet:
             return getattr(self, "answer_int", default)
-        from PySide6.QtWidgets import QInputDialog
-        n, ok = QInputDialog.getInt(self, title, label, int(default), int(lo), ASK_INT_MAX if hi is None else int(hi))   # pkg 58: lo < 0
-        return n if ok else None
+        return ok_box.number(self, title, label, int(default), int(lo), ASK_INT_MAX if hi is None else int(hi))   # pkg 58: lo < 0
 
     def ask_typed(self, note):
         """Package 73: the number the player rolled for a one-time part; None when closed; tests set answer_typed."""
@@ -461,7 +459,7 @@ class MainWindow(QMainWindow):
         """A message box (level-up reminders); tests record the text."""
         self.messages.append(text)
         if not self.quiet:
-            QMessageBox.information(self, title, text)
+            ok_box.told(self, QMessageBox.Information, title, text)
 
     def status(self, text):
         self.statusBar().showMessage(text, STATUS_MS)

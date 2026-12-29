@@ -11,11 +11,12 @@ HpRollsDialog, ChoicesDialog (package 51): the hit-die HP of the levels (G2); th
 Package 35: every dialog takes the size of its content or the size the owner dragged it to, never larger than the
 screen (dialog_size.SizedDialog; ids edit / amount / level_up).
 """
-from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel,
+from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QComboBox, QDialog, QFormLayout, QLabel,
                                QLineEdit, QSpinBox, QVBoxLayout)
 
 from wp.app.creation_view import list_word
 from wp.ui.dialog_size import SizedDialog
+from wp.ui import ok_box
 
 
 class _Base(SizedDialog, QDialog):
@@ -26,9 +27,7 @@ class _Base(SizedDialog, QDialog):
         self.form = QFormLayout()
         lay = QVBoxLayout(self)
         lay.addLayout(self.form)
-        self.buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        self.buttons.button(QDialogButtonBox.Ok).setText(tr("dialog.ok"))
-        self.buttons.button(QDialogButtonBox.Cancel).setText(tr("dialog.cancel"))
+        self.buttons = ok_box.buttons(tr, "apply")
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
         lay.addWidget(self.buttons)

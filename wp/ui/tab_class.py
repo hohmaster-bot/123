@@ -8,7 +8,7 @@ buff (its own status: switched on the statuses panel; the effects of that status
 use_active, with the charges and the live number on hover). Every change is a command (add_own_ability, the short
 form feats_own, the effect editor): journal, undo, saved with the character.
 """
-from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGridLayout, QLabel, QLineEdit,
+from PySide6.QtWidgets import (QComboBox, QDialog, QFormLayout, QGridLayout, QLabel, QLineEdit,
                                QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import gear_data as cc
@@ -23,6 +23,7 @@ from wp.ui.prof_card import ProfCard
 from wp.ui.tab_pages import Page
 from wp.ui.bond_block import BondCard
 from wp.ui.template_block import TemplateCard
+from wp.ui import ok_box
 
 MANA_MAX = 100000                      # the spin box range of the typed class mana (an input limit, not a rule)
 LEVELS = 20                            # the rows of the own circle table (levels 1..20, the class tables' length)
@@ -130,7 +131,7 @@ class ClassMagicDialog(QDialog):
         self.progression.currentIndexChanged.connect(lambda _i: self._enable())
         self.mana_mode.currentIndexChanged.connect(lambda _i: self._enable())
         self._enable()
-        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        box = ok_box.buttons(tr, "save")
         box.accepted.connect(self.accept)
         box.rejected.connect(self.reject)
         lay.addWidget(box)

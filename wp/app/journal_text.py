@@ -218,6 +218,9 @@ def _tails(entry, lang, ch=None):
     return out
 
 
+SHORT = "journal.short."
+
+
 def text(entry, lang=i18n.BASE, ch=None):
     cmd = entry.command
     if cmd in UNDO:
@@ -231,6 +234,12 @@ def text(entry, lang=i18n.BASE, ch=None):
         return hit_data.journal_text(lambda key, **p: i18n.t(key, lang, **p), entry) + _tails(entry, lang, ch)
     tpl = i18n.raw(CMD + cmd, lang)
     return (fill(tpl, entry, lang, ch) if tpl else _generic(entry, lang, ch)) + _tails(entry, lang, ch)
+
+
+def brief(entry, lang=i18n.BASE, ch=None):
+    """The line of the narrow log (package 95, point 10): the shorter words `journal.short.<command>`, no price; the whole one is text()."""
+    tpl = i18n.raw(SHORT + entry.command, lang)
+    return fill(tpl, entry, lang, ch) if tpl else ""
 
 
 def line(entry, lang=i18n.BASE, ch=None):

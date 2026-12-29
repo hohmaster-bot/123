@@ -4,7 +4,7 @@ training and money. One press = the same purchase for nothing; no question. Only
 (the editor mode changes it for nothing)."""
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QCursor
-from PySide6.QtWidgets import (QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QMenu,
+from PySide6.QtWidgets import (QDialog, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QMenu,
                                QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import creation_gifts as gifts
@@ -13,6 +13,7 @@ from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui import slot_icons as si
 from wp.ui.flow_layout import FlowLayout, flow_policy
+from wp.ui import ok_box
 
 PICTURE, LINE = "gift", "1.6"
 POINTS_MAX = 10 ** 6                   # input limit of the points of a gift (UI)
@@ -175,7 +176,7 @@ class PointsDialog(QDialog):
         form.addRow(tr("gift.points_n"), self.number)
         form.addRow(tr("gift.points_note"), self.note)
         lay.addLayout(form)
-        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        box = ok_box.buttons(tr, "add")
         box.accepted.connect(self.accept)
         box.rejected.connect(self.reject)
         lay.addWidget(box)

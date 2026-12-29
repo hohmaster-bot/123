@@ -1,12 +1,13 @@
 """The card "Professionalism" of the class tab (package 86 W, the owner's correction of 2026-12-24): shown from the
 first professionalism of a class that has its own; made of parts that are data (wp/app/data/prof_card.json), each
 from a level; what the next level brings stands below in grey. The wizard's tower is a section of this card."""
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout,
                                QInputDialog, QLabel, QPushButton, QVBoxLayout, QWidget)
 
 from wp.app import prof_view as pv
 from wp.ui import account_block as ab
 from wp.ui.flow_layout import FlowLayout
+from wp.ui import ok_box
 
 parts_of, bonus_entries = pv.parts_of, pv.bonus_entries
 
@@ -224,7 +225,7 @@ class ProfCard(QWidget):
         form.addRow(self.tr("prof.tower.text"), text)
         lay = QVBoxLayout(dlg)
         lay.addLayout(form)
-        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        box = ok_box.buttons(self.tr, "add")
         box.accepted.connect(dlg.accept)
         box.rejected.connect(dlg.reject)
         lay.addWidget(box)
@@ -242,6 +243,8 @@ class ProfCard(QWidget):
         dlg = QInputDialog(self.page.block.win)
         dlg.setWindowTitle(self.tr("prof.tower.pour"))
         dlg.setInputMode(QInputDialog.IntInput)
+        dlg.setOkButtonText(self.tr("do.apply"))
+        dlg.setCancelButtonText(self.tr("dialog.cancel"))
         dlg.setLabelText(self.tr("prof.tower.how_much"))
         dlg.setIntRange(1, max(1, most))
         dlg.setIntValue(most)
@@ -254,6 +257,8 @@ class ProfCard(QWidget):
         dlg = QInputDialog(self.page.block.win)
         dlg.setWindowTitle(self.tr("prof.tower.by_hand"))
         dlg.setInputMode(QInputDialog.IntInput)
+        dlg.setOkButtonText(self.tr("do.apply"))
+        dlg.setCancelButtonText(self.tr("dialog.cancel"))
         dlg.setLabelText(self.tr("prof.tower.put", all=most))
         dlg.setIntRange(0, most)
         dlg.setIntValue(most - got["missing"])
@@ -273,7 +278,7 @@ class ProfCard(QWidget):
             box.setCurrentIndex(box.findData(have[i]) if i < len(have) else i)
             boxes.append(box)
             lay.addWidget(box)
-        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        buttons = ok_box.buttons(self.tr, "save")
         buttons.accepted.connect(dlg.accept)
         buttons.rejected.connect(dlg.reject)
         lay.addWidget(buttons)

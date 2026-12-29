@@ -1,9 +1,10 @@
 """Character > New character: the name and the look (package 76 C, owner, Q516): the look of the program is chosen, the design of
 any character and the saved ones are offered too; the new character gets its own copy of it, never the things. Without any
 design there is nothing to choose and only the name is asked."""
-from PySide6.QtWidgets import QComboBox, QDialog, QDialogButtonBox, QLabel, QLineEdit, QVBoxLayout
+from PySide6.QtWidgets import QComboBox, QDialog, QLabel, QLineEdit, QVBoxLayout
 
 from wp.ui.dialog_size import SizedDialog
+from wp.ui import ok_box
 
 SHIPPED = ""
 
@@ -35,9 +36,7 @@ class NewCharacter(SizedDialog, QDialog):
             lay.addWidget(w)
             w.setVisible(self.offers)
         lay.addStretch(1)
-        self.buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        self.buttons.button(QDialogButtonBox.Ok).setText(tr("dialog.ok"))
-        self.buttons.button(QDialogButtonBox.Cancel).setText(tr("dialog.cancel"))
+        self.buttons = ok_box.buttons(tr, "create")
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
         lay.addWidget(self.buttons)

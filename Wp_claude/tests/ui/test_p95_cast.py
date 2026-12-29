@@ -218,6 +218,36 @@ def _():
     return first, len(done)
 
 
+@S.case("no OK", "point 8: a button names its action: no text of the program is only 'OK', in Cyrillic or Latin letters; the only maker of such buttons is ok_box.py", ([], []))
+def _():
+    import glob
+    import json
+    root = os.path.join(HERE, "..", "..", "..", "wp")
+    words = []
+    for lang in ("ru", "en"):
+        with open(os.path.join(root, "i18n", lang + ".json"), encoding="utf-8") as f:
+            words += [k for k, v in json.load(f).items() if str(v).strip(" .").lower() in ("ok", "\u043e\u043a")]
+    makers = []
+    for p in glob.glob(os.path.join(root, "ui", "*.py")):
+        with open(p, encoding="utf-8") as f:
+            text = f.read()
+        if any(x in text for x in ("QDialogButtonBox.Ok", "QInputDialog.get", "QMessageBox.information", "QMessageBox.warning")):
+            makers.append(os.path.basename(p))
+    return words, [m for m in makers if m != "ok_box.py"]
+
+
+@S.case("log", "point 10: the narrow log says what was done in few words, the hover the whole line", (["Haste", "Haste", True]))
+def _():
+    from wp.app import fight_text
+    s, w, p = wizard()
+    p.rows_of[spid(s, "Haste")]["cast"].click()
+    nsk.settle(2)
+    line = s.fight_lines()[-1]
+    short, whole = fight_text.brief(w.tr, line, "ru", s.character), fight_text.title(w.tr, line, "ru", s.character)
+    lines = w.blocks["resources"].log.lines if hasattr(w.blocks["resources"], "log") else None
+    return [short, lines.rows[0][1] if lines is not None else short, len(whole) > 3 * len(short)]
+
+
 if __name__ == "__main__":
     assert nk
     sys.exit(S.run())

@@ -14,7 +14,7 @@ Upgrades opens the spell upgrade purchase (buy_spell_upgrade) with the price and
 No spell rule is computed here (D25).
 """
 from PySide6.QtCore import QEvent, QPoint, Qt
-from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QLineEdit, QMenu,
+from PySide6.QtWidgets import (QComboBox, QDialog, QHBoxLayout, QLabel, QLineEdit, QMenu,
                                QPushButton, QVBoxLayout, QWidget)
 
 from wp.app import spell_data as sd
@@ -33,6 +33,7 @@ from wp.ui import tab_logic as tl
 from wp.ui.cast_ticks import CastTicks
 from wp.ui.tab_pages import Page
 from wp.ui.flow_layout import fill_width, fit_columns
+from wp.ui import ok_box
 
 NEWLINE = "\n"
 TAKEN_MARK = " " + chr(0x2713)       # a catalog spell the character already has
@@ -455,7 +456,7 @@ class CircleDialog(QDialog):
         lay.addWidget(self.info)
         self.box.currentIndexChanged.connect(lambda _i: self.update_info())
         self.update_info()
-        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        buttons = ok_box.buttons(tr, "add")
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         lay.addWidget(buttons)

@@ -28,7 +28,7 @@ def ticks(win, title, rows):
         lay.addWidget(t)
         made.append((key, t))
     buttons = QDialogButtonBox()
-    buttons.addButton(win.tr("dialog.ok"), QDialogButtonBox.AcceptRole)
+    buttons.addButton(win.tr("do.choose"), QDialogButtonBox.AcceptRole)
     buttons.addButton(win.tr("dialog.cancel"), QDialogButtonBox.RejectRole)
     buttons.accepted.connect(box.accept)
     buttons.rejected.connect(box.reject)

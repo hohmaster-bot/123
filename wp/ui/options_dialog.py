@@ -1,12 +1,13 @@
 """The window of the options taken by points (package 89B): "Build the exoskeleton" and "Inventions". Every option is a row:
 its name (the hover has the words), how many are taken, minus and plus; the points left stand on top. OK = one command, one
 step of the undo. OptionRows is the same list inside the creation, there every press is a choice of the draft."""
-from PySide6.QtWidgets import QDialog, QDialogButtonBox, QGridLayout, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QDialog, QGridLayout, QScrollArea, QVBoxLayout, QWidget
 
 from wp.app import options_view as ov
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui.dialog_size import SizedDialog
+from wp.ui import ok_box
 
 MINUS, PLUS = "\u2212", "+"
 
@@ -75,9 +76,7 @@ class OptionsDialog(SizedDialog, QDialog):
         self.area = QScrollArea()
         self.area.setWidgetResizable(True)
         lay.addWidget(self.area, 1)
-        self.box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        self.box.button(QDialogButtonBox.Ok).setText(win.tr("dialog.ok"))
-        self.box.button(QDialogButtonBox.Cancel).setText(win.tr("dialog.cancel"))
+        self.box = ok_box.buttons(win.tr, "save")
         self.box.accepted.connect(self.accept)
         self.box.rejected.connect(self.reject)
         lay.addWidget(self.box)

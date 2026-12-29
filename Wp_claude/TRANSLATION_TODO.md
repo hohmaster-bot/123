@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5494)
+## Лишние ключи (нигде не нужны) (5514)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1541,7 +1541,6 @@
 - `designs.unused`
 - `designs.used`
 - `dialog.cancel`
-- `dialog.ok`
 - `dice.usual`
 - `distance.any`
 - `distance.feet`
@@ -1550,6 +1549,16 @@
 - `distance.self`
 - `distance.text`
 - `distance.touch`
+- `do.add`
+- `do.apply`
+- `do.call`
+- `do.choose`
+- `do.close`
+- `do.create`
+- `do.give`
+- `do.load`
+- `do.paste`
+- `do.save`
 - `does.casts`
 - `does.charges`
 - `does.counts`
@@ -2811,6 +2820,17 @@
 - `journal.no`
 - `journal.note`
 - `journal.redo`
+- `journal.short.cast_spell`
+- `journal.short.creature_attack`
+- `journal.short.free_attack`
+- `journal.short.spend_actions`
+- `journal.short.throw_damage`
+- `journal.short.tick`
+- `journal.short.use_active`
+- `journal.short.use_attack`
+- `journal.short.use_consumable`
+- `journal.short.use_maneuver`
+- `journal.short.use_standard`
 - `journal.tail.actions`
 - `journal.tail.actions_short`
 - `journal.tail.changes`

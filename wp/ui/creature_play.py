@@ -1,12 +1,11 @@
 """The presses of a creature card (package 89A A4): a throw goes THE way of all rolls (wp/ui/roll_copy.put: the clipboard,
 Roll20), in combat it is a command too: its actions, its row of attacks, a line of the combat log under its name."""
-from PySide6.QtWidgets import QInputDialog
-
 from wp.app import creature_rolls as cr
 from wp.app import creature_view as cv
 from wp.app import roll_line as rl
 from wp.app import roll_read as rr
 from wp.app import roll_text as rt
+from wp.ui import ok_box
 from wp.ui import roll_copy
 
 HP_MAX = 100000                        # the number field (UI, not a rule)
@@ -93,8 +92,8 @@ def call(win, run):
     if win.quiet:
         at = getattr(win, "answer_call", 0)
     else:
-        text, ok = QInputDialog.getItem(win, win.tr("creature.call"), win.tr("creature.call_what"), names, 0, False)
-        at = names.index(text) if ok and text in names else None
+        text = ok_box.item(win, win.tr("creature.call"), win.tr("creature.call_what"), names, "call")
+        at = names.index(text) if text in names else None
     return None if at is None else call_row(win, run, rows[at][0])
 
 
@@ -135,8 +134,8 @@ def give(win, run, cid):
     if win.quiet:
         at = getattr(win, "answer_give", 0)
     else:
-        text, ok = QInputDialog.getItem(win, win.tr("creature.give"), win.tr("creature.give_what"), names, 0, False)
-        at = names.index(text) if ok and text in names else None
+        text = ok_box.item(win, win.tr("creature.give"), win.tr("creature.give_what"), names, "give")
+        at = names.index(text) if text in names else None
     return None if at is None else run("creature_give", cid=cid, iid=rows[at][0])
 
 
