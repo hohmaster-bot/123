@@ -100,6 +100,11 @@ class StrikeWheel(RadialMenu):
         self.spot, self.held_cell, self.last_pos = sw.Spot(), None, None
         self.update()
 
+    def find_again(self):
+        """What is under the mouse after the cells were made anew; the mouse on the row or never moved: nothing."""
+        self.spot, self.held_cell = sw.Spot(), None
+        self._look(self.last_pos)
+
     def _close(self):
         if self.row is not None:
             self.row.end()

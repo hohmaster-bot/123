@@ -115,7 +115,7 @@ def strip_of(w):
     return next((x for x in found if x), None)
 
 
-@S.case("wheel", "the parts behind a sector: a healing = Healing + The undead; a ray = its roll + Damage; Bless none; a press of the part throws only it; "
+@S.case("wheel", "the parts behind a sector: a healing = Healing + The undead (package 96: before them 'To another'); a ray = its roll + Damage; Bless none; a press of the part throws only it; "
         "a press of the sector casts and throws at once", (["\u041b\u0435\u0447\u0435\u043d\u0438\u0435", "\u041d\u0435\u0436\u0438\u0442\u044c"], 2, 0, True, 0, True, True))
 def _():
     s, w, _page = mage()
@@ -124,11 +124,12 @@ def _():
         return rw.of(s, w.tr, {"kind": "spell", "id": sid(s, name)})
     cure = ways("Cure Light Wounds")
     mana = s.character.mana
+    cure = [x for x in cure if x.do[0] not in rw.WHOM]
     radial_ring.press(w, rc._run(w), cure[1])
     thrown = "1d8+1" in w.clipboard.text
     spent = mana.current - s.character.mana.current
     run_action.cast(w, s, w.tr, rc._run(w), sid(s, "Cure Light Wounds"), both=True)
-    return ([x.number for x in cure], len(ways("Ray of Frost")), len(ways("Bless")), thrown, spent,
+    return ([x.number for x in cure], len(ways("Ray of Frost")), len([x for x in ways("Bless") if x.do[0] not in rw.WHOM]), thrown, spent,
             s.character.mana.current < mana.current, "1d8+1" in w.clipboard.text)
 
 

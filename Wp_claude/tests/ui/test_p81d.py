@@ -77,7 +77,8 @@ def spell(spid, circle):
     return Spell(spid=spid, name=spid.upper(), circle=circle)
 
 
-@S.case("six", "the shipped wheels and their keys F1 ... F6", (SIX, ("F1", "F2", "F3", "F4", "F5", "F6")))
+@S.case("six", "the shipped wheels and their keys F1 ... F6; package 96: the skills and three creatures",
+        (SIX + ("skills", "creature_1", "creature_2", "creature_3"), ("F1", "F2", "F3", "F4", "F5", "F6", "F8", "F9", "F10", "Shift+F9")))
 def _():
     s, w = window("six")
     ids = tuple(m["id"] for m in rm.menus(s))
@@ -191,7 +192,7 @@ def _():
     assert w.session_settings("menus_add_shipped").ok
     after = [m["id"] for m in rm.menus(s)]
     again = s.settings("menus_add_shipped")
-    return [before[0], before[1], before[2] == mid], after[len(before):], again.reason
+    return [before[0], before[1], mid in before], after[len(before):], again.reason      # those of package 96 come by themselves
 
 
 @S.case("key-taken", "the key the own wheel has is not taken away: the standard one stands without a key, with a note",
@@ -208,7 +209,7 @@ def _():
     return (kt.key_of(s, "menu:maneuvers"), kt.key_of(s, kt.MENU + mid), kt.key_of(s, "menu:actions"), note in line)
 
 
-@S.case("button", "the button stands in the settings: off with all six there, on when one is gone", (False, True, 6))
+@S.case("button", "the button stands in the settings: off with all six there, on when one is gone", (False, True, 10))
 def _():
     s, w = window("button")
     page = open_page(w, "settings").page

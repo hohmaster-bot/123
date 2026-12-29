@@ -185,7 +185,8 @@ def _removed():
     return [x["id"] for x in rm.menus(SES)], rm.menu(SES, "m_list")["items"]
 
 
-S.case("removable", "A7: the unknown item and the menu of the unknown source can be removed", (["m_list"], []))(_removed)
+S.case("removable", "A7: the unknown item and the menu of the unknown source can be removed; package 96: the four new wheels are there too",
+       (["m_list", "skills", "creature_1", "creature_2", "creature_3"], []))(_removed)
 
 if __name__ == "__main__":
     sys.exit(S.run())

@@ -188,7 +188,7 @@ def _profile(mode):
                doll={"background": "own_picture", "basic": [slot]}, strips=[["temp_hp", "attention"], ["initiative"]],
                quick_layout=[{"kind": "status", "id": "sid:haste", "name": "word"}, {}, {"kind": "arm", "id": "axe"}],
                radial_menus=[{"id": "own_menu", "name": "Own", "source": "own", "items": [{"kind": "skill", "id": "acrobatics"}]}],
-               radial_outer_off=["attacks"], radial_outer_scroll=not shipped.get("radial_outer_scroll", False),
+               radial_known=["attacks"], radial_outer_off=["attacks"], radial_outer_scroll=not shipped.get("radial_outer_scroll", False),
                notes=[{"id": "note_1", "target": "block:defense", "text": "look here"}])
     return out
 

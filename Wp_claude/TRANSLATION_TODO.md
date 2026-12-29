@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5796)
+## Лишние ключи (нигде не нужны) (5878)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -208,6 +208,7 @@
 - `beast.name`
 - `beast.said`
 - `beast.turn`
+- `beast_wheel.throw`
 - `bond.card`
 - `bond.end`
 - `bond.make`
@@ -301,7 +302,9 @@
 - `card.when`
 - `card.when_hint`
 - `card.with_thing`
+- `cast.all_mine`
 - `cast.cantrips`
+- `cast.choose`
 - `cast.circle`
 - `cast.cost`
 - `cast.failed.cancel`
@@ -312,9 +315,11 @@
 - `cast.many`
 - `cast.mode.cancel`
 - `cast.mode.zero_balance`
+- `cast.more`
 - `cast.no_concentration`
 - `cast.only_others`
 - `cast.other`
+- `cast.other_tip`
 - `cast.penalty`
 - `cast.refused`
 - `cast.self_ask`
@@ -2204,6 +2209,7 @@
 - `gear.base_bonus`
 - `gear.base_counter`
 - `gear.base_note`
+- `gear.base_short`
 - `gear.base_slots`
 - `gear.base_slots_hint`
 - `gear.base_spent`
@@ -2522,6 +2528,7 @@
 - `journal.cmd.creature_status_rounds`
 - `journal.cmd.creature_status_stacks`
 - `journal.cmd.creature_take`
+- `journal.cmd.creature_temp_hp`
 - `journal.cmd.creature_throw`
 - `journal.cmd.creature_toggle_active`
 - `journal.cmd.damage_item`
@@ -2936,6 +2943,7 @@
 - `keys.group.menus`
 - `keys.group.modes`
 - `keys.group.pages`
+- `keys.lite_rest`
 - `keys.menu`
 - `keys.menus_button`
 - `keys.more`
@@ -3137,6 +3145,33 @@
 - `lite.act.through`
 - `lite.act.unfold`
 - `lite.bar`
+- `lite.corner.ac_tip`
+- `lite.corner.beast_all`
+- `lite.corner.beast_tip`
+- `lite.corner.close`
+- `lite.corner.news`
+- `lite.corner.no_cells`
+- `lite.corner.now`
+- `lite.corner.part.actions`
+- `lite.corner.part.beasts`
+- `lite.corner.part.class`
+- `lite.corner.part.defense`
+- `lite.corner.part.keys`
+- `lite.corner.part.menu`
+- `lite.corner.part.message`
+- `lite.corner.part.resources`
+- `lite.corner.part.rest`
+- `lite.corner.part.statuses`
+- `lite.corner.reaction`
+- `lite.corner.resource_tip`
+- `lite.corner.rest`
+- `lite.corner.rest_tip`
+- `lite.corner.round_tip`
+- `lite.corner.sheet`
+- `lite.corner.status_tip`
+- `lite.corner.stocks`
+- `lite.corner.tabs`
+- `lite.corner.through`
 - `lite.menu`
 - `lite.no_page`
 - `lite.no_way_back`
@@ -3180,6 +3215,11 @@
 - `lite.set.all_keys`
 - `lite.set.edit`
 - `lite.set.enter`
+- `lite.set.look`
+- `lite.set.look.auto`
+- `lite.set.look.corners`
+- `lite.set.look.left`
+- `lite.set.look.panels`
 - `lite.set.move_note`
 - `lite.set.opacity`
 - `lite.set.pages`
@@ -3201,6 +3241,8 @@
 - `load.of`
 - `load.overload`
 - `look.chosen`
+- `look.least`
+- `look.most`
 - `look.off`
 - `look.on`
 - `main.damage`
@@ -3319,8 +3361,12 @@
 - `menu.lite`
 - `menu.name.actions`
 - `menu.name.attacks`
+- `menu.name.creature_1`
+- `menu.name.creature_2`
+- `menu.name.creature_3`
 - `menu.name.maneuvers`
 - `menu.name.pages`
+- `menu.name.skills`
 - `menu.name.spells`
 - `menu.name.stances`
 - `menu.new_character`
@@ -3363,8 +3409,10 @@
 - `menus.hint`
 - `menus.items`
 - `menus.items_auto.attacks`
+- `menus.items_auto.creature`
 - `menus.items_auto.maneuvers`
 - `menus.items_auto.pages`
+- `menus.items_auto.skills`
 - `menus.items_auto.spells`
 - `menus.items_auto.stances`
 - `menus.items_empty`
@@ -3384,9 +3432,11 @@
 - `menus.size`
 - `menus.source`
 - `menus.source.attacks`
+- `menus.source.creature`
 - `menus.source.list`
 - `menus.source.maneuvers`
 - `menus.source.pages`
+- `menus.source.skills`
 - `menus.source.spells`
 - `menus.source.stances`
 - `menus.title`
@@ -5150,6 +5200,7 @@
 - `strike.wheel.double`
 - `strike.wheel.first`
 - `strike.wheel.hurt`
+- `strike.wheel.last`
 - `strike.wheel.more`
 - `strike.wheel.no_weapon`
 - `strike.why.charges`
@@ -5784,6 +5835,37 @@
 - `wheel.put`
 - `wheel.taken`
 - `wheel.to`
+- `why.all_chosen`
+- `why.cannot_break`
+- `why.default_key`
+- `why.design_now`
+- `why.destroyed`
+- `why.empty_hands`
+- `why.least`
+- `why.lite_on`
+- `why.most`
+- `why.no_amount`
+- `why.no_browser`
+- `why.no_damage`
+- `why.no_drain`
+- `why.no_fight`
+- `why.no_hero`
+- `why.no_hero_row`
+- `why.no_key`
+- `why.no_kind`
+- `why.no_magic`
+- `why.no_menu_row`
+- `why.no_redo`
+- `why.no_row`
+- `why.no_rows`
+- `why.no_undo`
+- `why.none_left`
+- `why.nothing_moved`
+- `why.nothing_to_choose`
+- `why.one_row`
+- `why.own_theme`
+- `why.shipped_theme`
+- `why.wrong_text`
 - `xp.add`
 - `xp.add_tip`
 - `xp.bar`

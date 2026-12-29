@@ -7,7 +7,7 @@ ENTRIES = [
          new='            pass\n        except Exception:', suites=U,
          rule="GP10: a click on a number without Sources (comfort) opens nothing and raises nothing"),
     dict(id="p50-editor-add-empty", file="wp/ui/tab_pages.py",
-         old="not self.NEEDS_ROW or key in self.EDITOR_ACTIONS)", new="not self.NEEDS_ROW)", suites=U,
+         old="not self.NEEDS_ROW or key in self.EDITOR_ACTIONS,", new="not self.NEEDS_ROW,", suites=U,
          rule="GP11: the editor Add of an empty table is enabled"),
     dict(id="p50-training-taken", file="wp/ui/tab_training.py", old='not (ok or show or units) or',
          new='not (ok or show) or', suites=U, rule="GP12: a taken training is always listed"),

@@ -88,7 +88,7 @@ ENTRIES = [
          new='"rerolls": lambda v: (), "triggers"', suites=M3, rule="decision 7: an item grants rerolls"),
     dict(id="p38-reroll-store", file="wp/storage/character_io.py", old="    Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, ClassActive, Metamagic, AbilityMagic, Mechanics,",
          new="    Trigger, TriggerNote, TrainingTaken, ClassNumber, ClassActive, Metamagic, AbilityMagic, Mechanics,", suites=M3, rule="decision 7: the count left is stored"),
-    dict(id="p38-reroll-block", file="wp/ui/account_block.py", old="        use.setEnabled(left > 0)",
+    dict(id="p38-reroll-block", file="wp/ui/account_block.py", old='        cp.grey(use, left > 0, "none_left")',
          new="        use.setEnabled(True)", suites=UI3, rule="decision 7: no reroll left -> the button is off"),
     dict(id="p38-ui-command-label", file="wp/ui/status_blocks.py", old="        if own != key:\n            return own",
          new="        if False:\n            return own", suites=UI3,

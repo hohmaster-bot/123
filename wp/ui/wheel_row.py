@@ -66,6 +66,7 @@ class WheelRow(QFrame):
         if self.gone or self.menu.done:
             return
         self.menu.load()
+        self.menu.find_again()                 # other cells may stand there now
         self.fill()
         self.menu.update()
 

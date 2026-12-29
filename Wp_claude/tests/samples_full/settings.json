@@ -507,6 +507,9 @@
       ]
      }
     ],
+    "radial_known": [
+     "attacks"
+    ],
     "radial_outer_off": [
      "attacks"
     ],

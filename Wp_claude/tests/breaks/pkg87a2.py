@@ -20,7 +20,7 @@ ENTRIES = [
          new="1", suites=G, rule="B: a gift is the base, what is bought stands on it"),
     dict(id="p87a2-gift-paid", file="wp/commands/base.py", old="    if is_gift():\n        return available\n    try:",
          new="    try:", suites=G, rule="B: a gift costs nothing"),
-    dict(id="p87a2-spell-one-cell", file="wp/app/radial_ways.py", old='for i, group in enumerate(groups[:spt.MOST - len(out)]):',
+    dict(id="p87a2-spell-one-cell", file="wp/app/radial_ways.py", old='for i, group in enumerate(groups[:spt.MOST - len(out) + first]):',
          new='for i, group in enumerate(()):', suites=C, rule="C3: two circles for a spell with a roll to hit"),
     dict(id="p87a2-old-teleport", file="wp/storage/entry_fill.py", old="    ch = _spells(ch, app) if app and ch.spells else ch\n", new="",
          suites=C, rule="C2, D2: the spells of an older file learn the roll to hit and lose the mark of a movement"),

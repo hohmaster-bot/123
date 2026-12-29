@@ -46,7 +46,7 @@ ENTRIES = [
     # ------------------------------------------------------------ D: the Lite mode
     dict(id="p75-lite-both", file="wp/ui/window.py", old="        self.asleep = True\n",
          new="", suites=E+F, rule="D: the full window sleeps while Lite is on"),
-    dict(id="p75-lite-hide", file=LM, old="        self.lite.hide()\n        if self.win.gone:",
+    dict(id="p75-lite-hide", file=LM, old="        self.lite.end()\n        if self.win.gone:",
          new="        if self.win.gone:", suites=E, rule="D: Lite goes when the full window comes"),
     dict(id="p75-lite-no-scale", file="wp/settings/store.py", old="    return FrozenDict(dict(gone, **{k: v for k, v in prof.items() if v is not None})) if gone else prof",
          new="    return prof", suites=E, rule="a lite profile without a scale (before the release) opens in the settings"),

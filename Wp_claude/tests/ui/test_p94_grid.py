@@ -15,7 +15,7 @@ import wp.i18n  # noqa: E402
 
 S = Suite("test_p94_grid")
 HEROES = ("rn_warrior", "rn_ranger", "clementine", "empty")
-FREE = ("tabs",)                       # the tabs are the tables of package 95; only their new box is measured
+FREE = ("tabs", "tabs2")                       # the tabs are the tables of package 95; only their new box is measured
 OWN = {"attacks": 5}                   # a weapon row: name, arrow, hit, damage, small buttons
 
 
