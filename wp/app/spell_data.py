@@ -95,6 +95,12 @@ def new_price(session, circle):
         return new_spell_price(ch, int(circle))
 
 
+def plain_cost(session, sp):
+    """The mana of a spell that cannot be cast now (its offer has no numbers): its own cost, else the table of the circles."""
+    from wp.core import magic as mg
+    return int(sp.mana_cost) if sp.mana_cost is not None else mg.circle_mana(sp.circle)
+
+
 def upgrade_preview(session, spid, name="", metamagic=0):
     """The numbers of one spell upgrade before buying (the command keeps every rule): price, slots used / needed /
     max / after, the taken upgrades ((name, slots), ...); None when the spell is gone."""

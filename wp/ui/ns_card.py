@@ -244,6 +244,9 @@ class Card(QFrame):
     def keyPressEvent(self, event):
         """In a list of choices a digit takes its row (0 = the first one)."""
         many, key = getattr(self, "many", ()), event.text()
+        if getattr(self, "enter", None) is not None and event.key() in (Qt.Key_Return, Qt.Key_Enter):
+            self.enter()
+            return
         if key.isdigit() and int(key) < len(many) and not any(f.hasFocus() for f in self.fields.values()) and many[int(key)].isEnabled():
             many[int(key)].click()
             return

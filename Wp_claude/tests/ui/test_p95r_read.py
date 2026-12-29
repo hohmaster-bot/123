@@ -285,7 +285,7 @@ def _():
     return out
 
 
-@S.case("healing", "Cure Light Wounds: 'on myself?' yes: HP go up by the 5 read; no: nothing; something else done in between = a step of its own, both undos right", (5, 0, (5, 0)))
+@S.case("healing", "Cure Light Wounds: the last cast was on himself: HP go up by the 5 read; it was for another alone: nothing; something else done in between = a step of its own, both undos right", (5, 0, (5, 0)))
 def _():
     s, w, saw, _axe = ready()
     sp = spell(s, w, "cure_light_wounds")
@@ -293,12 +293,12 @@ def _():
     s.character = replace(s.character, hp_current=(top or 30) - 20 if top and top > 25 else -10)
     base, out = s.character.hp_current, []
     for mine in (True, False):
-        w.answer_self = mine
+        s.cast_for = (sp, ("@hero",) if mine else ("",))
         rc.throw_damage(w, rc._run(w), st.spell_now(w.tr, s, sp))
         came(w, (5, (4,)))
         out.append(s.character.hp_current - base)
         s.undo()
-    w.answer_self = True
+    s.cast_for = (sp, ("@hero",))
     rc.throw_damage(w, rc._run(w), st.spell_now(w.tr, s, sp))
     s.dispatch("spend_reaction", n=1)
     came(w, (5, (4,)))

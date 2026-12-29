@@ -1,5 +1,5 @@
 """Package 95: the breaks of the message of several lines, and of what the package adds after it."""
-L = ("ui/test_p95_lines.py",)
+L, C = ("ui/test_p95_lines.py",), ("ui/test_p95_cast.py",)
 ENTRIES = [
     dict(id="p95-one", file="wp/roll20/page.py", old="    if text.startswith(ONE):\n", new="    if False:\n", suites=L, rule="[OWNER 28 Dec 23:38] ONE message of several lines"),
     dict(id="p95-crit", file="wp/app/roll_lines.py", old='return "" if reading else "*%s*" % fields[0]', new='return "*%s*" % fields[0]', suites=L,
@@ -7,4 +7,11 @@ ENTRIES = [
     dict(id="p95-half", file="wp/app/roll_lines.py", old='    if row.get("halved"): ', new="    if False: ", suites=L, rule="half of a damage is rounded once: one box"),
     dict(id="p95-dc", file="wp/app/roll_lines.py", old="if words is not None and dc is not None else []", new="if dc is not None else []", suites=L,
          rule="[OWNER 23:42] the DC only of a spell with a save"),
+    dict(id="p95-one-price", file="wp/commands/cast_more.py", old='ch = REGISTRY["creature_add_status"](ch, cid=cid, status=st, ticks=ticks).state', new="pass", suites=C,
+         rule="N3: a cast on a creature puts the status on it"),
+    dict(id="p95-self", file="wp/ui/run_action.py", old="mine = who is None or sreach.HERO in who", new="mine = True", suites=C, rule="N3: To another = nothing on the hero"),
+    dict(id="p95-personal", file="wp/app/spell_reach.py", old=" and not spell_blocks.own_only(spell)", new="", suites=C, rule="N3: a personal spell has no small button"),
+    dict(id="p95-distance", file="wp/app/spell_distance.py", old='int(m["more"]) * (int(level) // int(m["per"] or 1))', new='int(m["more"]) * int(level) // int(m["per"] or 1)', suites=C,
+         rule="95.2: +5 ft for every WHOLE 2 levels"),
+    dict(id="p95-tabs", file="wp/ui/data/layout_spec.json", old='"tab_columns": 4', new='"tab_columns": 8', suites=C, rule="N1: two rows of four"),
 ]

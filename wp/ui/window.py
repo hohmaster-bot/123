@@ -79,7 +79,6 @@ class MainWindow(QMainWindow):
         self.creatures.join()
         session.ask_focus = lambda name, dc: press_ask.focus(self, name, dc)
         session.ask_typed = self.ask_typed       # package 73: a one-time part with dice: the player types the number
-        session.ask_on_self = self.ask_on_self   # package 75: a cast of a quick button
         session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question
         cp.tabular_app()                  # digits of one width in every window (package 67)
         if not preview:                    # package 82: a preview leaves nothing behind when it goes
@@ -381,14 +380,6 @@ class MainWindow(QMainWindow):
         box.addButton(self.tr("dialog.cancel"), QMessageBox.RejectRole)
         box.exec()
         return box.clickedButton() is yes
-
-    def ask_on_self(self, name):
-        """Package 75 (owner): the cast spell can go to somebody else; tests set answer_self (else: yes)."""
-        text = self.tr("cast.self_ask", name=name)
-        if self.quiet:
-            self.messages.append(text)
-            return getattr(self, "answer_self", True)
-        return QMessageBox.question(self, self.tr("shell.question"), text) == QMessageBox.Yes
 
     def ask_path(self, title, save=False, kinds="JSON (*.json)"):
         """A file chooser (package 41 P3: catalog files); tests set answer_path."""

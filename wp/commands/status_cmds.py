@@ -183,16 +183,26 @@ def _at_cast(ch, entry):
 def spell_status(ch, spid="", index=0, timer=False, ticks=None, end=""):
     """A spell's own status: a buff on oneself for the rounds of its formula (or until the picked end, package 72), or
     a timer only (a debuff)."""
+    sp, row, st, n, ticks = spell_status_made(ch, spid, index, timer, ticks, end)
+    new, sid = _put_on(ch, st, ticks, bool(end) or ticks is not None)
+    return commit(new, "spell_status", "%s %s %s%s" % (sp.spid, row.name, "timer" if timer else "self",
+                                                       " until ended" if st.nominal_rounds else ""),
+                  {"sid": sid, "rounds": n, "until_ended": bool(st.nominal_rounds)})
+
+
+def spell_status_made(ch, spid, index, timer=False, ticks=None, end=""):
+    """(the spell, the row, the status with the numbers of its caster, its rounds, the ticks it is put on for)."""
     sp, row = block_row(ch, spid, index)
     n = _ticks(ticks) if ticks not in (None, "") else None if end else rounds(ch, row)
     if n is not None and n <= 0:
         raise CommandError("status %s: the formula gives %d rounds" % (row.name, n), "status_rounds_positive",
                            values=(n,))
+    return (sp, row) + _with_rounds(ch, sp, row, index, n, timer, end)
+
+
+def _with_rounds(ch, sp, row, index, n, timer, end):
     st, ticks = long_rule(_built(_at_cast(ch, row_entry(sp, row, int(index))), n, bool(timer), SPELL + sp.spid, str(end or "")), n)
-    new, sid = _put_on(ch, st, ticks, bool(end) or ticks is not None)
-    return commit(new, "spell_status", "%s %s %s%s" % (sp.spid, row.name, "timer" if timer else "self",
-                                                       " until ended" if st.nominal_rounds else ""),
-                  {"sid": sid, "rounds": n, "until_ended": bool(st.nominal_rounds)})
+    return st, n, ticks
 
 
 @command

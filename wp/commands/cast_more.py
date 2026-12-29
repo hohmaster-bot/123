@@ -85,6 +85,23 @@ def pay_other(ch, spid, spend):
     return REGISTRY["spend_pool"](ch, pid=pid, n=int(n)).state, ("pool", name, int(n))
 
 
+def on_creatures(ch, spid, cids, rows):
+    """The same statuses on the creatures of the hero (package 95 N3): one cast, one price. (the hero, their names, the warnings)."""
+    from wp.commands.status_cmds import spell_status_made
+    from wp.commands.summon_cmds import _find
+    names, warnings = [], ()
+    for cid in cids:
+        name = _find(ch, cid).name
+        for row in rows:
+            try:
+                _sp, _row, st, _n, ticks = spell_status_made(ch, spid, row)
+                ch = REGISTRY["creature_add_status"](ch, cid=cid, status=st, ticks=ticks).state
+            except CommandError:
+                warnings = ("spell_status_not_started",)
+        names.append(name)
+    return ch, names, warnings
+
+
 def on_self(ch, spid, rows, ticks, end):
     """(the character, the names of the statuses on it now, the warnings) of the statuses a cast starts."""
     names, warnings = [], ()

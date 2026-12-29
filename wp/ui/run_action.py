@@ -7,6 +7,7 @@ from wp.app import quick_more as qm
 from wp.app import roll_read as rr
 from wp.app import roll_text as rt
 from wp.app import typed_ask
+from wp.app import spell_reach as sreach
 from wp.app import spell_self
 from wp.app import status_end as se
 from wp.app import steps
@@ -26,11 +27,12 @@ NAME = "name"                          # ClassActive.choose: a word the player t
 
 # ------------------------------------------------------------------ spells
 def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=None, how=None, name="",
-         actions=None, both=False, stored=""):
+         actions=None, both=False, stored="", who=None):
     """(the offer, the result) of a cast through the core (one command: journal, undo); the result shows the core numbers
     and the warnings. Package 54: metamagic = a metamagic feat (the raised circle and cost); not enough mana = refused.
     Package 75 (owner): the buffs of the spell start in the same command; a spell that can go to somebody else asks
-    "On myself?" (no = only the cost). rows / how: the statuses and their end chosen already ("+ Status": no question); both = the roll to hit and the damage in one text."""
+    "On myself?" (no = only the cost). rows / how: the statuses and their end chosen already ("+ Status": no question); package 95 N3 (the owner, 28 Dec): a cast is on the hero himself and asks nothing; who = (ids: spell_reach.HERO,
+    OTHER = somebody of another player, a creature); both = the roll to hit and the damage in one text."""
     ticks = () if stored else tw.ticks_of(session)         # package 87A2: "for this spell", then they are off again
     keeps = tw.keeps(session.character, ticks)             # package 91: the spell goes into a thing: nothing starts, nothing is thrown
     o = ui_data.cast_offer(session, spid=spid, circle=circle, metamagic=metamagic, metamagic_up=up, ticks=ticks, stored=stored)
@@ -45,8 +47,12 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
         if win is not None and o.get("failure_applies") and o.get("failure_pct"):
             failed = win.ask(tr("cast.failure_ask", pct=o["failure_pct"]))     # the player's roll, before the record
         if not failed or o["failure_mode"] == spell_self.ZERO_BALANCE:                    # there the spell works all the same
-            on = () if keeps else buffs(win, session, spid) if rows is None else rows
+            mine = who is None or sreach.HERO in who
+            on = () if keeps or not mine else buffs(session, spid) if rows is None else rows
             params.update(dict(on_self=on, **(how or {})) if on else {})
+            beasts = tuple(c for c in who or () if c not in (sreach.HERO, sreach.OTHER))
+            if beasts and not keeps:
+                params.update(on_creatures=beasts, rows=buffs(session, spid))
     before = session.character
     if ticks:
         params["ticks"] = ticks
@@ -56,6 +62,7 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
     row = moment.hits[0].row if moment is not None else {}
     throws = bool(row) and (bool(row["hit"]) or row["at_once"])         # package 91: "every round" is thrown by its button
     both = both or throws and not row["hit"] and not st.apart(session)
+    session.cast_for = (spid, tuple(who) if who is not None else (sreach.HERO,))
     r = throw_ui.press(win, run, "cast_spell", params, moment if throws else None, both)
     if win is not None and r is not None and r.ok and spid and not keeps and not throws:
         rc.say_cast(win, before, next(x for x in before.spells if x.spid == spid), name)
@@ -81,11 +88,9 @@ def tick_lines(tr, session, r, ticks):
     return ([tr("cast_tick.with", list=r.info["with"])] if ticks else []) + said + list(tw.notes(session.character, ticks, 0 if r.info.get("kept") else r.info.get("circle", 0)))
 
 
-def buffs(win, session, spid):
+def buffs(session, spid):
     """The rows of the spell that start on the caster (a debuff is on the enemies: the button "Statuses" of the row)."""
     sp = next((x for x in session.character.spells if x.spid == spid), None)
-    if win is not None and spell_self.asks(sp) and not win.ask_on_self(sp.name):
-        return ()
     return spell_self.on_cast(sp)
 
 

@@ -35,7 +35,7 @@ ENTRIES = [
          rule="C: a debuff of the cast spell is not put on the caster"),
     dict(id="p72-cast-quick", file="wp/app/session.py", old="spell_self.quick_params(state, step, self.ask_on_self)", new='dict(step.get("params", {}))', suites=U,
          rule="C: a cast from a quick button starts the status too"),
-    dict(id="p72-block-by-name", file="wp/model/spell_blocks.py", old=' or _shipped().get(sp.name.strip().lower(), ((), None))[0]', new="", suites=U,
+    dict(id="p72-block-by-name", file="wp/model/spell_blocks.py", old="    if not sp.status_block:\n        return shipped\n", new="", suites=U,
          rule="C: a spell learned by name has the block of the catalog"),
     dict(id="p72-plain", file="wp/app/spell_self.py", old="    if not out:\n", new="    if False:\n", suites=M + U,
          rule="C: a spell without a status block gives a plain status"),

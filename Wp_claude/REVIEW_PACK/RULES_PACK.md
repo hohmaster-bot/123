@@ -1171,9 +1171,11 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   A spell learned by its name alone takes the status block of the catalog spell of that name.
 - «+ Статус»: a ready one (catalog, «Базовые», spells, own) or a new own one: name, picture, effects, the end, what starts
   after it (Aftermath).
-- A cast and its status are ONE record and one undo [OWNER, package 75]. A spell that can go to somebody else asks «На себя?»:
-  yes = the cost and the status, no = only the cost. A spell on oneself only (range "personal" or target "you") asks nothing;
-  range and target unknown = it asks.
+- A cast and its status are ONE record and one undo [OWNER, package 75]. [OWNER 2026-12-28, package 95 N3, replaces the question
+  «На себя?»]: «Каст» is always on the hero himself and asks nothing. The small button «Другому» stands only where the spell gives a status,
+  temporary HP or healing and may touch others (not range "personal", not target "you"): «Другому» = the cost only; a creature of the hero =
+  the cost and the status on it, with the rounds and the numbers of the hero's caster level; a spell for many = ticks («Вы» and all
+  creatures), one cost for all. More than the spell allows is not blocked.
 - «+ Статус», a status of a spell: «Произнести» = the cost of the spell and the status; «Только эффект» = the status, free. The
   statuses of the character's own spells stand first, each with its effects.
 - The Spells tab names the status of a spell and its effects; a click there = «Только эффект». There are no macros [OWNER]: a
@@ -1184,8 +1186,8 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
 - Assumption of package 75: a cast whose status cannot start is still paid, with a warning.
 - «Применить к себе» of a catalog spell (an enemy's spell on the character too): every status of its block with its real
   effects, a debuff included. A spell without a block gives a plain status with its name and N rounds.
-- Tests: Shield cast on oneself: mana -1 circle cost, its status is on, one undo takes both back; Mage Armor «не на себя»: only
-  the cost; «Только эффект»: the mana is untouched.
+- Tests: Shield cast on oneself: mana -1 circle cost, its status is on, one undo takes both back; Mage Armor «Другому»: only
+  the cost; on the wolf: the cost and its status, one undo; «Только эффект»: the mana is untouched.
 - Tests: Doom applied to oneself for 5 rounds: attack, saves, skills -2; a cast Mage Armor -> its status is on, a cast Doom
   -> nothing new.
 

@@ -10,8 +10,8 @@ from wp.app import roll_line as rl
 from wp.app import roll_lines as rls
 from wp.app import roll_read as rr
 from wp.app import roll_text as rt
+from wp.app import spell_reach as sreach
 from wp.i18n import abbreviations as ab
-from wp.model import spell_blocks
 from wp.roll20 import client as cl
 from wp.ui import components as cp
 
@@ -31,16 +31,16 @@ def press_of(win, press, text, line):
 
 
 def gives(win, moment):
-    """"heal" / "temp_hp" when this throw is for the hero himself and its number is to be written in, else "". A spell that may go to
-    somebody else asks the question of a cast ("On myself?", package 75) until task 20 gives it a button for the others."""
+    """"heal" / "temp_hp" when this throw is for the hero himself and its number is to be written in, else "": "Cast" is always on
+    himself, the last cast on others alone is not (package 95 N3)."""
     row = moment.hits[0].row
     what, case = row.get("gives") or ("", "")
     if what not in GIVEN or not possible(win):
         return ""
-    sp = next((x for x in win.session.character.spells if x.spid == moment.oid), None) if moment.kind == "spell" else None
-    if case == "self" or sp is None or spell_blocks.own_only(sp):
+    if case == "self" or moment.kind != "spell":
         return what
-    return what if win.ask_on_self(sp.name) else ""
+    spid, who = getattr(win.session, "cast_for", ("", ()))
+    return what if spid != moment.oid or sreach.HERO in who else ""
 
 
 def possible(win):

@@ -1,7 +1,7 @@
-"""The tabs of the new main screen (package 94, the drawing ergo_screen_sizes.html): six groups in one row, under them the tabs of the
-open group when it has several. In a narrow window (layout_spec.json narrow_tabs) the groups are a column at the right edge and a
+"""The tabs of the new main screen (package 94; package 95 N1): the groups in two rows of four equal columns, no "More"; under them the
+pages of the open group in ONE row when it has several. In a narrow window (layout_spec.json narrow_tabs) the groups are a column at the right edge and a
 press opens the tab as a panel over the middle of the screen, with a cross. The pages are those of work_tabs.py. A tab no group
-knows (a new one) stands in the last group."""
+knows (a new one) stands at the end. The page of the characteristics stands in no row: each has its card (tab_in_cards)."""
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
 
@@ -12,7 +12,8 @@ from wp.ui.work_tabs import TabsBlock
 
 GROUPS = SPEC["screen_new"]["tab_groups"]
 CROSS = "\u2715"
-PAGE_COLUMNS = 4                       # the tabs of a group: equal columns
+COLUMNS, IN_CARDS = SPEC["screen_new"]["tab_columns"], tuple(SPEC["screen_new"]["tab_in_cards"])
+PAGE_COLUMNS = max(len(tabs) for _g, tabs in GROUPS)      # the pages of a group: one row
 LEAST_WORK = 180                       # px at 100 %: the least height of a page
 
 
@@ -27,7 +28,7 @@ class Panel(QFrame):
 
 
 class NewTabs(TabsBlock):
-    PAGES_OWN = {"skills": ("wp.ui.ns_skills", "NewSkills")}
+    PAGES_OWN = {"skills": ("wp.ui.ns_skills", "NewSkills"), "spells": ("wp.ui.ns_spells", "NewSpells")}
 
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
@@ -37,7 +38,7 @@ class NewTabs(TabsBlock):
         self.old = nk.store(self)
         self.pin_row.setParent(self.old)
         self.narrow, self.shut, self.scaled = False, True, 1.0
-        self.groups_row, self.pages_row = nk.Grid(len(GROUPS)), nk.Grid(PAGE_COLUMNS)
+        self.groups_row, self.pages_row = nk.Grid(COLUMNS), nk.Grid(PAGE_COLUMNS)
         self.group_buttons, self.page_buttons, self.last = {}, {}, {}
         for gid, _tabs in GROUPS:
             b = self.group_buttons[gid] = nk.Button("", "b", look=lk.TAB)
@@ -132,7 +133,7 @@ class NewTabs(TabsBlock):
         known = [t for _g, tabs in GROUPS for t in tabs]
         shown = self.open_tabs()
         mine = [t for t in dict(GROUPS)[gid] if t in shown]
-        return mine + ([t for t in shown if t not in known] if gid == GROUPS[-1][0] else [])
+        return mine + ([t for t in shown if t not in known and t not in IN_CARDS] if gid == GROUPS[-1][0] else [])
 
     def group_of(self, tab):
         return next((g for g, _t in GROUPS if tab in self.tabs_of(g)), GROUPS[0][0])
@@ -174,8 +175,8 @@ class NewTabs(TabsBlock):
             self.groups_row.lay.removeWidget(b)
             b.hide()
         there = [g for g, _t in GROUPS if self.tabs_of(g)]
-        for i in range(len(GROUPS)):
-            self.groups_row.lay.setColumnStretch(i, 1 if (i < len(there) and not self.narrow) or i == 0 else 0)
+        for i in range(COLUMNS):
+            self.groups_row.lay.setColumnStretch(i, 1 if not self.narrow or i == 0 else 0)
         for g in there:
             self.groups_row.put(self.group_buttons[g])
             if self.narrow:
@@ -185,8 +186,10 @@ class NewTabs(TabsBlock):
         if tuple(self.page_buttons) != tuple(tabs) or not self.page_buttons:
             self.pages_row.clear()
             self.page_buttons = {}
+            for i in range(PAGE_COLUMNS):
+                self.pages_row.lay.setColumnStretch(i, 1 if i < len(tabs) else 0)
             for t in tabs if len(tabs) > 1 else ():
-                b = self.page_buttons[t] = nk.Button("", "b", look=lk.TAB)
+                b = self.page_buttons[t] = nk.Button("", "small", look=lk.TAB)
                 b.setCheckable(True)
                 b.clicked.connect(lambda _=False, x=t: self.select(x))
                 self.pages_row.put(b)
@@ -200,6 +203,7 @@ class NewTabs(TabsBlock):
         tr, gid = self._tr, self.group_of(self.tab)
         for g, b in self.group_buttons.items():
             b.setText(tr("ns.group_tab." + g) if tr else g)
+            b.short = tr("ns.group_tab.training.short") if tr and g == "training" else ""
             b.setChecked(g == gid and not (self.narrow and self.shut))
         for t, b in self.page_buttons.items():
             b.setText(tr("tab." + t) if tr else t)

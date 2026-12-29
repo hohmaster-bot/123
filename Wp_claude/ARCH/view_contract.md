@@ -105,7 +105,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `combat` and on the commands that refresh every panel
 - returns: map
-- window: app/main_rows.py, ui/combat_tab.py, ui/creature_play.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/lite_panels.py, ui/ns_creature.py, ui/ns_head.py, ui/quick_run.py, ui/roll_copy.py, ui/state_line.py, ui/throw_ui.py
+- window: app/main_rows.py, ui/combat_tab.py, ui/creature_play.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/lite_panels.py, ui/ns_creature.py, ui/ns_head.py, ui/ns_spells.py, ui/quick_run.py, ui/roll_copy.py, ui/state_line.py, ui/throw_ui.py
 - fields no window reads: `morale_active`
 - `action_squares`: tuple[tuple[bool|int]]
 - `actions`: map
@@ -843,7 +843,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
-- window: app/class_row.py, app/creation_rows.py, app/creation_session.py, app/status_list.py, ui/creation_pick.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/ns_head.py, ui/ns_resources.py, ui/pool_rows.py, ui/resources_block.py, ui/rest_dialog.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
+- window: app/class_row.py, app/creation_rows.py, app/creation_session.py, app/status_list.py, ui/cast_ui.py, ui/creation_pick.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/ns_head.py, ui/ns_resources.py, ui/pool_rows.py, ui/resources_block.py, ui/rest_dialog.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
 - `account`: map
   - `attention`: int
   - `training`: int

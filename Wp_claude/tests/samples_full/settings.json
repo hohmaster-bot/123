@@ -125,6 +125,15 @@
   ],
   "screen_left": "log",
   "screen_skills": "knowledge",
+  "screen_spells_loved": [
+   "word"
+  ],
+  "screen_spells_hidden": [
+   "word"
+  ],
+  "screen_spells_folded": [
+   "word"
+  ],
   "screen_more": [
    "word"
   ],

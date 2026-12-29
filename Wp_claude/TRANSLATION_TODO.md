@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5438)
+## Лишние ключи (нигде не нужны) (5484)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -302,16 +302,23 @@
 - `cast.failed.zero_balance`
 - `cast.failure`
 - `cast.failure_ask`
+- `cast.for_other`
+- `cast.many`
 - `cast.mode.cancel`
 - `cast.mode.zero_balance`
 - `cast.no_concentration`
+- `cast.only_others`
+- `cast.other`
 - `cast.penalty`
 - `cast.refused`
 - `cast.self_ask`
 - `cast.short`
 - `cast.slot`
 - `cast.spell_dc`
+- `cast.temp_put`
+- `cast.temp_skip`
 - `cast.title`
+- `cast.you`
 - `cast_tick.dc`
 - `cast_tick.off`
 - `cast_tick.on`
@@ -1530,6 +1537,13 @@
 - `dialog.cancel`
 - `dialog.ok`
 - `dice.usual`
+- `distance.any`
+- `distance.feet`
+- `distance.miles`
+- `distance.none`
+- `distance.self`
+- `distance.text`
+- `distance.touch`
 - `does.casts`
 - `does.charges`
 - `does.counts`
@@ -3375,11 +3389,14 @@
 - `ns.group.feats`
 - `ns.group.race`
 - `ns.group_tab.creatures`
+- `ns.group_tab.downtime`
 - `ns.group_tab.hero`
+- `ns.group_tab.journal`
 - `ns.group_tab.magic`
-- `ns.group_tab.more`
 - `ns.group_tab.skills`
 - `ns.group_tab.things`
+- `ns.group_tab.training`
+- `ns.group_tab.training.short`
 - `ns.hidden`
 - `ns.hit_and_damage`
 - `ns.hits`
@@ -3419,6 +3436,35 @@
 - `ns.skills.rest`
 - `ns.skills.stat_tip`
 - `ns.skills.untrained`
+- `ns.spells.actions`
+- `ns.spells.actions_own`
+- `ns.spells.actions_title`
+- `ns.spells.all`
+- `ns.spells.back`
+- `ns.spells.cast`
+- `ns.spells.cast_tip`
+- `ns.spells.circle`
+- `ns.spells.circle0`
+- `ns.spells.col.dc`
+- `ns.spells.col.dist`
+- `ns.spells.col.hit`
+- `ns.spells.col.hurt`
+- `ns.spells.col.mana`
+- `ns.spells.effect`
+- `ns.spells.hidden`
+- `ns.spells.hide`
+- `ns.spells.hit_tip`
+- `ns.spells.learn`
+- `ns.spells.love`
+- `ns.spells.loved`
+- `ns.spells.mana`
+- `ns.spells.meta`
+- `ns.spells.meta_title`
+- `ns.spells.no_loved`
+- `ns.spells.none`
+- `ns.spells.other_tip`
+- `ns.spells.show`
+- `ns.spells.unlove`
 - `ns.star_off`
 - `ns.star_on`
 - `ns.tab.abilities`

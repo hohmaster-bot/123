@@ -22,10 +22,8 @@ ENTRIES = [
     # ------------------------------------------------------------ B: a spell and its status
     dict(id="p75-cast-on-self", file=RA, old="            params.update(dict(on_self=on, **(how or {})) if on else {})\n", new="",
          suites=B, rule="B: the cast starts the buff in the same command"),
-    dict(id="p75-ask-self", file=RA, old="    if win is not None and spell_self.asks(sp) and not win.ask_on_self(sp.name):", new="    if False:",
-         suites=B, rule="B: a spell that can go to somebody else asks On myself?"),
     dict(id="p75-own-only", file=SB, old="    return target == YOU or (reach.startswith(PERSONAL) and OTHERS not in reach)", new="    return False",
-         suites=B, rule="B: a personal spell asks nothing"),
+         suites=B, rule="B: a personal spell reaches nobody else"),
     dict(id="p75-reach-by-name", file=SB, old="    if not any(where):", new="    if False:", suites=B,
          rule="B: a spell learned by its name alone asks the catalog card"),
     dict(id="p75-already-on", file='wp/commands/cast_more.py', old='            if e.reason != "status_already_active":', new='            if True:', suites=B,

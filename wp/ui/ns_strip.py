@@ -5,6 +5,7 @@ from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import QFrame, QHBoxLayout
 
 from wp.app import creature_view as cv
+from wp.app.spell_reach import short_names
 from wp.i18n import numbers as num
 from wp.ui import creature_play as play
 from wp.ui import layout_spec as ls
@@ -81,18 +82,6 @@ def room(strip):
     menu = sum(font.horizontalAdvance(a.text().replace("&", "")) + strip.px(px["menu_pad"]) for a in bar.actions() if a.isVisible())
     free = strip.win.width() - menu - strip.px(px["creature_h"] + 2 * px["outer_x"])
     return max(2, min(MOST, free // strip.px(px["creature_w"] + px["creature_gap"])))
-
-
-def short_names(names):
-    """Without the word of a sample before the name and the bracket after it; equal names get a number: "Wolf", "Wolf 2"."""
-    out, seen = [], {}
-    for name in names:
-        word = name.partition(": ")[2] if name.startswith(cv.SAMPLES) else name
-        word = word.partition(" (")[0].strip() or name
-        word = word[:1].upper() + word[1:]
-        seen[word] = seen.get(word, 0) + 1
-        out.append(word if seen[word] == 1 else "%s %d" % (word, seen[word]))
-    return out
 
 
 def fill_strip(strip, found, hero, now):

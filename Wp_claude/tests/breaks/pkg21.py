@@ -5,8 +5,8 @@ T = ("storage/test_themes_panels.py",)
 ENTRIES = [
     dict(id="p21-no-ru-fallback", file="wp/i18n/i18n.py", old="    return (lang, EN, BASE) if key.startswith(REASON) else (lang, BASE)", new="    return (lang,)",
          suites=I, rule="pkg 21: a missing key falls back to Russian"),
-    dict(id="p21-key-fallback", file="wp/i18n/i18n.py", old="    return key if text is None else _format(text, params)\n",
-         new="    return \"\" if text is None else _format(text, params)\n", suites=I,
+    dict(id="p21-key-fallback", file="wp/i18n/i18n.py", old="    return key if text is None else _said(_format(text, params), lang)\n",
+         new="    return \"\" if text is None else _said(_format(text, params), lang)\n", suites=I,
          rule="pkg 21: a missing key shows the key id"),
     dict(id="p21-params-ignored", file="wp/i18n/i18n.py", old="    if not params:\n        return text",
          new="    if True:\n        return text", suites=I, rule="pkg 21: {param} substitution"),

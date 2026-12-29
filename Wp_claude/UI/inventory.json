@@ -4837,18 +4837,6 @@
    "note": "Меню статуса (пакет 72)"
   },
   {
-   "id": "popup:tabs/*",
-   "area": "popup:tabs",
-   "label": "Тренировка",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Вкладки, которым не хватило места"
-  },
-  {
    "id": "popup:tabs/Даунтайм",
    "area": "popup:tabs",
    "label": "Даунтайм",
@@ -4912,6 +4900,18 @@
    "id": "popup:tabs/Призывы",
    "area": "popup:tabs",
    "label": "Призывы",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладки, которым не хватило места"
+  },
+  {
+   "id": "popup:tabs/Тренировка",
+   "area": "popup:tabs",
+   "label": "Тренировка",
    "kind": "menu",
    "owner": "QMenu",
    "file": "",
@@ -22126,6 +22126,7 @@
   {
    "id": "set_temp_hp",
    "files": [
+    "wp/ui/cast_ui.py",
     "wp/ui/ns_resources.py",
     "wp/ui/read_ui.py",
     "wp/ui/resources_block.py",

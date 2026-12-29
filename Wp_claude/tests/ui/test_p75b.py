@@ -55,19 +55,17 @@ def _():
     return got + (len(on(s)) - was, m - mana(s))
 
 
-@S.case("asks", "Mage Armor (a touched creature) asks once; yes = the status and the cost, no = only the cost; one record each",
-        ((1, 1, 1, ["cast_spell"]), (1, 0, 1, ["cast_spell"])))
+@S.case("asks", "package 95 N3 (the owner, 28 Dec): Mage Armor (a touched creature) asks nothing: a cast is on oneself; the status and the cost, one record",
+        ((0, 1, 1, ["cast_spell"]),))
 def _():
     out = []
-    for answer in (True, False):
+    for answer in (True,):
         s, w, _p = hero("asks%s" % answer)
         p = page(w)
-        w.answer_self = answer
         m, n, asked = mana(s), len(s.character.log), len(w.messages)
         p.cast(MAGE)
         settle()
-        want = w.tr("cast.self_ask", name=next(x.name for x in s.character.spells if x.spid == MAGE))
-        out.append((w.messages[asked:].count(want), len(on(s)), m - mana(s), [e.command for e in s.character.log[n:]]))
+        out.append((sum("?" in t for t in w.messages[asked:]), len(on(s)), m - mana(s), [e.command for e in s.character.log[n:]]))
     return tuple(out)
 
 
@@ -111,16 +109,14 @@ def _():
     return tuple(own_only(Spell(spid="x", name=n)) for n in (SPELLS["shield"]["name"], SPELLS[MAGE]["name"], "Nothing"))
 
 
-@S.case("quick", "a cell of the quick panel and an old quick button ask the same question; no = only the cost",
-        ((True, 0), (True, 0), (True, 1)))
+@S.case("quick", "a cell of the quick panel and an old quick button cast on oneself without a question (package 95 N3)",
+        ((True, 1), (True, 1)))
 def _():
     s, w, p = hero("quick")
     put(p, 0, "spell", MAGE)
     out = []
-    for answer, press in ((False, lambda: click(p, 0)),
-                          (False, lambda: s.run_quick({"id": "q", "action": {"command": "cast_spell", "params": {"spid": MAGE}}})),
-                          (True, lambda: s.run_quick({"id": "q", "action": {"command": "cast_spell", "params": {"spid": MAGE}}}))):
-        w.answer_self, m = answer, mana(s)
+    for press in (lambda: click(p, 0), lambda: s.run_quick({"id": "q", "action": {"command": "cast_spell", "params": {"spid": MAGE}}})):
+        m = mana(s)
         press()
         settle()
         out.append((mana(s) < m, len(on(s))))
