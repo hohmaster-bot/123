@@ -14,12 +14,14 @@ from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import radial as geo
 from wp.app import radial_data as rm
+from wp.app import roll_read as rr
 from wp.app import small_card as sc
 from wp.app import strike_wheel as sw
 from wp.app import strikes as st
 from wp.app import throw_way as tw
 from wp.ui import roll_copy as rc
 from wp.ui import strike_paint
+from wp.ui import wheel_row
 from wp.ui.radial_paint import PAD, SIDE_MIN
 from wp.ui.radial_window import MOVED, NearCursor, Press, RadialMenu
 
@@ -32,6 +34,7 @@ class StrikeWheel(RadialMenu):
         self.spot, self.held_cell, self.acted, self.disc, self.last_pos = sw.Spot(), None, False, None, None
         self.ringed = True                 # the plate stands beside the whole wheel
         self.arm = None
+        self.row = None                    # package 96: the stance and the class row over the wheel
         self.load()
 
     # ------------------------------------------------------------ what it holds
@@ -83,7 +86,24 @@ class StrikeWheel(RadialMenu):
             x, y = geo.place((self.start.x(), self.start.y()), (half, half), screen)
             self.centre = QPointF(geo.room_beside(x, self.far(), SIDE_MIN * self.scale, screen), y)
         self.spot, self.held_cell = sw.Spot(), None
+        if self.row is not None:
+            self.row.place()
         self.update()
+
+    def open_at(self, at):
+        super().open_at(at)
+        self.setStyleSheet(wheel_row.dress(self))
+        self.row = wheel_row.WheelRow(self)
+
+    def leave_wheel(self):
+        """The mouse went onto the row: nothing of the wheel is chosen any more."""
+        self.spot, self.held_cell, self.last_pos = sw.Spot(), None, None
+        self.update()
+
+    def _close(self):
+        if self.row is not None:
+            self.row.end()
+        return super()._close()
 
     def widest(self):
         return sw.REACH * self.scale
@@ -250,6 +270,9 @@ class StrikeWheel(RadialMenu):
         title = "%s: %s" % (cell.name, arm.name)
         if self.spot.zone == sw.MIDDLE:
             title = tr("strike.wheel.again", name=title)
+            m = rr.mark(self.win.session, (rr.ATTACK, arm.rid))
+            if m is not None:
+                return title, tr("strike.wheel.last", text=rr.text_of(tr, m)) + NL + sc.plain(self.number_card())
         if part == sw.BOTH and len(cell.halves) == 1:
             part = cell.halves[0]
         if boost is not None:

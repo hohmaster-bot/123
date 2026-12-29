@@ -7,6 +7,7 @@ from wp.app import icons as ic
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import special_rows as sr
+from wp.app import spell_reach as reach
 from wp.app import spell_throws as spt
 from wp.app import standard_rows as sdr
 from wp.app import strikes as st
@@ -18,6 +19,8 @@ from wp.settings.radial_menus import outer_off, outer_scroll
 
 SPECIAL, AIMED, AGGRESSIVE, MANEUVER, STANDARD = "special", std.AIMED, std.AGGRESSIVE, "maneuver", "standard"
 CAST, HURT = "cast", "hurt"             # package 87A2 C3: the throws of a spell
+TO, LIST = WHOM = "to", "to_list"        # package 96.2: whom a spell is cast on
+PLACE, PLACES = 36.0, 5                 # degrees of a place, how many there are
 NL = "\n"
 
 
@@ -139,22 +142,51 @@ def _spell(session, tr, cell):
     (package 91: every spell with dice, at most MOST parts; the others are in the list). The rest have no ways."""
     sp = next((x for x in session.character.spells if x.spid == cell["id"]), None)
     groups = spt.groups(session.character, sp) if sp is not None else ()
-    if sp is None or not sp.hit and not groups:
+    whom = reach.others(session, sp)
+    if sp is None or not sp.hit and not groups and not whom:
         return ()
     why = qc.state(session, tr, session.setting("language"), cell).why
-    out = []
+    out = list(_whom(session, tr, sp, why)) if whom else []      # its dice stand after them
+    first = len(out)
     if sp.hit:
         row = st.spell_now(tr, session, sp.spid).hits[0].row
         bonus = num.signed(row["to_hit"])
         out.append(Way(tr("radial.spell_hit"), bonus, bonus, (CAST, sp.spid),
                        "%s, %s" % (tr("radial.spell_hit_text", n=bonus), tr("throw.hit." + row["hit"])), why))
-    for i, group in enumerate(groups[:spt.MOST - len(out)]):
+    for i, group in enumerate(groups[:spt.MOST - len(out) + first]):
         moment, word = st.spell_now(tr, session, sp.spid, i), spt.word(tr, group)
         text, case = st.button_text(tr, session, moment), spt.case_words(tr, group)
         plate = st.named(tr, moment, text) + (" (%s)" % case if case else "")
         out.append(Way(word, text, spt.capital(case) if i and case else word,
                        (HURT, sp.spid) + ((i,) if i else ()), plate))
     return tuple(out)
+
+
+def _whom(session, tr, sp, why):
+    """The outer places of a spell that can go to others: "To another" straight over it, the first creature left, the second right and so
+    on; more than four: the last place opens the list. A spell for many: "All of mine" and "Choose"."""
+    beasts = reach.creatures(session)
+    if beasts and reach.many(sp):
+        n = len(beasts) + 1
+        everyone = (TO, sp.spid, reach.HERO) + tuple(b[0] for b in beasts)
+        return (Way(tr("cast.all_mine", n=n), "", "", everyone, ", ".join([tr("cast.you")] + [b[1] for b in beasts]), why),
+                Way(tr("cast.choose"), "", "", (LIST, sp.spid), "", why))
+    most = PLACES - 1
+    some = [Way(name, num.of(int(have), int(top)) if top else "", "", (TO, sp.spid, cid), "", why) for cid, name, have, top in beasts]
+    if len(some) > most:
+        some = some[:most - 1] + [Way(tr("cast.more"), "", "", (LIST, sp.spid), "", why)]
+    left, right = some[0::2], some[1::2]
+    return tuple(reversed(left)) + (Way(tr("cast.other"), "", "", (TO, sp.spid, reach.OTHER), tr("cast.other_tip"), why),) + tuple(right)
+
+
+def widths(ways):
+    """Degrees of the places of `_whom`: the part for all is two places wide."""
+    return tuple(2 * PLACE if len(w.do) > 3 else PLACE for w in ways)
+
+
+def middle(ways):
+    """Which of them stands straight over the spell."""
+    return next((i for i, w in enumerate(ways) if w.do[0] == TO and (len(w.do) > 3 or w.do[2] == reach.OTHER)), 0)
 
 
 def marked_first(session, rows):
@@ -171,6 +203,8 @@ def key_of(way):
     kind, *ids = way.do
     if kind == SPECIAL:
         return "%s:%s" % (kind, ids[0])
+    if kind in WHOM:                                   # never taken out one by one: they come and go with the creatures
+        return "whom"
     if kind in (CAST, HURT):
         return ":".join([kind] + [str(x) for x in ids])
     if kind in (MANEUVER, STANDARD):

@@ -12,6 +12,7 @@ from wp.ui import components as cp
 
 LOOKS = ACT, PICK, TAB, LAMP, COUNT, OPEN = ("act", "pick", "tab", "lamp", "count", "open")
 DOWN, UP, LEFT, RIGHT, TARGET, CHEVRONS = "down", "up", "left", "right", "target", "chevrons"
+BARS, TURN, BACK = "bars", "turn", "back"          # package 96: the list, the next round, undo
 RADIO, RING, LAMP_LEFT, LAMP_GAP = 11, 2, 5, 5       # px at 100 %: the lamp, its ring, the air before and after it
 SIGN, SIGN_PART, BIG_SIGN, BIG_AIR = 7, 18, 14, 7    # the arrow of "open", its part with the line, the signs of the modes
 FLAT = {UP: ((0, 1), (1, 1), (0.5, 0.35)), DOWN: ((0, 0.25), (1, 0.25), (0.5, 0.9)), LEFT: ((0.75, 0), (0.75, 1), (0.1, 0.5)),
@@ -61,6 +62,20 @@ def sign(p, rect, kind, color):
         p.setPen(Qt.NoPen)
         p.setBrush(color)
         p.drawPolygon(QPolygonF([QPointF(r.x() + x * r.width(), r.y() + y * r.height()) for x, y in FLAT[kind]]))
+    elif kind == BARS:
+        for part in (0.22, 0.5, 0.78):
+            y = r.y() + r.height() * part
+            p.fillRect(QRectF(r.x() + r.width() * 0.1, y - 1, r.width() * 0.8, max(1.5, r.height() * 0.1)), color)
+    elif kind in (TURN, BACK):
+        turn = 1 if kind == TURN else -1               # the same arrow round, mirrored
+        p.translate(r.center())
+        p.scale(turn * r.width() / 14, r.height() / 14)
+        p.setPen(QPen(color, 1.8, Qt.SolidLine, Qt.FlatCap))
+        p.setBrush(Qt.NoBrush)
+        p.drawArc(QRectF(-4.6, -4.2, 9.2, 9.2), 35 * 16, (290 if kind == TURN else 215) * 16)
+        p.setPen(Qt.NoPen)
+        p.setBrush(color)
+        p.drawPolygon(QPolygonF([QPointF(1.2, -1.6), QPointF(6.6, -0.6), QPointF(5.6, -6.2)]))
     elif kind == TARGET:
         p.setPen(QPen(color, max(1.4, r.width() / 9)))
         side, c = r.width(), r.center()

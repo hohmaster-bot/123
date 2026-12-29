@@ -112,6 +112,13 @@
    {"id": "quirks", "title": "layout.sheet.quirks", "col": "full", "names": 2, "count": "quirks", "show": "quirks"}
   ]
  },
+ "lite_corners": {
+  "note": "Package 96.1 (drawings ergo_lite.html, ergo_lite_more.html): the small parts of Lite at the edges, px at 100 %, places for 1366x768. right = the chat of the game stays free. rest = the window with the tabs.",
+  "opacity": 62, "opacity_through": 35, "edge": 8, "right": 248, "gap": 6, "tight": 5, "pad_x": 9, "pad_y": 5, "font": 13,
+  "resource": 150, "resource_gap": 12, "resource_most": 4, "line": 21, "bar": 7, "arrow": 18, "chip": 24, "chips_w": 658, "button": 25, "menu_w": 118,
+  "square": 24, "save": [112, 24], "class_cell": 140, "beast": [118, 32], "beasts_row": 5, "beast_card": 360, "say_w": 468, "rest": [452, 464], "rest_least": 300, "rest_whole": [900, 600],
+  "left_w": 334
+ },
  "lite": {
   "number": 16, "hp": 20, "caption": 12, "button": 28, "pad": 8, "gap": 8, "row": 24,
   "snap": 16, "least_w": 120, "bar_w": 2000,

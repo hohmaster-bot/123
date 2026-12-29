@@ -227,13 +227,16 @@ class MainWindow(QMainWindow):
         """bid = a block id: it takes the whole body under the header (UI_WISHES 9, package 35); None = back to the
         layout. Never written to the profile (D31)."""
         self.expanded = bid if bid in self.blocks else None
-        self.board.expand(self.expanded)
-        self.adapt()
+        if not self.asleep:                # package 96: in Lite the window with the tabs grows
+            self.board.expand(self.expanded)
+            self.adapt()
         for b in self.blocks.values():     # package 79: the pages see whether they have the whole window
             for page in getattr(b, "pages", {}).values():
                 sync = getattr(page, "sync_expand", None)
                 if sync is not None:
                     sync()
+        if self.asleep and self.lite_mode is not None:
+            self.lite_mode.lite.place()
         return self.expanded
 
     def retranslate(self):

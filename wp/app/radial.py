@@ -151,6 +151,15 @@ def halves(ring, i, n):
                  for k in range(n))
 
 
+def places(ring, i, widths, middle):
+    """Cells of these widths (degrees) beside one another, the cell `middle` straight over the sector i (package 96.2)."""
+    at, out = i * ring.step - sum(widths[:middle]) - widths[middle] / 2, []
+    for w in widths:
+        out.append((at, at + w))
+        at += w
+    return tuple(out)
+
+
 def cell_at(cells, a):
     """The cell of this direction; None beside the row."""
     return next((k for k, (s, e) in enumerate(cells) if (a - s) % FULL < e - s), None)

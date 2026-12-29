@@ -91,7 +91,8 @@ def open_menu(win, mid, at=None):
     if getattr(win, "radial", None) is not None:
         win.radial.cancel()
     block = win.blocks.get("tabs")
-    items = rm.items(session, tr, m, lite=mode.on, tabs=block.open_tabs() if block is not None else ())
+    pages = mode.on and mode.lite.look == "panels"             # package 96: the parts at the corners have the tabs of the window, no pages
+    items = rm.items(session, tr, m, lite=pages, tabs=block.open_tabs() if block is not None else ())
     if not items:
         text = tr("radial.empty", name=rm.menu_name(tr, m))
         (mode.lite if mode.on else WinHost(win)).say(text)
@@ -106,6 +107,9 @@ def make(win, m, items):
     if m["source"] == "attacks":
         from wp.ui.strike_wheel import StrikeWheel
         return StrikeWheel(win, m, items)
+    if m["source"] in (rm.SKILLS, rm.CREATURE):                    # package 96.2
+        from wp.ui.beast_wheel import BeastWheel, SkillWheel
+        return (SkillWheel if m["source"] == rm.SKILLS else BeastWheel)(win, m, items)
     return RadialMenu(win, m, items)
 
 
@@ -255,6 +259,8 @@ class RadialMenu(Shown, QWidget):
         found = ring_ui.pages(self, i)
         if not found:
             return ()
+        if ring_ui.aimed(self, i):             # package 96.2: whom the spell is cast on
+            return geo.places(self.ring, i, rw.widths(self.ways_of[i]), rw.middle(self.ways_of[i]))
         if ring_ui.halved(self, i):
             return geo.halves(self.ring, i, len(found[0]))
         return geo.row(self.ring, i, len(found[self.ring_page.get(i, 0) % len(found)]), ring_ui.arc(self, i))
@@ -292,6 +298,9 @@ class RadialMenu(Shown, QWidget):
         near = NearCursor(at)
         QApplication.instance().installEventFilter(near)
         try:
+            if cell["kind"] == qc.SPELL and any(w.do[0] in rw.WHOM for w in rw.of(win.session, win.tr, cell)):
+                from wp.ui import cast_ui      # package 96.2: the inner part = on the hero himself, as the button "Cast"
+                return cast_ui.cast(win, Press(self, cell).host.run, cell["id"])
             if cell["kind"] == qc.SPELL and rw.of(win.session, win.tr, cell):      # package 87B: the roll and the damage
                 return run_action.cast(win, win.session, win.tr, Press(self, cell).host.run, cell["id"], both=True)[1]
             return quick_run.press(Press(self, cell), 0, cell)

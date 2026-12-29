@@ -1,13 +1,17 @@
 """How the wheel of the attacks looks (package 87B B-1.8). One look for the middle, the ring and the boosts: the picture of the
 WEAPON (accent colour) always left, beside it the picture of the TECHNIQUE, under them the name in at most two lines. What
 cannot be pressed has a dashed line and says so in the plate (colour is never the only sign)."""
-from PySide6.QtCore import QPointF, QRectF, Qt
+from PySide6.QtCore import QPointF, QRect, QRectF, Qt
 from PySide6.QtGui import QColor, QFontMetrics, QPainter, QPainterPath, QPen
 
+from wp.app import icons as ic
 from wp.app import quick_cells as qc
+from wp.app import roll_read as rr
 from wp.app import strike_wheel as sw
+from wp.ui import ns_look as lk
 from wp.ui.radial_paint import CROSS, HALF_AIR, LINE, QUARTER, SEEN
 
+SIGNS = {ic.SLOT_MARK + sw.AIMED: lk.TARGET, ic.SLOT_MARK + sw.AGGRESSIVE: lk.CHEVRONS}
 PAIR = " / "                          # between the two numbers of a pair of weapons
 BOOST = "s:boost"                      # the picture of a boost without its own one
 FEWEST = 2                             # letters of a word on each side of a hyphen
@@ -115,7 +119,9 @@ def _face(menu, p, centre, arm, mark, name, wide, ink, weapon_ink, most=2, small
     high = side + (len(lines) + bool(small)) * m.height()
     left, top = centre.x() - (side * (1 + bool(mark)) + air * bool(mark)) / 2, centre.y() - high / 2
     menu._picture(p, QRectF(left, top, side, side), qc.State(arm.name, picture=arm.picture, mark=arm.mark), weapon_ink)
-    if mark:
+    if mark in SIGNS:                  # package 96: the signs of the modes are those of the main screen
+        lk.sign(p, QRect(int(left + side + air), int(top), int(side), int(side)), SIGNS[mark], ink)
+    elif mark:
         menu._picture(p, QRectF(left + side + air, top, side, side), qc.State(name, mark=mark), ink)
     for n, line in enumerate(lines + ([small] if small else [])):
         _word(menu, p, QRectF(centre.x() - wide / 2, top + side + n * m.height(), wide, m.height()), line, type(font)(font),
@@ -252,7 +258,18 @@ def _middle(menu, p):
     ink = menu._color("accent_text" if lit else "text")
     ordinary = cell.key[0] == sw.ORDINARY
     _face(menu, p, QPointF(c.x(), c.y() + (r + bar) / 2 - AIR), arm, cell.mark, arm.name if ordinary else cell.name, 1.4 * r, ink,
-          menu._color("accent_text" if lit else "accent"), most=1, small="" if ordinary else arm.name)
+          menu._color("accent_text" if lit else "accent"), most=1, small=thrown(menu, arm) or ("" if ordinary else arm.name))
+
+
+def thrown(menu, arm):
+    """What the last throw of this weapon gave in this round: "15 . Hit" (package 95R, 96); "" = nothing was read."""
+    m = rr.mark(menu.win.session, (rr.ATTACK, arm.rid))
+    if m is None or not m.strikes:
+        return ""
+    if len(m.strikes) > 1:
+        return "/".join(str(x.total) for x in m.strikes)
+    x = m.strikes[0]
+    return str(x.total) + (rr.DOT + menu.win.tr("roll_read." + x.hit) if x.hit else "")
 
 
 def paint(menu):

@@ -307,6 +307,24 @@ def _beast(block, c):
 
 
 # ------------------------------------------------------------------ how I strike: the stance and the modes
+def stance_lamp(block, m):
+    """"Stance: Defensive": one = on / off, several = the list."""
+    one = nt.only(m)
+    many = len([o for o in m.options if o.key]) > 1
+    now = next((o.name for o in m.options if o.on and o.key), "")
+    first = lamp(m.name, bool(now), sign=lk.DOWN if many else "")
+    first.short = now
+    first.setToolTip(m.tip)
+
+    def press():
+        first.setChecked(bool(now))
+        return block.choose(m, one) if one is not None and not many else nt.options_card(block, m, first)
+    first.clicked.connect(lambda _=False: press())
+    first.asked.connect(lambda: nt.mech_card(block, m, first))
+    block.mechs[m.key] = first
+    return first
+
+
 def strike_row(block, modes):
     """Column 1 = the stance (a lamp) or the words "next attack", columns 2-4 = the strip of the modes."""
     tr, w = block.tr, QWidget()
@@ -316,19 +334,7 @@ def strike_row(block, modes):
     lay.setSpacing(nk.px(block.scaled, "between_x"))
     m = mr.stance(block.session, tr)
     if m is not None and not block.hidden("mech:" + m.key):
-        one = nt.only(m)
-        many = len([o for o in m.options if o.key]) > 1
-        now = next((o.name for o in m.options if o.on and o.key), "")
-        first = lamp(m.name, bool(now), sign=lk.DOWN if many else "")
-        first.short = now
-        first.setToolTip(m.tip)
-
-        def press():
-            first.setChecked(bool(now))
-            return block.choose(m, one) if one is not None and not many else nt.options_card(block, m, first)
-        first.clicked.connect(lambda _=False: press())
-        first.asked.connect(lambda: nt.mech_card(block, m, first))
-        block.mechs[m.key] = first
+        first = stance_lamp(block, m)
     else:
         first = nk.Elided("", "word")
         first.short = tr("way.next_tight")

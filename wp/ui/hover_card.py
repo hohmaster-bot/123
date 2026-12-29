@@ -188,6 +188,15 @@ def watcher():
     return WATCH[0]
 
 
+def copy(source, widget):
+    """The widget shows the card (or the tooltip) of another one."""
+    got = _OF.get(source.property(PROP)) if source.property(PROP) is not None else None
+    if got is None:
+        widget.setToolTip(source.toolTip())
+    else:
+        attach(widget, *got)
+
+
 def attach(widget, card, avoid=None, sides=ASIDE):
     """The widget gets this card (None = it has none any more: an ordinary tooltip again)."""
     key = widget.property(PROP)

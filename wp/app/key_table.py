@@ -9,7 +9,7 @@ from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
 from wp.app import radial_data as rm
 from wp.settings import keys as ky
-from wp.settings.keys import CELL, EXIT, FOLD, MENU, NEXT, PAGE, SHEET, THROUGH, TOGGLE, norm  # noqa: F401
+from wp.settings.keys import CELL, EXIT, FOLD, MENU, NEXT, PAGE, REST, SHEET, THROUGH, TOGGLE, norm  # noqa: F401
 
 MODES, PAGES, CELLS, MENUS, FULL = GROUPS = ("modes", "pages", "cells", "menus", "full")
 ALWAYS = (TOGGLE, EXIT)
@@ -35,7 +35,8 @@ def cells(session):
 
 
 def actions(session):
-    return (MODE_KEYS + tuple(PAGE + p["id"] for p in ld.pages(session)) + tuple(a for a, _i in cells(session))
+    corners = getattr(session, "lite_corners", False)          # package 96: the parts at the corners have no pages, one window with the tabs
+    return (MODE_KEYS + ((REST,) if corners else tuple(PAGE + p["id"] for p in ld.pages(session))) + tuple(a for a, _i in cells(session))
             + tuple(MENU + m["id"] for m in rm.menus(session)) + FULL_KEYS)
 
 

@@ -27,13 +27,20 @@ def pages(menu, i):
     ways = menu.ways_of[i] if i < len(menu.ways_of) else ()
     if not ways:
         return ()
+    if aimed(menu, i):
+        return (ways,)
     per = geo.per_page(menu.ring, arc(menu, i))
     return geo.pages(ways if menu.scroll else rw.fitted(ways, per), per)
 
 
 def halved(menu, i):
     """A spell with a roll to hit (package 87B): its parts always stand behind it."""
-    return menu.circles[menu.page][i]["kind"] == qc.SPELL
+    return menu.circles[menu.page][i]["kind"] == qc.SPELL and not aimed(menu, i)
+
+
+def aimed(menu, i):
+    """A spell that can go to others (package 96.2): "To another" and the creatures over the lit sector."""
+    return any(w.do[0] in rw.WHOM for w in menu.ways_of[i])
 
 
 def page_line(menu, i):
@@ -45,6 +52,9 @@ def page_line(menu, i):
 def press(win, run, way):
     """What a press of the cell does; run = the run of the page that says the journal line."""
     kind, *ids = way.do
+    if kind in rw.WHOM:
+        from wp.ui import cast_ui
+        return cast_ui.others(win, run, ids[0], None) if kind == rw.LIST else cast_ui.cast(win, run, ids[0], tuple(ids[1:]))
     if kind == rw.CAST:
         from wp.ui import run_action
         return run_action.cast(win, win.session, win.tr, run, ids[0])[0]
@@ -145,8 +155,9 @@ def paint(menu, p):
     p.setBrush(Qt.NoBrush)
     p.setPen(QPen(menu._color("control_outline"), 1))
     p.drawEllipse(menu._circle(geo.reach(menu.ring)))
+    alone = menu.lit_index is not None and aimed(menu, menu.lit_index)     # its places go over the neighbours: their parts step back
     for i in range(len(menu.ways_of)):
-        if halved(menu, i):
+        if halved(menu, i) and not alone:
             for k, (span, way) in enumerate(zip(menu.cells_of(i), menu.ways_of[i])):
                 _cell(menu, p, i, k, span, way)
     i = menu.lit_index

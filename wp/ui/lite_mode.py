@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QApplication, QWidget
 from wp.app import key_table as kt
 from wp.ui import components as cp
 from wp.ui import hold_keys
+from wp.ui import lite_pick
 from wp.ui import overlay_win as ow
 from wp.ui.lite_tray import Tray
 
@@ -83,10 +84,9 @@ class LiteMode(QObject):
         QGuiApplication.setQuitOnLastWindowClosed(False)
         self.on, self.folded, self.passing = True, False, False
         win.sleep()
-        if self.lite is None:
-            from wp.ui.lite_window import LiteWindow
-            self.lite = LiteWindow(self)
-        self.lite.say("")
+        self.lite = lite_pick.window(self)
+        self.lite.begin()
+        self.lite.say(win.tr("lite.corner.news") if lite_pick.news(win) else "")
         self.lite.apply_look()
         self.lite.show()
         QApplication.instance().installEventFilter(self)
@@ -101,7 +101,7 @@ class LiteMode(QObject):
         self._mouse(False)
         self.on = False
         QApplication.instance().removeEventFilter(self)
-        self.lite.hide()
+        self.lite.end()
         if self.win.gone:                  # the program is closing
             return False
         self.win.wake()
@@ -151,9 +151,32 @@ class LiteMode(QObject):
             self.lite.say(self.win.tr("lite.no_way_back"), cp.WARNING)
             return False
         self._mouse(on)
+        self.lite.show_passing()
         self.lite.say(self.win.tr("lite.through_on", hotkey=self.hotkeys.keys.get(kt.THROUGH, "-")) if on else "", cp.WARNING)
         self.sync()
         return True
+
+    def relook(self):
+        """The setting "which Lite" changed while Lite is on: the other window comes."""
+        if self.on and lite_pick.shown(self.win) != self.lite.look:
+            old = self.lite
+            self.lite = lite_pick.window(self)
+            if self.lite is not old:
+                old.end()
+                self.lite.begin()
+                self.lite.fixed = old.fixed
+                self.lite.show()
+            self.lite.apply_look()
+            self.sync()
+
+    def rest(self):
+        """The window "Everything else" of the parts at the corners."""
+        return self.on and not self.folded and self.lite.look != lite_pick.PANELS and self.lite.open_rest()
+
+    def open_wheel(self, mid):
+        """A press on the name of a wheel: it stays open for a click."""
+        menu = self.menu(mid)
+        return None if menu is None else menu.stay()
 
     def page(self, pid):
         return self.on and not self.folded and self.lite.show_page(pid)
@@ -269,7 +292,7 @@ class LiteMode(QObject):
             return self.page(action[len(kt.PAGE):])
         if action.startswith(kt.CELL):
             return self.cell(action)
-        return {kt.TOGGLE: self.toggle, kt.FOLD: self.fold, kt.THROUGH: self.through, kt.EXIT: self.exit}[action]()
+        return {kt.TOGGLE: self.toggle, kt.FOLD: self.fold, kt.THROUGH: self.through, kt.EXIT: self.exit, kt.REST: self.rest}[action]()
 
     def _lift(self, window):
         """Over the plates and with the keyboard: the key came from another program."""

@@ -17,6 +17,10 @@ def parts(cid):
     return what, oid, int(line) if line.isdigit() else 0
 
 
+def cell_id(what, oid):
+    return "%s:%s" % (what, oid)
+
+
 def _call_id(entry):
     return "%s/%s" % (entry["fid"], entry["key"]) if "fid" in entry else entry["id"]
 

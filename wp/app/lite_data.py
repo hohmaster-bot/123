@@ -19,6 +19,14 @@ def pages(session):
     return shown or tuple(every)        # never no page at all (the others removed, no spell yet)
 
 
+def untouched(session):
+    """The player never changed the pages, the places or the look of Lite (package 96: then he gets the new one)."""
+    prof = session.profile(MODE)
+    shipped = [(p["id"], "", tuple(p["panels"])) for p in _lite._shipped()]
+    mine = [(p["id"], str(p.get("name") or ""), tuple(p["panels"])) for p in _lite.pages(prof)]
+    return mine == shipped and not prof.get("plates")
+
+
 def page_name(tr, page):
     if page.get("name"):
         return page["name"]

@@ -119,6 +119,8 @@ class Plate(QWidget):
 
 
 class LiteWindow(QWidget):
+    look = "panels"                    # wp/ui/lite_pick.py
+
     def __init__(self, mode):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
         self.setObjectName("lite")
@@ -132,6 +134,15 @@ class LiteWindow(QWidget):
         app = QGuiApplication.instance()
         app.primaryScreenChanged.connect(lambda _s: self.adapt_soon())
         app.primaryScreen().availableGeometryChanged.connect(lambda _g: self.adapt_soon())
+
+    def begin(self):
+        """Lite is shown (CornerLite puts its blocks in the place of those of the window)."""
+
+    def end(self):
+        self.hide()
+
+    def show_passing(self):
+        """The clicks go through or come back."""
 
     # ------------------------------------------------------------ what is there
     @property
