@@ -18,7 +18,7 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import creature_ref
 from wp.ui import run_action as act
-from wp.ui.blocks import Block
+from wp.ui.blocks import Block, fresh
 from wp.ui.flow_layout import FlowLayout, flow_policy
 from wp.ui.sources_dialog import open_sources
 from wp.ui.start_strip import StartStrip
@@ -216,6 +216,12 @@ class RemindersBlock(_Scroll):
         if self.message.text():
             words = self.message.heightForWidth(self.room(width)) + self.box.spacing()
         return self.frame_height() + self.head.sizeHint().height() + words
+
+    def least_content(self, room):
+        """Rows just made are measured now, not an event later (package 96: 0 px folded a list that had its room)."""
+        if self.stale:
+            fresh(self.inner)
+        return super().least_content(room)
 
     def least_height(self, width):
         self.measure()

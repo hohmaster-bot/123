@@ -141,11 +141,11 @@ def _():
             w.tr("does.throws") + ": " in lines, w.tr("does.text") + ": " in lines)
 
 
-@S.case("fold", "1920x1017 in combat: the reminders without room are one line with the arrow of a folded list, never a list of 0 px;"
+@S.case("fold", "1920x900 in combat: the reminders without room are one line with the arrow of a folded list, never a list of 0 px;"
         " a press opens it and the secret can be pressed", (True, False, True, True))
 def _():
     _s, w = hero("fold", "otst_simplify", "otst_sonic", "otst_contact", fight=False)
-    w.resize(1920, 1017)
+    w.resize(1920, 900)                # package 96: the combat block is lower since 94B, at 1017 there is room again
     w.character_changed()
     kit.settle()
     assert w.session.dispatch("start_combat").ok
