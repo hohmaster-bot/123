@@ -2,6 +2,7 @@
 forms.json "views"): the main section is open, the others folded, every field the view does not name is in "All fields".
 A new entry may start from a pattern of the catalog; it is saved to the player's own catalog and, with the tick, taken
 at once. The same form edits an existing entry. Works in play and in the editor mode."""
+from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QVBoxLayout, QWidget)
 
@@ -18,6 +19,8 @@ from wp.ui.flow_layout import FlowLayout
 from wp.ui.form_dialog import FormDialog, label_of
 
 WORN = "worn"
+ENCHANT = ("enchant", "activation_day", "activation_decade")
+HIGH = 0.9                              # at most this part of the screen is the height of the form (UI)
 
 
 class ViewDialog(FormDialog):
@@ -25,6 +28,7 @@ class ViewDialog(FormDialog):
         self.view, self.preset, self.kind = view, dict(preset or {}), cr.kind_of(view)
         self.entry = cr._entry(win.session, self.kind, oid) if oid else {}
         self.start = {} if oid else self.seeded(win, pattern)
+        self.note = None
         super().__init__(win, forms.CATALOG + self.kind, oid,
                          title or win.tr("create.title", what=win.tr("create.type." + view)), path)
         tr = win.tr
@@ -41,11 +45,34 @@ class ViewDialog(FormDialog):
         self.take.setChecked(bool(take))
         self.take.setVisible(not oid and cr.can_take(self.session, view))
         self.foot.addWidget(self.take)
+        self.enchant_note()
         self.only_button, self.kinds = None, None
         if not oid:
             self.save_button.setText(tr("create.save"))
             self.two_buttons(tr)
             self.strip_of_kinds(tr, path, take)
+
+    def enchant_note(self):
+        """Package 99: "+N" of a weapon that nobody can activate would do nothing, silently."""
+        if not all(k in self.widgets for k in ENCHANT):
+            return
+        if self.note is None:
+            self.note = QLabel()
+            self.note.setObjectName("message")
+            self.note.setWordWrap(True)
+            self.foot.addWidget(self.note)
+
+        def show():
+            n, day, decade = (self.number_of(k) for k in ENCHANT)
+            self.note.setText(self.win.tr("form.enchant_no_price", n=n) if n > 0 and day <= 0 and decade <= 0 else "")
+            self.note.setVisible(bool(self.note.text()))
+        for k in ENCHANT:
+            self.widgets[k].textChanged.connect(lambda _="": show())
+        show()
+
+    def number_of(self, key):
+        text = self.widgets[key].text().strip()
+        return int(text) if text.lstrip("+-").isdigit() else 0
 
     def two_buttons(self, tr):
         """C12: "Save and take" (main) and "Only save" in the place of the tick; the tick stays out of sight, it is what save() reads."""
@@ -156,6 +183,21 @@ class ViewDialog(FormDialog):
         self.fields = self.load_fields()
         self.scroll.setWidget(self.make_body())
         self.roomy()
+        self.enchant_note()
+
+    def fit(self):
+        """As high as its fields, as far as the screen allows (package 99): a scroll area by itself asks for a few lines only."""
+        body = self.scroll.widget()
+        body.ensurePolished()
+        room = int((self.screen() or QGuiApplication.primaryScreen()).availableGeometry().height() * HIGH)
+        others = self.sizeHint().height() - self.scroll.sizeHint().height()
+        self.scroll.setMinimumHeight(0)
+        size = super().fit()
+        if self.saved_size() is None:
+            need = others + body.sizeHint().height() + 2 * self.scroll.frameWidth()
+            self.resize(size[0], max(size[1], min(room, need)))
+            self.fitted = (self.width(), self.height())
+        return self.fitted
 
     # ------------------------------------------------------------ saving
     def drafts(self):

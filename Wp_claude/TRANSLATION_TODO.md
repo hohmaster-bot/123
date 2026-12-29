@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5978)
+## Лишние ключи (нигде не нужны) (6009)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -843,6 +843,32 @@
 - `combat.zero`
 - `combat.zero_hint`
 - `combat.zero_short`
+- `condition.always`
+- `condition.and`
+- `condition.as_is`
+- `condition.bp_full`
+- `condition.can_be_flanked`
+- `condition.can_be_surprised`
+- `condition.charges_left`
+- `condition.first_attack`
+- `condition.hp_full`
+- `condition.in_combat`
+- `condition.manual`
+- `condition.more`
+- `condition.moved_ge`
+- `condition.pain_ge`
+- `condition.pool_ge`
+- `condition.pressure_eq`
+- `condition.pressure_ge`
+- `condition.pressure_le`
+- `condition.stance`
+- `condition.status_tag`
+- `condition.still`
+- `condition.wears.heavy`
+- `condition.wears.light`
+- `condition.wears.medium`
+- `condition.wears.none`
+- `condition.wears_le`
 - `contrast.action_spent`
 - `contrast.action_square`
 - `contrast.button_danger`
@@ -1833,6 +1859,7 @@
 - `effects.form.condition_hint`
 - `effects.form.condition_tip`
 - `effects.form.mode`
+- `effects.form.numbers`
 - `effects.form.scope`
 - `effects.form.search`
 - `effects.form.situational`
@@ -1971,6 +1998,7 @@
 - `form.col.status`
 - `form.col.times`
 - `form.col.what`
+- `form.enchant_no_price`
 - `form.field.ability_damage`
 - `form.field.ability_permanent`
 - `form.field.action`
@@ -2201,6 +2229,8 @@
 - `form.field.where`
 - `form.field.will`
 - `form.field.xp_add`
+- `form.from_file`
+- `form.from_file_empty`
 - `form.name_needed`
 - `form.no_group`
 - `form.not_allowed`
@@ -2236,6 +2266,7 @@
 - `form.tip.what`
 - `form.title`
 - `form.too_long`
+- `form.wkind_own`
 - `gauge.tip`
 - `gear.activate`
 - `gear.activate_day_ask`

@@ -217,6 +217,15 @@ SCHEMA_KIND = {"str": TEXT, "int": INT, "number": NUMBER, "bool": BOOL, "list": 
                "int_or_null": INT, "str_or_null": TEXT, "dice": TEXT, "bool_or_null": BOOL3}
 
 
+def is_data(form, field):
+    """Lists and records of a catalog entry without a form of their own: they are read, not typed (package 99); a number that may also be a
+    formula or a table (the price of a training) is typed as before."""
+    from wp.catalog import schema
+    if field.kind != ANY or not form.startswith(CATALOG):
+        return False
+    return any(f["name"] == field.key and f.get("type") in ("list", "dict") for f in schema.SCHEMAS[form[len(CATALOG):]])
+
+
 def _catalog_fields(session, kind, eid, seed=None):
     """The fields of a catalog entry of a kind (catalog_schemas.json: name first, then the kind's fields; effects
     stay in the effect editor, D37)."""

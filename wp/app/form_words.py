@@ -35,6 +35,8 @@ def word(session, tr, form, key, value, lang=LANG):
         text = tr("%s.%s" % (family, value))
         if text != "%s.%s" % (family, value):
             return text
+    if key == "wkind":                     # package 99: "counts as": the name of the weapon
+        return entry_name(session, "weapons", value, lang) if value else tr("form.wkind_own")
     if key == ENTRY and ":" in value:      # an entry of a ready pack: its name and its kind
         kind, _c, eid = value.partition(":")
         return "%s (%s)" % (entry_name(session, kind, eid, lang), tr("catalog.kind." + kind))

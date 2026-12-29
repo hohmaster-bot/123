@@ -33,6 +33,7 @@ class Section(QWidget):
         lay.addWidget(self.button)
         self.body = QWidget()
         self.form = QFormLayout(self.body)
+        self.form.setRowWrapPolicy(QFormLayout.WrapLongRows)      # package 99: a narrow window puts a field under its name, never a sideways bar
         lay.addWidget(self.body)
         self.button.toggled.connect(self._toggle)
         self.button.setChecked(opened)

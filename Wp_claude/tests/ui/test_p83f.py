@@ -89,7 +89,7 @@ def thorn(f):
     f.balance.setValue(6)
     f.actions.setValue(2)
     f.strikes.setValue(3)
-    f.kind_actions["knife"].setChecked(True)
+    f.kind_actions["dagger"].setChecked(True)
 
 
 def elbow(f):
@@ -109,7 +109,7 @@ def discharge(f):
 
 def sky(f):
     f.balance.setValue(10)
-    f.kind_actions["knife"].setChecked(True)
+    f.kind_actions["dagger"].setChecked(True)
     pick(f.status, "own_status")
     f.status_name.setText("Dragon")
     f.status_attacks.setValue(3)

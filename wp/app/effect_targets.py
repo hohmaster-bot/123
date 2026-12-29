@@ -47,6 +47,28 @@ def offers(session, tr, consts=False):
     return tuple(stats + rest + (numbers if consts else []))
 
 
+def find(offered, text):
+    """(the offers that fit the typed text, the sure one or None): the exact words first, then what begins with the text, then a word
+    inside that begins with it, then the rest; sure = the only exact one, else the only one at all (package 99: "Damage" is not "Damage: fire")."""
+    t = str(text or "").strip().casefold()
+    if not t:
+        return tuple(offered), None
+
+    def rank(row):
+        tid, words = row[0].casefold(), row[1].casefold()
+        if t in (tid, words):
+            return 0
+        if words.startswith(t):
+            return 1
+        if " " + t in words:
+            return 2
+        return 3 if t in words or t in tid else None
+    ranked = [(rank(x), i, x) for i, x in enumerate(offered)]
+    rows = tuple(x for r, _i, x in sorted((y for y in ranked if y[0] is not None), key=lambda y: y[:2]))
+    exact = [x for r, _i, x in ranked if r == 0]
+    return rows, exact[0] if len(exact) == 1 else rows[0] if len(rows) == 1 else None
+
+
 def id_of(offered, text):
     t = str(text or "").strip()
     return next((i for i, words in offered if words == t), t)

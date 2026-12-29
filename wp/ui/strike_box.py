@@ -3,6 +3,7 @@ damage, its price, what it gives, which attacks it fits. An empty field says not
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QHBoxLayout, QLineEdit, QSpinBox, QWidget
 
 from wp.app import strikes as st
+from wp.ui.condition_box import ConditionBox
 
 MANY = 1000                            # the range of a number field (UI, not a rule)
 NUMBERS = ("flat", "hit", "action_back", "morale", "cost_balance", "cost_spirit", "cost_mana")
@@ -55,9 +56,7 @@ class StrikeBox(QWidget):
         self.free = QCheckBox(tr("strike.form.free"))
         self.free.setChecked(not self.old.get("not_free"))
         form.addRow(self.free)
-        self.condition = QLineEdit(str(self.old.get("condition") or ""))
-        self.condition.setToolTip(tr("effects.form.condition_tip"))
-        self.condition.setPlaceholderText("moved_ge:2")
+        self.condition = ConditionBox(tr, win.session, str(self.old.get("condition") or ""))
         form.addRow(tr("strike.form.condition"), self.condition)
         self.text = QLineEdit(str(self.old.get("text") or ""))
         form.addRow(tr("strike.form.text"), self.text)

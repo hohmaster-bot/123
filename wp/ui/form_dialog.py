@@ -40,6 +40,18 @@ def label_of(tr, key, form=""):
     return key
 
 
+class RawWords(QLabel):
+    """A field that is data of the program (buttons, numbers, grants of an ability): its names to read, never its text to spoil (package 99)."""
+
+    def __init__(self, tr, value):
+        rows = value if isinstance(value, (list, tuple)) else [value] if value else []
+        names = [str(x.get("name") or x.get("id") or x.get("aid") or "") if isinstance(x, dict) else str(x) for x in rows]
+        said = ", ".join(n for n in names if n)
+        super().__init__((said + ": " if said else "") + tr("form.from_file") if rows else tr("form.from_file_empty"))
+        self.setObjectName("muted")
+        self.setWordWrap(True)
+
+
 END, ROUNDS = "duration", "full_ticks"   # the two stored fields of the one field "when it ends"
 GROUPS = "groups"                       # the weapon groups of a weapon: the table says what an empty one means
 ROOM = 0.9                              # at most this part of the screen is the width of a form (UI)
@@ -160,6 +172,8 @@ class FormDialog(SizedDialog, QDialog):
             if f.key == GROUPS and self._is_weapon():
                 table.say(self.win.tr("form.no_group"))
             return table
+        if forms.is_data(self.form, f):
+            return RawWords(self.win.tr, f.value)
         text = forms.text(f)
         if self.form == forms.ITEMS and f.key == forms.BRAND:          # package 84: a list, not a line
             return BrandField(self.session, self.win.tr, text)
@@ -213,6 +227,8 @@ class FormDialog(SizedDialog, QDialog):
         """{key: the typed text (a bool for a check box)} of every field."""
         out = {}
         for key, w in self.widgets.items():
+            if isinstance(w, RawWords):            # nothing was typed: it stays as it is in the file
+                continue
             if isinstance(w, EndField):
                 try:
                     out.update({k: str(v) for k, v in w.stored().items()})

@@ -12829,18 +12829,6 @@
    "note": "Редактор эффектов записи"
   },
   {
-   "id": "window:EffectDialog/EffectDialog.condition",
-   "area": "window:EffectDialog",
-   "label": "Условие",
-   "kind": "text",
-   "owner": "EffectDialog",
-   "file": "wp/ui/effect_dialog.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Редактор эффектов записи"
-  },
-  {
    "id": "window:EffectDialog/EffectDialog.field",
    "area": "window:EffectDialog",
    "label": "не активирован / активирован",
@@ -12869,6 +12857,18 @@
    "area": "window:EffectDialog",
    "label": "Как",
    "kind": "list",
+   "owner": "EffectDialog",
+   "file": "wp/ui/effect_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Редактор эффектов записи"
+  },
+  {
+   "id": "window:EffectDialog/EffectDialog.numbers",
+   "area": "window:EffectDialog",
+   "label": "Показать и числа правил",
+   "kind": "check",
    "owner": "EffectDialog",
    "file": "wp/ui/effect_dialog.py",
    "frequency": "setup",
@@ -12931,6 +12931,18 @@
    "kind": "text",
    "owner": "EffectDialog",
    "file": "wp/ui/effect_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Редактор эффектов записи"
+  },
+  {
+   "id": "window:EffectDialog/Row.kind",
+   "area": "window:EffectDialog",
+   "label": "всегда / ХП полные / БП полные",
+   "kind": "list",
+   "owner": "Row",
+   "file": "wp/ui/condition_box.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
@@ -19753,6 +19765,18 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ViewDialog:catalog:*/Row.kind",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "всегда / ХП полные / БП полные",
+   "kind": "list",
+   "owner": "Row",
+   "file": "wp/ui/condition_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ViewDialog:catalog:*/Section.button",
    "area": "window:ViewDialog:catalog:*",
    "label": "Главное",
@@ -19807,18 +19831,6 @@
    "kind": "button",
    "owner": "StancesBox",
    "file": "wp/ui/group_boxes.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Создание своей вещи (пакет 79b)"
-  },
-  {
-   "id": "window:ViewDialog:catalog:*/StrikeBox.condition",
-   "area": "window:ViewDialog:catalog:*",
-   "label": "Работает, только если",
-   "kind": "text",
-   "owner": "StrikeBox",
-   "file": "wp/ui/strike_box.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",

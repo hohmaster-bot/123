@@ -10,18 +10,21 @@ module tag. Invalid input is never saved: the refusal text shows instead.
 """
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QVBoxLayout)
 
+from wp.app import condition_words as cw
 from wp.app import effect_editor as ee
 from wp.app import effect_targets as etg
 from wp.app import effect_text as et
 from wp.app import form_words
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui.condition_box import ConditionBox
 from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 
 MODES = ("add", "replace")
 SCOPES = ("", "melee", "ranged", "natural", "melee_natural")
 OPS = ("add", "change", "remove")
+HITS = 6                               # lines of the list of what was found (UI)
 
 
 class EffectDialog(SizedDialog, QDialog):
@@ -47,7 +50,14 @@ class EffectDialog(SizedDialog, QDialog):
         self.search.textChanged.connect(self._filter)
         self.target = QComboBox()
         self.target.setEditable(True)
-        self.value, self.condition, self.situational = QLineEdit(), QLineEdit(), QLineEdit()
+        self.value, self.condition, self.situational = QLineEdit(), ConditionBox(win.tr, win.session), QLineEdit()
+        self.hits = QListWidget()              # package 99: several fit = they are shown, none is taken silently
+        self.hits.setMaximumHeight(self.hits.fontMetrics().lineSpacing() * HITS + 2 * self.hits.frameWidth())
+        self.hits.itemClicked.connect(lambda it: self.choose_hit(self.hits.row(it)))
+        self.hits.itemActivated.connect(lambda it: self.choose_hit(self.hits.row(it)))
+        self.hits.hide()
+        self.numbers = QCheckBox()             # the numbers of the rules (const:<id>) only on request
+        self.numbers.toggled.connect(lambda _on: self._filter(self.search.text()))
         self.mode, self.scope, self.btype = QComboBox(), QComboBox(), QComboBox()
         for box, items in ((self.mode, MODES), (self.scope, SCOPES), (self.btype, ee.BTYPES)):
             for x in items:
@@ -58,6 +68,9 @@ class EffectDialog(SizedDialog, QDialog):
             lab = QLabel()
             self.labels[key] = lab
             form.addRow(lab, w)
+            if key == "search":
+                form.addRow("", self.numbers)
+                form.addRow("", self.hits)
         self.stacks = QCheckBox()              # package 74: only a DR adds up with the others (Q115)
         form.addRow("", self.stacks)
         self.target.editTextChanged.connect(self._for_target)
@@ -154,7 +167,7 @@ class EffectDialog(SizedDialog, QDialog):
     def describe(self, e):
         parts = [et.effect(self.tr, self.session.character, e)]
         if e.condition:
-            parts.append("[%s]" % e.condition)
+            parts.append("[%s]" % cw.words(self.tr, self.session.character, e.condition))
         if e.scope:
             parts.append(self.tr("effects.scope." + e.scope))
         if e.situational:
@@ -162,13 +175,23 @@ class EffectDialog(SizedDialog, QDialog):
         return " ".join(parts)
 
     def _filter(self, text):
-        t = str(text or "").strip().lower()
+        """The list of the targets that fit; the one that is sure goes into the field, several are shown to choose from."""
         current = self.target.currentText()
+        offered = self.offers if self.numbers.isChecked() else tuple(x for x in self.offers if not x[0].startswith(etg.CONST))
+        self.found, sure = etg.find(offered, text)
         self.target.clear()
-        for x, words in self.offers:
-            if t in x.lower() or t in words.lower():
-                self.target.addItem(words, x)
-        self.target.setEditText(current if not t else (self.target.itemText(0) if self.target.count() else current))
+        for x, words in self.found:
+            self.target.addItem(words, x)
+        self.target.setEditText(sure[1] if sure is not None else current)
+        self.hits.clear()
+        self.hits.addItems([words for _x, words in self.found])
+        self.hits.setVisible(bool(str(text or "").strip()) and len(self.found) > 1)
+
+    def choose_hit(self, i):
+        """A press on a line of the list: that target."""
+        if 0 <= i < len(self.found):
+            self.target.setEditText(self.found[i][1])
+            self.hits.setCurrentRow(i)
 
     def _for_target(self, text):
         """The tick "adds up" of a DR and of temporary HP; the way to write what goes through a DR, and the dice of temporary HP."""
@@ -231,8 +254,8 @@ class EffectDialog(SizedDialog, QDialog):
         self.setWindowTitle(tr("effects.title"))
         for key, lab in self.labels.items():
             lab.setText(tr("effects.form." + key))
-        self.condition.setPlaceholderText(tr("effects.form.condition_hint"))
-        self.condition.setToolTip(tr("effects.form.condition_tip"))
+        self.condition.retranslate(tr)
+        self.numbers.setText(tr("effects.form.numbers"))
         self.stacks.setText(tr("effects.form.stacks"))
         self.stacks.setToolTip(tr("effects.form.stacks_tip"))
         self._for_target(self.target.currentText())

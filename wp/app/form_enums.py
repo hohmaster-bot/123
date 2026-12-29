@@ -48,6 +48,13 @@ def pack_entries(session):
     return tuple("%s:%s" % (k, e["id"]) for k in PACK_KINDS for e, _l in cs.merged(session.catalog(k)))
 
 
+def weapon_kinds(session):
+    """The weapons an own weapon may count as (package 99), by name; "" = itself."""
+    from wp.catalog import store as cs
+    rows = [(str(e.get("name") or e["id"]).casefold(), e["id"]) for e, _l in cs.merged(session.catalog("weapons"))]
+    return ("",) + tuple(i for _n, i in sorted(rows))
+
+
 def of(session, name):
     from wp.commands import pool_cmds
     from wp.core import derived, effects
@@ -55,6 +62,8 @@ def of(session, name):
     from wp.core import weapons as wpn
     from wp.model.character import ABILITIES
     from wp.model import pool_actions, screen_view, usage
+    if name == "weapon_kinds":
+        return weapon_kinds(session)
     if name == "spell_whats":               # package 91: what the dice of a spell are, for whom or when
         from wp.model.class_types import WHATS
         return WHATS

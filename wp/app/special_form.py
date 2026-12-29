@@ -67,9 +67,11 @@ def kind_choices(session, gid):
     """(kind id, name): the weapon kinds of the group; without one, of the weapons of the character."""
     held = [it.wkind for it in session.character.items if it.wkind and (not gid or gid in it.groups)]
     names = {}
-    for e, _layer in cs.merged(session.catalog("weapons")):
+    rows = {e["id"]: e for e, _layer in cs.merged(session.catalog("weapons"))}
+    for e in rows.values():
         if (gid and gid in e.get("groups", ())) or e["id"] in held:
-            names[e["id"]] = e.get("name", e["id"])
+            kind = e.get("wkind") or e["id"]       # package 99: an own dagger counts as a dagger, so the technique names the dagger
+            names[kind] = rows.get(kind, e).get("name", kind)
     for kind in held:
         names.setdefault(kind, kind)
     return tuple(sorted(names.items(), key=lambda x: x[1]))

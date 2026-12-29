@@ -15,6 +15,7 @@ EFFECTS = {"@effects": "effects", "@effects_off": "effects_off", "@effects_on": 
 USAGE, COST = "@usage", "@cost"
 BOX_FIELDS = {"@orglines": "lines"}       # package 84: a box whose field has another name
 MANEUVERS, STANCES = "@maneuvers", "@stances"       # "@lines" too (package 83 D1)
+WEAPONS = "weapons"
 SECTIONS = ("main", "effects", "use", "extra", "all")
 NOT_SEEDED = ("id", "sample", "name_en", "name_i18n", "source")     # of a pattern: the new entry is not it
 ANY_OF_KIND = ("ability", "feat", "buff", "debuff", "poison", "strike")     # every entry of the kind can be the pattern
@@ -89,6 +90,8 @@ def seed(session, view, eid="", name_of=None, preset=None):
         out = {k: v for k, v in e.items() if k not in NOT_SEEDED}
         if name_of is not None:
             out["name"] = name_of(str(e.get("name") or eid))
+        if spec["kind"] == WEAPONS and not out.get("wkind"):      # package 99: made of a longsword = counts as a longsword
+            out["wkind"] = eid
     for k, v in dict(spec.get("preset", {}), **(preset or {})).items():
         if out.get(k) in (None, "", []):
             out[k] = list(v) if isinstance(v, list) else v
