@@ -202,7 +202,9 @@ class Shown:
         box = self.plate(i)
         ink = self._color("accent_text" if lit else "muted" if st.dim else "text")
         side = PIC * self.ring.content[0] / geo.CONTENT_W
-        self._picture(p, QRectF(box.center().x() - side / 2, box.y(), side, side), st, ink)
+        kind = self.circles[self.page][i]["kind"]
+        face = st if st.picture or st.icon or st.mark or st.slot else st._replace(slot=si.DATA["kinds"].get(kind, ""))      # package 97: a sign, not letters
+        self._picture(p, QRectF(box.center().x() - side / 2, box.y(), side, side), face, ink)
         rest = QRectF(box.x(), box.y() + side + 2, box.width(), box.height() - side - 2)
         used = self._text(p, rest, st.name, self._font("body", True), ink, lines=1 if self.lives[i] else 2)
         if self.lives[i]:

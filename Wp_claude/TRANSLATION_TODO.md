@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5897)
+## Лишние ключи (нигде не нужны) (5916)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -3399,6 +3399,7 @@
 - `menu.second_strip`
 - `menu.second_strip_hint`
 - `menu.settings`
+- `menu.setup`
 - `menu.sheet_editor`
 - `menu.statuses`
 - `menu.theme`
@@ -4433,6 +4434,23 @@
 - `settings_tab.theme_editor`
 - `settings_tab.theme_editor_button`
 - `settings_tab.ui_scale`
+- `setup.abbreviations`
+- `setup.create`
+- `setup.done`
+- `setup.example`
+- `setup.example_note`
+- `setup.font_size`
+- `setup.note`
+- `setup.roll.copy`
+- `setup.roll.roll20`
+- `setup.roll_target`
+- `setup.size.13`
+- `setup.size.14`
+- `setup.size.16`
+- `setup.size.18`
+- `setup.skip`
+- `setup.title`
+- `setup.ui_scale`
 - `share.along`
 - `share.file_unreadable`
 - `share.from_file`
@@ -5659,6 +5677,7 @@
 - `theme.group.own`
 - `theme.group.plain`
 - `theme.group.special`
+- `theme.short.gold`
 - `theme_editor.add_image`
 - `theme_editor.background`
 - `theme_editor.color`
