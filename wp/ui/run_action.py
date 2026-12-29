@@ -278,8 +278,8 @@ def switch_status(win, run, sid, name, active, duration, full_ticks):
     return run("activate_status", sid=sid)
 
 
-def put_on(win, run, entry, source):
-    """A ready status on the character: its own end, or the end asked once when it has no rounds of its own."""
+def put_on(win, run, entry, source, cid=""):
+    """A ready status on the character or on a creature of his (cid): its own end, or the end asked once when it has no rounds of its own."""
     from wp.ui.end_field import ask_end, params
     how = {}
     if str(entry.get("duration") or "") == se.TICKS and not int(entry.get("full_ticks") or 0):
@@ -287,4 +287,6 @@ def put_on(win, run, entry, source):
         if stored is None:
             return None
         how = params(stored)
+    if cid:
+        return run("creature_apply_status", cid=cid, entry=entry, source=source, **how)
     return run("apply_status", entry=entry, source=source, **how)

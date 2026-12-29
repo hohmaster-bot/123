@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QMenu, QPushButton, QStyledItemDelegate, QStyleOpt
 from wp.app import catalog_columns as cc
 from wp.app import icons as ic
 from wp.app import module_view as mv
+from wp.app import org_data
 from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
@@ -186,7 +187,7 @@ class CatalogList:
                 seen[oid] = ui_data.catalog_entry(s, "organizations", oid)
             if seen[oid]:
                 e = seen[oid]
-                out[i] = (str(e.get("name") or oid), (str(e.get("stamp_form", "")), str(e.get("stamp_color", ""))))
+                out[i] = (org_data.brand_tip(s, self._tr, oid) or str(e.get("name") or oid), (str(e.get("stamp_form", "")), str(e.get("stamp_color", ""))))
         return out
 
     def _sort_mark(self, kind):

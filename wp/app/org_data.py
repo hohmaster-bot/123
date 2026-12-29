@@ -73,6 +73,30 @@ def strip(session, tr):
     return tuple(Sign(it.iid, org.form, "" if two else org.color, org.oid, tips[org.oid]) for it, org in pairs)
 
 
+def brand_lines(session, tr, oid):
+    """((the words, does it work now), ...) of the stamp of a brand (package 95 C13): the name and how many of its things are with the hero,
+    the base bonus, each further line with its condition. Only from the data of the organisation."""
+    ch = session.character
+    e = ui_data.catalog_entry(session, KIND, oid)
+    if e is None:
+        return ()
+    own = next((o for o in ch.organisations if o.oid == oid or o.source == CATALOG + oid), None) if ch is not None else None
+    n = sum(1 for _i, o in og.marked(ch) if own is not None and o.oid == own.oid) if shown(session) else 0
+    on = own is not None and works(session, own)
+    ticked = {x.lid for x in og.lines(own)} if on else set()
+    out = [(tr("org.brand_worn", name=e.get("name") or oid, n=n), True)]
+    out += [(str(e["text"]), on)] if e.get("text") else []
+    for x in e.get("lines") or ():
+        out.append((": ".join(str(y) for y in (x.get("condition"), x.get("text")) if y), x.get("lid") in ticked))
+    return tuple(out)
+
+
+def brand_tip(session, tr, oid):
+    """The same as a hover: what works now carries a tick."""
+    lines = brand_lines(session, tr, oid)
+    return "\n".join([lines[0][0]] + [tr("org.brand_works" if on else "org.brand_waits", text=t) for t, on in lines[1:]]) if lines else ""
+
+
 def works(session, org):
     """Is this organisation the active one now?"""
     return og.state(session.character, org) == og.ACTIVE

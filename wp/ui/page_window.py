@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QDialog, QLabel, QVBoxLayout
 from wp.i18n import i18n
 from wp.ui import big_tabs
 from wp.ui import components as cp
+from wp.ui import screen_pick
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.shell_data import SHELL
 
@@ -18,6 +19,7 @@ PAGES = {"settings": ("wp.ui.tab_settings", "SettingsPage"), "catalogs": ("wp.ui
          "statuses": ("wp.ui.status_window", "StatusWindowPage"),     # package 56: the status window
          "injuries": ("wp.ui.tab_pages", "InjuriesPage"),             # package 70 D: a click on OT
          "rest": ("wp.ui.tab_pages", "RestPage")}                     # package 70 E: "Rest" of the combat actions
+NEW_PAGES = {"catalogs": ("wp.ui.ns_catalog", "NewCatalog")}          # package 95: the pages of the new screen
 TITLES = {"injuries": "tab.injuries", "rest": "tab.rest"}
 NEWLINE = "\n"
 
@@ -41,7 +43,7 @@ class PageWindow(SizedDialog, QDialog):
         self.win, self.session, self.page_id = win, win.session, page_id
         self.item, self.pid = {"id": "window:" + page_id}, page_id
         lay = QVBoxLayout(self)
-        mod, cls = PAGES[page_id]
+        mod, cls = NEW_PAGES[page_id] if page_id in NEW_PAGES and screen_pick.is_new(win) else PAGES[page_id]
         self.page = getattr(importlib.import_module(mod), cls)(self)
         if getattr(self.page, "expand_button", None) is not None:
             self.page.expand_button.hide()     # an own window has nothing to expand over

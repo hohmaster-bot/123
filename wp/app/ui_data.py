@@ -239,9 +239,9 @@ def take_command(kind, key):
     return ("pack_" if kind == PACKS else "catalog_") + key
 
 
-def catalog_offer(session, kind, eid):
+def catalog_offer(session, kind, eid, **more):
     """Can the open character Buy / Add the entry? {"buy": None or the refusal, "add": ...} by a dry run of the two
-    commands (pure functions: nothing is stored). A refusal has .reason and .params (i18n.text_for gives its text)."""
+    commands (pure functions: nothing is stored); more = what the click adds (the circle of a spell). A refusal has .reason and .params (i18n.text_for gives its text)."""
     from wp.catalog import schema
     from wp.commands import CommandError, dispatch, mechanics_cmds
     ch = session.character
@@ -253,6 +253,7 @@ def catalog_offer(session, kind, eid):
             continue
         if needs_sub(session, kind, eid):  # package 44 P4: the name is asked on the click; the dry run uses a probe
             p = dict(p, sub=SUB_PROBE)
+        p = dict(p, **more)
         if not session.editor_mode and mechanics_cmds.needs_editor(ch, take_command(kind, key), p):
             out[key] = CommandError("editor mode needed", "editor_mode_needed", values=(take_command(kind, key),))
             continue                       # package 50 (GP16): the Session refuses it outside the editor mode

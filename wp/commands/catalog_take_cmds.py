@@ -235,7 +235,7 @@ def _circle(entry):
 def _spell(ch, entry, cost):
     from wp.model.character import Spell
     if any(s.source == CATALOG + entry["id"] for s in ch.spells):
-        raise CommandError("spell already in the list: %s" % entry["id"], "spell_already_taken", values=(entry["id"],))
+        raise CommandError("spell already in the list: %s" % entry["id"], "spell_already_taken", values=(entry.get("name") or entry["id"],))
     usage, spend = spell_cost_of(entry)
     sp = Spell(ids.make_id(entry["name"], (s.spid for s in ch.spells)), entry["name"], _circle(entry),
                CATALOG + entry["id"], int(cost), classes=tuple(str(c) for c in entry.get("classes", ())),

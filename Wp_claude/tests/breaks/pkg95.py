@@ -1,4 +1,5 @@
 """Package 95: the breaks of the message of several lines, and of what the package adds after it."""
+K = ("ui/test_p95_catalog.py",)
 M, X = ("ui/test_p95_call.py",), ("ui/test_p95_beasts.py",)
 L, C = ("ui/test_p95_lines.py",), ("ui/test_p95_cast.py",)
 ENTRIES = [
@@ -20,4 +21,10 @@ ENTRIES = [
     dict(id="p95-bound", file="wp/app/creature_view.py", old='if called or not e.get("called_by")]', new="]", suites=M, rule="6: the list of a bound animal does not show them"),
     dict(id="p95-chosen", file="wp/ui/ns_beasts.py", old="now = self.chosen.get(key) if self.chosen.get(key) in ids else key", new="now = key", suites=X,
          rule="4: the numbers are those of the chosen one"),
+    dict(id="p95-class-circle", file="wp/app/catalog_spells.py", old="            n = levels(r.entry).get(cls)\n", new="            n = circles(r.entry)[0]\n", suites=K,
+         rule="[OWNER 28 Dec 22:27] the circle belongs to the class"),
+    dict(id="p95-search", file="wp/app/catalog_spells.py", old="sorted((m for m in made if m[0]), key=lambda x: x[:-1])", new="(m for m in made if m[0])", suites=K,
+         rule="C4: the whole name first, then its beginning"),
+    dict(id="p95-refused", file="wp/ui/ns_catalog_card.py", old="        main.setEnabled(why is None)\n", new="", suites=K, rule="C2: refused = the main button is grey"),
+    dict(id="p95-whom", file="wp/ui/ns_catalog_card.py", old='cid = self.whom if cv.card(page.session, self.whom) is not None else ""', new='cid = ""', suites=K, rule="C11: a status for the chosen creature"),
 ]
