@@ -3891,6 +3891,7 @@ The mechanisms: `wp/model/feat_marks.py`, the data: `feats/core.json`. Tests: mo
 - Defensive Combat Training: the CMD has the level in the place of BAB; II: +4 CMD (Q719 answered: CMD).
 - Spirited Charge: x2, with a lance x3; a lance is known by its name, the catalogs have none (Q723).
 - Deadly Aim: switching it on in a fight costs 1 action.
+- Improved Shield Bash: a blow with the shield does not take its AC away. Test: a heavy shield loses 2 without the feat, 0 with it.
 
 ## File: crafting.md
 

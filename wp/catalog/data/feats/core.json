@@ -1852,7 +1852,9 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "flags": [
+    "shield_kept"
+   ]
   },
   {
    "id": "shield_slam",

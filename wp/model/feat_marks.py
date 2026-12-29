@@ -1,7 +1,7 @@
 """Mechanisms of the feats (queue task 65; RULES/training.md "Feats that count"). Data names the target or the flag, never a feat here.
 
 Flags: OFF_STR = the other hand strikes with the whole Str; OFF_MORE = one more strike of the other hand in a pair (each feat one);
-DIEHARD = the state "tough nut" by itself. Effect targets: "shield_bonus" = added to the bonus of the shield in the hand itself;
+DIEHARD = the state "tough nut" by itself; BASH = the shield keeps its bonus after a blow with it. Effect targets: "shield_bonus" = added to the bonus of the shield in the hand itself;
 "cmd_shield:<word of the kind>" = the shield of this kind counts for the CMD too, without its enchantment; "crit" = the
 confirmation of a crit; "crit_double:<group>" = the base range of the crit doubled for a weapon group; "base_dice_damage" /
 "base_dice_confirm" = for each time the base dice are added once more (Special.base_dice); "heal_taken" = added to every healing."""
@@ -12,7 +12,7 @@ from wp.core import weapons as wpn
 from wp.model import records as rec
 from wp.rules_data import rules as rd
 
-OFF_STR, OFF_MORE, DIEHARD = "off_full_str", ("twf_2", "twf_3"), "diehard"
+OFF_STR, OFF_MORE, DIEHARD, BASH = "off_full_str", ("twf_2", "twf_3"), "diehard", "shield_kept"
 SHIELD, CMD_SHIELD, CONFIRM, DOUBLE = "shield_bonus", "cmd_shield:", "crit", "crit_double:"
 DICE_DAMAGE, DICE_CONFIRM, HEAL = "base_dice_damage", "base_dice_confirm", "heal_taken"
 BUCKLER = "buckler"

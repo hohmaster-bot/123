@@ -7,6 +7,7 @@ ENTRIES = [
     dict(id="p98g-more-pen", file="wp/model/twf.py", old="strike(replace(ch, iterative_count=n))", new="strike(ch)", suites=F, rule="[OWNER] the second and third strike at -5, -10"),
     dict(id="p98g-str", file="wp/model/attack_view.py", old="record.grip == OFF and has_flag(ch, fm.OFF_STR)", new="False", suites=F, rule="[OWNER] Double Slice: the whole Str"),
     dict(id="p98g-focus", file="wp/model/item_view.py", old="return v + fm.shield_focus(ch, it) if v > 0 else v", new="return v", suites=F, rule="[OWNER] any shield gives +1 more"),
+    dict(id="p98g-bash", file="wp/commands/shield_drop.py", old=" or has_flag(ch, fm.BASH)", new="", suites=F, rule="[OWNER] Improved Shield Bash keeps the AC"),
     dict(id="p98g-cmd", file=M, old="base = iv.shield_base(it, dv.picks(ch, it))", new="base = iv.shield_value(it, dv.picks(ch, it))", suites=F,
          rule="[OWNER] the CMD has the base and the focus, not the enchantment"),
     dict(id="p98g-buckler", file=M, old="return BUCKLER if any(w in name", new="return it.shield_type if any(w in name", suites=F, rule="[OWNER] buckler / light / heavy / tower"),

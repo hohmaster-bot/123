@@ -119,6 +119,14 @@ def _():
     return more(one), more(two), more(two, held=False), dv.balance_max(shielded(two)) - dv.balance_max(shielded(base))
 
 
+@S.case("bash", "a blow with the shield in a fight: its AC 2 is gone for the round; with Improved Shield Bash it stays", (2, 0))
+def _():
+    def lost(ch):
+        ch = replace(shielded(ch), in_combat=True, attacks=(AttackRecord("s", "s", "contact"),))
+        return dv.ac(ch) - dv.ac(dispatch(ch, "use_attack", rid="s").state)
+    return lost(hero()), lost(buy(hero(), "improved_shield_bash"))
+
+
 @S.case("shield cmd", "Shield Specialization, heavy: CMD + base 2 + focus 2 = 4, the enchantment 3 is not in it; not chosen 0; a light shield 0; "
         "a buckler is no light shield but its own kind", (4, 4, 0, 0, 0, 3))
 def _():
