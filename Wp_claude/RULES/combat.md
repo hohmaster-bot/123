@@ -245,6 +245,13 @@ same tick. A free attack by a maneuver is not built.
 - Size modifiers: attack and AC small +1, medium 0, large -1. CMB and CMD small -1, medium 0, large +1 (opposite sign).
 - Effect target "speed": typed bonuses / penalties from any source (items, abilities, statuses, feats), stacked by the
   usual rules. Derived speed = base + bonuses; encumbrance gives -10 ft (gear.md). Speed is not a roll: no pain, no morale.
+- [OWNER 2026-12-28, queue task 40] The size as an EFFECT = so many steps up or down (target "size_step"; "size_category" of package
+  89B only up). Hit, AC, CMB, CMD and the dice of the weapons follow from the size alone: a status never writes "-1 to hit" beside
+  it. The own size of the hero is no bonus: a large hero enlarged is huge. Several enlargements: the largest; the largest up and
+  the largest down are added with their signs. "Becomes large" (target "size") = the larger of it and the own size, then the steps.
+  Smaller than small = tiny: hit and AC +2, CMB and CMD -2 (Pathfinder; Q706). Beyond huge nothing changes any more (Q706).
+  A creature: the numbers of its card are those of its own size, the difference is added; the first die of its blows changes.
+  Tests: model/test_p96r_size: Enlarge on a medium hero of 10 / 10: hit -1, AC 8, CMB 2, CMD 11.
 - One move = 1 action.
 - Armor slowdown: REPLACED by gear.md "Armor" (package 12, Q72): the worn armor's speed_penalty_ft lowers the speed,
   minus effects "armor_slowdown_reduction" (the old line "stored but not counted" no longer applies).
@@ -495,6 +502,13 @@ same tick. A free attack by a maneuver is not built.
 ## The size and the dice [OWNER 2026-12-25, package 87C G1]
 - Every size above medium turns the damage dice of a weapon, of the unarmed blow and of a natural attack one step up:
   1d4 -> 1d6, 1d6 -> 1d8, 1d8 -> 2d6, 1d10 -> 2d8, 1d12 -> 3d6, 2d4 -> 2d6, 2d6 -> 3d6, 2d8 -> 3d8. The own dice of a technique do not grow.
+- [OWNER 2026-12-28, queue task 40; replaces "every size one step of that list" where they differ] The table of the dice: 1, 1d2, 1d3, 1d4,
+  1d6, 1d8, 1d10, 2d6, 2d8, 3d6, 3d8, 4d6 ... (constant size.die_ladder; 1d12 counts as 2d6, 2d4 as 1d8). A step up is ONE place of
+  the table when the own size is small or less, or the die is 1d6 or less; else TWO places (the list above is exactly that).
+  Down is the same way back: one place from medium and below or up to 1d8, else two. A body attack 1d8 of a small hero enlarged: 1d10.
+- Steps of the DIE of a weapon alone, no size (target "weapon_die_step": Gravity Bow, Lead Blades +1; Strong Jaw +2; Hollow Blades -1),
+  only for its attacks (scope: ranged = bows, crossbows; melee; natural). With an enlargement together the largest counts, not
+  the sum; with a reduction they are added: medium hero, longbow 1d8: Reduce 1d6, Reduce + Gravity Bow 1d8, Enlarge + Gravity Bow 2d6.
 - The size counts from the race or from an effect, the larger one. A natural attack is written for the size of the race and grows
   only by what comes on top, so nothing counts twice. Small characters: the small die, as before.
 ## The hymn, a hit taken back, half of a damage [OWNER 2026-12-25, package 87C T]

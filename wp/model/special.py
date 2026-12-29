@@ -143,6 +143,18 @@ def formula(ch, m, text, pay=None):
         return None
 
 
+def die_kind(ch, record, card=None):
+    """Which attack it is for a step of the weapon die alone (size_view.in_scope): natural / melee / ranged / thrown."""
+    from wp.model import attack_kind as akd
+    from wp.model import natural
+    from wp.model.size_view import NATURAL
+    if record is None:
+        return ""
+    if natural.is_ref(record.rid) or rec.is_unarmed(ch, record.item):
+        return NATURAL
+    return akd.kind(record, card if card is not None else next((x for x in ch.items if x.iid == record.item), None))
+
+
 def step_die(die, steps, ch=None):
     ladder = rd.const("special.die_next", ch)
     for _n in range(max(0, int(steps))):
@@ -248,9 +260,9 @@ def if_damage(ch, m, view_):
     """The damage under the condition of if_text beside the usual one, as text: "+6", "+1d6" (never added)."""
     sp, out = of(m), []
     if sp.if_dice_times > 1 and view_ is not None:
-        from wp.model import body_view
-        die, steps = body_view.die_steps(ch, *view_.dice)
-        out.append(times(step_die(die, steps, ch), sp.if_dice_times - 1) if die else "")
+        from wp.model import size_view
+        record = next((r for r in rec.records(ch) if r.rid == view_.record), None)
+        out.append(times(size_view.die(ch, *view_.dice, die_kind(ch, record)), sp.if_dice_times - 1) if any(view_.dice) else "")
     flat = sp.if_damage + (formula(ch, m, sp.if_formula) or 0 if sp.if_formula else 0)
     return "".join("+" + x for x in out if x) + ("%+d" % flat if flat else "")
 

@@ -23,8 +23,8 @@ DAMAGE_PART = "damage_part:"           # package 73: one more part of the weapon
 DR = "dr"                              # package 74: its value may carry the bypass: "5/drobyashchee"
 REPLACE = "replace"
 MODES = ("add", REPLACE)
-SCOPES = ("", "melee", "ranged")
-SCOPED_TARGETS = ("damage_per_pain",)          # Effect.scope exists only there (package 37, Q279)
+SCOPES = ("", "melee", "ranged", "natural", "melee_natural")
+SCOPED_TARGETS = ("damage_per_pain", "weapon_die_step")          # Effect.scope exists only there (package 37, Q279)
 CORE_TARGETS = (bo.AC, bo.ATTACK, bo.DAMAGE, bo.SAVE, bo.SAVE_PREFIX + "fort", bo.SAVE_PREFIX + "ref",
                 bo.SAVE_PREFIX + "will", bo.SKILL, bo.SKILL_PREFIX, bo.INITIATIVE, bo.CMB, bo.MANEUVER, bo.CMD,
                 bo.ROLLS, bo.SPEED, bo.CRIT_RANGE, bo.LUCKY)

@@ -27,7 +27,8 @@ from wp.model import stance_view as stv
 from wp.model import records as rec
 from wp.model import sheet_targets as stg
 from wp.model.body_view import (armor_slowdown, is_dead, morale_bonus, pain_penalty,  # noqa: F401
-                                pain_profile, pain_total, size_cmb, size_mod, speed)
+                                pain_profile, pain_total, speed)
+from wp.model.size_view import size_cmb, size_mod  # noqa: F401
 from wp.model.load_view import (WeightView, bag_weight_l, carried_weight_l, condition_tags,  # noqa: F401
                                 heavy_load, in_bag, load_status, overloaded, weight_view)
 from wp.model.item_view import (  # noqa: F401  the item part (package 44 P2), re-exported
@@ -273,7 +274,7 @@ def ac_input(ch, flank_drops_shield=True, shield_enabled=True):
     # parry = armor proficiency + odd levels + tower shield grade (training.md) + weapon mastery picks (weapons.md)
     parry = acm.base_parry(grades.armor(ch), ch.level, grades.shield(ch)) + rec.passive(ch, "parry") + stg.value(ch, "parry")
     return acm.AcInput(dex_mod=ability_mod(ch, "dex"), armor=armor_bonus(ch), parry=parry,
-                       natural=max([it.natural for it in eq] or [0]),
+                       natural=max([it.natural for it in eq] or [0]), natural_more=max(0, stg.value(ch, "natural_armor_enhancement")),
                        shield=0 if stg.value(ch, "shield_off") > 0 else shield_bonus(ch),
                        size_mod=size_mod(ch), max_dex=min(caps) + stg.value(ch, "max_dex") if caps else None,
                        overloaded=heavy_load(ch), shield_enabled=shield_enabled, touch_armor=touch_armor(ch),

@@ -16,8 +16,7 @@ from wp.app import creation_things, dice_shown, ui_data  # noqa: E402
 from wp.app.session import Session  # noqa: E402
 from wp.i18n import i18n  # noqa: E402
 from wp.catalog import store as cs  # noqa: E402
-from wp.model import body_view  # noqa: E402
-from wp.model import special as spc  # noqa: E402
+from wp.model import size_view  # noqa: E402
 
 S = Suite("test_p93_dice")
 NUMBER = count()
@@ -72,8 +71,8 @@ def _():
         for e, _layer in cs.merged(s.catalog("weapons")):
             if not e.get("damage_medium"):
                 continue
-            die, steps = body_view.die_steps(s.character, e.get("damage_small", ""), e["damage_medium"])
-            if dice_shown.shown(s.character, e.get("damage_small", ""), e["damage_medium"])[0] != spc.step_die(die, steps, s.character):
+            thrown = size_view.die(s.character, e.get("damage_small", ""), e["damage_medium"], str(e.get("attack_kind") or "melee"))
+            if dice_shown.ends(s.character, e)[0][0] != thrown:
                 wrong.append((size, e["id"]))
     return wrong
 

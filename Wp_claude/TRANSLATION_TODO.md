@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5885)
+## Лишние ключи (нигде не нужны) (5891)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -615,6 +615,7 @@
 - `choice.size.large`
 - `choice.size.medium`
 - `choice.size.small`
+- `choice.size.tiny`
 - `choice.source.professionalism`
 - `choice.source.self`
 - `choice.source.training`
@@ -1752,6 +1753,7 @@
 - `effect_target.morale_penalty_less`
 - `effect_target.morale_scale`
 - `effect_target.move`
+- `effect_target.natural_armor_enhancement`
 - `effect_target.natural_regen_percent`
 - `effect_target.no_dodge`
 - `effect_target.no_iterative`
@@ -1779,6 +1781,7 @@
 - `effect_target.short_rest_heal`
 - `effect_target.size`
 - `effect_target.size_category`
+- `effect_target.size_step`
 - `effect_target.skill`
 - `effect_target.sleep`
 - `effect_target.slots`
@@ -1794,6 +1797,7 @@
 - `effect_target.switch`
 - `effect_target.temp_hp`
 - `effect_target.touch_shield`
+- `effect_target.weapon_die_step`
 - `effects.add`
 - `effects.change`
 - `effects.dr_hint`
@@ -1824,6 +1828,8 @@
 - `effects.replace`
 - `effects.scope.all`
 - `effects.scope.melee`
+- `effects.scope.melee_natural`
+- `effects.scope.natural`
 - `effects.scope.ranged`
 - `effects.temp_hint`
 - `effects.title`

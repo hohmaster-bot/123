@@ -16,7 +16,7 @@ import class_kit as k  # noqa: E402
 from wp.catalog import store as cs  # noqa: E402
 from wp.commands import dispatch  # noqa: E402
 from wp.model import attack_view as av  # noqa: E402
-from wp.model import body_view as bv  # noqa: E402
+from wp.model import size_view  # noqa: E402
 from wp.model import class_view as cv  # noqa: E402
 from wp.model import defense_view as dfv  # noqa: E402
 from wp.model import derived_view as dv  # noqa: E402
@@ -116,7 +116,7 @@ def _():
     off = (dv.ac(ch), dfv.resist(ch, "fire"), moves.moves(ch)), left(ch)
     r = use(ch, "exo")
     swim = {m[0]: m[1] for m in moves.moves(r)}
-    now = dv.ac(r), dfv.resist(r, "fire"), swim == {"swim": bv.speed(r)}
+    now = dv.ac(r), dfv.resist(r, "fire"), swim == {"swim": dv.speed(r)}
     end = use(r, "exo")
     return off, now, (left(r), r.actions_current), (dv.ac(end), dfv.resist(end, "fire"), moves.moves(end))
 
@@ -188,7 +188,7 @@ def _():
 def _():
     ch = use(mech(1, "exo_huge"), "exo")
     small = use(mech(1), "exo")
-    return dv.ac(ch) - dv.ac(small), stats_view.cmd(ch).total - stats_view.cmd(small).total, bv.size(ch)
+    return dv.ac(ch) - dv.ac(small), stats_view.cmd(ch).total - stats_view.cmd(small).total, size_view.size(ch)
 
 
 @S.case("rockets", "three rockets: 3 fuel, 3d6 fire", ((3, 0), (("3d6", 0, "fire"),)))

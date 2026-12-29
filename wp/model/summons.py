@@ -29,6 +29,7 @@ from wp.model import creature_bond as cb
 from wp.model import creature_gear as cg
 from wp.model import creature_live as cl
 from wp.model import iterative as itv
+from wp.model import size_view as sv
 from wp.model import summon_types as stt
 from wp.model.character import ABILITIES, Item
 from wp.model.summon_types import Creature, CreatureAttack, CreatureLine, CreatureSkill
@@ -94,8 +95,10 @@ def bonuses(ch, cr, ctx=None):
     ctx = cl.Context(ch, cr) if ctx is None else ctx
     out = [e.as_bonus(f.title or f.fid, ctx) for f in cr.feats for e in f.effects]
     out += list(ef.bonuses_from(cr.statuses, ctx))
-    out += cg.bonuses(ch, cr, ctx) if cr.shares else []
+    out += cg.bonuses(ch, cr, ctx)
     out += cb.bonuses(ch, cr) if cr.bond else ()
+    hide = cg.natural_more(ch, cr, ctx)
+    out += [bo.Bonus(hide, bo.FLAT, bo.AC, source=cg.HIDE)] if hide else []
     out += mind(ch, cr)
     if cr.tier == stt.COMPANION:
         for it in cr.inventory:
@@ -173,6 +176,11 @@ def penalty(ch, cr, group=None):
     return itv.factor(cr.attacks_made, ch) * min(0, int(ch.rules_settings.iterative_step))
 
 
+def _damage(ch, cr, ctx, a):
+    """The dice of a blow of its card for the size of now (queue task 40)."""
+    return cg.sized(ch, cr, ctx, cl.dice(ctx, a.damage), sv.NATURAL if a.kind == stt.MELEE else a.kind)
+
+
 def attack_rows(ch, cr, bs, ctx, bab, raised=0):
     out = []
     lines = [(a, None) for a in cr.attacks if there(ctx, a)] + [(a, n) for a, n in cg.weapon_rows(ch, cr, ctx, bab)]
@@ -185,7 +193,7 @@ def attack_rows(ch, cr, bs, ctx, bab, raised=0):
         base, more = n, bo.total(bs, bo.ATTACK)
         burst = a.bursts or a.spends and n is None and bool(a.damage)      # no roll to hit: the damage itself uses it up
         out.append({"name": a.name, "text": a.text, "kind": a.kind, "bonus": None if n is None else n + more,
-                    "damage": cl.dice(ctx, a.damage), "base": base, "more": more if n is not None else 0,
+                    "damage": _damage(ch, cr, ctx, a) if ready is None and n is not None else cl.dice(ctx, a.damage), "base": base, "more": more if n is not None else 0,
                     "damage_more": bo.total(bs, bo.DAMAGE), "dtype": a.dtype, "actions": int(a.actions), "touch": a.touch,
                     "save": a.save, "dc": value(ctx, a.dc), "note": cl.dice(ctx, a.note), "spends": a.spends and not burst, "bursts": burst,
                     "crit_range": a.crit_range or rd.const("dice.d20_faces", ch),

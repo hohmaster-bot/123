@@ -1,5 +1,5 @@
 """Queue task 40: the breaks of the price of a cast, the temporary HP that do not add up, the steps of size and of the weapon die."""
-T, H = ("model/test_p96r_time.py",), ("model/test_p96r_temp.py",)
+T, H, Z = ("model/test_p96r_time.py",), ("model/test_p96r_temp.py",), ("model/test_p96r_size.py",)
 ENTRIES = [
     dict(id="p96r-swift", file="wp/rules_data/cast_times.json", old='"words": ["swift", "shift", "\u0431\u044b\u0441\u0442\u0440"], "preset": "shift"',
          new='"words": ["swift", "shift", "\u0431\u044b\u0441\u0442\u0440"], "preset": "standard"', suites=T, rule="[OWNER 28 Dec 12:43] a swift spell costs EXACTLY 1 action"),
@@ -19,4 +19,19 @@ ENTRIES = [
          rule="a die inside an effect is never a silent 0"),
     dict(id="p96r-dr-stacks", file="wp/core/effects.py", old="    if uses_stacks(status):\n        return tuple(", new="    if False:\n        return tuple(", suites=H,
          rule="a DR that grows with the stacks is read with them"),
+    dict(id="p96r-size-signs", file="wp/model/size_view.py", old="    return max([0] + values) + min([0] + values)\n", new="    return max([0] + values)\n", suites=Z,
+         rule="[OWNER] the largest step up and the largest down are added with their signs"),
+    dict(id="p96r-size-sum", file="wp/model/size_view.py", old="    return max([0] + values) + min([0] + values)\n", new="    return sum(values)\n", suites=Z,
+         rule="several enlargements do not add up"),
+    dict(id="p96r-die-scope", file="wp/model/size_view.py", old="if e.target == DIE and in_scope(e.scope, kind)]", new="if e.target == DIE]", suites=Z,
+         rule="Gravity Bow is no help to a sword"),
+    dict(id="p96r-die-small", file="wp/core/weapon_dice.py", old="    if here < MEDIUM or _short(", new="    if _short(", suites=Z,
+         rule="[the fault] the dice of the small go up one place, not two"),
+    dict(id="p96r-hide", file="wp/core/ac.py", old="(0 if touch or _blocked(inp, bo.ENHANCEMENT) else inp.natural_more)", new="0", suites=Z,
+         rule="the enhancement of natural armor is added to the own natural armor"),
+    dict(id="p96r-hide-touch", file="wp/core/ac.py", old="(0 if touch or _blocked(", new="(0 if _blocked(", suites=Z, rule="no natural armor at the touch"),
+    dict(id="p96r-beast-size", file="wp/model/creature_gear.py", old="    own, now = (sv.placed(p) for p in places(ch, cr, ctx))\n", new="    own = now = MEDIUM\n", suites=Z,
+         rule="point 9: the size counts for creatures too"),
+    dict(id="p96r-beast-dice", file="wp/model/creature_gear.py", old="    return FIRST_DIE.sub(", new="    return text or FIRST_DIE.sub(", suites=Z,
+         rule="point 9: the dice of a creature follow its size"),
 ]

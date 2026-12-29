@@ -19,7 +19,7 @@ from dataclasses import replace
 from wp.app import dice_shown as dsh
 from wp.app import form_words
 from wp.app import special_rows as sr
-from wp.model import body_view
+from wp.model import size_view
 from wp.model import special as spc
 from wp.model import attack_kind as akd
 from wp.model import attack_view as av
@@ -67,17 +67,16 @@ def source_lines(ch, lines):
     return tuple((ln.label, int(ln.value), tuple(_source(ch, s) for s in ln.sources if s)) for ln in lines)
 
 
-def _dice(ch, a):
+def _dice(ch, a, kind=""):
     """The damage dice for the size of the character."""
     small, medium, *_rest = tuple(a.dice) + ("", "")
-    die, steps = body_view.die_steps(ch, small or "", medium or "")
-    return spc.step_die(die, steps, ch) if die else ""
+    return size_view.die(ch, small or "", medium or "", kind) if small or medium else ""
 
 
-def _usual(ch, a):
+def _usual(ch, a, kind=""):
     """The usual dice when the size of the hero changes them, else ""."""
     small, medium, *_rest = tuple(a.dice) + ("", "")
-    return dsh.shown(ch, small, medium)[1]
+    return dsh.shown(ch, small, medium, kind)[1]
 
 
 def _part(ch, p):
@@ -122,11 +121,11 @@ def _attack_row(ch, a):
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
             "group": a.group, "wkind": item.wkind if item is not None else a.weapon, "unqualified": bool(av.qualification(ch, record, item)) if record is not None else False,
             "way": _way(ch, item, a.group), "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
-            "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a),
+            "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a, spc.die_kind(ch, record, seen)),
             "marks": damage_marks(ch), "types": tuple(a.types),           # package 73: the types of the own dice and the parts of every source
             "parts": tuple(_part(ch, p) for p in a.parts), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
             "lucky": int(a.lucky), "iterative": int(a.iterative), "hit_lines": source_lines(ch, a.to_hit_lines),
-            "size": body_view.size(ch), "usual": _usual(ch, a),      # package 93: "3d6 (usually 1d12)"
+            "size": size_view.size(ch), "usual": _usual(ch, a, spc.die_kind(ch, record, seen)),      # package 93: "3d6 (usually 1d12)"
             "damage_lines": source_lines(ch, a.damage_lines), "crit_hint": a.crit_hint,
             "from": natural.carrier_name(giver.carrier) if giver else "",
             "form": (giver.coll + "_natural", giver.cid) if giver else (),
@@ -149,6 +148,11 @@ def attack_rows(ch):
         else:
             out.append(row)
     return tuple(out)
+
+
+def _own_dice(m, a):
+    """The own dice of a technique do not grow with the size (RULES/combat.md; queue task 40: they did)."""
+    return {} if spc.of(m).damage_mode in (spc.WEAPON, spc.PLUS) else {"dice": a.dice[-1], "usual": ""}
 
 
 def _whole(m):
@@ -189,9 +193,9 @@ def _maneuver_row(ch, m):
             "counts": record is not None and mv.counts_attack(record),     # package 80: copying it is an attack
             "reasons": tuple(m.reasons), "cost": tuple(m.cost),
             "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons),
-            "rows": tuple(dict(attack_row(ch, w.view, m.mid), **_whole(record)) for w in m.weapons
+            "rows": tuple(dict(attack_row(ch, w.view, m.mid), **_whole(record), **_own_dice(record, w.view)) for w in m.weapons
                           if w.view is not None),    # the copied roll
-            "seconds": tuple(dict(attack_row(ch, w.second, m.mid), **_whole(record)) if w.second is not None else None
+            "seconds": tuple(dict(attack_row(ch, w.second, m.mid), **_whole(record), **_own_dice(record, w.second)) if w.second is not None else None
                              for w in m.weapons if w.view is not None)}      # package 87B: of a paired technique
 
 

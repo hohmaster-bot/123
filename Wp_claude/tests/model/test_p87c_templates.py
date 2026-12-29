@@ -21,7 +21,7 @@ from wp.app.session import Session  # noqa: E402
 from wp.commands import action_cmds, reaction_cmds  # noqa: E402
 from wp.core import injuries as inj  # noqa: E402
 from wp.core.effects import Effect, Status  # noqa: E402
-from wp.model import body_view, derived_view as dv  # noqa: E402
+from wp.model import size_view, derived_view as dv  # noqa: E402
 from wp.model import group_gift as gg  # noqa: E402
 from wp.model import grades, mastery as mst  # noqa: E402
 from wp.model import stance_view as stv  # noqa: E402
@@ -123,7 +123,7 @@ def _():
         from wp.model import sheet_targets as stg
         from wp.core import derived as cdv
         light, heavy = cdv.load_thresholds_l(lv.shift(ch), *lv.bases(ch))
-        return (dv.ability_current(ch, "str"), dv.ability_current(race(high), "str"), body_view.size(ch), dv.size_mod(ch),
+        return (dv.ability_current(ch, "str"), dv.ability_current(race(high), "str"), size_view.size(ch), dv.size_mod(ch),
                 stg.value(ch, "cmb"), light, heavy)
 
 

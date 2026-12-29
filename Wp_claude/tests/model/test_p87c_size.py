@@ -7,7 +7,7 @@ import test_p87c_templates as t
 
 from wp.app import attack_rows
 from wp.core.effects import Effect, Status
-from wp.model import body_view
+from wp.model import size_view
 from wp.rules_data import rules as rd
 
 S = t.Suite("test_p87c_size")
@@ -44,7 +44,7 @@ def _():
     ch = replace(t.play(t.draft()).character, statuses=(BIG,))
     with rd.using(ch):
         a = type("A", (), {"dice": ("1d6", "1d8")})()
-        return (attack_rows._dice(ch, a), attack_rows._usual(ch, a)), body_view.size_mod(ch), body_view.size_cmb(ch)
+        return (attack_rows._dice(ch, a), attack_rows._usual(ch, a)), size_view.size_mod(ch), size_view.size_cmb(ch)
 
 
 if __name__ == "__main__":

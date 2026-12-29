@@ -2,22 +2,29 @@
 
 shared(ch, cr): the effects of the owner's abilities that belong to a mode of his (their condition is the tag of that mode,
     Creature.shares): on the creature they always act while it is on, whether the owner has the mode on or not.
-steps(ch, cr): how many size categories they make it larger by; bonuses(...): the typed bonuses, the size among them;
+places(ch, cr, ctx): its own size and the size of now (statuses, abilities, the mode); bonuses(...): the typed bonuses, the size among them;
+sized(...): the die of an attack of its card for the size of now;
 lines(...): what has no cell on the card (resistances, ways of moving, damage reduction) as words of the defence.
 weapon_rows(...): an attack for every weapon in its things: its BAB, Str or Dex, the enchantment, the dice of its size.
 bulk_off(ch): what the switched-off creatures weigh in the owner's bag.
 """
+import re
 from dataclasses import replace
 
 from wp.core import bonuses as bo
 from wp.core import derived as cdv
+from wp.core import effects as ef
+from wp.core import weapon_dice as wd
+from wp.model import size_view as sv
 from wp.model import summon_types as stt
 from wp.rules_data import rules as rd
 
 SIZE = "size_category"
 RESIST, DR, SR, MOVE, PERCENT = "resist:", "dr", "spell_resistance", "move:", "percent:"
 HELD = (RESIST, DR, SR, MOVE)
-SMALL, MEDIUM = "small", "medium"
+MEDIUM = "medium"
+HIDE = "natural_armor_enhancement"
+FIRST_DIE = re.compile(r"\b\d+d\d+\b")
 
 
 def mode_effects(ch, tag):
@@ -31,20 +38,46 @@ def shared(ch, cr):
     return mode_effects(ch, cr.shares) if cr.shares and cr.active else ()
 
 
-def steps(ch, cr, ctx):
+def _effects(ch, cr, ctx, *targets):
+    """(the effect, its number) of the owner's mode, its own abilities and its statuses (queue task 40)."""
+    own = [e for f in cr.feats for e in f.effects] + [e for s in cr.statuses if ef.is_effective(s) for e in ef.effects_of(s)]
+    return [(e, int(e.resolve(ctx))) for e in [e for _n, e in shared(ch, cr)] + own if e.target in targets]
+
+
+def _own_place(cr):
+    return cdv.LADDER.index(cr.size or MEDIUM)
+
+
+def places(ch, cr, ctx, die=None):
+    """(its own size, its size now) as places of derived.LADDER; die = the kind of an attack: with the steps of the die alone."""
     from wp.model import summons as sm
-    own = (sm.value(ctx, cr.bigger) or 0) if cr.bigger else 0
-    return max([own] + [int(e.resolve(ctx)) for _n, e in shared(ch, cr) if e.target == SIZE])
+    moves = [(sm.value(ctx, cr.bigger) or 0)] if cr.bigger else []
+    moves += [n for _e, n in _effects(ch, cr, ctx, sv.CATEGORY, sv.STEP)]
+    if die is not None:
+        moves += [n for e, n in _effects(ch, cr, ctx, sv.DIE) if sv.in_scope(e.scope, die)]
+    said = [cdv.LADDER.index(e.note) for e, n in _effects(ch, cr, ctx, sv.SIZE) if n and e.note in cdv.LADDER]
+    return _own_place(cr), max([_own_place(cr)] + said) + sv.net(moves)
 
 
 def bonuses(ch, cr, ctx):
+    """The numbers of the card are those of its own size: a size changed is the difference."""
     out = [e.as_bonus(name, ctx) for name, e in shared(ch, cr)]
-    n = steps(ch, cr, ctx)
-    if n:
-        size = cdv.SIZES[min(len(cdv.SIZES) - 1, cdv.SIZES.index(cr.size or MEDIUM) + n)]
-        out += [bo.Bonus(cdv.size_mod(size), bo.FLAT, t, source=SIZE) for t in (bo.AC, bo.ATTACK)]
-        out += [bo.Bonus(cdv.size_cmb(size), bo.FLAT, t, source=SIZE) for t in (bo.CMB, bo.CMD)]
+    own, now = (sv.placed(p) for p in places(ch, cr, ctx))
+    if own != now:
+        out += [bo.Bonus(cdv.size_mod(now) - cdv.size_mod(own), bo.FLAT, t, source=SIZE) for t in (bo.AC, bo.ATTACK)]
+        out += [bo.Bonus(cdv.size_cmb(now) - cdv.size_cmb(own), bo.FLAT, t, source=SIZE) for t in (bo.CMB, bo.CMD)]
     return out
+
+
+def natural_more(ch, cr, ctx):
+    """The enhancement of its natural armor: the largest one, on top of the number of the card."""
+    return max([0] + [n for _e, n in _effects(ch, cr, ctx, HIDE)])
+
+
+def sized(ch, cr, ctx, text, kind=sv.NATURAL):
+    """The damage of an attack of its card ("1d8+4", "2d6 and poison"): its first die for the size it has now."""
+    own, now = places(ch, cr, ctx, kind)
+    return FIRST_DIE.sub(lambda m: wd.walk(m.group(), own, now), text, count=1) if own != now else text
 
 
 def held(ch, cr, ctx):
@@ -111,9 +144,10 @@ def bonuses_of(ch, cr, ctx):
 
 # ------------------------------------------------------------------ the things in its hands
 def _dice(ch, cr, it, ctx):
-    from wp.model import special
-    die = (it.damage_small if (cr.size or MEDIUM) == SMALL else it.damage_medium) or it.damage_medium or it.damage_small
-    return special.step_die(die, steps(ch, cr, ctx), ch) if die else ""
+    if not (it.damage_small or it.damage_medium):
+        return ""
+    own, now = places(ch, cr, ctx, it.attack_kind or stt.MELEE)
+    return wd.of_weapon(it.damage_small, it.damage_medium, own, now)
 
 
 def weapon_rows(ch, cr, ctx, bab):

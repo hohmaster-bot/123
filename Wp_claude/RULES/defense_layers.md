@@ -15,6 +15,11 @@ flat, natural.
 - A roll above AC: "hit".
 - A layer with a zero bonus has an empty range.
 
+- [OWNER 2026-12-28, queue task 40] "Enhancement of natural armor" (target "natural_armor_enhancement": Barkskin) is added to the own
+  natural armor (the largest of things and effects) inside the layer "natural"; two enhancements do not add up, the larger counts;
+  not at the touch. Barkskin = +2, +1 for each 3 caster levels above 3, at most +5 at 12. Test: own 2, level 5 -> +2 = 4 (AC 14);
+  level 12 -> +5 = 7 (AC 17); model/test_p96r_size.
+
 ## Penalties, dodge, flat [OWNER, packages 4-5]
 - No negative layers. Every negative part is a penalty and lowers the base.
 - Dodge layer = dodge bonuses + Dex mod (they add up). If the sum is negative, the negative part is a penalty

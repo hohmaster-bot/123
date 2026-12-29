@@ -165,6 +165,11 @@ flat, natural.
 - A roll above AC: "hit".
 - A layer with a zero bonus has an empty range.
 
+- [OWNER 2026-12-28, queue task 40] "Enhancement of natural armor" (target "natural_armor_enhancement": Barkskin) is added to the own
+  natural armor (the largest of things and effects) inside the layer "natural"; two enhancements do not add up, the larger counts;
+  not at the touch. Barkskin = +2, +1 for each 3 caster levels above 3, at most +5 at 12. Test: own 2, level 5 -> +2 = 4 (AC 14);
+  level 12 -> +5 = 7 (AC 17); model/test_p96r_size.
+
 #### Penalties, dodge, flat [OWNER, packages 4-5]
 - No negative layers. Every negative part is a penalty and lowers the base.
 - Dodge layer = dodge bonuses + Dex mod (they add up). If the sum is negative, the negative part is a penalty
@@ -574,6 +579,13 @@ same tick. A free attack by a maneuver is not built.
 - Size modifiers: attack and AC small +1, medium 0, large -1. CMB and CMD small -1, medium 0, large +1 (opposite sign).
 - Effect target "speed": typed bonuses / penalties from any source (items, abilities, statuses, feats), stacked by the
   usual rules. Derived speed = base + bonuses; encumbrance gives -10 ft (gear.md). Speed is not a roll: no pain, no morale.
+- [OWNER 2026-12-28, queue task 40] The size as an EFFECT = so many steps up or down (target "size_step"; "size_category" of package
+  89B only up). Hit, AC, CMB, CMD and the dice of the weapons follow from the size alone: a status never writes "-1 to hit" beside
+  it. The own size of the hero is no bonus: a large hero enlarged is huge. Several enlargements: the largest; the largest up and
+  the largest down are added with their signs. "Becomes large" (target "size") = the larger of it and the own size, then the steps.
+  Smaller than small = tiny: hit and AC +2, CMB and CMD -2 (Pathfinder; Q706). Beyond huge nothing changes any more (Q706).
+  A creature: the numbers of its card are those of its own size, the difference is added; the first die of its blows changes.
+  Tests: model/test_p96r_size: Enlarge on a medium hero of 10 / 10: hit -1, AC 8, CMB 2, CMD 11.
 - One move = 1 action.
 - Armor slowdown: REPLACED by gear.md "Armor" (package 12, Q72): the worn armor's speed_penalty_ft lowers the speed,
   minus effects "armor_slowdown_reduction" (the old line "stored but not counted" no longer applies).
@@ -824,6 +836,13 @@ same tick. A free attack by a maneuver is not built.
 #### The size and the dice [OWNER 2026-12-25, package 87C G1]
 - Every size above medium turns the damage dice of a weapon, of the unarmed blow and of a natural attack one step up:
   1d4 -> 1d6, 1d6 -> 1d8, 1d8 -> 2d6, 1d10 -> 2d8, 1d12 -> 3d6, 2d4 -> 2d6, 2d6 -> 3d6, 2d8 -> 3d8. The own dice of a technique do not grow.
+- [OWNER 2026-12-28, queue task 40; replaces "every size one step of that list" where they differ] The table of the dice: 1, 1d2, 1d3, 1d4,
+  1d6, 1d8, 1d10, 2d6, 2d8, 3d6, 3d8, 4d6 ... (constant size.die_ladder; 1d12 counts as 2d6, 2d4 as 1d8). A step up is ONE place of
+  the table when the own size is small or less, or the die is 1d6 or less; else TWO places (the list above is exactly that).
+  Down is the same way back: one place from medium and below or up to 1d8, else two. A body attack 1d8 of a small hero enlarged: 1d10.
+- Steps of the DIE of a weapon alone, no size (target "weapon_die_step": Gravity Bow, Lead Blades +1; Strong Jaw +2; Hollow Blades -1),
+  only for its attacks (scope: ranged = bows, crossbows; melee; natural). With an enlargement together the largest counts, not
+  the sum; with a reduction they are added: medium hero, longbow 1d8: Reduce 1d6, Reduce + Gravity Bow 1d8, Enlarge + Gravity Bow 2d6.
 - The size counts from the race or from an effect, the larger one. A natural attack is written for the size of the race and grows
   only by what comes on top, so nothing counts twice. Small characters: the small die, as before.
 #### The hymn, a hit taken back, half of a damage [OWNER 2026-12-25, package 87C T]
@@ -4499,6 +4518,12 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | pain.hp_step | 3 | HP | 1 pain per this many HP below 0 |
 | size.attack_ac | {"small": 1, "medium": 0, "large": -1, "huge": -2} | map | size to attack and AC |
 | size.cmb_cmd | {"small": -1, "medium": 0, "large": 1, "huge": 2} | map | size to CMB and CMD |
+| size.tiny_attack_ac | 2 | number | the size below small to attack and AC (Pathfinder; queue task 40) |
+| size.tiny_cmb_cmd | -2 | number | the size below small to CMB and CMD (Pathfinder; queue task 40) |
+| size.die_ladder | ["1", "1d2", "1d3", "1d4", "1d6", "1d8", "1d10", "2d6", "2d8", "3d6", "3d8", "4d6", "4d8", "6d6", "6d8", "8d6", "8d8", "12d6", "12d8", "16d6"] | dice | the table of the weapon dice by size, one place = one step (queue task 40) |
+| size.die_like | {"2d4": "1d8", "1d12": "2d6", "3d4": "2d6", "2d12": "4d6"} | dice | a die that is not in the table counts as this one |
+| size.die_one_up | "1d6" | dice | up to this die a step up is one place of the table for everybody |
+| size.die_one_down | "1d8" | dice | up to this die a step down is one place of the table for everybody |
 | speed.base_ft | 20 | ft | default race speed |
 | speed.encumbrance_ft | -10 | ft | speed change under the heavy load or above (weight; package 61: above the light threshold) |
 | ability.mod_base | 10 | score | modifier = (score - base) // divisor |
@@ -4739,6 +4764,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | morale_penalty_less | a morale below 0 counts as so many grades higher, 0 at most (package 87C) |
 | morale_scale | count the morale scale X higher (defense.md; the scale stays -10..10) |
 | move: | a movement mode (move:fly, move:swim, move:climb): value in feet, note = the quality text (package 36) |
+| natural_armor_enhancement | added to the own natural armor; two of them do not add up, the larger counts (queue task 40) |
 | natural_regen_percent | the HP a rest gives changed by this percent (100 = double; package 36, rule switch) |
 | no_dodge | no dodge bonus counts (package 83); the value is not used, write 1 |
 | no_iterative | attacks without the penalty of the round (package 83); the value is not used, write 1 |
@@ -4764,6 +4790,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | short_rest_heal | added to the free heal of the short rest (after the 'larger of' rule) |
 | size | the size itself (package 87C, a template): the word small / medium / large / huge in the note; the larger one of this and the race counts; write 1 |
 | size_category | the character counts as this many size categories larger (package 89B); the largest value counts |
+| size_step | so many steps of size up (1) or down (-1) (queue task 40): hit, AC, CMB, CMD and the dice of the weapons follow by themselves; the largest up and the largest down are added; the own size is no bonus |
 | sleep: | the ability with this id does not work while this acts (package 87C, Thirst of the Alazar); write 1 |
 | slots: | max spell slots of one circle (slots:1 ... slots:9, slots:0 = cantrips) |
 | spell_armor_penalty_free | above 0: the armor adds no extra spell cost; the normal circle cost is paid (package 53, Magiya v dospekhah, owner Q383) |
@@ -4778,3 +4805,4 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | switch: | a choice rule switch (switch:at_negative_hp): the effect note is the value (package 36, switches.json) |
 | temp_hp | own temp HP of the character (manual source rows, own feats / items; package 35, owner Q229): added on read, spent by damage after the 'by button' pool and before buff temp HP (counted in temp_hp_spent), cleared by the short rest; temp HP from an external effect is a status (temp_hp_left) |
 | touch_shield | 1 = the shield bonus counts for the touch AC too (package 87A2) |
+| weapon_die_step | so many steps of the weapon die alone, without a size (queue task 40; Effect.scope = which attacks: melee / ranged / natural / melee_natural); no addition to a size step of the same direction |

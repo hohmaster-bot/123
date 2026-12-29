@@ -61,45 +61,6 @@ def morale_bonus(ch):
     return dv.morale_bonus(scale, ch.in_combat)
 
 
-SIZE, MEDIUM = "size", "medium"       # effect target (package 87C): the size itself, its word in the note
-SIZE_CATEGORY = "size_category"        # effect target (package 89B): so many categories larger; the largest one counts
-
-
-def size_steps(ch):
-    """The categories an effect makes the character larger by: they do not add up, the larger one counts."""
-    from wp.model import sheet_targets as stg
-    return max([0] + [int(v) for _src, v, _note in stg.entries(ch, SIZE_CATEGORY)])
-
-
-def size(ch):
-    """The size that counts now: the stored one (of the race) or the larger one an effect says ("size", the word in its note:
-    a template), and what makes it larger, never beyond the last one."""
-    from wp.model import sheet_targets as stg
-    said = [dv.SIZES.index(note) for _src, _v, note in stg.entries(ch, SIZE) if note in dv.SIZES] if stg._has(ch, SIZE) else []
-    return dv.SIZES[min(len(dv.SIZES) - 1, max([dv.SIZES.index(ch.size)] + said) + size_steps(ch))]
-
-
-def die_steps(ch, small, medium):
-    """(the die, the steps up) of a weapon with these two dice in the hands of this character (package 87C G1): small takes
-    the small one; every size above medium is one step. An attack of the body has one die, written for the size of the race up
-    to medium."""
-    here, own = dv.SIZES.index(size(ch)), dv.SIZES.index(ch.size)
-    middle = dv.SIZES.index(MEDIUM)
-    if small == medium or not medium:
-        return small, here - min(own, middle)
-    return (small, 0) if here < middle and small else (medium, max(0, here - middle))
-
-
-def size_mod(ch):
-    """Size to attack and AC: small +1, medium 0, large -1, huge -2 (combat.md)."""
-    return dv.size_mod(size(ch))
-
-
-def size_cmb(ch):
-    """Size to CMB and CMD: small -1, medium 0, large +1, huge +2 (opposite sign, combat.md)."""
-    return dv.size_cmb(size(ch))
-
-
 def armor_slowdown(ch):
     """Slowdown of the worn armor (on the doll and working, the same items as the armor bonus; the largest
     one counts, like the armor bonus), minus effects "armor_slowdown_reduction" (value "all" = none left)."""

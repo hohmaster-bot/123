@@ -68,18 +68,21 @@ def pain_from_hp(hp):
 
 # Size (combat.md "Size and speed", package 11 C): small / medium / large, huge by an effect.
 SIZES = ("small", "medium", "large", "huge")   # huge: package 89B, the numbers of Pathfinder
+TINY = "tiny"
+LADDER = (TINY,) + SIZES               # what an effect may make of somebody (queue task 40): nobody is tiny from the start
 SIZE_MOD = rd.ref("size.attack_ac")  # attack and AC
 SIZE_CMB = rd.ref("size.cmb_cmd")  # CMB and CMD (opposite sign)
+TINY_MOD, TINY_CMB = rd.ref("size.tiny_attack_ac"), rd.ref("size.tiny_cmb_cmd")
 BASE_SPEED_FT = rd.ref("speed.base_ft")
 OVERLOAD_SPEED_FT = rd.ref("speed.encumbrance_ft")  # gear.md: overload -10 ft
 
 
 def size_mod(size):
-    return rd.value(SIZE_MOD)[size]
+    return rd.value(TINY_MOD) if size == TINY else rd.value(SIZE_MOD)[size]
 
 
 def size_cmb(size):
-    return rd.value(SIZE_CMB)[size]
+    return rd.value(TINY_CMB) if size == TINY else rd.value(SIZE_CMB)[size]
 
 
 def armor_slowdown(penalty_ft, reduction=0):

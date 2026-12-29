@@ -90,7 +90,7 @@ ENTRIES = [
          suites=U, rule="GP30: the catalog window shows the warnings of a pack Add"),
     # P6: the attack list (GP27, GP62)
     dict(id="p58-atk-dice", file="wp/app/attack_rows.py",
-         old='body_view.die_steps(ch, small or "", medium or "")', new='body_view.die_steps(ch, medium or "", medium or "")',
+         old='size_view.die(ch, small or "", medium or "", kind)', new='size_view.die(ch, medium or "", medium or "", kind)',
          suites=("model/test_pkg58c.py",), rule="Q421: the dice of the character's size (small column for small)"),
     dict(id="p58-atk-group", file='wp/app/attack_rows.py',
          old='        return mst.stored_title(ch, s) or s',

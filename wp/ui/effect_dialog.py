@@ -20,7 +20,7 @@ from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 
 MODES = ("add", "replace")
-SCOPES = ("", "melee", "ranged")
+SCOPES = ("", "melee", "ranged", "natural", "melee_natural")
 OPS = ("add", "change", "remove")
 
 
