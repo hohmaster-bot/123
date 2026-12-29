@@ -32,6 +32,7 @@ from wp.ui.flow_layout import FlowLayout, fill_width, fit_columns
 from wp.ui.tab_pages import EDIT, REMOVE, Page
 
 ALWAYS = ("new_item", "new_base_item", "drop_bag", "paste_code")  # buttons that work with no row selected
+TRADE = ("sell", "repair")            # queue task 60 B: the buttons of the card that say their sum
 PLACES = {"to_pouch": gd.POUCH, "to_base": gd.BASE, "to_bag": gd.BAG, "take": gd.BAG}
 
 
@@ -235,6 +236,8 @@ class GearPage(Page):
         if key == "copy_code":              # package 78: the code of the item, with its own group and status
             from wp.ui import share_ui
             return share_ui.copy_item(self.block.win, self.session, it)
+        if key in TRADE:
+            return self.trade(key, it)
         if key == "drop":
             win = self.block.win
             if win is not None and not win.ask(self._tr("gear.drop_ask", name=it.name)):
@@ -243,12 +246,35 @@ class GearPage(Page):
         return None
 
     CARD_ORDER = ("unequip", "equip", "hands", "to_pouch", "to_bag", "to_base", "use", "minus", "plus", "set_charges",
-                  "activate", "durability", "own_edit", "effects", "copy_code", "drop")
+                  "activate", "durability", "repair", "sell", "own_edit", "effects", "copy_code", "drop")
+
+    def trade(self, key, it):
+        """Queue task 60 B: sell or repair; nobody knows the price = the sum is asked; a thing with charges is sold after a question."""
+        win, tr, s = self.block.win, self._tr, self.session
+        found = gd.trade(s, it)
+        if key not in found:
+            return None
+        if key == "sell" and gd.has_charges(it) and win is not None and not win.ask(tr("shop.sell_ask", name=it.name)):
+            return None
+        if found[key] is not None:
+            return self.run(key + "_item", iid=it.iid, price=gd.worth(s, it))
+        text = win.ask_text(tr("tabs_page.inventory." + key), tr("shop.sum_" + key, name=it.name)) if win is not None else ""
+        if not text:
+            return None
+        amount = gd.money_parse(text)
+        return self.say(tr("gear.money_bad")) if amount is None else self.run(key + "_item", iid=it.iid, amount=amount)
+
+    def card_words(self, key, it):
+        """The words of a button of the card: a trade says its sum."""
+        if key not in TRADE:
+            return self._tr("tabs_page.inventory." + key)
+        value = gd.trade(self.session, it).get(key)
+        return self._tr("tabs_page.inventory." + key) + ("..." if value is None else ": " + gd.money_text(self._tr, self.session, value))
 
     def open_card(self, it, extra=()):
         s = self.session
         gear = s.view("items")["gear"]
-        fit = gl.applicable(it, gear, gl_view(s, it.iid)) | set(extra)
+        fit = gl.applicable(it, gear, gl_view(s, it.iid)) | set(extra) | set(gd.trade(s, it))
         return idl.show(self.block.win, idl.ItemCard(self, it, self.hover_html(s, it, gear),
                                                      [k for k in self.CARD_ORDER if k in fit]))
 

@@ -166,7 +166,7 @@ class ItemCard(SizedDialog, QDialog):
         self.buttons = {}
         for key in ("picture", "no_picture") + tuple(keys):
             b = cp.by_key(QPushButton(tr("gear.card." + key) if key.endswith("picture") else
-                                      tr("tabs_page.inventory." + key)), key)
+                                      page.card_words(key, it)), key)
             b.clicked.connect(lambda _=False, k=key: self.press(k))
             self.buttons[key] = b
             flow.addWidget(b)

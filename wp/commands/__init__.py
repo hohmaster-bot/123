@@ -11,4 +11,4 @@ from wp.commands import (pack_cmds, remove_cmds, attack_cmds, combat_cmds, gear_
                          container_cmds, item_tab_cmds, status_cmds, morale_cmds, pool_action_cmds, counter_cmds,
                          hit_cmds, mastery_cmds, creation_cmds, special_cmds,
                          start_cmds, beast_cmds, standard_cmds, org_cmds, move_cmds, strike_cmds, arm_cmds, option_cmds, creature_cmds, creature_mind, template_cmds, weapon_cmds,
-                         gauge_cmds, main_cmds)  # (register)
+                         gauge_cmds, main_cmds, shop_cmds)  # (register)

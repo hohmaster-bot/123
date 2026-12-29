@@ -78,6 +78,38 @@ def money_text(tr, session, value):
     return " ".join(x for x in (num.pretty("%g" % value), tr(key).lower() if key else "") if x)
 
 
+def worth(session, it):
+    """What this thing cost (queue task 60 B): the number on it, else the price of its card in the catalog; a pile = its share of the
+    pack the card sells; None = nobody knows."""
+    from wp.app import ui_data
+    from wp.catalog import convert
+    kind, entry = "", {}
+    if it.source.startswith("catalog:"):
+        for kind in dict.fromkeys((convert.item_entry_kind(it),) + convert.ITEM_KINDS):
+            entry = ui_data.catalog_entry(session, kind, it.source.split(":", 1)[1]) or {}
+            if entry:
+                break
+    price = it.price_sp or (money_price(kind, entry) if entry else None)
+    return price * it.quantity / max(1, int(entry.get("quantity") or 1)) if price else None
+
+
+def trade(session, it):
+    """{"sell" / "repair": the sum, None = nobody knows the price} of what the shop does with this thing now."""
+    from wp.commands import shop_cmds as sc
+    ch, out = session.character, {}
+    with rd.using(ch):
+        price = worth(session, it)
+        if sc.sellable(it):
+            out["sell"] = None if price is None else sc.sold_for(price)
+        if sc.repairable(ch, it):
+            out["repair"] = None if price is None else sc.repaired_for(price)
+    return out
+
+
+def has_charges(it):
+    return gv.itm.charged(it)
+
+
 def shop_rules(tr):
     """The rules of a common shop in words (package 93 5.6)."""
     return tr("shop.rules", more=rd.const("shop.no_check_percent"), sell=rd.const("shop.sell_percent"), repair=rd.const("shop.repair_percent"))

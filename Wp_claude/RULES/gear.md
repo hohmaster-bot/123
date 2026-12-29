@@ -203,7 +203,7 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
 - Item HP below 0: destroyed for good (state "destroyed": cannot be activated, cannot be healed; stays in the list,
   grey, removed only by hand).
 - Commands: damage_item(iid, amount), set_item_hp(iid, value) (manual, edit mode).
-- Repair [OWNER, Q32]: only by hand in edit mode (set_item_hp); there is no repair command.
+- Repair [OWNER, Q32]: by hand in edit mode (set_item_hp), or for money ("The common shop" below, queue task 60).
 - Notches [OWNER, package 9 G]: command hit_item(item, damage) (damage_item stays the raw HP change). 1 notch = 1 item
   HP lost; notches = floor(damage / FINAL hardness) (base + 2N while activated + mastery). A durable item (flag; default
   yes for armor and shields, no for others) loses at most 1 HP per attack (source note: armor and shields cannot take
@@ -348,7 +348,11 @@ Mechanism: ARCH/mechanisms.md#containers-and-requirements.
 ## The common shop [OWNER 2026-12-27, package 93]
 An entry with the field `shop` (`rn_common`) has no organisation: it neither gives nor disturbs the bonus of a brand.
 - Price without a check (Appraise, Diplomacy, Knowledge (geography and economics)): 150 %. In the creation 100 %, no check.
-- Selling 20 % of the price, repair 10 % of the price for 1 HP: words only (the program has no way to sell or repair for money).
+- [Q673, queue task 60] The card of an own thing has "Sell" and "Repair" with the sum on the button. Selling gives 20 % of the price back
+  and the thing leaves the sheet; repair costs 10 % of the price and makes the HP of the thing full (before: 10 % for each HP, words
+  only). A pile goes as a whole: its share of the pack the shop sells. A destroyed thing is not repaired. Nobody knows the price = the
+  player types the sum. A thing with charges is sold after a question. Money below 0 = a warning. Commands sell_item, repair_item.
+  Tests: price 15 -> 3 and 1.5; 5 arrows of a pack of 10 for 0.2 -> 0.02; model/test_p98f_shop, ui/test_p98f_shop_ui.
 - Class of access 1-5: 1 = may be bought anywhere, 5 = only from the makers, rare even there.
 - Armor and shields of this shop take at most 1 damage at a time (`durable`). The tower shield: -2 to attacks, proficient or not.
   A penalty to attacks written on ANY shield counts for every attack, also when the shield names no weapon (package 94 C1).
