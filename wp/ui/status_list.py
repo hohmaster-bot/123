@@ -125,9 +125,10 @@ class StatusBox(QFrame):
         lay.setContentsMargins(AIR, AIR, AIR, AIR)
         lay.setSpacing(SPEC["sizes"]["tab_gap"])
         side = max(SPEC["sizes"]["press"], int(SPEC["sizes"]["button"] * self.block.scale))
-        now = max(1, self.it.data.stacks)
+        numbers = sl.stack_numbers(self.it.data)
+        now = max(numbers[0], self.it.data.stacks)
         m.stacks = []
-        for n in sl.stack_numbers():
+        for n in numbers:
             b = QPushButton(str(n), holder)
             b.setObjectName("tab")
             b.setCheckable(True)

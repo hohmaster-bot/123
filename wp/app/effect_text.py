@@ -44,7 +44,7 @@ def _named(ch, fid):
 
 def _formula(tr, v):
     """A formula of the entry in words (package 87B): "stacks" is no word of the screen."""
-    return str(v).replace("stacks", tr("effect.stacks"))
+    return str(v).replace("stacks", tr("effect.stacks")).replace("events", tr("effect.events"))
 
 
 def value(v):

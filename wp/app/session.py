@@ -100,6 +100,7 @@ class Session(Steps, Designs):
         self.auto_scale = 1.0          # package 94B: the step that fits the window (wp/ui/auto_scale.py), not saved
         self.notes = ()                # package 34: one-shot reminders of command results, until dismissed
         self.ask_focus = None          # package 87C: a hit while a status needs concentration
+        self.ask_pick = None           # queue task 40: which one of the statuses of a spell
         self.ask_typed = None          # package 73: the window's question "how many on 1d8"
         self.ask_on_self = None        # package 75: the window's question "On myself?" of a cast
         self.ask_negative_state = None   # package 64 (Q453): the window's question "pri smerti / bez soznaniya"
@@ -413,7 +414,7 @@ class Session(Steps, Designs):
         with journal.stamped(files.stamp(self.clock())):
             for i, step in enumerate(steps):
                 try:
-                    params = spell_self.quick_params(state, step, self.ask_on_self)       # package 72 C, 75
+                    params = spell_self.quick_params(state, step, self.ask_on_self, self.ask_pick)       # package 72 C, 75
                     done = character_dispatch(state, step["command"], **params)
                     state = done.state
                     asked.update({k: v for k, v in done.info.items() if k in ("warnings", "negative_state_ask")})

@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5891)
+## Лишние ключи (нигде не нужны) (5893)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -321,6 +321,7 @@
 - `cast.other`
 - `cast.other_tip`
 - `cast.penalty`
+- `cast.pick`
 - `cast.refused`
 - `cast.self_ask`
 - `cast.short`
@@ -1684,6 +1685,7 @@
 - `drive_type.society`
 - `drive_type.success`
 - `drive_type.triumph`
+- `effect.events`
 - `effect.said.activation_consumable_free`
 - `effect.said.damage_mark`
 - `effect.said.free_charge`

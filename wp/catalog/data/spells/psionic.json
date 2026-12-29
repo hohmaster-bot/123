@@ -292,7 +292,18 @@
    ],
    "description": "You plant a compelling attraction in the mind of the subject. The attraction can be toward a particular person or an object. The subject will take reasonable steps to meet, get close to, attend, or find the object of its implanted attraction. For the purpose of this power, “reasonable” means that, while attracted, the subject doesn’t suffer from blind obsession. He will act on this attraction only when not engaged in combat. The subject won’t perform obviously suicidal actions. He can still recognize danger but will not flee unless the threat is immediate. If you make the subject feel an attraction to yourself, you can’t command him indiscriminately, although he will be willing to listen to you (even if he disagrees). This power grants you a +4 bonus on any interaction checks you make involving the subject (such as Bluff , Diplomacy , Intimidate , and Sense Motive ).\nAugment: For every 2 additional power points you spend, this power’s save DC increases by 1 and the bonus on interaction checks increases by 1.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Влечение",
+     "kind": "buff",
+     "rounds": "600*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_attraction",
+     "made": "hand",
+     "text": "You plant a compelling attraction in the mind of the subject. The attraction can be toward a particular person or an object. The subject will take reasonable steps to meet, get close to, attend, or find the object of its implanted attraction. For the purpose of this power, “reasonable” means that, while attracted, the subject doesn’t suffer from blind obsession. He will act on this attraction only when not engaged in combat. The subject won’t perform obviously suicidal actions. He can still recognize danger but will not flee unless the threat is immediate. If you make the subject feel an attraction to yourself, you can’t command him indiscriminately, although he will be willing to listen to you (even if he disagrees). This power grants you a +4 bonus on any interaction checks you make involving the subject (such as Bluff , Diplomacy , Intimidate , and Sense Motive ).\nAugment: For every 2 additional power points you spend, this power’s save DC increases by 1 and the bonus on interaction checks increases by 1."
+    }
+   ]
   },
   {
    "id": "psi_aura_alteration",
@@ -364,7 +375,18 @@
    ],
    "description": "You plant a powerful aversion in the mind of the subject. If the object of the implanted aversion is an individual or a physical object, she will prefer not to approach within 30 feet of it. If it is a word, she will try not to utter it; if it is an action, she will not willingly attempt to perform it; and if it is an event, she will not willingly attend it. The subject will take reasonable steps to avoid the object of its aversion, but will not put herself in jeopardy by doing so.\nIf the subject is forced into taking an action she has an aversion to, she takes a -2 penalty on any attack rolls, ability checks, or skill checks involved.\nAugment: For every 2 additional power points you spend, this power’s save DC increases by 1 and the duration increases by 1 hour.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Отвращение",
+     "kind": "debuff",
+     "rounds": "600*level",
+     "escape_dc": "Воля, КС заклинания",
+     "status": "spellhand_psi_aversion",
+     "made": "hand",
+     "text": "You plant a powerful aversion in the mind of the subject. If the object of the implanted aversion is an individual or a physical object, she will prefer not to approach within 30 feet of it. If it is a word, she will try not to utter it; if it is an action, she will not willingly attempt to perform it; and if it is an event, she will not willingly attend it. The subject will take reasonable steps to avoid the object of its aversion, but will not put herself in jeopardy by doing so.\nIf the subject is forced into taking an action she has an aversion to, she takes a -2 penalty on any attack rolls, ability checks, or skill checks involved.\nAugment: For every 2 additional power points you spend, this power’s save DC increases by 1 and the duration increases by 1 hour."
+    }
+   ]
   },
   {
    "id": "psi_baleful_teleport",
@@ -492,7 +514,18 @@
    ],
    "description": "You can toughen your body against wounds, lessening their impact. During the duration of this power, you gain damage reduction 2/-.\nAugment: For every 3 additional power points you spend, your damage reduction increases by 1.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Биологическая обратная связь",
+     "kind": "buff",
+     "rounds": "10*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_biofeedback",
+     "made": "hand",
+     "text": "You can toughen your body against wounds, lessening their impact. During the duration of this power, you gain damage reduction 2/-.\nAugment: For every 3 additional power points you spend, your damage reduction increases by 1."
+    }
+   ]
   },
   {
    "id": "psi_bite_of_the_wolf",
@@ -827,7 +860,18 @@
    ],
    "description": "Your skin and equipment take on the color and texture of nearby objects, including floors and walls. You receive a +10 enhancement bonus on Hide checks.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Хамелеон",
+     "kind": "buff",
+     "rounds": "100*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_chameleon",
+     "made": "hand",
+     "text": "Your skin and equipment take on the color and texture of nearby objects, including floors and walls. You receive a +10 enhancement bonus on Hide checks."
+    }
+   ]
   },
   {
    "id": "psi_charm_psionic",
@@ -1058,7 +1102,18 @@
    ],
    "description": "This power causes instant diminution, halving your height, length, and width and dividing your weight by 8. This decrease changes your size category to the next smaller one. You gain a +2 size bonus to Dexterity, a -2 size penalty to Strength (to a minimum effective Strength score of 1), a +1 size bonus on attack rolls, and a +1 size bonus to Armor Class due to your reduced size. If your new size is Tiny, you have a space of 2 1/2 feet and a natural reach of 0 feet (meaning that you must enter an opponent’s square to attack). If your new size is Diminutive, you have a space of 1 foot and a natural reach of 0 feet. This power doesn’t change your speed.\nAll your equipment, worn or carried, is similarly reduced by the power. Melee and projectile weapons deal less damage. Other psionic or magical properties are not affected by this power. Any affected item that leaves your possession (including a projectile or thrown weapon) instantly returns to its normal size. This means that thrown weapons deal their normal damage (projectiles deal damage based on the size of the weapon that fired them). Multiple effects that reduce size do not stack, which means (among other things) that you can’t use a second manifestation of this power to further reduce yourself.\nAugment: You can augment this power in one or more of the following ways.\n1. If you spend 6 additional power points, this power decreases your size by two size categories. You gain a +4 size bonus to Dexterity, a -4 size penalty to Strength (to a minimum effective Strength score of 1), a +2 size bonus on attack rolls, and a +2 size bonus to Armor Class due to your reduced size.\n2. If you spend 6 additional power points, you can manifest this power as a swift action instead of a standard action.\n3. If you spend 2 additional power points, this power’s duration is 1 minute per level rather than 1 round per level.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Сжатие",
+     "kind": "buff",
+     "rounds": "level",
+     "escape_dc": "",
+     "status": "spellhand_psi_compression",
+     "made": "hand",
+     "text": "This power causes instant diminution, halving your height, length, and width and dividing your weight by 8. This decrease changes your size category to the next smaller one. You gain a +2 size bonus to Dexterity, a -2 size penalty to Strength (to a minimum effective Strength score of 1), a +1 size bonus on attack rolls, and a +1 size bonus to Armor Class due to your reduced size. If your new size is Tiny, you have a space of 2 1/2 feet and a natural reach of 0 feet (meaning that you must enter an opponent’s square to attack). If your new size is Diminutive, you have a space of 1 foot and a natural reach of 0 feet. This power doesn’t change your speed.\nAll your equipment, worn or carried, is similarly reduced by the power. Melee and projectile weapons deal less damage. Other psionic or magical properties are not affected by this power. Any affected item that leaves your possession (including a projectile or thrown weapon) instantly returns to its normal size. This means that thrown weapons deal their normal damage (projectiles deal damage based on the size of the weapon that fired them). Multiple effects that reduce size do not stack, which means (among other things) that you can’t use a second manifestation of this power to further reduce yourself.\nAugment: You can augment this power in one or more of the following ways.\n1. If you spend 6 additional power points, this power decreases your size by two size categories. You gain a +4 size bonus to Dexterity, a -4 size penalty to Strength (to a minimum effective Strength score of 1), a +2 size bonus on attack rolls, and a +2 size bonus to Armor Class due to your reduced size.\n2. If you spend 6 additional power points, you can manifest this power as a swift action instead of a standard action.\n3. If you spend 2 additional power points, this power’s duration is 1 minute per level rather than 1 round per level."
+    }
+   ]
   },
   {
    "id": "psi_conceal_thoughts",
@@ -1084,7 +1139,18 @@
    ],
    "description": "You protect the subject’s thoughts from analysis. While the duration lasts, the subject gains a +10 circumstance bonus on Bluff checks against those attempting to discern its true intentions with Sense Motive . It also gains a +4 bonus on its saving throw against any power or spell used to read its mind (such as read thoughts or mind probe ).",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Сокрытие мыслей",
+     "kind": "buff",
+     "rounds": "600*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_conceal_thoughts",
+     "made": "hand",
+     "text": "You protect the subject’s thoughts from analysis. While the duration lasts, the subject gains a +10 circumstance bonus on Bluff checks against those attempting to discern its true intentions with Sense Motive . It also gains a +4 bonus on its saving throw against any power or spell used to read its mind (such as read thoughts or mind probe )."
+    }
+   ]
   },
   {
    "id": "psi_concealing_amorpha",
@@ -1367,7 +1433,18 @@
    ],
    "description": "You shape and alter existing sounds. You can target one sound, such as a person speaking or singing, or a group of related sounds, such as the patter of many raindrops or the tramp of soldiers passing by. A sound as quiet as a snapping finger can be controlled. You can substitute any sound you have heard for the target sound. If you attempt to exactly duplicate the voice of a specific individual, or an inherently terrifying sound (such as a dragon’s roar), you must succeed on a Bluff check with a +5 circumstance bonus opposed by the intended listener’s Sense Motive check to avoid arousing suspicion.\nYou can entirely muffle a noise or magnify a sound to such loudness that it drowns out all other conversation in the immediate area. In this way, you can provide yourself or any with a +4 circumstance bonus on Move Silently and Listen checks.\nAlternatively, you can use up the power in an instant. You do this by modulating a sound into a one-time destructive impetus that shatters nonmagical/nonpsionic, unattended objects of crystal, glass, ceramics, or porcelain (vials, bottles, flasks, jugs, mirrors, and so forth) in the area.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Управление звуком",
+     "kind": "buff",
+     "rounds": "10*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_control_sound",
+     "made": "hand",
+     "text": "You shape and alter existing sounds. You can target one sound, such as a person speaking or singing, or a group of related sounds, such as the patter of many raindrops or the tramp of soldiers passing by. A sound as quiet as a snapping finger can be controlled. You can substitute any sound you have heard for the target sound. If you attempt to exactly duplicate the voice of a specific individual, or an inherently terrifying sound (such as a dragon’s roar), you must succeed on a Bluff check with a +5 circumstance bonus opposed by the intended listener’s Sense Motive check to avoid arousing suspicion.\nYou can entirely muffle a noise or magnify a sound to such loudness that it drowns out all other conversation in the immediate area. In this way, you can provide yourself or any with a +4 circumstance bonus on Move Silently and Listen checks.\nAlternatively, you can use up the power in an instant. You do this by modulating a sound into a one-time destructive impetus that shatters nonmagical/nonpsionic, unattended objects of crystal, glass, ceramics, or porcelain (vials, bottles, flasks, jugs, mirrors, and so forth) in the area."
+    }
+   ]
   },
   {
    "id": "psi_co_opt_concentration",
@@ -1579,7 +1656,18 @@
    ],
    "description": "You can sense the presence of danger before your senses would normally allow it. Your intuitive sense alerts you to danger from traps, giving you a +4 insight bonus on Reflex saves to avoid traps and a +4 insight bonus to Armor Class against attacks by traps.\nAugment: If you spend 3 additional power points, this power also gives you the uncanny dodge ability; if you spend 6 additional power points, this power gives you the improved uncanny dodge ability as well.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Чувство опасности",
+     "kind": "buff",
+     "rounds": "600*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_danger_sense",
+     "made": "hand",
+     "text": "You can sense the presence of danger before your senses would normally allow it. Your intuitive sense alerts you to danger from traps, giving you a +4 insight bonus on Reflex saves to avoid traps and a +4 insight bonus to Armor Class against attacks by traps.\nAugment: If you spend 3 additional power points, this power also gives you the uncanny dodge ability; if you spend 6 additional power points, this power gives you the improved uncanny dodge ability as well."
+    }
+   ]
   },
   {
    "id": "psi_darkvision_psionic",
@@ -2252,7 +2340,18 @@
    ],
    "description": "You cause your subject’s mind to wander, distracting her. Subjects under the effect of distract make all Listen , Spot , Search , and Sense Motive checks at a -4 penalty.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Отвлечение",
+     "kind": "debuff",
+     "rounds": "10*level",
+     "escape_dc": "Воля, КС заклинания",
+     "status": "spellhand_psi_distract",
+     "made": "hand",
+     "text": "You cause your subject’s mind to wander, distracting her. Subjects under the effect of distract make all Listen , Spot , Search , and Sense Motive checks at a -4 penalty."
+    }
+   ]
   },
   {
    "id": "psi_divert_teleport",
@@ -2553,7 +2652,18 @@
    ],
    "description": "You gain low-light vision (as an elf ) for the duration of the power, as well as a +2 bonus on Search and Spot checks.\nIn addition, you gain the ability to notice secret or concealed doors by merely passing within 5 feet of one, getting to make a Search check as if you were actively looking for it.\nIf elfsight is used in conjunction with my light , the cone of light extends out to 40 feet instead of 20 feet.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Эльфийское зрение",
+     "kind": "buff",
+     "rounds": "600*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_elfsight",
+     "made": "hand",
+     "text": "You gain low-light vision (as an elf ) for the duration of the power, as well as a +2 bonus on Search and Spot checks.\nIn addition, you gain the ability to notice secret or concealed doors by merely passing within 5 feet of one, getting to make a Search check as if you were actively looking for it.\nIf elfsight is used in conjunction with my light , the cone of light extends out to 40 feet instead of 20 feet."
+    }
+   ]
   },
   {
    "id": "psi_empathic_feedback",
@@ -2658,7 +2768,18 @@
    ],
    "description": "You detect the surface emotions of any creature you can see that is in the power’s area. You can sense basic needs, drives, and emotions. Thirst, hunger, fear, fatigue, pain, rage, hatred, uncertainty, curiosity, friendliness, and many other kinds of sensations and moods can all be perceived.\nYou gain a +2 insight bonus on any Bluff , Diplomacy , Intimidate , or Sense Motive checks that you make in the round when you cease concentrating on this power.\nAugment: You can augment this power in one or both of the following ways.\n1. For every additional power point you spend, this power’s range and the radius of its area increases by 5 feet.\n2. If you spend 2 additional power points, this power’s maximum duration increases to 1 hour/level.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Сопереживание",
+     "kind": "buff",
+     "rounds": "10*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_empathy",
+     "made": "hand",
+     "text": "You detect the surface emotions of any creature you can see that is in the power’s area. You can sense basic needs, drives, and emotions. Thirst, hunger, fear, fatigue, pain, rage, hatred, uncertainty, curiosity, friendliness, and many other kinds of sensations and moods can all be perceived.\nYou gain a +2 insight bonus on any Bluff , Diplomacy , Intimidate , or Sense Motive checks that you make in the round when you cease concentrating on this power.\nAugment: You can augment this power in one or both of the following ways.\n1. For every additional power point you spend, this power’s range and the radius of its area increases by 5 feet.\n2. If you spend 2 additional power points, this power’s maximum duration increases to 1 hour/level."
+    }
+   ]
   },
   {
    "id": "psi_empty_mind",
@@ -2682,7 +2803,18 @@
    ],
    "description": "You empty your mind of all transitory and distracting thoughts, improving your self-control. You gain a +2 bonus on all Will saves until your next action.\nYou can manifest this power instantly, quickly enough to gain its benefit in an emergency. Manifesting this power is an immediate action, like manifesting a quickened power, and it counts toward the normal limit of one quickened power per round. You can use this power even when it is not your turn.\nAugment: For every 2 additional power points you spend, the bonus on your Will saves increases by 1.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Пустой разум",
+     "kind": "buff",
+     "rounds": "1",
+     "escape_dc": "",
+     "status": "spellhand_psi_empty_mind",
+     "made": "hand",
+     "text": "You empty your mind of all transitory and distracting thoughts, improving your self-control. You gain a +2 bonus on all Will saves until your next action.\nYou can manifest this power instantly, quickly enough to gain its benefit in an emergency. Manifesting this power is an immediate action, like manifesting a quickened power, and it counts toward the normal limit of one quickened power per round. You can use this power even when it is not your turn.\nAugment: For every 2 additional power points you spend, the bonus on your Will saves increases by 1."
+    }
+   ]
   },
   {
    "id": "psi_energy_adaptation",
@@ -3350,7 +3482,18 @@
    ],
    "description": "This power causes instant growth, doubling your height, length, and width and multiplying your weight by 8. This increase changes your size category to the next larger one. You gain a +2 size bonus to Strength, a -2 size penalty to Dexterity (to a minimum effective Dexterity score of 1), a -1 size penalty on attack rolls, and a -1 size penalty to Armor Class due to your increased size.\nIf your new size is Large or larger, you have a space of at least 10 feet and a natural reach of at least 10 feet. This power doesn’t change your speed. If insufficient room is available for the desired growth, you attain the maximum possible size and can make a Strength check (using your increased Strength score) to burst any enclosures in the process. If you fail, you are constrained without harm by the materials enclosing you - you cannot crush yourself to death by increasing your size.\nAll your equipment, worn or carried, is similarly expanded by this power. Melee and projectile weapons deal more damage.\nOther psionic or magical properties are not affected by this power. Any affected item that leaves your possession (including a projectile or thrown weapon) instantly returns to its normal size. This means that thrown weapons deal their normal damage (projectiles deal damage based on the size of the weapon that fired them). Multiple effects that increase size do not stack, which means (among other things) that you can’t use a second manifestation of this power to further expand yourself.\nAugment: You can augment this power in one or more of the following ways.\n1. If you spend 6 additional power points, this power increases your size by two size categories instead of one. You gain a +4 size bonus to Strength, a -4 size penalty to Dexterity (to a minimum effective Dexterity score of 1), a -2 size penalty on attack rolls, and a -2 size penalty to Armor Class due to your increased size.\n2. If you spend 6 additional power points, you can manifest this power as a swift action instead of a standard action.\n3. If you spend 2 additional power points, this power’s duration is 10 minutes per level rather than 1 round per level.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Расширение",
+     "kind": "buff",
+     "rounds": "level",
+     "escape_dc": "",
+     "status": "spellhand_psi_expansion",
+     "made": "hand",
+     "text": "This power causes instant growth, doubling your height, length, and width and multiplying your weight by 8. This increase changes your size category to the next larger one. You gain a +2 size bonus to Strength, a -2 size penalty to Dexterity (to a minimum effective Dexterity score of 1), a -1 size penalty on attack rolls, and a -1 size penalty to Armor Class due to your increased size.\nIf your new size is Large or larger, you have a space of at least 10 feet and a natural reach of at least 10 feet. This power doesn’t change your speed. If insufficient room is available for the desired growth, you attain the maximum possible size and can make a Strength check (using your increased Strength score) to burst any enclosures in the process. If you fail, you are constrained without harm by the materials enclosing you - you cannot crush yourself to death by increasing your size.\nAll your equipment, worn or carried, is similarly expanded by this power. Melee and projectile weapons deal more damage.\nOther psionic or magical properties are not affected by this power. Any affected item that leaves your possession (including a projectile or thrown weapon) instantly returns to its normal size. This means that thrown weapons deal their normal damage (projectiles deal damage based on the size of the weapon that fired them). Multiple effects that increase size do not stack, which means (among other things) that you can’t use a second manifestation of this power to further expand yourself.\nAugment: You can augment this power in one or more of the following ways.\n1. If you spend 6 additional power points, this power increases your size by two size categories instead of one. You gain a +4 size bonus to Strength, a -4 size penalty to Dexterity (to a minimum effective Dexterity score of 1), a -2 size penalty on attack rolls, and a -2 size penalty to Armor Class due to your increased size.\n2. If you spend 6 additional power points, you can manifest this power as a swift action instead of a standard action.\n3. If you spend 2 additional power points, this power’s duration is 10 minutes per level rather than 1 round per level."
+    }
+   ]
   },
   {
    "id": "psi_fabricate_psionic",
@@ -3582,7 +3725,18 @@
    ],
    "description": "You mentally support yourself in water or similar liquid. You can swim at a speed of 10 feet using the power alone, or use it to boost your swim speed by 10 feet.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Поплавок",
+     "kind": "buff",
+     "rounds": "level",
+     "escape_dc": "",
+     "status": "spellhand_psi_float",
+     "made": "hand",
+     "text": "You mentally support yourself in water or similar liquid. You can swim at a speed of 10 feet using the power alone, or use it to boost your swim speed by 10 feet."
+    }
+   ]
   },
   {
    "id": "psi_fly_psionic",
@@ -3628,7 +3782,18 @@
    ],
    "description": "You create an invisible mobile disk of force that hovers in front of you. The force screen provides a +4 shield bonus to Armor Class (which applies against incorporeal touch attacks, since the force screen is a force effect). Since it hovers in front of you, the effect has no armor check penalty associated with it.\nAugment: For every 4 additional power points you spend, the shield bonus to Armor Class improves by 1.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Силовой экран",
+     "kind": "buff",
+     "rounds": "10*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_force_screen",
+     "made": "hand",
+     "text": "You create an invisible mobile disk of force that hovers in front of you. The force screen provides a +4 shield bonus to Armor Class (which applies against incorporeal touch attacks, since the force screen is a force effect). Since it hovers in front of you, the effect has no armor check penalty associated with it.\nAugment: For every 4 additional power points you spend, the shield bonus to Armor Class improves by 1."
+    }
+   ]
   },
   {
    "id": "psi_form_of_doom",
@@ -3775,7 +3940,18 @@
    ],
    "description": "You attach any melee weapon you can use in one hand - mundane, psionic, or magical - onto the end of one of your arms. The weapon becomes a natural extension of your arm, and that hand blends seamlessly into the shaft, hilt, or head of the weapon. Now that the weapon and you are one, you gain a +1 competence bonus on all attack and damage rolls while using the weapon.\nThe grafted weapon is considered both a standard weapon and a natural weapon for the purpose of effects that distinguish between either weapon type. For instance, the grafted weapon is treated as a natural weapon for the purpose of delivering a touch attack with a power in conjunction with the weapon attack. As with any power (or spell) melee touch attack made in conjunction with a natural weapon attack, the touch attack effect is not delivered unless the natural weapon strikes normally; on a failed attack, the touch power (or spell) is wasted.\nFor a psychic warrior under the effect of the claws of the beast power, grafting a weapon means that attacks with this hand deal the base damage of the weapon, instead of the claw upon which a psychic warrior normally relies.\nWhile your hand is grafted to a weapon, you lose the use of that hand and take a -2 penalty on all skill checks requiring the use of hands. Powers that temporarily polymorph or metamorph you can ignore the grafted weapon or alter it normally, at your discretion. If the weapon takes damage, you take damage as well. If you are healed, so is your grafted weapon. If your weapon is destroyed, you permanently lose 2 points of Constitution; the ability drain persists until you can restore your natural anatomy (by means of regenerate or a similar effect).\nWhen this power’s duration expires, the grafted weapon falls to the ground and your hand returns.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Сращённое оружие",
+     "kind": "buff",
+     "rounds": "14400",
+     "escape_dc": "",
+     "status": "spellhand_psi_graft_weapon",
+     "made": "hand",
+     "text": "You attach any melee weapon you can use in one hand - mundane, psionic, or magical - onto the end of one of your arms. The weapon becomes a natural extension of your arm, and that hand blends seamlessly into the shaft, hilt, or head of the weapon. Now that the weapon and you are one, you gain a +1 competence bonus on all attack and damage rolls while using the weapon.\nThe grafted weapon is considered both a standard weapon and a natural weapon for the purpose of effects that distinguish between either weapon type. For instance, the grafted weapon is treated as a natural weapon for the purpose of delivering a touch attack with a power in conjunction with the weapon attack. As with any power (or spell) melee touch attack made in conjunction with a natural weapon attack, the touch attack effect is not delivered unless the natural weapon strikes normally; on a failed attack, the touch power (or spell) is wasted.\nFor a psychic warrior under the effect of the claws of the beast power, grafting a weapon means that attacks with this hand deal the base damage of the weapon, instead of the claw upon which a psychic warrior normally relies.\nWhile your hand is grafted to a weapon, you lose the use of that hand and take a -2 penalty on all skill checks requiring the use of hands. Powers that temporarily polymorph or metamorph you can ignore the grafted weapon or alter it normally, at your discretion. If the weapon takes damage, you take damage as well. If you are healed, so is your grafted weapon. If your weapon is destroyed, you permanently lose 2 points of Constitution; the ability drain persists until you can restore your natural anatomy (by means of regenerate or a similar effect).\nWhen this power’s duration expires, the grafted weapon falls to the ground and your hand returns."
+    }
+   ]
   },
   {
    "id": "psi_grease_psionic",
@@ -3822,7 +3998,18 @@
    ],
    "description": "You can improve your chances in a grapple as an immediate action, gaining a +4 enhancement bonus on your grapple checks.\nYou can manifest this power with an instant thought, quickly enough to gain the benefit of the power in the current round. Manifesting this power is an immediate action. You can manifest this power when it isn’t your turn (if you are grappled).\nAugment: For every 4 additional power points you spend, the enhancement bonus on your grapple checks increases by 2.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Железная хватка",
+     "kind": "buff",
+     "rounds": "level",
+     "escape_dc": "",
+     "status": "spellhand_psi_grip_of_iron",
+     "made": "hand",
+     "text": "You can improve your chances in a grapple as an immediate action, gaining a +4 enhancement bonus on your grapple checks.\nYou can manifest this power with an instant thought, quickly enough to gain the benefit of the power in the current round. Manifesting this power is an immediate action. You can manifest this power when it isn’t your turn (if you are grappled).\nAugment: For every 4 additional power points you spend, the enhancement bonus on your grapple checks increases by 2."
+    }
+   ]
   },
   {
    "id": "psi_hail_of_crystals",
@@ -4061,7 +4248,18 @@
    ],
    "description": "Your mind generates a tangible field of force that provides a +4 armor bonus to Armor Class. Unlike mundane armor, inertial armor entails no armor check penalty or speed reduction. Because inertial armor is composed of psychokinetic force, incorporeal creatures can’t bypass it the way they do normal armor.\nYour inertial armor can be invisible or can appear as a colored glow, at your option.\nThe armor bonus provided by inertial armor does not stack with the armor bonus provided by regular armor.\nAugment: For every 2 additional power points you spend, the armor bonus to Armor Class increases by 1.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Инерционный доспех",
+     "kind": "buff",
+     "rounds": "600*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_inertial_armor",
+     "made": "hand",
+     "text": "Your mind generates a tangible field of force that provides a +4 armor bonus to Armor Class. Unlike mundane armor, inertial armor entails no armor check penalty or speed reduction. Because inertial armor is composed of psychokinetic force, incorporeal creatures can’t bypass it the way they do normal armor.\nYour inertial armor can be invisible or can appear as a colored glow, at your option.\nThe armor bonus provided by inertial armor does not stack with the armor bonus provided by regular armor.\nAugment: For every 2 additional power points you spend, the armor bonus to Armor Class increases by 1."
+    }
+   ]
   },
   {
    "id": "psi_inertial_barrier",
@@ -4109,7 +4307,18 @@
    ],
    "description": "You telepathically stab the mind of your foe, causing horrible agony. The subject suffers wracking pain that imposes a -4 penalty on attack rolls, skill checks, and ability checks. If the target makes its save, it takes only a -2 penalty.\nAugment: For every 2 additional power points you spend, this power’s save DC increases by 1, and the power can affect an additional target. Any additional target cannot be more than 15 feet from another target of the power.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Причинение боли (пси)",
+     "kind": "debuff",
+     "rounds": "level",
+     "escape_dc": "Воля, КС заклинания",
+     "status": "spellhand_psi_inflict_pain",
+     "made": "hand",
+     "text": "You telepathically stab the mind of your foe, causing horrible agony. The subject suffers wracking pain that imposes a -4 penalty on attack rolls, skill checks, and ability checks. If the target makes its save, it takes only a -2 penalty.\nAugment: For every 2 additional power points you spend, this power’s save DC increases by 1, and the power can affect an additional target. Any additional target cannot be more than 15 feet from another target of the power."
+    }
+   ]
   },
   {
    "id": "psi_insanity",
@@ -4413,7 +4622,18 @@
    ],
    "description": "You project a field of improbability around yourself, creating a fleeting protective shell. You gain a +4 deflection bonus to Armor Class.\nYou can manifest this power instantly, quickly enough to gain its benefits in an emergency. Manifesting the power is an immediate action. You can use this power even when it’s not your turn; however, you must manifest it prior to an opponent’s attack roll in order to gain this power’s benefit against that attack.\nAugment: You can augment this power in one or both of the following ways.\n1. If you spend 4 additional power points, the deflection bonus to Armor Class increases by 1.\n2. For every additional power point you spend, this power’s duration increases by 1 round.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Ментальный барьер",
+     "kind": "buff",
+     "rounds": "1",
+     "escape_dc": "",
+     "status": "spellhand_psi_mental_barrier",
+     "made": "hand",
+     "text": "You project a field of improbability around yourself, creating a fleeting protective shell. You gain a +4 deflection bonus to Armor Class.\nYou can manifest this power instantly, quickly enough to gain its benefits in an emergency. Manifesting the power is an immediate action. You can use this power even when it’s not your turn; however, you must manifest it prior to an opponent’s attack roll in order to gain this power’s benefit against that attack.\nAugment: You can augment this power in one or both of the following ways.\n1. If you spend 4 additional power points, the deflection bonus to Armor Class increases by 1.\n2. For every additional power point you spend, this power’s duration increases by 1 round."
+    }
+   ]
   },
   {
    "id": "psi_mental_disruption",
@@ -5280,7 +5500,18 @@
    ],
    "description": "Precognition allows your mind to glimpse fragments of potential future events - what you see will probably happen if no one takes action to change it. However, your vision is incomplete, and it makes no real sense until the actual events you glimpsed begin to unfold. That’s when everything begins to come together, and you can act, if you act swiftly, on the information you previously received when you manifested this power.\nIn practice, manifesting this power grants you a “precognitive edge.” Normally, you can have only a single precognitive edge at one time. You must use your edge within a period of no more than 10 minutes per level, at which time your preknowledge fades and you lose your edge.\nYou can use your precognitive edge in a variety of ways. Essentially, the edge translates into a +2 insight bonus that you can apply at any time to either an attack roll, a damage roll, a saving throw, or a skill check. You can elect to apply the bonus to the roll after you determine that your unmodified roll is lower than desired.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Предвидение",
+     "kind": "buff",
+     "rounds": "100*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_precognition",
+     "made": "hand",
+     "text": "Precognition allows your mind to glimpse fragments of potential future events - what you see will probably happen if no one takes action to change it. However, your vision is incomplete, and it makes no real sense until the actual events you glimpsed begin to unfold. That’s when everything begins to come together, and you can act, if you act swiftly, on the information you previously received when you manifested this power.\nIn practice, manifesting this power grants you a “precognitive edge.” Normally, you can have only a single precognitive edge at one time. You must use your edge within a period of no more than 10 minutes per level, at which time your preknowledge fades and you lose your edge.\nYou can use your precognitive edge in a variety of ways. Essentially, the edge translates into a +2 insight bonus that you can apply at any time to either an attack roll, a damage roll, a saving throw, or a skill check. You can elect to apply the bonus to the roll after you determine that your unmodified roll is lower than desired."
+    }
+   ]
   },
   {
    "id": "psi_precognition_defensive",
@@ -5304,7 +5535,18 @@
    ],
    "description": "Your awareness extends a fraction of a second into the future, allowing you to better evade an opponent’s blows.\nYou gain a +1 insight bonus to AC and on all saving throws. If caught in a situation where your Dexterity bonus isn’t applied to your Armor Class, this bonus to AC and saving throws does not apply.\nAugment: You can augment this power in one or both of the following ways.\n1. For every 3 additional power points you spend, the insight bonus gained increases by 1.\n2. If you spend 6 additional power points, you can manifest this power as a swift action.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Защитное предвидение",
+     "kind": "buff",
+     "rounds": "10*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_precognition_defensive",
+     "made": "hand",
+     "text": "Your awareness extends a fraction of a second into the future, allowing you to better evade an opponent’s blows.\nYou gain a +1 insight bonus to AC and on all saving throws. If caught in a situation where your Dexterity bonus isn’t applied to your Armor Class, this bonus to AC and saving throws does not apply.\nAugment: You can augment this power in one or both of the following ways.\n1. For every 3 additional power points you spend, the insight bonus gained increases by 1.\n2. If you spend 6 additional power points, you can manifest this power as a swift action."
+    }
+   ]
   },
   {
    "id": "psi_precognition_greater",
@@ -5350,7 +5592,18 @@
    ],
    "description": "Your awareness extends a fraction of a second into the future, allowing you to better land blows against your opponent. You gain a +1 insight bonus on your attack rolls.\nAugment: You can augment this power in one or both of the following ways.\n1. For every 3 additional power points you spend, the insight bonus gained on your attack rolls increases by 1.\n2. If you spend 6 additional power points, you can manifest this power as a swift action.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Атакующее предвидение",
+     "kind": "buff",
+     "rounds": "10*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_precognition_offensive",
+     "made": "hand",
+     "text": "Your awareness extends a fraction of a second into the future, allowing you to better land blows against your opponent. You gain a +1 insight bonus on your attack rolls.\nAugment: You can augment this power in one or both of the following ways.\n1. For every 3 additional power points you spend, the insight bonus gained on your attack rolls increases by 1.\n2. If you spend 6 additional power points, you can manifest this power as a swift action."
+    }
+   ]
   },
   {
    "id": "psi_prescience_offensive",
@@ -5374,7 +5627,18 @@
    ],
    "description": "Your awareness extends a fraction of a second into the future, allowing you to better aim blows against your opponent. You gain a +2 insight bonus on your damage rolls.\nAugment: You can augment this power in one or both of the following ways.\n1. For every 3 additional power points you spend, the insight bonus gained on your damage rolls increases by 1.\n2. If you spend 6 additional power points, you can manifest this power as a swift action.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Атакующее предзнание",
+     "kind": "buff",
+     "rounds": "10*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_prescience_offensive",
+     "made": "hand",
+     "text": "Your awareness extends a fraction of a second into the future, allowing you to better aim blows against your opponent. You gain a +2 insight bonus on your damage rolls.\nAugment: You can augment this power in one or both of the following ways.\n1. For every 3 additional power points you spend, the insight bonus gained on your damage rolls increases by 1.\n2. If you spend 6 additional power points, you can manifest this power as a swift action."
+    }
+   ]
   },
   {
    "id": "psi_prevenom",
@@ -6260,7 +6524,18 @@
    ],
    "description": "You, another willing creature, or an unattended object can slide along solid ground as if on smooth ice. If you manifest skate on yourself or another creature, the subject of the power retains equilibrium by mental desire alone, allowing her to gracefully skate along the ground, turn, or stop suddenly as desired. The skater’s land speed increases by 15 feet. (This adjustment is treated as an enhancement bonus.) As with any effect that increases speed, this power affects the subject’s maximum jumping distance.\nThe subject can skate up or down any incline or decline she could normally walk upon without mishap, though skating up an incline reduces the subject’s speed to normal, while skating down a decline increases her speed by an additional 15 feet. (This adjustment is treated as a circumstance bonus.)\nIf you manifest skate on an object, treat the object as having only one-tenth of its normal weight for the purpose of dragging it along the ground.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Скольжение",
+     "kind": "buff",
+     "rounds": "10*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_skate",
+     "made": "hand",
+     "text": "You, another willing creature, or an unattended object can slide along solid ground as if on smooth ice. If you manifest skate on yourself or another creature, the subject of the power retains equilibrium by mental desire alone, allowing her to gracefully skate along the ground, turn, or stop suddenly as desired. The skater’s land speed increases by 15 feet. (This adjustment is treated as an enhancement bonus.) As with any effect that increases speed, this power affects the subject’s maximum jumping distance.\nThe subject can skate up or down any incline or decline she could normally walk upon without mishap, though skating up an incline reduces the subject’s speed to normal, while skating down a decline increases her speed by an additional 15 feet. (This adjustment is treated as a circumstance bonus.)\nIf you manifest skate on an object, treat the object as having only one-tenth of its normal weight for the purpose of dragging it along the ground."
+    }
+   ]
   },
   {
    "id": "psi_solicit_psicrystal",
@@ -6489,7 +6764,18 @@
    ],
    "description": "You receive one kind of sensory input when a different sense is stimulated. In particular, you can either feel light or feel sound. You can shift your stimulated sense between these two options once per round as a swift action. Your senses continue to work normally as well, unless they are impaired for some reason.\nYour face must be uncovered to use this power, because it is the skin of your face that acts as the sensory receiver.\nIf you are feeling light by absorbing ambient light onto your skin, you have your normal visual abilities (except for darkvision), even if your eyes are closed or you are blinded . If your eyes are working normally, you gain a +4 circumstance bonus on all Spot and Search checks. While feeling light, you are immune to gaze attacks.\nIf you are feeling sound by absorbing sound onto your skin and your ears are working normally, the expanded audio input provides you with a +4 circumstance bonus on Listen checks.\nPsionic or magical displacement effects, invisibility effects, illusions, and other similar effects confuse your synesthete senses just as they would your normal senses.\nYou can also use this power to see sound if you are deafened , or hear light if you are blinded, thus removing all penalties associated with either condition (though you gain no bonuses for using the power in this way if you are not deafened or blinded).",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Синестет",
+     "kind": "buff",
+     "rounds": "100*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_synesthete",
+     "made": "hand",
+     "text": "You receive one kind of sensory input when a different sense is stimulated. In particular, you can either feel light or feel sound. You can shift your stimulated sense between these two options once per round as a swift action. Your senses continue to work normally as well, unless they are impaired for some reason.\nYour face must be uncovered to use this power, because it is the skin of your face that acts as the sensory receiver.\nIf you are feeling light by absorbing ambient light onto your skin, you have your normal visual abilities (except for darkvision), even if your eyes are closed or you are blinded . If your eyes are working normally, you gain a +4 circumstance bonus on all Spot and Search checks. While feeling light, you are immune to gaze attacks.\nIf you are feeling sound by absorbing sound onto your skin and your ears are working normally, the expanded audio input provides you with a +4 circumstance bonus on Listen checks.\nPsionic or magical displacement effects, invisibility effects, illusions, and other similar effects confuse your synesthete senses just as they would your normal senses.\nYou can also use this power to see sound if you are deafened , or hear light if you are blinded, thus removing all penalties associated with either condition (though you gain no bonuses for using the power in this way if you are not deafened or blinded)."
+    }
+   ]
   },
   {
    "id": "psi_telekinetic_force",
@@ -6621,7 +6907,18 @@
    ],
    "description": "You alter the subject’s mood, adjusting its attitude toward you by one step in a positive direction. For instance, an unfriendly creature can be made indifferent, or a hostile creature unfriendly. You can grant a +4 bonus on your own (or others’) Bluff , Diplomacy , Intimidate , Perform , or Sense Motive checks involving the affected creature.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Телемпатическая проекция (пси)",
+     "kind": "buff",
+     "rounds": "10*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_telempathic_projection",
+     "made": "hand",
+     "text": "You alter the subject’s mood, adjusting its attitude toward you by one step in a positive direction. For instance, an unfriendly creature can be made indifferent, or a hostile creature unfriendly. You can grant a +4 bonus on your own (or others’) Bluff , Diplomacy , Intimidate , Perform , or Sense Motive checks involving the affected creature."
+    }
+   ]
   },
   {
    "id": "psi_teleport_psionic",
@@ -6755,7 +7052,18 @@
    ],
    "description": "Your skin or natural armor thickens and spreads across your body, providing a +1 enhancement bonus to your Armor Class.\nAugment: You can augment this power in one or both of the following ways.\n1. For every 3 additional power points you spend, the enhancement bonus increases by 1.\n2. If you spend 6 additional power points, you can manifest this power as a swift action.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Утолщение кожи",
+     "kind": "buff",
+     "rounds": "100*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_thicken_skin",
+     "made": "hand",
+     "text": "Your skin or natural armor thickens and spreads across your body, providing a +1 enhancement bonus to your Armor Class.\nAugment: You can augment this power in one or both of the following ways.\n1. For every 3 additional power points you spend, the enhancement bonus increases by 1.\n2. If you spend 6 additional power points, you can manifest this power as a swift action."
+    }
+   ]
   },
   {
    "id": "psi_thought_shield",
@@ -7147,7 +7455,18 @@
    ],
    "description": "You have metaphoric “eyes in the back of your head,” and on the sides and top as well, granting you benefits in specific situations. In effect, you have a 360-degree sphere of sight, allowing you a perfect view of creatures that might otherwise flank you. Thus, flanking opponents gain no bonus on their attack rolls, and rogues are denied their sneak attack ability because you do not lose your Dexterity bonus (but they may still sneak attack you if you are caught flat-footed). Your Spot and Search checks gain a +4 enhancement bonus. Concurrently, you take a -4 penalty on saves against all gaze attacks during the power’s duration.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Всевидение",
+     "kind": "buff",
+     "rounds": "100*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_ubiquitous_vision",
+     "made": "hand",
+     "text": "You have metaphoric “eyes in the back of your head,” and on the sides and top as well, granting you benefits in specific situations. In effect, you have a 360-degree sphere of sight, allowing you a perfect view of creatures that might otherwise flank you. Thus, flanking opponents gain no bonus on their attack rolls, and rogues are denied their sneak attack ability because you do not lose your Dexterity bonus (but they may still sneak attack you if you are caught flat-footed). Your Spot and Search checks gain a +4 enhancement bonus. Concurrently, you take a -4 penalty on saves against all gaze attacks during the power’s duration."
+    }
+   ]
   },
   {
    "id": "psi_ultrablast",
@@ -7233,6 +7552,17 @@
      "die_size": 6,
      "what": "temp_hp",
      "case": "self"
+    }
+   ],
+   "status_block": [
+    {
+     "name": "Энергичность",
+     "kind": "buff",
+     "rounds": "10*level",
+     "escape_dc": "",
+     "status": "spellhand_psi_vigor",
+     "made": "hand",
+     "text": "You suffuse yourself with power, gaining 5 temporary hit points. Using this power again when an earlier manifestation has not expired merely replaces the older temporary hit points (if any remain) with the newer ones.\nAugment: For every additional power point you spend, the number of temporary hit points you gain increases by 5."
     }
    ]
   },

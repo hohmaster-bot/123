@@ -130,8 +130,8 @@ def _user():
 # a user feat with the module Classic: found by Classic (1); All modules: the 5 shipped feats + 1 = 6; All tab + Classic
 # 1 + the 2905 classic spells (package 53) = 2906; package 54: + the 9 classic metamagic feats: Classic feats 10,
 # all feats 6 + 9 = 15, All + Classic 2915
-S.case("user-classic", "a user feat of the module Classic: Classic 1 + 9 metamagic = 10; all feats 15 (package 83 A11: Gramotnost' is offered in Ranniag only); All tab + Classic 2915 (+ spells); package 56: + 9 classic statuses = 2924; package 57: + 5 OGL conditions + 2 hand-made spell statuses + 33 tool statuses = 2964; package 74: + 18 PF1e conditions = 2982; package 81: + Vulnerability = 2983; package 95R: + 7 statuses = 2990 (the psionic powers are the module psionics)",
-       (True, 10, 18, 2990))(_user)
+S.case("user-classic", "a user feat of the module Classic: Classic 1 + 9 metamagic = 10; all feats 15 (package 83 A11: Gramotnost' is offered in Ranniag only); All tab + Classic 2915 (+ spells); package 56: + 9 classic statuses = 2924; package 57: + 5 OGL conditions + 2 hand-made spell statuses + 33 tool statuses = 2964; package 74: + 18 PF1e conditions = 2982; package 81: + Vulnerability = 2983; package 95R: + 7 statuses = 2990; queue task 40: + 319 statuses of spells - 13 of the tool that went into them = 3296 (the psionic powers are the module psionics)",
+       (True, 10, 18, 3296))(_user)
 
 
 def _form():

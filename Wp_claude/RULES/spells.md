@@ -89,3 +89,17 @@ metamagic surcharge stays in mana (assumption, open question). Not enough = refu
 - Pain and morale act only on a damage roll (damage, nonlethal damage), not on healing or the rest. [ARCHITECT, Q629]
 - "1d6 per two levels" at level 1 is 0 dice, as the text says. [Q630] A power counts the dice of its base price; what more
   points give stays in the text.
+
+## The statuses of the spells [OWNER 2026-12-28, queue task 40]
+- Every spell of circles 0-3 whose text gives numbers starts its status by the cast (339 spells from the audit tables; what stays
+  only words: `ergo/data/spells/left_out.tsv`: enchanting a chosen weapon, a choice at the cast, DR that is used up). Of the
+  circles above: Enlarge / Reduce Person Mass, Animal Growth, Righteous Might, Legendary Proportions, Frightful Aspect.
+- Bless: morale +1 to hit and to saves against fear. Aid: the same + temporary HP 1d8 + caster level (at most +10). They do not add up,
+  nor with the morale scale (one kind, morale). Divine Favor: luck, +1 to hit and weapon damage for each 3 caster levels (+1
+  to +3), 10 rounds.
+- `level` in the effects and the rounds of a spell status = the level of the CASTER (a Ranger: his level - 3), put in at the cast.
+- What a status counts since it began (blows, attempts) is the formula word `events`: it starts with 0 (Blood Armor +0, then +1 ...
+  +5); `stacks` starts with 1 (how many times it hangs). The number is set in the card of the status.
+- Resist Energy (Communal too) asks which energy at the cast and starts that ONE: 10, from caster level 7: 20, from 11: 30.
+  Closed without an answer = nothing is cast and nothing is paid. Field of the row: `pick`.
+- Tests: model/test_p96r_spells, ui/test_p96r_cast.

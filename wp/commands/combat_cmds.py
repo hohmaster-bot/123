@@ -400,7 +400,7 @@ def set_status_stacks(ch, sid="", stacks=1):
     of numbers of its right-click menu. Ending the status forgets the number."""
     st = _find(ch, sid)
     n, most = int(stacks), int(rd.const("effect.status_stacks_max"))
-    if not 1 <= n <= most:
+    if not (0 if ef.counts_events(st) else 1) <= n <= most:
         raise CommandError("stacks must be 1..%d" % most, "status_stacks_range", values=(most,))
     return commit(_put_status(ch, replace(st, stacks=n)), "set_status_stacks", "status %s x%d" % (st.name, n))
 

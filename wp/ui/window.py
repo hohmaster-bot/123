@@ -79,6 +79,7 @@ class MainWindow(QMainWindow):
         self.named = names.mid()
         self.creatures.join()
         session.ask_focus = lambda name, dc: press_ask.focus(self, name, dc)
+        session.ask_pick = self.ask_pick
         session.ask_typed = self.ask_typed       # package 73: a one-time part with dice: the player types the number
         session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question
         cp.tabular_app()                  # digits of one width in every window (package 67)
@@ -408,6 +409,11 @@ class MainWindow(QMainWindow):
         if self.quiet:
             return getattr(self, "answer_int", default)
         return ok_box.number(self, title, label, int(default), int(lo), ASK_INT_MAX if hi is None else int(hi))   # pkg 58: lo < 0
+
+    def ask_pick(self, name, found):
+        """Which one of the statuses of a spell starts (the kind of energy): the index of its row, None = closed."""
+        key = self.ask_choice(self.tr("cast.pick", name=name), [(str(i), word) for i, word in found])
+        return int(key) if key else None
 
     def ask_typed(self, note):
         """Package 73: the number the player rolled for a one-time part; None when closed; tests set answer_typed."""

@@ -71,29 +71,6 @@
    "text": "Статус заклинания «Cat's Grace»."
   },
   {
-   "id": "spellauto_desecrate",
-   "name": "Осквернение",
-   "name_en": "Desecrate",
-   "module": "classic",
-   "made": "auto",
-   "kind": "buff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "attack",
-     "value": 1,
-     "btype": "profane"
-    },
-    {
-     "target": "save",
-     "value": 1,
-     "btype": "profane"
-    }
-   ],
-   "text": "Статус заклинания «Desecrate»."
-  },
-  {
    "id": "spellauto_eagle_s_splendor",
    "name": "Великолепие орла",
    "name_en": "Eagle's Splendor",
@@ -110,28 +87,6 @@
     }
    ],
    "text": "Статус заклинания «Eagle's Splendor»."
-  },
-  {
-   "id": "spellauto_enlarge_person",
-   "name": "Увеличение персоны",
-   "name_en": "Enlarge Person",
-   "module": "classic",
-   "made": "auto",
-   "kind": "debuff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "stat:str",
-     "value": 2,
-     "btype": "size"
-    },
-    {
-     "target": "attack",
-     "value": -1
-    }
-   ],
-   "text": "Статус заклинания «Enlarge Person»."
   },
   {
    "id": "spellauto_fox_s_cunning",
@@ -198,55 +153,6 @@
    "text": "Статус заклинания «Owl's Wisdom»."
   },
   {
-   "id": "spellauto_rage",
-   "name": "Ярость (заклинание)",
-   "name_en": "Rage",
-   "module": "classic",
-   "made": "auto",
-   "kind": "buff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "stat:str",
-     "value": 2,
-     "btype": "morale"
-    },
-    {
-     "target": "stat:con",
-     "value": 2,
-     "btype": "morale"
-    },
-    {
-     "target": "ac",
-     "value": -2
-    }
-   ],
-   "text": "Статус заклинания «Rage»."
-  },
-  {
-   "id": "spellauto_reduce_person",
-   "name": "Уменьшение персоны",
-   "name_en": "Reduce Person",
-   "module": "classic",
-   "made": "auto",
-   "kind": "debuff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "stat:dex",
-     "value": 2,
-     "btype": "size"
-    },
-    {
-     "target": "attack",
-     "value": 1
-    }
-   ],
-   "text": "Статус заклинания «Reduce Person»."
-  },
-  {
    "id": "spellauto_resistance",
    "name": "Сопротивление",
    "name_en": "Resistance",
@@ -288,44 +194,6 @@
    "text": "Статус заклинания «Shield Other»."
   },
   {
-   "id": "spellauto_retribution",
-   "name": "Возмездие",
-   "name_en": "Retribution",
-   "module": "classic",
-   "made": "auto",
-   "kind": "debuff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "attack",
-     "value": -4
-    }
-   ],
-   "text": "Статус заклинания «Retribution»."
-  },
-  {
-   "id": "spellauto_delusional_pride",
-   "name": "Безумная гордыня",
-   "name_en": "Delusional Pride",
-   "module": "classic",
-   "made": "auto",
-   "kind": "debuff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "attack",
-     "value": -2
-    },
-    {
-     "target": "skill",
-     "value": -2
-    }
-   ],
-   "text": "Статус заклинания «Delusional Pride»."
-  },
-  {
    "id": "spellauto_haunting_choir",
    "name": "Призрачный хор",
    "name_en": "Haunting Choir",
@@ -345,23 +213,6 @@
     }
    ],
    "text": "Статус заклинания «Haunting Choir»."
-  },
-  {
-   "id": "spellauto_unprepared_combatant",
-   "name": "Неподготовленный боец",
-   "name_en": "Unprepared Combatant",
-   "module": "classic",
-   "made": "auto",
-   "kind": "debuff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "save:ref",
-     "value": -4
-    }
-   ],
-   "text": "Статус заклинания «Unprepared Combatant»."
   },
   {
    "id": "spellauto_orchid_s_drop",
@@ -418,42 +269,6 @@
    "text": "Статус заклинания «Pup Shape»."
   },
   {
-   "id": "spellauto_ironbeard",
-   "name": "Железная борода",
-   "name_en": "Ironbeard",
-   "module": "classic",
-   "made": "auto",
-   "kind": "buff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "ac",
-     "value": 1,
-     "btype": "armor"
-    }
-   ],
-   "text": "Статус заклинания «Ironbeard»."
-  },
-  {
-   "id": "spellauto_blood_armor",
-   "name": "Кровяной доспех",
-   "name_en": "Blood Armor",
-   "module": "classic",
-   "made": "auto",
-   "kind": "buff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "ac",
-     "value": 1,
-     "btype": "enhancement"
-    }
-   ],
-   "text": "Статус заклинания «Blood Armor»."
-  },
-  {
    "id": "spellauto_shield_companion",
    "name": "Щит спутника",
    "name_en": "Shield Companion",
@@ -498,33 +313,6 @@
     }
    ],
    "text": "Статус заклинания «Stunning Barrier»."
-  },
-  {
-   "id": "spellauto_unliving_rage",
-   "name": "Ярость неживого",
-   "name_en": "Unliving Rage",
-   "module": "classic",
-   "made": "auto",
-   "kind": "buff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "stat:str",
-     "value": 2,
-     "btype": "profane"
-    },
-    {
-     "target": "stat:cha",
-     "value": 2,
-     "btype": "profane"
-    },
-    {
-     "target": "ac",
-     "value": -2
-    }
-   ],
-   "text": "Статус заклинания «Unliving Rage»."
   },
   {
    "id": "spellauto_inflict_pain",
@@ -582,75 +370,6 @@
     }
    ],
    "text": "Статус заклинания «Pesh Vigor»."
-  },
-  {
-   "id": "spellauto_perfect_placement",
-   "name": "Идеальное положение",
-   "name_en": "Perfect Placement",
-   "module": "classic",
-   "made": "auto",
-   "kind": "buff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "ac",
-     "value": 1,
-     "btype": "insight"
-    },
-    {
-     "target": "save:ref",
-     "value": 1,
-     "btype": "insight"
-    }
-   ],
-   "text": "Статус заклинания «Perfect Placement»."
-  },
-  {
-   "id": "spellauto_heckle",
-   "name": "Насмешки",
-   "name_en": "Heckle",
-   "module": "classic",
-   "made": "auto",
-   "kind": "debuff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "attack",
-     "value": -2
-    },
-    {
-     "target": "save",
-     "value": -2
-    },
-    {
-     "target": "stat:wis",
-     "value": -2
-    }
-   ],
-   "text": "Статус заклинания «Heckle»."
-  },
-  {
-   "id": "spellauto_ferment",
-   "name": "Брожение",
-   "name_en": "Ferment",
-   "module": "classic",
-   "made": "auto",
-   "kind": "debuff",
-   "source_kind": "spell",
-   "duration": "ticks",
-   "effects": [
-    {
-     "target": "attack",
-     "value": -2
-    },
-    {
-     "target": "save",
-     "value": -2
-    }
-   ],
-   "text": "Статус заклинания «Ferment»."
   },
   {
    "id": "spellauto_allied_cloak",

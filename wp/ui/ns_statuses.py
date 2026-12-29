@@ -20,8 +20,8 @@ def short(tr, it):
     """"Vulnerability x2", "Poison 1d4 . 2": the name, the stacks, the rounds left."""
     st = it.data if it.what == sl.STATUS else None
     out = it.name or sl.title(tr, it)
-    if st is not None and st.stacks > 1:
-        out += " \u00d7%d" % st.stacks
+    if st is not None:
+        out += sl.stack_mark(st)
     left = mf.rounds_left(st) if st is not None else None
     return out + (nk.DOT + str(left) if left else "")
 
@@ -177,9 +177,10 @@ class NewStatuses(StatusesBlock):
 
     def digits(self, card, key, st):
         """1 ... 9: one press sets the stacks."""
-        g, now = nk.Grid(len(sl.stack_numbers())), max(1, st.stacks)
+        numbers = sl.stack_numbers(st)
+        g, now = nk.Grid(len(numbers)), max(numbers[0], st.stacks)
         g.lay.setHorizontalSpacing(2)
-        for n in sl.stack_numbers():
+        for n in numbers:
             b = nk.Button(str(n), "small")
             b.setCheckable(True)
             b.setChecked(n == now)

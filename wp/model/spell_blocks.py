@@ -41,7 +41,7 @@ def _reach(get):
 
 def of(sp):
     shipped = _shipped().get(sp.name.strip().lower(), ((), None))[0]
-    if not sp.status_block:
+    if not sp.status_block or any(r.pick for r in shipped) and not any(r.status for r in sp.status_block):     # Resist Energy learned before
         return shipped
     learned = {(r.name, r.text): r.status for r in shipped if r.status}      # package 95R: the numbers a shipped row of words has got since
     return tuple(replace(r, status=learned[(r.name, r.text)]) if not r.status and (r.name, r.text) in learned else r for r in sp.status_block)

@@ -10,7 +10,7 @@ wp/catalog/data/spells/psionic.json (kind spells, module psionics, English texts
   discipline); circle = the lowest level of the line (assumption Q413);
 - mana_cost empty = the circle table of RULES/classes_magic.md "Spell cost" (0, 1, 3, 5 ... 17: the same numbers as
   the SRD power points of a power level); the SRD power points stay as the field power_points (Q414);
-- the texts are copied as they are; nothing is rolled or computed. The status blocks of psionic powers are not made.
+- the texts are copied as they are; nothing is rolled or computed. The status blocks come from the audit tables (queue task 40) and survive a rebuild.
 """
 import argparse
 import html
@@ -105,12 +105,22 @@ def entry(name, block, taken):
     return dict({"id": sid}, **e)
 
 
+def kept_blocks():
+    """{power id: status_block} of the current file (queue task 40): a rebuild keeps the statuses, as build_spells.py does."""
+    if not os.path.exists(OUT):
+        return {}
+    with io.open(OUT, encoding="utf-8") as f:
+        return {e["id"]: e["status_block"] for e in json.load(f).get("entries", []) if e.get("status_block")}
+
+
 def build(pages):
-    taken, out = set(), []
+    taken, out, blocks = set(), [], kept_blocks()
     for page in pages:
         for name, block in powers_of(page):
             e = entry(name, block, taken)
             if e is not None:
+                if e["id"] in blocks:
+                    e["status_block"] = blocks[e["id"]]
                 out.append(e)
     return out
 

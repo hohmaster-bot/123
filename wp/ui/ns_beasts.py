@@ -42,7 +42,8 @@ def status_card(win, run, cid, sid, at):
         if st["note"]:
             card.note(st["note"], "line")
         card.note(tr("card.stacks"))
-        numbers = sl.stack_numbers()
+        cr = next((c for c in win.session.character.creatures if c.cid == cid), None)
+        numbers = sl.stack_numbers(next((s for s in cr.statuses if s.sid == sid), None) if cr is not None else None)
         g = nk.Grid(len(numbers))
         g.lay.setHorizontalSpacing(2)
         for n in numbers:

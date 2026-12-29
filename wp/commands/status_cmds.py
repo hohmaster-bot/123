@@ -15,6 +15,7 @@ set_status_group(sid, group, entry): "sokhranit' kak istochnik...": the status g
 set_negative_state(state): package 63 (Q426): the state below 0 HP chosen by the player (dying / resting / stabilized).
 Everything else (on / off, end, change the rounds, delete) is the status container commands (combat_cmds).
 """
+import re
 from dataclasses import replace
 
 from wp.commands import changes
@@ -23,6 +24,7 @@ from wp.core import effects as ef
 from wp.model import spell_blocks
 
 CATALOG = "catalog:"
+LEVEL_WORD = re.compile(r"\blevel\b|\blvl\b")
 SPELL = "spell:"
 
 
@@ -151,13 +153,13 @@ def rounds(ch, row):
     if not str(row.rounds).strip():
         return None
     from wp.core import formula as fm
-    from wp.model import class_view
+    from wp.model import class_view, classes
     from wp.model import formulas as fx
     try:
         fx.validate(str(row.rounds))
     except fm.FormulaError as e:
         raise CommandError("bad formula %r: %s" % (row.rounds, e), "bad_effect_formula", values=(str(e),))
-    return int(class_view.formula_value(ch, str(row.rounds)))
+    return int(class_view.formula_value(ch, _by_caster(str(row.rounds), classes.caster_level(ch))))       # queue task 40: Ranger
 
 
 def row_entry(sp, row, index):
@@ -170,12 +172,22 @@ def row_entry(sp, row, index):
                 duration=ef.INFINITE, duration_text=str(getattr(sp, "duration", "") or ""), nominal_rounds=0)
 
 
+def _by_caster(value, level):
+    """A formula of a spell with the level of the caster in it (a Ranger casts at his level - 3); {"dice", "plus"} too."""
+    if isinstance(value, dict):
+        return {k: _by_caster(v, level) for k, v in value.items()}
+    return LEVEL_WORD.sub(str(level), value) if isinstance(value, str) else value
+
+
 def _at_cast(ch, entry):
     """What lasts for one roll has the number of its cast: the formulas are read at the caster level now (package 95R, True Strike)."""
-    if not entry.get("one_roll"):
-        return entry
     from wp.model import classes, formulas
-    then = replace(ch, level=classes.caster_level(ch))
+    level = classes.caster_level(ch)
+    if not entry.get("one_roll"):
+        if level == ch.level or not entry.get("effects"):
+            return entry
+        return dict(entry, effects=[dict(e, value=_by_caster(e.get("value", 0), level)) for e in entry["effects"]])       # queue task 40: Ranger
+    then = replace(ch, level=level)
     return dict(entry, effects=[dict(e, value=formulas.safe_value(e.get("value", 0), then)) for e in entry["effects"]])
 
 

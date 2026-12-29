@@ -1,5 +1,6 @@
 """Queue task 40: the breaks of the price of a cast, the temporary HP that do not add up, the steps of size and of the weapon die."""
 T, H, Z = ("model/test_p96r_time.py",), ("model/test_p96r_temp.py",), ("model/test_p96r_size.py",)
+P, C = ("model/test_p96r_spells.py",), ("ui/test_p96r_cast.py",)
 ENTRIES = [
     dict(id="p96r-swift", file="wp/rules_data/cast_times.json", old='"words": ["swift", "shift", "\u0431\u044b\u0441\u0442\u0440"], "preset": "shift"',
          new='"words": ["swift", "shift", "\u0431\u044b\u0441\u0442\u0440"], "preset": "standard"', suites=T, rule="[OWNER 28 Dec 12:43] a swift spell costs EXACTLY 1 action"),
@@ -34,4 +35,13 @@ ENTRIES = [
          rule="point 9: the size counts for creatures too"),
     dict(id="p96r-beast-dice", file="wp/model/creature_gear.py", old="    return FIRST_DIE.sub(", new="    return text or FIRST_DIE.sub(", suites=Z,
          rule="point 9: the dice of a creature follow its size"),
+    dict(id="p96r-events", file="wp/core/effects.py", old="super().__init__({STACKS: max(1, stacks), EVENTS: stacks})", new="super().__init__({STACKS: max(1, stacks), EVENTS: max(1, stacks)})",
+         suites=P, rule="point 8 a: what a status counts begins with 0"),
+    dict(id="p96r-ranger", file="wp/commands/status_cmds.py", old="        if level == ch.level or not entry.get(", new="        if True or not entry.get(", suites=P,
+         rule="point 8 b: the level in a status is the level of the caster (Ranger -3)"),
+    dict(id="p96r-energy-all", file="wp/app/spell_self.py", old="if row.kind != ef.DEBUFF and not row.pick)", new="if row.kind != ef.DEBUFF)", suites=P + C,
+         rule="Resist Energy starts ONE kind of energy"),
+    dict(id="p96r-energy-ask", file="wp/ui/run_action.py", old="            if i is None:\n", new="            if False:\n", suites=C, rule="the question closed = nothing is paid"),
+    dict(id="p96r-temp-window", file="wp/app/temp_given.py", old="    if note is not None:\n", new="    if False:\n", suites=C,
+         rule="the number typed at the cast belongs to the status of the spell"),
 ]

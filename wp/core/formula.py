@@ -20,7 +20,7 @@ from fractions import Fraction
 
 SHEET_VARIABLES = ("hp", "hp_max", "mana_max", "base_slots", "pain", "morale", "balance_max", "spirit_max", "bp_max",
                    "comfort_max", "speed", "in_combat", "moves", "base_speed")
-VARIABLES = ("level", "lvl", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mod", "cha_mod", "bab", "stacks",
+VARIABLES = ("level", "lvl", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mod", "cha_mod", "bab", "stacks", "events",
              "overload", "professionalism") + SHEET_VARIABLES + ("max_circle", "armor_ac",   # package 54 (Q366, Q367)
                                                                        "style", "spent")   # package 83 C
 TAGGED = "tagged_base_slots"           # "tagged_base_slots:trophy" (package 36, decision 13)

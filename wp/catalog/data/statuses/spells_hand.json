@@ -1,0 +1,8499 @@
+{
+ "kind": "statuses",
+ "format": 1,
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "licence": "Open Game License 1.0a (Open Game Content)"
+ },
+ "title": "Statuses of spells, circles 0-3 (from the audit tables)",
+ "source": {
+  "id": "classic",
+  "name": "Pathfinder 1e",
+  "name_i18n": {
+   "en": "Pathfinder 1e"
+  }
+ },
+ "entries": [
+  {
+   "id": "spellhand_bane",
+   "name": "Проклятие",
+   "name_en": "Bane",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -1,
+     "btype": "flat",
+     "situational": "против страха"
+    }
+   ],
+   "text": "Статус заклинания «Bane»."
+  },
+  {
+   "id": "spellhand_bless",
+   "name": "Благословение",
+   "name_en": "Bless",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "morale"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "morale",
+     "situational": "против страха"
+    }
+   ],
+   "text": "Статус заклинания «Bless»."
+  },
+  {
+   "id": "spellhand_death_knell",
+   "name": "Погребальный звон",
+   "name_en": "Death Knell",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "enhancement"
+    }
+   ],
+   "one_shot": [
+    {
+     "resource": "temp_hp",
+     "dice": "1d8"
+    }
+   ],
+   "text": "Статус заклинания «Death Knell»."
+  },
+  {
+   "id": "spellhand_disguise_self",
+   "name": "Личина",
+   "name_en": "Disguise Self",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:disguise",
+     "value": 10,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Disguise Self»."
+  },
+  {
+   "id": "spellhand_divine_favor",
+   "name": "Божественное благоволение",
+   "name_en": "Divine Favor",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "max(1,min(3,level/3))",
+     "btype": "luck"
+    },
+    {
+     "target": "damage",
+     "value": "max(1,min(3,level/3))",
+     "btype": "luck"
+    }
+   ],
+   "text": "Статус заклинания «Divine Favor»."
+  },
+  {
+   "id": "spellhand_faerie_fire",
+   "name": "Огни фей",
+   "name_en": "Faerie Fire",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": -20,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Faerie Fire»."
+  },
+  {
+   "id": "spellhand_guidance",
+   "name": "Наставление",
+   "name_en": "Guidance",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "competence",
+     "situational": "один бросок на выбор"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "competence",
+     "situational": "один бросок на выбор"
+    },
+    {
+     "target": "skill",
+     "value": 1,
+     "btype": "competence",
+     "situational": "один бросок на выбор"
+    }
+   ],
+   "text": "Статус заклинания «Guidance»."
+  },
+  {
+   "id": "spellhand_identify",
+   "name": "Опознание",
+   "name_en": "Identify",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:magic_art",
+     "value": 10,
+     "btype": "enhancement",
+     "situational": "опознание свойств своих магических вещей"
+    }
+   ],
+   "text": "Статус заклинания «Identify»."
+  },
+  {
+   "id": "spellhand_jump",
+   "name": "Прыжок",
+   "name_en": "Jump",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:acrobatics",
+     "value": "10*min(3,max(1,(level+3)/4))",
+     "btype": "enhancement",
+     "situational": "прыжки в высоту и длину"
+    }
+   ],
+   "text": "Статус заклинания «Jump»."
+  },
+  {
+   "id": "spellhand_lullaby",
+   "name": "Колыбельная",
+   "name_en": "Lullaby",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": -5,
+     "btype": "flat"
+    },
+    {
+     "target": "save:will",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против сна"
+    }
+   ],
+   "text": "Статус заклинания «Lullaby»."
+  },
+  {
+   "id": "spellhand_protection_from_evil",
+   "name": "Защита от зла",
+   "name_en": "Protection From Evil",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "deflection",
+     "situational": "против злых"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "resistance",
+     "situational": "против злых"
+    }
+   ],
+   "text": "Статус заклинания «Protection From Evil»."
+  },
+  {
+   "id": "spellhand_remove_fear",
+   "name": "Снятие страха",
+   "name_en": "Remove Fear",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "morale",
+     "situational": "против страха"
+    }
+   ],
+   "text": "Статус заклинания «Remove Fear»."
+  },
+  {
+   "id": "spellhand_shield_of_faith",
+   "name": "Щит веры",
+   "name_en": "Shield Of Faith",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": "min(5,2+level/6)",
+     "btype": "deflection"
+    }
+   ],
+   "text": "Статус заклинания «Shield Of Faith»."
+  },
+  {
+   "id": "spellhand_chastise",
+   "name": "Отчитывание",
+   "name_en": "Chastise",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 5,
+     "btype": "flat",
+     "situational": "угроза начальством или законом"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 5,
+     "btype": "flat",
+     "situational": "угроза начальством или законом"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": 5,
+     "btype": "flat",
+     "situational": "угроза начальством или законом"
+    }
+   ],
+   "text": "Статус заклинания «Chastise»."
+  },
+  {
+   "id": "spellhand_swallow_your_fear",
+   "name": "Проглоти свой страх",
+   "name_en": "Swallow Your Fear",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "stat:con",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "save:will",
+     "value": 1,
+     "btype": "morale"
+    },
+    {
+     "target": "ac",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Swallow Your Fear»."
+  },
+  {
+   "id": "spellhand_vigor",
+   "name": "Бодрость",
+   "name_en": "Vigor",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "damage",
+     "value": 1,
+     "btype": "competence",
+     "situational": "один бросок урона в ближнем бою"
+    }
+   ],
+   "text": "Статус заклинания «Vigor»."
+  },
+  {
+   "id": "spellhand_aspect_of_the_falcon",
+   "name": "Облик сокола",
+   "name_en": "Aspect of the Falcon",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 3,
+     "btype": "competence"
+    },
+    {
+     "target": "attack_ranged",
+     "value": 1,
+     "btype": "competence"
+    }
+   ],
+   "text": "Статус заклинания «Aspect of the Falcon»."
+  },
+  {
+   "id": "spellhand_bomber_s_eye",
+   "name": "Глаз бомбардира",
+   "name_en": "Bomber's Eye",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack_ranged",
+     "value": 1,
+     "btype": "insight",
+     "situational": "только метательным оружием"
+    }
+   ],
+   "text": "Статус заклинания «Bomber's Eye»."
+  },
+  {
+   "id": "spellhand_challenge_evil",
+   "name": "Вызов злу",
+   "name_en": "Challenge Evil",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack_melee",
+     "value": 2,
+     "btype": "sacred",
+     "situational": "против выбранного существа"
+    }
+   ],
+   "text": "Статус заклинания «Challenge Evil»."
+  },
+  {
+   "id": "spellhand_crafter_s_curse",
+   "name": "Проклятие мастера",
+   "name_en": "Crafter's Curse",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:craft_1",
+     "value": -5,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_2",
+     "value": -5,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_3",
+     "value": -5,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Crafter's Curse»."
+  },
+  {
+   "id": "spellhand_crafter_s_fortune",
+   "name": "Удача мастера",
+   "name_en": "Crafter's Fortune",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:craft_1",
+     "value": 5,
+     "btype": "luck",
+     "situational": "следующая проверка ремесла"
+    },
+    {
+     "target": "skill:craft_2",
+     "value": 5,
+     "btype": "luck",
+     "situational": "следующая проверка ремесла"
+    },
+    {
+     "target": "skill:craft_3",
+     "value": 5,
+     "btype": "luck",
+     "situational": "следующая проверка ремесла"
+    }
+   ],
+   "text": "Статус заклинания «Crafter's Fortune»."
+  },
+  {
+   "id": "spellhand_honeyed_tongue",
+   "name": "Медовый язык",
+   "name_en": "Honeyed Tongue",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:diplomacy",
+     "value": 5,
+     "btype": "competence",
+     "situational": "сбор сведений"
+    }
+   ],
+   "text": "Статус заклинания «Honeyed Tongue»."
+  },
+  {
+   "id": "spellhand_innocence",
+   "name": "Невинность",
+   "name_en": "Innocence",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 10,
+     "btype": "competence",
+     "situational": "убедить в своей невиновности"
+    }
+   ],
+   "text": "Статус заклинания «Innocence»."
+  },
+  {
+   "id": "spellhand_keen_senses",
+   "name": "Острые чувства",
+   "name_en": "Keen Senses",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 2,
+     "btype": "competence"
+    }
+   ],
+   "text": "Статус заклинания «Keen Senses»."
+  },
+  {
+   "id": "spellhand_rally_point",
+   "name": "Точка сбора",
+   "name_en": "Rally Point",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "temp_hp",
+     "value": "2*level",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Rally Point»."
+  },
+  {
+   "id": "spellhand_stumble_gap",
+   "name": "Ямка для спотыкания",
+   "name_en": "Stumble Gap",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "damage",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "initiative",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "cmb",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Stumble Gap»."
+  },
+  {
+   "id": "spellhand_touch_of_the_sea",
+   "name": "Касание моря",
+   "name_en": "Touch of the Sea",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:athletics",
+     "value": 8,
+     "btype": "flat",
+     "situational": "плавание"
+    }
+   ],
+   "text": "Статус заклинания «Touch of the Sea»."
+  },
+  {
+   "id": "spellhand_veil_of_positive_energy",
+   "name": "Покров позитивной энергии",
+   "name_en": "Veil of Positive Energy",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "sacred",
+     "situational": "против нежити"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "sacred",
+     "situational": "против нежити"
+    }
+   ],
+   "text": "Статус заклинания «Veil of Positive Energy»."
+  },
+  {
+   "id": "spellhand_wrath",
+   "name": "Гнев",
+   "name_en": "Wrath",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "max(1,min(3,level/3))",
+     "btype": "morale",
+     "situational": "против выбранного врага"
+    },
+    {
+     "target": "damage",
+     "value": "max(1,min(3,level/3))",
+     "btype": "morale",
+     "situational": "против выбранного врага"
+    }
+   ],
+   "text": "Статус заклинания «Wrath»."
+  },
+  {
+   "id": "spellhand_hunter_s_howl",
+   "name": "Вой охотника",
+   "name_en": "Hunter's Howl",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против отмеченных воем"
+    },
+    {
+     "target": "damage",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против отмеченных воем"
+    },
+    {
+     "target": "skill:bluff",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против отмеченных"
+    },
+    {
+     "target": "skill:perception",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против отмеченных"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против отмеченных"
+    },
+    {
+     "target": "skill:survival",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против отмеченных"
+    }
+   ],
+   "text": "Статус заклинания «Hunter's Howl»."
+  },
+  {
+   "id": "spellhand_gorum_s_armor",
+   "name": "Доспех Горума",
+   "name_en": "Gorum's Armor",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "min(2,level/5)",
+     "btype": "enhancement",
+     "situational": "атака шипами доспеха"
+    },
+    {
+     "target": "damage",
+     "value": "min(2,level/5)",
+     "btype": "enhancement",
+     "situational": "атака шипами доспеха"
+    }
+   ],
+   "text": "Статус заклинания «Gorum's Armor»."
+  },
+  {
+   "id": "spellhand_unbreakable_heart",
+   "name": "Несокрушимое сердце",
+   "name_en": "Unbreakable Heart",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "morale",
+     "situational": "против эмоций (страх, ярость) и принуждения бить своих"
+    }
+   ],
+   "text": "Статус заклинания «Unbreakable Heart»."
+  },
+  {
+   "id": "spellhand_bungle",
+   "name": "Промах",
+   "name_en": "Bungle",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -20,
+     "btype": "flat",
+     "situational": "только следующий бросок к20"
+    },
+    {
+     "target": "save",
+     "value": -20,
+     "btype": "flat",
+     "situational": "только следующий бросок к20"
+    },
+    {
+     "target": "skill",
+     "value": -20,
+     "btype": "flat",
+     "situational": "только следующий бросок к20"
+    }
+   ],
+   "text": "Статус заклинания «Bungle»."
+  },
+  {
+   "id": "spellhand_decompose_corpse",
+   "name": "Разложение трупа",
+   "name_en": "Decompose Corpse",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "damage",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "ac",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "cmd",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Decompose Corpse»."
+  },
+  {
+   "id": "spellauto_delusional_pride",
+   "name": "Безумная гордыня",
+   "name_en": "Delusional Pride",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "morale",
+     "situational": "против очарования и принуждения"
+    }
+   ],
+   "text": "Статус заклинания «Delusional Pride»."
+  },
+  {
+   "id": "spellhand_forced_quiet",
+   "name": "Принудительная тишина",
+   "name_en": "Forced Quiet",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 4,
+     "btype": "circumstance"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против звуковых эффектов"
+    }
+   ],
+   "text": "Статус заклинания «Forced Quiet»."
+  },
+  {
+   "id": "spellhand_hex_ward",
+   "name": "Защита от порчи",
+   "name_en": "Hex Ward",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "resistance",
+     "situational": "против порчи ведьм"
+    }
+   ],
+   "text": "Статус заклинания «Hex Ward»."
+  },
+  {
+   "id": "spellhand_interrogation",
+   "name": "Допрос",
+   "name_en": "Interrogation",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": -4,
+     "btype": "flat",
+     "situational": "ложь допрашивающему"
+    }
+   ],
+   "text": "Статус заклинания «Interrogation»."
+  },
+  {
+   "id": "spellhand_persuasive_goad",
+   "name": "Настойчивое подстрекательство",
+   "name_en": "Persuasive Goad",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:intimidate",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "против этой цели"
+    }
+   ],
+   "text": "Статус заклинания «Persuasive Goad»."
+  },
+  {
+   "id": "spellhand_remove_sickness",
+   "name": "Снятие недомогания",
+   "name_en": "Remove Sickness",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "morale",
+     "situational": "против болезни и тошноты"
+    }
+   ],
+   "text": "Статус заклинания «Remove Sickness»."
+  },
+  {
+   "id": "spellauto_unprepared_combatant",
+   "name": "Неподготовленный боец",
+   "name_en": "Unprepared Combatant",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "initiative",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "save:ref",
+     "value": -4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Unprepared Combatant»."
+  },
+  {
+   "id": "spellhand_vocal_alteration",
+   "name": "Изменение голоса",
+   "name_en": "Vocal Alteration",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:disguise",
+     "value": 10,
+     "btype": "flat",
+     "situational": "обмануть слушателя"
+    }
+   ],
+   "text": "Статус заклинания «Vocal Alteration»."
+  },
+  {
+   "id": "spellhand_breeze",
+   "name": "Ветерок",
+   "name_en": "Breeze",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против жары, дыхания, облаков и газов"
+    }
+   ],
+   "text": "Статус заклинания «Breeze»."
+  },
+  {
+   "id": "spellhand_root",
+   "name": "Укоренение",
+   "name_en": "Root",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmd",
+     "value": 2,
+     "btype": "insight",
+     "situational": "против сдвига и подсечки"
+    },
+    {
+     "target": "skill:acrobatics",
+     "value": 2,
+     "btype": "competence",
+     "situational": "равновесие на земле и камне"
+    }
+   ],
+   "text": "Статус заклинания «Root»."
+  },
+  {
+   "id": "spellhand_dazzling_blade",
+   "name": "Ослепительный клинок",
+   "name_en": "Dazzling Blade",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": "min(5,1+level/3)",
+     "btype": "competence",
+     "situational": "финт в бою"
+    },
+    {
+     "target": "maneuver:disarm",
+     "value": "min(5,1+level/3)",
+     "btype": "competence"
+    },
+    {
+     "target": "cmd",
+     "value": "min(5,1+level/3)",
+     "btype": "competence",
+     "situational": "против разоружения этого оружия"
+    }
+   ],
+   "text": "Статус заклинания «Dazzling Blade»."
+  },
+  {
+   "id": "spellhand_call_weapon",
+   "name": "Призыв оружия",
+   "name_en": "Call Weapon",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "этим призванным оружием"
+    },
+    {
+     "target": "damage",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "этим призванным оружием"
+    }
+   ],
+   "text": "Статус заклинания «Call Weapon»."
+  },
+  {
+   "id": "spellhand_deadeye_s_lore",
+   "name": "Знания меткого глаза",
+   "name_en": "Deadeye's Lore",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:survival",
+     "value": 4,
+     "btype": "sacred"
+    }
+   ],
+   "text": "Статус заклинания «Deadeye's Lore»."
+  },
+  {
+   "id": "spellhand_mirror_strike",
+   "name": "Зеркальный удар",
+   "name_en": "Mirror Strike",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против выбранных, если они фланкируют"
+    }
+   ],
+   "text": "Статус заклинания «Mirror Strike»."
+  },
+  {
+   "id": "spellhand_negative_reaction",
+   "name": "Отрицательная реакция",
+   "name_en": "Negative Reaction",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": -10,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": -10,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": -10,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Negative Reaction»."
+  },
+  {
+   "id": "spellhand_shock_shield",
+   "name": "Шоковый щит",
+   "name_en": "Shock Shield",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "shield"
+    }
+   ],
+   "text": "Статус заклинания «Shock Shield»."
+  },
+  {
+   "id": "spellhand_aspect_of_the_nightingale",
+   "name": "Облик соловья",
+   "name_en": "Aspect of the Nightingale",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:acting",
+     "value": 2,
+     "btype": "competence",
+     "situational": "пение"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 2,
+     "btype": "competence"
+    }
+   ],
+   "text": "Статус заклинания «Aspect of the Nightingale»."
+  },
+  {
+   "id": "spellhand_advanced_scurvy",
+   "name": "Запущенная цинга",
+   "name_en": "Advanced Scurvy",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "stat:dex",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "attack",
+     "value": -1,
+     "btype": "flat",
+     "situational": "проверки от Силы и Ловкости"
+    },
+    {
+     "target": "skill",
+     "value": -1,
+     "btype": "flat",
+     "situational": "проверки от Силы и Ловкости"
+    }
+   ],
+   "text": "Статус заклинания «Advanced Scurvy»."
+  },
+  {
+   "id": "spellauto_ironbeard",
+   "name": "Железная борода",
+   "name_en": "Ironbeard",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Ironbeard»."
+  },
+  {
+   "id": "spellhand_blend",
+   "name": "Слияние",
+   "name_en": "Blend",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "движение не больше половины скорости"
+    }
+   ],
+   "text": "Статус заклинания «Blend»."
+  },
+  {
+   "id": "spellhand_whispering_lore",
+   "name": "Шепчущие знания",
+   "name_en": "Whispering Lore",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:know_nature",
+     "value": 4,
+     "btype": "insight",
+     "situational": "по местности"
+    },
+    {
+     "target": "skill:know_engineering",
+     "value": 4,
+     "btype": "insight",
+     "situational": "под землёй"
+    },
+    {
+     "target": "skill:know_culture",
+     "value": 4,
+     "btype": "insight",
+     "situational": "в городе"
+    },
+    {
+     "target": "skill:know_planes",
+     "value": 4,
+     "btype": "insight",
+     "situational": "на другом плане"
+    }
+   ],
+   "text": "Статус заклинания «Whispering Lore»."
+  },
+  {
+   "id": "spellhand_urban_grace",
+   "name": "Городская грация",
+   "name_en": "Urban Grace",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "speed",
+     "value": 10,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:acrobatics",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "городские поверхности"
+    },
+    {
+     "target": "skill:athletics",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "лазание по стенам"
+    }
+   ],
+   "text": "Статус заклинания «Urban Grace»."
+  },
+  {
+   "id": "spellhand_linebreaker",
+   "name": "Прорыв строя",
+   "name_en": "Linebreaker",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "speed",
+     "value": 20,
+     "btype": "flat",
+     "situational": "рывок"
+    },
+    {
+     "target": "maneuver:bull_rush",
+     "value": 2,
+     "btype": "flat"
+    },
+    {
+     "target": "maneuver:overrun",
+     "value": 2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Linebreaker»."
+  },
+  {
+   "id": "spellhand_veil_of_heaven",
+   "name": "Покров небес",
+   "name_en": "Veil Of Heaven",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "sacred",
+     "situational": "против злых аутсайдеров"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "sacred",
+     "situational": "против злых аутсайдеров"
+    }
+   ],
+   "text": "Статус заклинания «Veil Of Heaven»."
+  },
+  {
+   "id": "spellhand_stone_shield",
+   "name": "Каменный щит",
+   "name_en": "Stone Shield",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 4,
+     "btype": "flat",
+     "situational": "укрытие от одного врага"
+    },
+    {
+     "target": "save:ref",
+     "value": 2,
+     "btype": "flat",
+     "situational": "укрытие от одного врага"
+    }
+   ],
+   "text": "Статус заклинания «Stone Shield»."
+  },
+  {
+   "id": "spellhand_theft_ward",
+   "name": "Защита от кражи",
+   "name_en": "Theft Ward",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 10,
+     "btype": "flat",
+     "situational": "заметить кражу этого предмета"
+    }
+   ],
+   "text": "Статус заклинания «Theft Ward»."
+  },
+  {
+   "id": "spellhand_winter_feathers",
+   "name": "Зимние перья",
+   "name_en": "Winter Feathers",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "прятаться во льду и снегу"
+    }
+   ],
+   "text": "Статус заклинания «Winter Feathers»."
+  },
+  {
+   "id": "spellhand_marid_s_mastery",
+   "name": "Мастерство марида",
+   "name_en": "Marid's Mastery",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "flat",
+     "situational": "вы и враг касаетесь воды"
+    },
+    {
+     "target": "damage",
+     "value": 1,
+     "btype": "flat",
+     "situational": "вы и враг касаетесь воды"
+    },
+    {
+     "target": "attack",
+     "value": -4,
+     "btype": "flat",
+     "situational": "кто-то из вас касается земли"
+    },
+    {
+     "target": "damage",
+     "value": -4,
+     "btype": "flat",
+     "situational": "кто-то из вас касается земли"
+    }
+   ],
+   "text": "Статус заклинания «Marid's Mastery»."
+  },
+  {
+   "id": "spellhand_enlarge_tail",
+   "name": "Увеличение хвоста",
+   "name_en": "Enlarge Tail",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "flat",
+     "situational": "хвостом"
+    },
+    {
+     "target": "damage",
+     "value": 2,
+     "btype": "flat",
+     "situational": "хвостом"
+    }
+   ],
+   "text": "Статус заклинания «Enlarge Tail»."
+  },
+  {
+   "id": "spellhand_face_of_the_devourer",
+   "name": "Лик Пожирателя",
+   "name_en": "Face Of The Devourer",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:intimidate",
+     "value": 4,
+     "btype": "circumstance"
+    }
+   ],
+   "text": "Статус заклинания «Face Of The Devourer»."
+  },
+  {
+   "id": "spellhand_hairline_fractures",
+   "name": "Волосяные трещины",
+   "name_en": "Hairline Fractures",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Hairline Fractures»."
+  },
+  {
+   "id": "spellhand_pick_your_poison",
+   "name": "Выбери яд",
+   "name_en": "Pick Your Poison",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat",
+     "situational": "после отравления"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "после отравления"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat",
+     "situational": "после отравления"
+    }
+   ],
+   "text": "Статус заклинания «Pick Your Poison»."
+  },
+  {
+   "id": "spellhand_tap_inner_beauty",
+   "name": "Внутренняя красота",
+   "name_en": "Tap Inner Beauty",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 2,
+     "btype": "insight"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": 2,
+     "btype": "insight"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 2,
+     "btype": "insight"
+    },
+    {
+     "target": "skill:disguise",
+     "value": 2,
+     "btype": "insight"
+    },
+    {
+     "target": "skill:animal_handling",
+     "value": 2,
+     "btype": "insight"
+    },
+    {
+     "target": "skill:acting",
+     "value": 2,
+     "btype": "insight"
+    },
+    {
+     "target": "skill:weapon_tricks",
+     "value": 2,
+     "btype": "insight"
+    },
+    {
+     "target": "skill:magic_devices",
+     "value": 2,
+     "btype": "insight"
+    }
+   ],
+   "text": "Статус заклинания «Tap Inner Beauty»."
+  },
+  {
+   "id": "spellhand_tracking_mark",
+   "name": "Метка следопыта",
+   "name_en": "Tracking Mark",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:survival",
+     "value": 5,
+     "btype": "flat",
+     "situational": "выслеживание этой цели"
+    },
+    {
+     "target": "skill:perception",
+     "value": 5,
+     "btype": "flat",
+     "situational": "заметить или узнать эту цель"
+    }
+   ],
+   "text": "Статус заклинания «Tracking Mark»."
+  },
+  {
+   "id": "spellhand_starsight",
+   "name": "Звёздный взор",
+   "name_en": "Starsight",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:know_geo_econ",
+     "value": 2,
+     "btype": "insight",
+     "situational": "звёзды и планеты"
+    },
+    {
+     "target": "skill:survival",
+     "value": 2,
+     "btype": "insight",
+     "situational": "не заблудиться"
+    }
+   ],
+   "text": "Статус заклинания «Starsight»."
+  },
+  {
+   "id": "spellhand_blessed_fist",
+   "name": "Благословенный кулак",
+   "name_en": "Blessed Fist",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "enhancement",
+     "situational": "безоружный удар"
+    },
+    {
+     "target": "damage",
+     "value": 1,
+     "btype": "enhancement",
+     "situational": "безоружный удар"
+    }
+   ],
+   "text": "Статус заклинания «Blessed Fist»."
+  },
+  {
+   "id": "spellhand_body_capacitance",
+   "name": "Ёмкость тела",
+   "name_en": "Body Capacitance",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 3,
+     "btype": "flat",
+     "situational": "враг в металле"
+    }
+   ],
+   "text": "Статус заклинания «Body Capacitance»."
+  },
+  {
+   "id": "spellhand_gentle_breeze",
+   "name": "Лёгкий бриз",
+   "name_en": "Gentle Breeze",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "против жары, облаков и газов"
+    }
+   ],
+   "text": "Статус заклинания «Gentle Breeze»."
+  },
+  {
+   "id": "spellhand_glue_seal",
+   "name": "Клеевая печать",
+   "name_en": "Glue Seal",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "stat:dex",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "cmd",
+     "value": -10,
+     "btype": "circumstance",
+     "situational": "против захвата (липкая одежда)"
+    },
+    {
+     "target": "skill:acrobatics",
+     "value": -10,
+     "btype": "circumstance",
+     "situational": "вырваться из захвата"
+    }
+   ],
+   "text": "Статус заклинания «Glue Seal»."
+  },
+  {
+   "id": "spellhand_heightened_awareness",
+   "name": "Обострённое внимание",
+   "name_en": "Heightened Awareness",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 2,
+     "btype": "competence"
+    },
+    {
+     "target": "skill:know_magic",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_engineering",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_monsters",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_geo_econ",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_history",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_culture",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_nature",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_politics",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_religion",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_war",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_planes",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "skill:know_it",
+     "value": 2,
+     "btype": "competence",
+     "situational": "обученные знания"
+    },
+    {
+     "target": "initiative",
+     "value": 4,
+     "btype": "flat",
+     "situational": "развеять при проверке инициативы"
+    }
+   ],
+   "text": "Статус заклинания «Heightened Awareness»."
+  },
+  {
+   "id": "spellhand_sense_spirit_magic",
+   "name": "Чутьё духовной магии",
+   "name_en": "Sense Spirit Magic",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:magic_art",
+     "value": 10,
+     "btype": "circumstance",
+     "situational": "опознать эти заклинания"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "против этих заклинаний"
+    }
+   ],
+   "text": "Статус заклинания «Sense Spirit Magic»."
+  },
+  {
+   "id": "spellhand_bouncy_body",
+   "name": "Упругое тело",
+   "name_en": "Bouncy Body",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "maneuver:grapple",
+     "value": 2,
+     "btype": "circumstance"
+    },
+    {
+     "target": "skill:acrobatics",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "выпутаться из захвата"
+    },
+    {
+     "target": "cmd",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "против захвата"
+    }
+   ],
+   "text": "Статус заклинания «Bouncy Body»."
+  },
+  {
+   "id": "spellhand_blend_with_surroundings",
+   "name": "Слиться с окружением",
+   "name_en": "Blend With Surroundings",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 20,
+     "btype": "flat",
+     "situational": "пока неподвижен"
+    }
+   ],
+   "text": "Статус заклинания «Blend With Surroundings»."
+  },
+  {
+   "id": "spellhand_hide_weapon",
+   "name": "Скрытое оружие",
+   "name_en": "Hide Weapon",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmd",
+     "value": 5,
+     "btype": "flat",
+     "situational": "против разоружения"
+    }
+   ],
+   "text": "Статус заклинания «Hide Weapon»."
+  },
+  {
+   "id": "spellhand_burst_of_adrenaline",
+   "name": "Всплеск адреналина",
+   "name_en": "Burst Of Adrenaline",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 8,
+     "btype": "enhancement",
+     "situational": "один бросок"
+    },
+    {
+     "target": "stat:dex",
+     "value": 8,
+     "btype": "enhancement",
+     "situational": "один бросок"
+    },
+    {
+     "target": "stat:con",
+     "value": 8,
+     "btype": "enhancement",
+     "situational": "один бросок"
+    }
+   ],
+   "aftermath": "fatigued",
+   "aftermath_rule": "rounds",
+   "aftermath_n": 1,
+   "text": "Статус заклинания «Burst Of Adrenaline»."
+  },
+  {
+   "id": "spellhand_burst_of_insight",
+   "name": "Всплеск озарения",
+   "name_en": "Burst Of Insight",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:int",
+     "value": 8,
+     "btype": "enhancement",
+     "situational": "один бросок"
+    },
+    {
+     "target": "stat:wis",
+     "value": 8,
+     "btype": "enhancement",
+     "situational": "один бросок"
+    },
+    {
+     "target": "stat:cha",
+     "value": 8,
+     "btype": "enhancement",
+     "situational": "один бросок"
+    }
+   ],
+   "aftermath": "dazed",
+   "aftermath_rule": "rounds",
+   "aftermath_n": 1,
+   "text": "Статус заклинания «Burst Of Insight»."
+  },
+  {
+   "id": "spellhand_telempathic_projection",
+   "name": "Телемпатическая проекция",
+   "name_en": "Telempathic Projection",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 5,
+     "btype": "insight",
+     "situational": "против цели, одна проверка"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 5,
+     "btype": "insight",
+     "situational": "против цели, одна проверка"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": 5,
+     "btype": "insight",
+     "situational": "против цели, одна проверка"
+    },
+    {
+     "target": "skill:acting",
+     "value": 5,
+     "btype": "insight",
+     "situational": "против цели, одна проверка"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 5,
+     "btype": "insight",
+     "situational": "против цели, одна проверка"
+    }
+   ],
+   "text": "Статус заклинания «Telempathic Projection»."
+  },
+  {
+   "id": "spellhand_night_blindness",
+   "name": "Куриная слепота",
+   "name_en": "Night Blindness",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "flat",
+     "situational": "против слепоты и ослепления ярким светом"
+    }
+   ],
+   "text": "Статус заклинания «Night Blindness»."
+  },
+  {
+   "id": "spellhand_arcane_pocket",
+   "name": "Тайный карман",
+   "name_en": "Arcane Pocket",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:sleight",
+     "value": 1,
+     "btype": "flat",
+     "situational": "спрятать содержимое кармана"
+    }
+   ],
+   "text": "Статус заклинания «Arcane Pocket»."
+  },
+  {
+   "id": "spellhand_coward_s_cowl",
+   "name": "Капюшон труса",
+   "name_en": "Coward's Cowl",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "morale",
+     "situational": "не сближаясь с врагами"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "morale",
+     "situational": "не сближаясь с врагами"
+    },
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "morale",
+     "situational": "атаки по готовности и по возможности"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против страха"
+    }
+   ],
+   "text": "Статус заклинания «Coward's Cowl»."
+  },
+  {
+   "id": "spellhand_build_trust",
+   "name": "Построить доверие",
+   "name_en": "Build Trust",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "общение с этим существом"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "общение с этим существом"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "общение с этим существом"
+    },
+    {
+     "target": "skill:disguise",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "общение с этим существом"
+    },
+    {
+     "target": "skill:animal_handling",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "общение с этим существом"
+    },
+    {
+     "target": "skill:acting",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "общение с этим существом"
+    },
+    {
+     "target": "skill:weapon_tricks",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "общение с этим существом"
+    },
+    {
+     "target": "skill:magic_devices",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "общение с этим существом"
+    }
+   ],
+   "text": "Статус заклинания «Build Trust»."
+  },
+  {
+   "id": "spellhand_cultural_adaptation",
+   "name": "Культурная адаптация",
+   "name_en": "Cultural Adaptation",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:diplomacy",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "с представителями культуры"
+    },
+    {
+     "target": "skill:disguise",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "выдать себя за своего"
+    }
+   ],
+   "text": "Статус заклинания «Cultural Adaptation»."
+  },
+  {
+   "id": "spellhand_open_and_shut",
+   "name": "Открыть и закрыть",
+   "name_en": "Open And Shut",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": -5,
+     "btype": "flat",
+     "situational": "заметить эту дверь и тех, кто за ней"
+    }
+   ],
+   "text": "Статус заклинания «Open And Shut»."
+  },
+  {
+   "id": "spellhand_itching_curse",
+   "name": "Проклятие зуда",
+   "name_en": "Itching Curse",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Itching Curse»."
+  },
+  {
+   "id": "spellhand_implant_urge",
+   "name": "Внедрение побуждения",
+   "name_en": "Implant Urge",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против принуждения к цели внушения"
+    }
+   ],
+   "text": "Статус заклинания «Implant Urge»."
+  },
+  {
+   "id": "spellhand_oath_of_anonymity",
+   "name": "Клятва безымянности",
+   "name_en": "Oath Of Anonymity",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:disguise",
+     "value": 10,
+     "btype": "flat",
+     "situational": "скрыть свою личность"
+    }
+   ],
+   "text": "Статус заклинания «Oath Of Anonymity»."
+  },
+  {
+   "id": "spellhand_hedging_weapons",
+   "name": "Охраняющее оружие",
+   "name_en": "Hedging Weapons",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": "min(5,1+max(0,level-2)/4)",
+     "btype": "deflection",
+     "situational": "пока все оружия не брошены"
+    }
+   ],
+   "text": "Статус заклинания «Hedging Weapons»."
+  },
+  {
+   "id": "spellhand_rite_of_bodily_purity",
+   "name": "Ритуал чистоты тела",
+   "name_en": "Rite Of Bodily Purity",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "resistance",
+     "situational": "против болезней, наркотиков и яда"
+    }
+   ],
+   "text": "Статус заклинания «Rite Of Bodily Purity»."
+  },
+  {
+   "id": "spellhand_rite_of_centered_mind",
+   "name": "Ритуал собранного разума",
+   "name_en": "Rite Of Centered Mind",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "resistance",
+     "situational": "против влияния на разум"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "resistance",
+     "situational": "против эмоций и страха"
+    }
+   ],
+   "text": "Статус заклинания «Rite Of Centered Mind»."
+  },
+  {
+   "id": "spellauto_ferment",
+   "name": "Брожение",
+   "name_en": "Ferment",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Ferment»."
+  },
+  {
+   "id": "spellhand_true_appraisal",
+   "name": "Верная оценка",
+   "name_en": "True Appraisal",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:appraisal",
+     "value": 5,
+     "btype": "competence"
+    }
+   ],
+   "text": "Статус заклинания «True Appraisal»."
+  },
+  {
+   "id": "spellhand_depilate",
+   "name": "Облысение",
+   "name_en": "Depilate",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:diplomacy",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:acting",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Depilate»."
+  },
+  {
+   "id": "spellhand_fumblestep",
+   "name": "Неловкий шаг",
+   "name_en": "Fumblestep",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save:ref",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:acrobatics",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Fumblestep»."
+  },
+  {
+   "id": "spellhand_speechreader_s_sight",
+   "name": "Чтение по губам",
+   "name_en": "Speechreader's Sight",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": -4,
+     "btype": "flat",
+     "situational": "прочие проверки, пока читаете по губам"
+    }
+   ],
+   "text": "Статус заклинания «Speechreader's Sight»."
+  },
+  {
+   "id": "spellhand_pierce_facade",
+   "name": "Пронзить личину",
+   "name_en": "Pierce Facade",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": "5+5*min(1,level/7)",
+     "btype": "insight",
+     "situational": "раскрыть маскировку"
+    }
+   ],
+   "text": "Статус заклинания «Pierce Facade»."
+  },
+  {
+   "id": "spellhand_strand_of_the_tangled_knot",
+   "name": "Нить спутанного узла",
+   "name_en": "Strand Of The Tangled Knot",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 10,
+     "btype": "flat",
+     "situational": "только против следующей атаки по вам"
+    }
+   ],
+   "text": "Статус заклинания «Strand Of The Tangled Knot»."
+  },
+  {
+   "id": "spellhand_mirror_mantis",
+   "name": "Зеркальный богомол",
+   "name_en": "Mirror Mantis",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против страха (вдобавок)"
+    }
+   ],
+   "text": "Статус заклинания «Mirror Mantis»."
+  },
+  {
+   "id": "spellhand_positive_pulse",
+   "name": "Позитивный импульс",
+   "name_en": "Positive Pulse",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против смерти, высасывания энергии, негатива, haunts"
+    }
+   ],
+   "text": "Статус заклинания «Positive Pulse»."
+  },
+  {
+   "id": "spellhand_songbird",
+   "name": "Певчая птица",
+   "name_en": "Songbird",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:acting",
+     "value": 3,
+     "btype": "flat",
+     "situational": "одна проверка исполнения"
+    }
+   ],
+   "text": "Статус заклинания «Songbird»."
+  },
+  {
+   "id": "spellhand_consecrate",
+   "name": "Освящённая земля",
+   "name_en": "Consecrate",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "damage",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Consecrate»."
+  },
+  {
+   "id": "spellauto_desecrate",
+   "name": "Осквернение",
+   "name_en": "Desecrate",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "profane"
+    },
+    {
+     "target": "damage",
+     "value": 1,
+     "btype": "profane"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "profane"
+    }
+   ],
+   "text": "Статус заклинания «Desecrate»."
+  },
+  {
+   "id": "spellhand_glitterdust",
+   "name": "Сверкающая пыль",
+   "name_en": "Glitterdust",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:stealth",
+     "value": -40,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Glitterdust»."
+  },
+  {
+   "id": "spellhand_gust_of_wind",
+   "name": "Порыв ветра",
+   "name_en": "Gust Of Wind",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack_ranged",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:perception",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:flight",
+     "value": -4,
+     "btype": "flat",
+     "situational": "летящие"
+    }
+   ],
+   "text": "Статус заклинания «Gust Of Wind»."
+  },
+  {
+   "id": "spellhand_invisibility",
+   "name": "Невидимость",
+   "name_en": "Invisibility",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 20,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:stealth",
+     "value": 40,
+     "btype": "flat",
+     "situational": "стоите неподвижно (вместо +20)"
+    }
+   ],
+   "text": "Статус заклинания «Invisibility»."
+  },
+  {
+   "id": "spellhand_levitate",
+   "name": "Левитация",
+   "name_en": "Levitate",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "-min(5,events)",
+     "btype": "flat",
+     "situational": "атаки в воздухе, счётчик"
+    }
+   ],
+   "text": "Статус заклинания «Levitate»."
+  },
+  {
+   "id": "spellhand_spectral_hand",
+   "name": "Призрачная рука",
+   "name_en": "Spectral Hand",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack_melee",
+     "value": 2,
+     "btype": "flat",
+     "situational": "касание через призрачную руку"
+    }
+   ],
+   "text": "Статус заклинания «Spectral Hand»."
+  },
+  {
+   "id": "spellhand_warp_wood",
+   "name": "Искривлённое оружие",
+   "name_en": "Warp Wood",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -4,
+     "btype": "flat",
+     "situational": "искривлённым оружием"
+    }
+   ],
+   "text": "Статус заклинания «Warp Wood»."
+  },
+  {
+   "id": "spellhand_ancestral_communion",
+   "name": "Общение с предками",
+   "name_en": "Ancestral Communion",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:know_magic",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_engineering",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_monsters",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_geo_econ",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_history",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_culture",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_nature",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_politics",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_religion",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_war",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_planes",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    },
+    {
+     "target": "skill:know_it",
+     "value": "4+2*min(1,level/7)+2*min(1,level/11)",
+     "btype": "insight",
+     "situational": "посоветовавшись с духами"
+    }
+   ],
+   "text": "Статус заклинания «Ancestral Communion»."
+  },
+  {
+   "id": "spellhand_bloodhound",
+   "name": "Ищейка",
+   "name_en": "Bloodhound",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 8,
+     "btype": "competence",
+     "situational": "по запаху"
+    },
+    {
+     "target": "skill:survival",
+     "value": 4,
+     "btype": "competence",
+     "situational": "выслеживание по запаху"
+    },
+    {
+     "target": "save",
+     "value": -4,
+     "btype": "flat",
+     "situational": "против запахов (вонь)"
+    }
+   ],
+   "text": "Статус заклинания «Bloodhound»."
+  },
+  {
+   "id": "spellhand_chameleon_stride",
+   "name": "Шаг хамелеона",
+   "name_en": "Chameleon Stride",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Chameleon Stride»."
+  },
+  {
+   "id": "spellhand_hidden_speech",
+   "name": "Скрытая речь",
+   "name_en": "Hidden Speech",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 10,
+     "btype": "competence",
+     "situational": "тайные послания"
+    }
+   ],
+   "text": "Статус заклинания «Hidden Speech»."
+  },
+  {
+   "id": "spellhand_lockjaw",
+   "name": "Мёртвая хватка",
+   "name_en": "Lockjaw",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "maneuver:grapple",
+     "value": 4,
+     "btype": "flat",
+     "situational": "выбранным природным оружием"
+    }
+   ],
+   "text": "Статус заклинания «Lockjaw»."
+  },
+  {
+   "id": "spellhand_natural_rhythm",
+   "name": "Природный ритм",
+   "name_en": "Natural Rhythm",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "damage",
+     "value": "min(5,events)",
+     "btype": "flat",
+     "situational": "природным оружием по этой цели"
+    }
+   ],
+   "text": "Статус заклинания «Natural Rhythm»."
+  },
+  {
+   "id": "spellhand_pox_pustules",
+   "name": "Оспенные пустулы",
+   "name_en": "Pox Pustules",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "damage",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Pox Pustules»."
+  },
+  {
+   "id": "spellhand_righteous_vigor",
+   "name": "Праведная сила",
+   "name_en": "Righteous Vigor",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "min(4,events)",
+     "btype": "morale"
+    }
+   ],
+   "text": "Статус заклинания «Righteous Vigor»."
+  },
+  {
+   "id": "spellhand_saddle_surge",
+   "name": "Порыв седока",
+   "name_en": "Saddle Surge",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "damage",
+     "value": "min(level,events)",
+     "btype": "morale"
+    }
+   ],
+   "text": "Статус заклинания «Saddle Surge»."
+  },
+  {
+   "id": "spellhand_scent_trail",
+   "name": "Ароматный след",
+   "name_en": "Scent Trail",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:survival",
+     "value": 20,
+     "btype": "competence",
+     "situational": "выслеживать оставившего след"
+    }
+   ],
+   "text": "Статус заклинания «Scent Trail»."
+  },
+  {
+   "id": "spellhand_hunter_s_eye",
+   "name": "Глаз охотника",
+   "name_en": "Hunter's Eye",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 20,
+     "btype": "competence",
+     "situational": "найти выбранную цель"
+    }
+   ],
+   "text": "Статус заклинания «Hunter's Eye»."
+  },
+  {
+   "id": "spellhand_perceive_cues",
+   "name": "Чтение знаков",
+   "name_en": "Perceive Cues",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 5,
+     "btype": "competence"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 5,
+     "btype": "competence"
+    }
+   ],
+   "text": "Статус заклинания «Perceive Cues»."
+  },
+  {
+   "id": "spellhand_blessing_of_courage_and_life",
+   "name": "Благословение отваги и жизни",
+   "name_en": "Blessing of Courage and Life",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "morale",
+     "situational": "против страха и эффектов смерти"
+    }
+   ],
+   "text": "Статус заклинания «Blessing of Courage and Life»."
+  },
+  {
+   "id": "spellhand_acute_senses",
+   "name": "Обострённые чувства",
+   "name_en": "Acute Senses",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": "10*(1+min(1,level/8)+min(1,level/16))",
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Acute Senses»."
+  },
+  {
+   "id": "spellhand_mad_hallucination",
+   "name": "Безумная галлюцинация",
+   "name_en": "Mad Hallucination",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save:will",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:appraisal",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:decipher",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:mechanics",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_1",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_2",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_3",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:forgery",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:search",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:magic_art",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:linguistics",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_magic",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_engineering",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_monsters",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_geo_econ",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_history",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_culture",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_nature",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_politics",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_religion",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_war",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_planes",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_it",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:medicine",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:first_aid",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:perception",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:empathy",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:survival",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:self_hypnosis",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Mad Hallucination»."
+  },
+  {
+   "id": "spellhand_pernicious_poison",
+   "name": "Коварный яд",
+   "name_en": "Pernicious Poison",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": -4,
+     "btype": "flat",
+     "situational": "против яда"
+    }
+   ],
+   "text": "Статус заклинания «Pernicious Poison»."
+  },
+  {
+   "id": "spellhand_protective_penumbra",
+   "name": "Защитная полутень",
+   "name_en": "Protective Penumbra",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против немагической угрозы яркого света"
+    }
+   ],
+   "text": "Статус заклинания «Protective Penumbra»."
+  },
+  {
+   "id": "spellhand_tar_ball",
+   "name": "Смоляной ком",
+   "name_en": "Tar Ball",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Tar Ball»."
+  },
+  {
+   "id": "spellhand_silk_to_steel",
+   "name": "Шёлк в сталь",
+   "name_en": "Silk To Steel",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "shield",
+     "situational": "в раунд защиты шарфом"
+    }
+   ],
+   "text": "Статус заклинания «Silk To Steel»."
+  },
+  {
+   "id": "spellhand_aram_zey_s_focus",
+   "name": "Сосредоточенность Арама Зея",
+   "name_en": "Aram Zey's Focus",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:mechanics",
+     "value": 5,
+     "btype": "competence",
+     "situational": "обезвредить немагические ловушки (при поиске ловушек)"
+    }
+   ],
+   "text": "Статус заклинания «Aram Zey's Focus»."
+  },
+  {
+   "id": "spellhand_corpse_lanterns",
+   "name": "Трупные огни",
+   "name_en": "Corpse Lanterns",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": -5,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против иллюзий (узоров)"
+    }
+   ],
+   "text": "Статус заклинания «Corpse Lanterns»."
+  },
+  {
+   "id": "spellhand_fleshcurdle",
+   "name": "Свёртывание плоти",
+   "name_en": "Fleshcurdle",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat",
+     "situational": "одним природным оружием"
+    },
+    {
+     "target": "damage",
+     "value": -2,
+     "btype": "flat",
+     "situational": "одним природным оружием"
+    },
+    {
+     "target": "ac",
+     "value": -4,
+     "btype": "flat",
+     "situational": "естественная броня, не ниже 0"
+    }
+   ],
+   "text": "Статус заклинания «Fleshcurdle»."
+  },
+  {
+   "id": "spellhand_light_of_iomedae",
+   "name": "Свет Йомедай",
+   "name_en": "Light of Iomedae",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": -20,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против позитивной энергии"
+    }
+   ],
+   "text": "Статус заклинания «Light of Iomedae»."
+  },
+  {
+   "id": "spellhand_adoration",
+   "name": "Обожание",
+   "name_en": "Adoration",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:diplomacy",
+     "value": 2,
+     "btype": "morale",
+     "situational": "вне боя"
+    }
+   ],
+   "text": "Статус заклинания «Adoration»."
+  },
+  {
+   "id": "spellhand_brow_gasher",
+   "name": "Рассечение брови",
+   "name_en": "Brow Gasher",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "-min(5,events)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Brow Gasher»."
+  },
+  {
+   "id": "spellhand_bullet_shield",
+   "name": "Щит от пуль",
+   "name_en": "Bullet Shield",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": "min(8,4+level/5)",
+     "btype": "deflection",
+     "situational": "против огнестрела и дальних атак"
+    }
+   ],
+   "text": "Статус заклинания «Bullet Shield»."
+  },
+  {
+   "id": "spellhand_certain_grip",
+   "name": "Уверенная хватка",
+   "name_en": "Certain Grip",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:athletics",
+     "value": 4,
+     "btype": "competence",
+     "situational": "лазание"
+    },
+    {
+     "target": "skill:acrobatics",
+     "value": 4,
+     "btype": "competence",
+     "situational": "равновесие"
+    },
+    {
+     "target": "cmd",
+     "value": 4,
+     "btype": "competence",
+     "situational": "против толчка, оттаскивания, перемещения, подсечки"
+    }
+   ],
+   "text": "Статус заклинания «Certain Grip»."
+  },
+  {
+   "id": "spellhand_discovery_torch",
+   "name": "Факел открытий",
+   "name_en": "Discovery Torch",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 2,
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 2,
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_monsters",
+     "value": 2,
+     "btype": "enhancement",
+     "situational": "опознать монстра в свете"
+    }
+   ],
+   "text": "Статус заклинания «Discovery Torch»."
+  },
+  {
+   "id": "spellhand_forest_friend",
+   "name": "Друг леса",
+   "name_en": "Forest Friend",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:acrobatics",
+     "value": 5,
+     "btype": "circumstance",
+     "situational": "среди деревьев"
+    },
+    {
+     "target": "skill:athletics",
+     "value": 5,
+     "btype": "circumstance",
+     "situational": "среди деревьев"
+    }
+   ],
+   "text": "Статус заклинания «Forest Friend»."
+  },
+  {
+   "id": "spellhand_instrument_of_agony",
+   "name": "Инструмент агонии",
+   "name_en": "Instrument of Agony",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:intimidate",
+     "value": 2,
+     "btype": "morale"
+    }
+   ],
+   "text": "Статус заклинания «Instrument of Agony»."
+  },
+  {
+   "id": "spellhand_litany_of_warding",
+   "name": "Литания защиты",
+   "name_en": "Litany of Warding",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "sacred",
+     "situational": "против атак по возможности"
+    }
+   ],
+   "text": "Статус заклинания «Litany of Warding»."
+  },
+  {
+   "id": "spellhand_qualm",
+   "name": "Сомнение",
+   "name_en": "Qualm",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill",
+     "value": -10,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Qualm»."
+  },
+  {
+   "id": "spellhand_tactical_acumen",
+   "name": "Тактическая смекалка",
+   "name_en": "Tactical Acumen",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "min(4,1+max(0,level-5)/5)",
+     "btype": "insight",
+     "situational": "фланг, высота и т.п."
+    },
+    {
+     "target": "ac",
+     "value": "min(4,1+max(0,level-5)/5)",
+     "btype": "insight",
+     "situational": "укрытие и т.п."
+    }
+   ],
+   "text": "Статус заклинания «Tactical Acumen»."
+  },
+  {
+   "id": "spellhand_jitterbugs",
+   "name": "Дрожь",
+   "name_en": "Jitterbugs",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:acrobatics",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:sleight",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:stealth",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:piloting",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:driving",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:siege_operation",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:flight",
+     "value": -4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Jitterbugs»."
+  },
+  {
+   "id": "spellhand_blessing_of_luck_and_resolve",
+   "name": "Благословение удачи и решимости",
+   "name_en": "Blessing Of Luck And Resolve",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "morale",
+     "situational": "против страха"
+    }
+   ],
+   "text": "Статус заклинания «Blessing Of Luck And Resolve»."
+  },
+  {
+   "id": "spellhand_sacred_space",
+   "name": "Священное пространство",
+   "name_en": "Sacred Space",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "damage",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Sacred Space»."
+  },
+  {
+   "id": "spellhand_gusting_sphere",
+   "name": "Сфера порывов",
+   "name_en": "Gusting Sphere",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack_ranged",
+     "value": -4,
+     "btype": "flat",
+     "situational": "выстрелы сквозь сферу"
+    }
+   ],
+   "text": "Статус заклинания «Gusting Sphere»."
+  },
+  {
+   "id": "spellhand_shadow_anchor",
+   "name": "Теневой якорь",
+   "name_en": "Shadow Anchor",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmb",
+     "value": "-stacks",
+     "btype": "flat",
+     "situational": "манёвр отойти от тени: -1 за 5 фт."
+    }
+   ],
+   "text": "Статус заклинания «Shadow Anchor»."
+  },
+  {
+   "id": "spellhand_winter_s_grasp",
+   "name": "Хватка зимы",
+   "name_en": "Winter's Grasp",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против заклинаний холода"
+    }
+   ],
+   "text": "Статус заклинания «Winter's Grasp»."
+  },
+  {
+   "id": "spellhand_oath_of_justice",
+   "name": "Метка клятвопреступника",
+   "name_en": "Oath Of Justice",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:diplomacy",
+     "value": -4,
+     "btype": "flat",
+     "situational": "влиять на дворфов"
+    }
+   ],
+   "text": "Статус заклинания «Oath Of Justice»."
+  },
+  {
+   "id": "spellhand_bloody_tears_and_jagged_smile",
+   "name": "Кровавые слёзы",
+   "name_en": "Bloody Tears And Jagged Smile",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:intimidate",
+     "value": 4,
+     "btype": "profane"
+    }
+   ],
+   "text": "Статус заклинания «Bloody Tears And Jagged Smile»."
+  },
+  {
+   "id": "spellhand_dragonvoice",
+   "name": "Драконий голос",
+   "name_en": "Dragonvoice",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 6,
+     "btype": "circumstance",
+     "situational": "общение с драконами"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": 6,
+     "btype": "circumstance",
+     "situational": "общение с драконами"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 6,
+     "btype": "circumstance",
+     "situational": "общение с драконами"
+    },
+    {
+     "target": "skill:disguise",
+     "value": 6,
+     "btype": "circumstance",
+     "situational": "общение с драконами"
+    },
+    {
+     "target": "skill:animal_handling",
+     "value": 6,
+     "btype": "circumstance",
+     "situational": "общение с драконами"
+    },
+    {
+     "target": "skill:acting",
+     "value": 6,
+     "btype": "circumstance",
+     "situational": "общение с драконами"
+    },
+    {
+     "target": "skill:weapon_tricks",
+     "value": 6,
+     "btype": "circumstance",
+     "situational": "общение с драконами"
+    },
+    {
+     "target": "skill:magic_devices",
+     "value": 6,
+     "btype": "circumstance",
+     "situational": "общение с драконами"
+    }
+   ],
+   "text": "Статус заклинания «Dragonvoice»."
+  },
+  {
+   "id": "spellhand_protection_from_outsiders",
+   "name": "Защита от пришельцев",
+   "name_en": "Protection From Outsiders",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 4,
+     "btype": "deflection",
+     "situational": "против выбранного подтипа аутсайдеров"
+    },
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "resistance",
+     "situational": "против выбранного подтипа аутсайдеров"
+    }
+   ],
+   "text": "Статус заклинания «Protection From Outsiders»."
+  },
+  {
+   "id": "spellhand_inheritor_s_smite",
+   "name": "Кара наследницы",
+   "name_en": "Inheritor's Smite",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack_melee",
+     "value": 5,
+     "btype": "sacred",
+     "situational": "только следующая атака"
+    },
+    {
+     "target": "maneuver:bull_rush",
+     "value": 5,
+     "btype": "sacred",
+     "situational": "толчок после этой атаки"
+    }
+   ],
+   "text": "Статус заклинания «Inheritor's Smite»."
+  },
+  {
+   "id": "spellhand_resounding_clang",
+   "name": "Гулкий лязг",
+   "name_en": "Resounding Clang",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "-min(4,max(1,level/4))",
+     "btype": "flat",
+     "situational": "с металлическим оружием"
+    },
+    {
+     "target": "armor_skill_penalty",
+     "value": -1,
+     "btype": "flat",
+     "situational": "в металлической броне"
+    },
+    {
+     "target": "skill",
+     "value": "-min(4,max(1,level/4))",
+     "btype": "flat",
+     "situational": "металлические инструменты"
+    }
+   ],
+   "text": "Статус заклинания «Resounding Clang»."
+  },
+  {
+   "id": "spellhand_protection_from_technology",
+   "name": "Защита от технологий",
+   "name_en": "Protection From Technology",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "deflection",
+     "situational": "против техники и роботов"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "resistance",
+     "situational": "против техники и роботов"
+    }
+   ],
+   "text": "Статус заклинания «Protection From Technology»."
+  },
+  {
+   "id": "spellhand_air_step",
+   "name": "Шаг по воздуху",
+   "name_en": "Air Step",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "speed",
+     "value": -10,
+     "btype": "flat",
+     "situational": "идя по воздуху"
+    },
+    {
+     "target": "skill:acrobatics",
+     "value": -4,
+     "btype": "flat",
+     "situational": "идя по воздуху"
+    },
+    {
+     "target": "skill:athletics",
+     "value": -4,
+     "btype": "flat",
+     "situational": "идя по воздуху"
+    }
+   ],
+   "text": "Статус заклинания «Air Step»."
+  },
+  {
+   "id": "spellauto_blood_armor",
+   "name": "Кровяной доспех",
+   "name_en": "Blood Armor",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": "min(5,events)",
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Blood Armor»."
+  },
+  {
+   "id": "spellhand_extreme_flexibility",
+   "name": "Крайняя гибкость",
+   "name_en": "Extreme Flexibility",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "dodge"
+    },
+    {
+     "target": "skill:acrobatics",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "вырваться из захвата"
+    },
+    {
+     "target": "cmd",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "против захвата"
+    }
+   ],
+   "text": "Статус заклинания «Extreme Flexibility»."
+  },
+  {
+   "id": "spellhand_focused_scrutiny",
+   "name": "Пристальное внимание",
+   "name_en": "Focused Scrutiny",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 10,
+     "btype": "flat",
+     "situational": "против выбранной цели"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 10,
+     "btype": "flat",
+     "situational": "против выбранной цели"
+    },
+    {
+     "target": "skill:survival",
+     "value": 10,
+     "btype": "flat",
+     "situational": "против выбранной цели"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 5,
+     "btype": "flat",
+     "situational": "против выбранной цели"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": 5,
+     "btype": "flat",
+     "situational": "против выбранной цели"
+    }
+   ],
+   "text": "Статус заклинания «Focused Scrutiny»."
+  },
+  {
+   "id": "spellhand_heightened_reflexes",
+   "name": "Обострённые рефлексы",
+   "name_en": "Heightened Reflexes",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save:ref",
+     "value": 10,
+     "btype": "competence",
+     "situational": "один спасбросок"
+    }
+   ],
+   "text": "Статус заклинания «Heightened Reflexes»."
+  },
+  {
+   "id": "spellhand_mantle_of_calm",
+   "name": "Покров спокойствия",
+   "name_en": "Mantle Of Calm",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Mantle Of Calm»."
+  },
+  {
+   "id": "spellhand_muffle_sound",
+   "name": "Приглушение звука",
+   "name_en": "Muffle Sound",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Muffle Sound»."
+  },
+  {
+   "id": "spellhand_semblance_of_flesh",
+   "name": "Подобие плоти",
+   "name_en": "Semblance Of Flesh",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:disguise",
+     "value": 10,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Semblance Of Flesh»."
+  },
+  {
+   "id": "spellhand_fleshy_facade",
+   "name": "Мясной фасад",
+   "name_en": "Fleshy Facade",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:disguise",
+     "value": 10,
+     "btype": "flat",
+     "situational": "выглядеть живым"
+    }
+   ],
+   "text": "Статус заклинания «Fleshy Facade»."
+  },
+  {
+   "id": "spellhand_blood_in_the_water",
+   "name": "Кровь в воде",
+   "name_en": "Blood In The Water",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "flat"
+    },
+    {
+     "target": "stat:con",
+     "value": 2,
+     "btype": "flat"
+    },
+    {
+     "target": "ac",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Blood In The Water»."
+  },
+  {
+   "id": "spellhand_wild_instinct",
+   "name": "Дикий инстинкт",
+   "name_en": "Wild Instinct",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 5,
+     "btype": "flat",
+     "situational": "действовать в раунд внезапности"
+    }
+   ],
+   "text": "Статус заклинания «Wild Instinct»."
+  },
+  {
+   "id": "spellhand_gird_ally",
+   "name": "Ограждение союзника",
+   "name_en": "Gird Ally",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": "min(4,1+level/6)",
+     "btype": "deflection"
+    }
+   ],
+   "text": "Статус заклинания «Gird Ally»."
+  },
+  {
+   "id": "spellhand_analyze_aura",
+   "name": "Анализ ауры",
+   "name_en": "Analyze Aura",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "против цели"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "против цели"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "против цели"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "против цели"
+    }
+   ],
+   "text": "Статус заклинания «Analyze Aura»."
+  },
+  {
+   "id": "spellhand_anticipate_thoughts",
+   "name": "Предугадывание мыслей",
+   "name_en": "Anticipate Thoughts",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": "min(5,2+events)",
+     "btype": "insight",
+     "situational": "против этой цели"
+    },
+    {
+     "target": "attack",
+     "value": "min(5,2+events)",
+     "btype": "insight",
+     "situational": "по цели, если провалила спас"
+    },
+    {
+     "target": "damage",
+     "value": "min(5,2+events)",
+     "btype": "insight",
+     "situational": "по цели, если провалила спас"
+    }
+   ],
+   "text": "Статус заклинания «Anticipate Thoughts»."
+  },
+  {
+   "id": "spellhand_beloved_of_the_forge",
+   "name": "Возлюбленный кузницы",
+   "name_en": "Beloved Of The Forge",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:survival",
+     "value": 10,
+     "btype": "insight",
+     "situational": "путь к выбранному месту"
+    },
+    {
+     "target": "skill:craft_1",
+     "value": 5,
+     "btype": "luck"
+    },
+    {
+     "target": "skill:craft_2",
+     "value": 5,
+     "btype": "luck"
+    },
+    {
+     "target": "skill:craft_3",
+     "value": 5,
+     "btype": "luck"
+    }
+   ],
+   "text": "Статус заклинания «Beloved Of The Forge»."
+  },
+  {
+   "id": "spellhand_blessing_of_liberty",
+   "name": "Благословение свободы",
+   "name_en": "Blessing Of Liberty",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmd",
+     "value": "min(3,max(1,level/6))",
+     "btype": "luck",
+     "situational": "против перемещающих эффектов"
+    },
+    {
+     "target": "save",
+     "value": "min(3,max(1,level/6))",
+     "btype": "luck",
+     "situational": "против помех движению"
+    }
+   ],
+   "text": "Статус заклинания «Blessing Of Liberty»."
+  },
+  {
+   "id": "spellhand_paranoia",
+   "name": "Паранойя",
+   "name_en": "Paranoia",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat",
+     "situational": "рядом двое и более"
+    },
+    {
+     "target": "damage",
+     "value": -2,
+     "btype": "flat",
+     "situational": "рядом двое и более"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "рядом двое и более"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat",
+     "situational": "рядом двое и более"
+    }
+   ],
+   "text": "Статус заклинания «Paranoia»."
+  },
+  {
+   "id": "spellhand_thought_shield_i",
+   "name": "Щит мысли I",
+   "name_en": "Thought Shield I",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save:will",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "против влияния на разум"
+    }
+   ],
+   "text": "Статус заклинания «Thought Shield I»."
+  },
+  {
+   "id": "spellhand_sensory_amplifier",
+   "name": "Усилитель чувств",
+   "name_en": "Sensory Amplifier",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 5,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Sensory Amplifier»."
+  },
+  {
+   "id": "spellhand_fleeting_defect",
+   "name": "Мимолётный изъян",
+   "name_en": "Fleeting Defect",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "circumstance"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "circumstance"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "circumstance"
+    }
+   ],
+   "text": "Статус заклинания «Fleeting Defect»."
+  },
+  {
+   "id": "spellhand_tears_to_wine",
+   "name": "Слёзы в вино",
+   "name_en": "Tears To Wine",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:appraisal",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:decipher",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:mechanics",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:forgery",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:search",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:magic_art",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:linguistics",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_magic",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_engineering",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_monsters",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_geo_econ",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_history",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_culture",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_nature",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_politics",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_religion",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_war",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_planes",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:know_it",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:medicine",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:craft_1",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:craft_2",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:craft_3",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:first_aid",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:perception",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:empathy",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:survival",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:self_hypnosis",
+     "value": "2+3*min(1,level/9)+5*min(1,level/15)",
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Tears To Wine»."
+  },
+  {
+   "id": "spellauto_heckle",
+   "name": "Насмешки",
+   "name_en": "Heckle",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:appraisal",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:decipher",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:mechanics",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_1",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_2",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_3",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:forgery",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:search",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:magic_art",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:linguistics",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_magic",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_engineering",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_monsters",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_geo_econ",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_history",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_culture",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_nature",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_politics",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_religion",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_war",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_planes",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_it",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:medicine",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:first_aid",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:perception",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:empathy",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:survival",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:self_hypnosis",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:bluff",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:disguise",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:animal_handling",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:acting",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:weapon_tricks",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:magic_devices",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Heckle»."
+  },
+  {
+   "id": "spellhand_hidden_blades",
+   "name": "Скрытые клинки",
+   "name_en": "Hidden Blades",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:sleight",
+     "value": 20,
+     "btype": "flat",
+     "situational": "спрятать это оружие"
+    },
+    {
+     "target": "skill:bluff",
+     "value": 5,
+     "btype": "circumstance",
+     "situational": "финт этим оружием"
+    }
+   ],
+   "text": "Статус заклинания «Hidden Blades»."
+  },
+  {
+   "id": "spellhand_assumed_likeness",
+   "name": "Принятое сходство",
+   "name_en": "Assumed Likeness",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:disguise",
+     "value": 10,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:disguise",
+     "value": -5,
+     "btype": "flat",
+     "situational": "пока не поняли, кем вас видят"
+    }
+   ],
+   "text": "Статус заклинания «Assumed Likeness»."
+  },
+  {
+   "id": "spellhand_garrulous_grin",
+   "name": "Болтливая ухмылка",
+   "name_en": "Garrulous Grin",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": -4,
+     "btype": "flat",
+     "situational": "убеждать в правде"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": -4,
+     "btype": "flat",
+     "situational": "убеждать и менять отношение"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": -4,
+     "btype": "flat",
+     "situational": "менять отношение"
+    }
+   ],
+   "text": "Статус заклинания «Garrulous Grin»."
+  },
+  {
+   "id": "spellhand_absurdity",
+   "name": "Абсурдность",
+   "name_en": "Absurdity",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:empathy",
+     "value": -10,
+     "btype": "flat",
+     "situational": "заметить угрозу или избежать внезапности"
+    },
+    {
+     "target": "initiative",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Absurdity»."
+  },
+  {
+   "id": "spellhand_holy_javelin",
+   "name": "Святое копьё",
+   "name_en": "Holy Javelin",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Holy Javelin»."
+  },
+  {
+   "id": "spellhand_sense_madness",
+   "name": "Чутьё безумия",
+   "name_en": "Sense Madness",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:magic_art",
+     "value": 4,
+     "btype": "flat",
+     "situational": "эффекты безумия"
+    }
+   ],
+   "text": "Статус заклинания «Sense Madness»."
+  },
+  {
+   "id": "spellhand_stave_off_corruption",
+   "name": "Сдержать порчу",
+   "name_en": "Stave Off Corruption",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "против развития порчи"
+    }
+   ],
+   "text": "Статус заклинания «Stave Off Corruption»."
+  },
+  {
+   "id": "spellhand_crafter_s_nightmare",
+   "name": "Кошмар мастера",
+   "name_en": "Crafter's Nightmare",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:craft_1",
+     "value": -5,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_2",
+     "value": -5,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_3",
+     "value": -5,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Crafter's Nightmare»."
+  },
+  {
+   "id": "spellhand_unsettling_presence",
+   "name": "Тревожное присутствие",
+   "name_en": "Unsettling Presence",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:animal_handling",
+     "value": -4,
+     "btype": "flat",
+     "situational": "с постоянными спутниками"
+    }
+   ],
+   "text": "Статус заклинания «Unsettling Presence»."
+  },
+  {
+   "id": "spellhand_aura_of_distraction",
+   "name": "Аура отвлечения",
+   "name_en": "Aura Of Distraction",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:concentration",
+     "value": -5,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Aura Of Distraction»."
+  },
+  {
+   "id": "spellhand_thought_worm_i",
+   "name": "Червь мысли I",
+   "name_en": "Thought Worm I",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save:will",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против влияния на разум"
+    }
+   ],
+   "text": "Статус заклинания «Thought Worm I»."
+  },
+  {
+   "id": "spellhand_radiation_ward",
+   "name": "Защита от радиации",
+   "name_en": "Radiation Ward",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "flat",
+     "situational": "против радиации"
+    }
+   ],
+   "text": "Статус заклинания «Radiation Ward»."
+  },
+  {
+   "id": "spellhand_intensify_psyche",
+   "name": "Усиление психики",
+   "name_en": "Intensify Psyche",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:diplomacy",
+     "value": 2,
+     "btype": "competence"
+    },
+    {
+     "target": "skill:animal_handling",
+     "value": 2,
+     "btype": "competence"
+    },
+    {
+     "target": "skill:acting",
+     "value": 2,
+     "btype": "competence"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 2,
+     "btype": "competence"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против эмоций и боли"
+    }
+   ],
+   "text": "Статус заклинания «Intensify Psyche»."
+  },
+  {
+   "id": "spellhand_alluring_spores",
+   "name": "Манящие споры",
+   "name_en": "Alluring Spores",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": -1,
+     "btype": "flat",
+     "situational": "против ваших очарований"
+    }
+   ],
+   "text": "Статус заклинания «Alluring Spores»."
+  },
+  {
+   "id": "spellhand_aldori_alacrity",
+   "name": "Проворство Алдори",
+   "name_en": "Aldori Alacrity",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "speed",
+     "value": 10,
+     "btype": "enhancement"
+    },
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "dodge"
+    }
+   ],
+   "text": "Статус заклинания «Aldori Alacrity»."
+  },
+  {
+   "id": "spellhand_tieldlara_s_feint",
+   "name": "Финт Тьельдлары",
+   "name_en": "Tieldlara's Feint",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmd",
+     "value": "-(level/2)",
+     "btype": "flat",
+     "situational": "ваши грязный приём, захват, кража"
+    },
+    {
+     "target": "skill:concentration",
+     "value": "-(level/2)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Tieldlara's Feint»."
+  },
+  {
+   "id": "spellhand_suppress_charms_and_compulsions",
+   "name": "Подавление очарований и принуждений",
+   "name_en": "Suppress Charms And Compulsions",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "morale",
+     "situational": "против очарования и принуждения"
+    }
+   ],
+   "text": "Статус заклинания «Suppress Charms And Compulsions»."
+  },
+  {
+   "id": "spellhand_alpha_instinct",
+   "name": "Инстинкт вожака",
+   "name_en": "Alpha Instinct",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:animal_handling",
+     "value": 2,
+     "btype": "morale"
+    }
+   ],
+   "text": "Статус заклинания «Alpha Instinct»."
+  },
+  {
+   "id": "spellhand_winter_grasp",
+   "name": "Зимняя хватка",
+   "name_en": "Winter Grasp",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против заклинаний холода"
+    }
+   ],
+   "text": "Статус заклинания «Winter Grasp»."
+  },
+  {
+   "id": "spellhand_qlippoth_appearance",
+   "name": "Облик клиппота",
+   "name_en": "Qlippoth Appearance",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:intimidate",
+     "value": 4,
+     "btype": "circumstance"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": -4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Qlippoth Appearance»."
+  },
+  {
+   "id": "spellhand_waters_of_lamashtu",
+   "name": "Воды Ламашту",
+   "name_en": "Waters Of Lamashtu",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "damage",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Waters Of Lamashtu»."
+  },
+  {
+   "id": "spellhand_chant",
+   "name": "Песнопение",
+   "name_en": "Chant",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "luck"
+    },
+    {
+     "target": "damage",
+     "value": 1,
+     "btype": "luck"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "luck"
+    },
+    {
+     "target": "skill",
+     "value": 1,
+     "btype": "luck"
+    }
+   ],
+   "text": "Статус заклинания «Chant»."
+  },
+  {
+   "id": "spellhand_chant_foe",
+   "name": "Песнопение (врагу)",
+   "name_en": "Chant",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "damage",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Chant»."
+  },
+  {
+   "id": "spellhand_righteous_condemnation",
+   "name": "Праведное осуждение",
+   "name_en": "Righteous Condemnation",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:appraisal",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:decipher",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:mechanics",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_1",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_2",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:craft_3",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:forgery",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:search",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:magic_art",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:linguistics",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_magic",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_engineering",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_monsters",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_geo_econ",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_history",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_culture",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_nature",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_politics",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_religion",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_war",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_planes",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:know_it",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:medicine",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:first_aid",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:perception",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:empathy",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:survival",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:self_hypnosis",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:bluff",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:disguise",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:animal_handling",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:acting",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:weapon_tricks",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:magic_devices",
+     "value": -4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Righteous Condemnation»."
+  },
+  {
+   "id": "spellhand_blink",
+   "name": "Мерцание",
+   "name_en": "Blink",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "flat",
+     "situational": "против не видящих невидимое"
+    }
+   ],
+   "text": "Статус заклинания «Blink»."
+  },
+  {
+   "id": "spellhand_glibness",
+   "name": "Бойкость",
+   "name_en": "Glibness",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 20,
+     "btype": "flat",
+     "situational": "убедить в правдивости слов"
+    }
+   ],
+   "text": "Статус заклинания «Glibness»."
+  },
+  {
+   "id": "spellhand_good_hope",
+   "name": "Добрая надежда",
+   "name_en": "Good Hope",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "damage",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "skill",
+     "value": 2,
+     "btype": "morale"
+    }
+   ],
+   "text": "Статус заклинания «Good Hope»."
+  },
+  {
+   "id": "spellhand_prayer",
+   "name": "Молитва",
+   "name_en": "Prayer",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "luck"
+    },
+    {
+     "target": "damage",
+     "value": 1,
+     "btype": "luck"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "luck"
+    },
+    {
+     "target": "skill",
+     "value": 1,
+     "btype": "luck"
+    }
+   ],
+   "text": "Статус заклинания «Prayer»."
+  },
+  {
+   "id": "spellhand_prayer_foe",
+   "name": "Молитва (врагу)",
+   "name_en": "Prayer",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "damage",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -1,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Prayer»."
+  },
+  {
+   "id": "spellauto_rage",
+   "name": "Ярость",
+   "name_en": "Rage",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "stat:con",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "save:will",
+     "value": 1,
+     "btype": "morale"
+    },
+    {
+     "target": "ac",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Rage»."
+  },
+  {
+   "id": "spellhand_blood_rage",
+   "name": "Кровавая ярость",
+   "name_en": "Blood Rage",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": "min(10,2*events)",
+     "btype": "morale"
+    },
+    {
+     "target": "ac",
+     "value": "-min(5,events)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Blood Rage»."
+  },
+  {
+   "id": "spellhand_aspect_of_the_stag",
+   "name": "Облик оленя",
+   "name_en": "Aspect of the Stag",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "dodge",
+     "situational": "против атак по возможности"
+    },
+    {
+     "target": "speed",
+     "value": 20,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Aspect of the Stag»."
+  },
+  {
+   "id": "spellhand_cloak_of_winds",
+   "name": "Плащ ветров",
+   "name_en": "Cloak of Winds",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 4,
+     "btype": "flat",
+     "situational": "против дальних атак"
+    }
+   ],
+   "text": "Статус заклинания «Cloak of Winds»."
+  },
+  {
+   "id": "spellhand_holy_whisper",
+   "name": "Святой шёпот",
+   "name_en": "Holy Whisper",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "sacred"
+    },
+    {
+     "target": "damage",
+     "value": 2,
+     "btype": "sacred"
+    }
+   ],
+   "text": "Статус заклинания «Holy Whisper»."
+  },
+  {
+   "id": "spellhand_nature_s_exile",
+   "name": "Изгнанник природы",
+   "name_en": "Nature's Exile",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:survival",
+     "value": -10,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Nature's Exile»."
+  },
+  {
+   "id": "spellhand_pain_strike",
+   "name": "Удар боли",
+   "name_en": "Pain Strike",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "damage",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Pain Strike»."
+  },
+  {
+   "id": "spellauto_retribution",
+   "name": "Возмездие",
+   "name_en": "Retribution",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Retribution»."
+  },
+  {
+   "id": "spellhand_ward_the_faithful",
+   "name": "Охрана верных",
+   "name_en": "Ward the Faithful",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": "2+min(1,level/12)+min(1,level/18)",
+     "btype": "deflection"
+    },
+    {
+     "target": "save",
+     "value": "2+min(1,level/12)+min(1,level/18)",
+     "btype": "resistance"
+    }
+   ],
+   "text": "Статус заклинания «Ward the Faithful»."
+  },
+  {
+   "id": "spellhand_wrathful_mantle",
+   "name": "Гневная мантия",
+   "name_en": "Wrathful Mantle",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": "min(5,level/4)",
+     "btype": "resistance"
+    }
+   ],
+   "text": "Статус заклинания «Wrathful Mantle»."
+  },
+  {
+   "id": "spellhand_archon_s_aura",
+   "name": "Аура архонта",
+   "name_en": "Archon's Aura",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "ac",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Archon's Aura»."
+  },
+  {
+   "id": "spellhand_blessing_of_the_mole",
+   "name": "Благословение крота",
+   "name_en": "Blessing of the Mole",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 2,
+     "btype": "competence"
+    }
+   ],
+   "text": "Статус заклинания «Blessing of the Mole»."
+  },
+  {
+   "id": "spellhand_howling_agony",
+   "name": "Воющая агония",
+   "name_en": "Howling Agony",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "damage",
+     "value": -2,
+     "btype": "flat",
+     "situational": "только ближний бой"
+    },
+    {
+     "target": "save:ref",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Howling Agony»."
+  },
+  {
+   "id": "spellhand_vision_of_hell",
+   "name": "Видение ада",
+   "name_en": "Vision of Hell",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против страха (вдобавок)"
+    }
+   ],
+   "text": "Статус заклинания «Vision of Hell»."
+  },
+  {
+   "id": "spellhand_martial_marionette",
+   "name": "Боевая марионетка",
+   "name_en": "Martial Marionette",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat",
+     "situational": "только атаки по кастующему"
+    }
+   ],
+   "text": "Статус заклинания «Martial Marionette»."
+  },
+  {
+   "id": "spellhand_shining_cord",
+   "name": "Сияющая нить",
+   "name_en": "Shining Cord",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 5,
+     "btype": "insight",
+     "situational": "против цели"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 5,
+     "btype": "insight",
+     "situational": "против цели"
+    },
+    {
+     "target": "skill:magic_art",
+     "value": 5,
+     "btype": "insight",
+     "situational": "контрзаклинание против цели"
+    },
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "dodge",
+     "situational": "против атак цели"
+    }
+   ],
+   "text": "Статус заклинания «Shining Cord»."
+  },
+  {
+   "id": "spellhand_vex_giant",
+   "name": "Досадить великану",
+   "name_en": "Vex Giant",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmb",
+     "value": 4,
+     "btype": "insight",
+     "situational": "против выбранного крупного врага"
+    }
+   ],
+   "text": "Статус заклинания «Vex Giant»."
+  },
+  {
+   "id": "spellhand_deadly_juggernaut",
+   "name": "Смертоносный джаггернаут",
+   "name_en": "Deadly Juggernaut",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack_melee",
+     "value": "min(5,events)",
+     "btype": "luck"
+    },
+    {
+     "target": "damage",
+     "value": "min(5,events)",
+     "btype": "luck",
+     "situational": "только ближний бой"
+    },
+    {
+     "target": "skill:athletics",
+     "value": "min(5,events)",
+     "btype": "luck"
+    },
+    {
+     "target": "dr",
+     "value": "min(10,2*events)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Deadly Juggernaut»."
+  },
+  {
+   "id": "spellhand_hostile_levitation",
+   "name": "Враждебная левитация",
+   "name_en": "Hostile Levitation",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmd",
+     "value": -4,
+     "btype": "flat",
+     "situational": "против толчка, оттаскивания, перемещения"
+    },
+    {
+     "target": "attack",
+     "value": "-min(5,events)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Hostile Levitation»."
+  },
+  {
+   "id": "spellhand_resinous_skin",
+   "name": "Смоляная кожа",
+   "name_en": "Resinous Skin",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmd",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "против разоружения"
+    },
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "против выронить из рук"
+    },
+    {
+     "target": "maneuver:grapple",
+     "value": 2,
+     "btype": "circumstance"
+    }
+   ],
+   "text": "Статус заклинания «Resinous Skin»."
+  },
+  {
+   "id": "spellhand_unravel_destiny",
+   "name": "Распутать судьбу",
+   "name_en": "Unravel Destiny",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "-2*stacks",
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": "-2*stacks",
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": "-2*stacks",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Unravel Destiny»."
+  },
+  {
+   "id": "spellhand_paragon_surge",
+   "name": "Всплеск совершенства",
+   "name_en": "Paragon Surge",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": 2,
+     "btype": "enhancement"
+    },
+    {
+     "target": "stat:int",
+     "value": 2,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Paragon Surge»."
+  },
+  {
+   "id": "spellhand_fearsome_duplicate",
+   "name": "Пугающий двойник",
+   "name_en": "Fearsome Duplicate",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:intimidate",
+     "value": 2,
+     "btype": "competence",
+     "situational": "через двойника"
+    },
+    {
+     "target": "skill:perception",
+     "value": -4,
+     "btype": "flat",
+     "situational": "пока управляете двойником"
+    }
+   ],
+   "text": "Статус заклинания «Fearsome Duplicate»."
+  },
+  {
+   "id": "spellhand_ancestral_regression",
+   "name": "Возврат к предкам",
+   "name_en": "Ancestral Regression",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:disguise",
+     "value": 10,
+     "btype": "flat",
+     "situational": "выдать себя за эльфа"
+    }
+   ],
+   "text": "Статус заклинания «Ancestral Regression»."
+  },
+  {
+   "id": "spellhand_blood_scent",
+   "name": "Запах крови",
+   "name_en": "Blood Scent",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "morale",
+     "situational": "орки и в ярости против учуянных"
+    },
+    {
+     "target": "damage",
+     "value": 2,
+     "btype": "morale",
+     "situational": "орки и в ярости против учуянных"
+    }
+   ],
+   "text": "Статус заклинания «Blood Scent»."
+  },
+  {
+   "id": "spellhand_beacon_of_luck",
+   "name": "Маяк удачи",
+   "name_en": "Beacon Of Luck",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "sacred"
+    }
+   ],
+   "text": "Статус заклинания «Beacon Of Luck»."
+  },
+  {
+   "id": "spellhand_anchored_step",
+   "name": "Якорный шаг",
+   "name_en": "Anchored Step",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmd",
+     "value": 10,
+     "btype": "flat",
+     "situational": "против сдвига и сбивания"
+    },
+    {
+     "target": "speed",
+     "value": -10,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Anchored Step»."
+  },
+  {
+   "id": "spellhand_font_of_spirit_magic",
+   "name": "Источник магии духов",
+   "name_en": "Font Of Spirit Magic",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:concentration",
+     "value": 2,
+     "btype": "sacred",
+     "situational": "заклинания магии духов"
+    }
+   ],
+   "text": "Статус заклинания «Font Of Spirit Magic»."
+  },
+  {
+   "id": "spellhand_stunning_barrier_greater",
+   "name": "Великий оглушающий барьер",
+   "name_en": "Stunning Barrier, Greater",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "deflection"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "resistance"
+    }
+   ],
+   "text": "Статус заклинания «Stunning Barrier, Greater»."
+  },
+  {
+   "id": "spellauto_unliving_rage",
+   "name": "Ярость неживого",
+   "name_en": "Unliving Rage",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "profane"
+    },
+    {
+     "target": "stat:cha",
+     "value": 2,
+     "btype": "profane"
+    },
+    {
+     "target": "save:will",
+     "value": 1,
+     "btype": "profane"
+    },
+    {
+     "target": "ac",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Unliving Rage»."
+  },
+  {
+   "id": "spellhand_aura_of_cannibalism",
+   "name": "Аура каннибализма",
+   "name_en": "Aura Of Cannibalism",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "competence",
+     "situational": "врем. хиты 5+ (при 15+: +2)"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "competence",
+     "situational": "врем. хиты 5+ (при 15+: +2)"
+    },
+    {
+     "target": "skill",
+     "value": 1,
+     "btype": "competence",
+     "situational": "врем. хиты 5+ (при 15+: +2)"
+    }
+   ],
+   "text": "Статус заклинания «Aura Of Cannibalism»."
+  },
+  {
+   "id": "spellhand_titanic_anchoring",
+   "name": "Титаническая опора",
+   "name_en": "Titanic Anchoring",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmd",
+     "value": 10,
+     "btype": "flat",
+     "situational": "против существ крупнее вас"
+    }
+   ],
+   "text": "Статус заклинания «Titanic Anchoring»."
+  },
+  {
+   "id": "spellhand_aura_of_inviolate_ownership",
+   "name": "Аура неприкосновенной собственности",
+   "name_en": "Aura Of Inviolate Ownership",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "cmd",
+     "value": 20,
+     "btype": "flat",
+     "situational": "против разоружения и кражи"
+    }
+   ],
+   "text": "Статус заклинания «Aura Of Inviolate Ownership»."
+  },
+  {
+   "id": "spellhand_puzzle_box",
+   "name": "Шкатулка-головоломка",
+   "name_en": "Puzzle Box",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill",
+     "value": -5,
+     "btype": "flat",
+     "situational": "проверки с такими предметами"
+    }
+   ],
+   "text": "Статус заклинания «Puzzle Box»."
+  },
+  {
+   "id": "spellhand_contagious_zeal",
+   "name": "Заразительное рвение",
+   "name_en": "Contagious Zeal",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "damage",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "morale",
+     "situational": "против страха"
+    }
+   ],
+   "one_shot": [
+    {
+     "resource": "temp_hp",
+     "dice": "1d6"
+    }
+   ],
+   "text": "Статус заклинания «Contagious Zeal»."
+  },
+  {
+   "id": "spellhand_synesthesia",
+   "name": "Синестезия",
+   "name_en": "Synesthesia",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "save:ref",
+     "value": -4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Synesthesia»."
+  },
+  {
+   "id": "spellhand_fleshwarping_swarm",
+   "name": "Изменяющий рой",
+   "name_en": "Fleshwarping Swarm",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": -4,
+     "btype": "flat",
+     "situational": "против превращений"
+    }
+   ],
+   "text": "Статус заклинания «Fleshwarping Swarm»."
+  },
+  {
+   "id": "spellhand_overlook",
+   "name": "Проглядеть",
+   "name_en": "Overlook",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 20,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Overlook»."
+  },
+  {
+   "id": "spellhand_respectful_quiet",
+   "name": "Почтительная тишина",
+   "name_en": "Respectful Quiet",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 10,
+     "btype": "circumstance"
+    }
+   ],
+   "text": "Статус заклинания «Respectful Quiet»."
+  },
+  {
+   "id": "spellhand_psychic_leech",
+   "name": "Психическая пиявка",
+   "name_en": "Psychic Leech",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "enhancement"
+    },
+    {
+     "target": "stat:dex",
+     "value": 2,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Psychic Leech»."
+  },
+  {
+   "id": "spellhand_evaluator_s_lens",
+   "name": "Линза оценщика",
+   "name_en": "Evaluator's Lens",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:appraisal",
+     "value": 10,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Evaluator's Lens»."
+  },
+  {
+   "id": "spellhand_golden_guise",
+   "name": "Золотой облик",
+   "name_en": "Golden Guise",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "damage",
+     "value": -2,
+     "btype": "flat",
+     "situational": "колющим или рубящим золотым оружием"
+    },
+    {
+     "target": "armor_skill_penalty",
+     "value": -2,
+     "btype": "flat",
+     "situational": "золотой доспех"
+    },
+    {
+     "target": "ac",
+     "value": -2,
+     "btype": "flat",
+     "situational": "золотой доспех или щит"
+    }
+   ],
+   "text": "Статус заклинания «Golden Guise»."
+  },
+  {
+   "id": "spellhand_find_fault",
+   "name": "Найти изъян",
+   "name_en": "Find Fault",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 5,
+     "btype": "insight",
+     "situational": "только первая атака по этой цели"
+    }
+   ],
+   "text": "Статус заклинания «Find Fault»."
+  },
+  {
+   "id": "spellauto_perfect_placement",
+   "name": "Идеальное положение",
+   "name_en": "Perfect Placement",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "insight"
+    },
+    {
+     "target": "save:ref",
+     "value": 1,
+     "btype": "insight"
+    },
+    {
+     "target": "ac",
+     "value": 3,
+     "btype": "insight",
+     "situational": "против атак по возможности"
+    }
+   ],
+   "text": "Статус заклинания «Perfect Placement»."
+  },
+  {
+   "id": "spellhand_stage_fright",
+   "name": "Страх сцены",
+   "name_en": "Stage Fright",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill",
+     "value": -4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Stage Fright»."
+  },
+  {
+   "id": "spellhand_first_world_revisions",
+   "name": "Правки Первого мира",
+   "name_en": "First World Revisions",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:disguise",
+     "value": 20,
+     "btype": "flat",
+     "situational": "выдать себя за гнома"
+    }
+   ],
+   "text": "Статус заклинания «First World Revisions»."
+  },
+  {
+   "id": "spellhand_spotlight",
+   "name": "Луч прожектора",
+   "name_en": "Spotlight",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": -20,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Spotlight»."
+  },
+  {
+   "id": "spellhand_detect_anxieties",
+   "name": "Обнаружение тревог",
+   "name_en": "Detect Anxieties",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:intimidate",
+     "value": 2,
+     "btype": "flat",
+     "situational": "играя на тревоге цели"
+    }
+   ],
+   "text": "Статус заклинания «Detect Anxieties»."
+  },
+  {
+   "id": "spellhand_detect_desires",
+   "name": "Обнаружение желаний",
+   "name_en": "Detect Desires",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:diplomacy",
+     "value": 2,
+     "btype": "circumstance",
+     "situational": "играя на желании цели"
+    }
+   ],
+   "text": "Статус заклинания «Detect Desires»."
+  },
+  {
+   "id": "spellhand_open_book",
+   "name": "Открытая книга",
+   "name_en": "Open Book",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "против прорицаний"
+    }
+   ],
+   "text": "Статус заклинания «Open Book»."
+  },
+  {
+   "id": "spellhand_apsu_s_shining_scales",
+   "name": "Сияющая чешуя Апсу",
+   "name_en": "Apsu's Shining Scales",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 5,
+     "btype": "armor"
+    }
+   ],
+   "text": "Статус заклинания «Apsu's Shining Scales»."
+  },
+  {
+   "id": "spellhand_assume_appearance",
+   "name": "Принять облик",
+   "name_en": "Assume Appearance",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:disguise",
+     "value": 10,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Assume Appearance»."
+  },
+  {
+   "id": "spellhand_see_beyond",
+   "name": "Взгляд за грань",
+   "name_en": "See Beyond",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 5,
+     "btype": "circumstance"
+    },
+    {
+     "target": "skill:perception",
+     "value": 10,
+     "btype": "circumstance",
+     "situational": "невидимое, бестелесное, эфирное"
+    }
+   ],
+   "text": "Статус заклинания «See Beyond»."
+  },
+  {
+   "id": "spellhand_free_spirit",
+   "name": "Свободный дух",
+   "name_en": "Free Spirit",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "flat",
+     "situational": "против страха"
+    },
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Free Spirit»."
+  },
+  {
+   "id": "spellhand_gullibility",
+   "name": "Доверчивость",
+   "name_en": "Gullibility",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:empathy",
+     "value": -10,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Gullibility»."
+  },
+  {
+   "id": "spellhand_virulent_miasma",
+   "name": "Ядовитые миазмы",
+   "name_en": "Virulent Miasma",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": -4,
+     "btype": "flat",
+     "situational": "против болезней"
+    }
+   ],
+   "text": "Статус заклинания «Virulent Miasma»."
+  },
+  {
+   "id": "spellhand_shroud_of_innocuity",
+   "name": "Покров безобидности",
+   "name_en": "Shroud Of Innocuity",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:diplomacy",
+     "value": 2,
+     "btype": "flat",
+     "situational": "с теми, кто не под чарами"
+    }
+   ],
+   "text": "Статус заклинания «Shroud Of Innocuity»."
+  },
+  {
+   "id": "spellhand_guarding_knowledge",
+   "name": "Охраняющее знание",
+   "name_en": "Guarding Knowledge",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "insight",
+     "situational": "против выбранной особой атаки"
+    }
+   ],
+   "text": "Статус заклинания «Guarding Knowledge»."
+  },
+  {
+   "id": "spellhand_barghest_feast",
+   "name": "Пир баргеста",
+   "name_en": "Barghest Feast",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "min(5,events)",
+     "btype": "profane"
+    },
+    {
+     "target": "save",
+     "value": "min(5,events)",
+     "btype": "profane"
+    },
+    {
+     "target": "skill",
+     "value": "min(5,events)",
+     "btype": "profane"
+    }
+   ],
+   "text": "Статус заклинания «Barghest Feast»."
+  },
+  {
+   "id": "spellhand_sebaceous_twin",
+   "name": "Сальный близнец",
+   "name_en": "Sebaceous Twin",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:acrobatics",
+     "value": -2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:athletics",
+     "value": -2,
+     "btype": "flat",
+     "situational": "лазание"
+    },
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat",
+     "situational": "в раунд проваленной Стойкости (недомогание)"
+    },
+    {
+     "target": "damage",
+     "value": -2,
+     "btype": "flat",
+     "situational": "в раунд проваленной Стойкости"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "btype": "flat",
+     "situational": "в раунд проваленной Стойкости"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat",
+     "situational": "в раунд проваленной Стойкости"
+    }
+   ],
+   "text": "Статус заклинания «Sebaceous Twin»."
+  },
+  {
+   "id": "spellhand_forest_s_sense",
+   "name": "Чутьё леса",
+   "name_en": "Forest's Sense",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:survival",
+     "value": 5,
+     "btype": "insight",
+     "situational": "выслеживать почуянных"
+    }
+   ],
+   "text": "Статус заклинания «Forest's Sense»."
+  },
+  {
+   "id": "spellhand_fly",
+   "name": "Полёт",
+   "name_en": "Fly",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "move:fly",
+     "value": 60,
+     "btype": "flat",
+     "note": "40 в средней/тяжёлой броне или под нагрузкой"
+    },
+    {
+     "target": "skill:flight",
+     "value": "level/2",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Fly»."
+  },
+  {
+   "id": "spellhand_longstrider",
+   "name": "Скороход",
+   "name_en": "Longstrider",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "speed",
+     "value": 10,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Longstrider»."
+  },
+  {
+   "id": "spellhand_spider_climb",
+   "name": "Паучье лазание",
+   "name_en": "Spider Climb",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "move:climb",
+     "value": 20,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:athletics",
+     "value": 8,
+     "btype": "racial",
+     "situational": "лазание"
+    }
+   ],
+   "text": "Статус заклинания «Spider Climb»."
+  },
+  {
+   "id": "spellhand_ape_walk",
+   "name": "Обезьянья походка",
+   "name_en": "Ape Walk",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "move:climb",
+     "value": 30,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:athletics",
+     "value": 8,
+     "btype": "racial",
+     "situational": "лазание"
+    }
+   ],
+   "text": "Статус заклинания «Ape Walk»."
+  },
+  {
+   "id": "spellhand_defile_armor",
+   "name": "Осквернение доспеха",
+   "name_en": "Defile Armor",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "dr",
+     "value": 5,
+     "btype": "flat",
+     "situational": "пока действует суждение или кара",
+     "note": "добро"
+    }
+   ],
+   "text": "Статус заклинания «Defile Armor»."
+  },
+  {
+   "id": "spellhand_slipstream",
+   "name": "Попутный поток",
+   "name_en": "Slipstream",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "speed",
+     "value": 10,
+     "btype": "flat",
+     "note": "под уклон +20, в гору 0"
+    },
+    {
+     "target": "move:swim",
+     "value": 20,
+     "btype": "flat",
+     "note": "если плавание уже есть: +20 к нему"
+    }
+   ],
+   "text": "Статус заклинания «Slipstream»."
+  },
+  {
+   "id": "spellhand_burrow",
+   "name": "Рытьё",
+   "name_en": "Burrow",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "move:burrow",
+     "value": 15,
+     "btype": "flat",
+     "note": "10 в средней/тяжёлой броне или под нагрузкой; камень 5"
+    }
+   ],
+   "text": "Статус заклинания «Burrow»."
+  },
+  {
+   "id": "spellhand_burst_of_speed",
+   "name": "Рывок скорости",
+   "name_en": "Burst of Speed",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "speed",
+     "value": 20,
+     "btype": "flat",
+     "note": "+10 в средней/тяжёлой броне"
+    }
+   ],
+   "text": "Статус заклинания «Burst of Speed»."
+  },
+  {
+   "id": "spellhand_haunted_fey_aspect",
+   "name": "Облик безумной феи",
+   "name_en": "Haunted Fey Aspect",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "dr",
+     "value": 1,
+     "btype": "flat",
+     "situational": "против одного выбранного противника",
+     "note": "холодное железо"
+    }
+   ],
+   "text": "Статус заклинания «Haunted Fey Aspect»."
+  },
+  {
+   "id": "spellhand_death_from_below",
+   "name": "Смерть снизу",
+   "name_en": "Death From Below",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": "level/3",
+     "btype": "dodge",
+     "situational": "против более крупных: +1 за категорию разницы, не больше этого числа"
+    }
+   ],
+   "text": "Статус заклинания «Death From Below»."
+  },
+  {
+   "id": "spellhand_enemy_s_heart",
+   "name": "Сердце врага",
+   "name_en": "Enemy's Heart",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "profane"
+    }
+   ],
+   "one_shot": [
+    {
+     "resource": "temp_hp",
+     "dice": "1d8"
+    }
+   ],
+   "text": "Статус заклинания «Enemy's Heart»."
+  },
+  {
+   "id": "spellhand_angelic_aspect_lesser",
+   "name": "Малый ангельский облик",
+   "name_en": "Angelic Aspect, Lesser",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:acid",
+     "value": 5,
+     "btype": "flat"
+    },
+    {
+     "target": "resist:cold",
+     "value": 5,
+     "btype": "flat"
+    },
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "deflection",
+     "situational": "против злых"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "resistance",
+     "situational": "против злых"
+    }
+   ],
+   "text": "Статус заклинания «Angelic Aspect, Lesser»."
+  },
+  {
+   "id": "spellhand_firebelly",
+   "name": "Огненное брюхо",
+   "name_en": "Firebelly",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:fire",
+     "value": 5,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Firebelly»."
+  },
+  {
+   "id": "spellhand_longstrider_greater",
+   "name": "Великий скороход",
+   "name_en": "Longstrider, Greater",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "speed",
+     "value": 20,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Longstrider, Greater»."
+  },
+  {
+   "id": "spellhand_raven_s_flight",
+   "name": "Полёт ворона",
+   "name_en": "Raven's Flight",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "move:fly",
+     "value": 50,
+     "btype": "flat",
+     "note": "хорошая манёвренность"
+    }
+   ],
+   "text": "Статус заклинания «Raven's Flight»."
+  },
+  {
+   "id": "spellhand_zephyr_s_fleetness",
+   "name": "Быстрота зефира",
+   "name_en": "Zephyr's Fleetness",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "speed",
+     "value": 30,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Zephyr's Fleetness»."
+  },
+  {
+   "id": "spellhand_guardian_monument_lesser",
+   "name": "Малый монумент-страж",
+   "name_en": "Guardian Monument, Lesser",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "dr",
+     "value": 2,
+     "btype": "flat",
+     "note": "магия"
+    }
+   ],
+   "text": "Статус заклинания «Guardian Monument, Lesser»."
+  },
+  {
+   "id": "spellhand_shield_of_wings",
+   "name": "Щит крыльев",
+   "name_en": "Shield Of Wings",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "move:fly",
+     "value": 50,
+     "btype": "flat",
+     "note": "средняя манёвренность; -10 за каждое потерянное крыло"
+    }
+   ],
+   "text": "Статус заклинания «Shield Of Wings»."
+  },
+  {
+   "id": "spellhand_dousing_rain",
+   "name": "Гасящий дождь",
+   "name_en": "Dousing Rain",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:fire",
+     "value": "5+5*(level/6)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Dousing Rain»."
+  },
+  {
+   "id": "spellhand_huntmaster_s_spear",
+   "name": "Копьё ловчего",
+   "name_en": "Huntmaster's Spear",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "enhancement",
+     "situational": "этим копьём против выбранного вида"
+    },
+    {
+     "target": "damage",
+     "value": 1,
+     "btype": "enhancement",
+     "situational": "этим копьём против выбранного вида"
+    },
+    {
+     "target": "speed",
+     "value": 30,
+     "btype": "enhancement",
+     "situational": "в рывке при разрядке копья"
+    }
+   ],
+   "text": "Статус заклинания «Huntmaster's Spear»."
+  },
+  {
+   "id": "spellhand_resist_energy_fire",
+   "name": "Сопротивление энергии: огонь",
+   "name_en": "Resist Energy",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:fire",
+     "value": "10+10*min(1,level/7)+10*min(1,level/11)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Resist Energy»."
+  },
+  {
+   "id": "spellhand_resist_energy_cold",
+   "name": "Сопротивление энергии: холод",
+   "name_en": "Resist Energy",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:cold",
+     "value": "10+10*min(1,level/7)+10*min(1,level/11)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Resist Energy»."
+  },
+  {
+   "id": "spellhand_resist_energy_electricity",
+   "name": "Сопротивление энергии: электричество",
+   "name_en": "Resist Energy",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:lightning",
+     "value": "10+10*min(1,level/7)+10*min(1,level/11)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Resist Energy»."
+  },
+  {
+   "id": "spellhand_resist_energy_acid",
+   "name": "Сопротивление энергии: кислота",
+   "name_en": "Resist Energy",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:acid",
+     "value": "10+10*min(1,level/7)+10*min(1,level/11)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Resist Energy»."
+  },
+  {
+   "id": "spellhand_resist_energy_sonic",
+   "name": "Сопротивление энергии: звук",
+   "name_en": "Resist Energy",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:sound",
+     "value": "10+10*min(1,level/7)+10*min(1,level/11)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Resist Energy»."
+  },
+  {
+   "id": "spellhand_resist_energy_communal_fire",
+   "name": "Общее сопротивление энергии: огонь",
+   "name_en": "Resist Energy, Communal",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:fire",
+     "value": "10+10*min(1,level/7)+10*min(1,level/11)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Resist Energy, Communal»."
+  },
+  {
+   "id": "spellhand_resist_energy_communal_cold",
+   "name": "Общее сопротивление энергии: холод",
+   "name_en": "Resist Energy, Communal",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:cold",
+     "value": "10+10*min(1,level/7)+10*min(1,level/11)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Resist Energy, Communal»."
+  },
+  {
+   "id": "spellhand_resist_energy_communal_electricity",
+   "name": "Общее сопротивление энергии: электричество",
+   "name_en": "Resist Energy, Communal",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:lightning",
+     "value": "10+10*min(1,level/7)+10*min(1,level/11)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Resist Energy, Communal»."
+  },
+  {
+   "id": "spellhand_resist_energy_communal_acid",
+   "name": "Общее сопротивление энергии: кислота",
+   "name_en": "Resist Energy, Communal",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:acid",
+     "value": "10+10*min(1,level/7)+10*min(1,level/11)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Resist Energy, Communal»."
+  },
+  {
+   "id": "spellhand_resist_energy_communal_sonic",
+   "name": "Общее сопротивление энергии: звук",
+   "name_en": "Resist Energy, Communal",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "resist:sound",
+     "value": "10+10*min(1,level/7)+10*min(1,level/11)",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Resist Energy, Communal»."
+  },
+  {
+   "id": "spellauto_enlarge_person",
+   "name": "Увеличение персоны",
+   "name_en": "Enlarge Person",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "size"
+    },
+    {
+     "target": "stat:dex",
+     "value": -2,
+     "btype": "size"
+    },
+    {
+     "target": "size_step",
+     "value": 1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Enlarge Person»."
+  },
+  {
+   "id": "spellauto_reduce_person",
+   "name": "Уменьшение персоны",
+   "name_en": "Reduce Person",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": 2,
+     "btype": "size"
+    },
+    {
+     "target": "stat:str",
+     "value": -2,
+     "btype": "size"
+    },
+    {
+     "target": "size_step",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Reduce Person»."
+  },
+  {
+   "id": "spellhand_aid",
+   "name": "Помощь",
+   "name_en": "Aid",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "morale"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "morale",
+     "situational": "против страха"
+    },
+    {
+     "target": "temp_hp",
+     "value": {
+      "dice": "1d8",
+      "plus": "level",
+      "max_plus": 10
+     },
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Aid»."
+  },
+  {
+   "id": "spellhand_barkskin",
+   "name": "Дубовая кожа",
+   "name_en": "Barkskin",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "natural_armor_enhancement",
+     "value": "min(5,2+max(0,level-3)/3)",
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Barkskin»."
+  },
+  {
+   "id": "spellhand_aspect_of_the_bear",
+   "name": "Облик медведя",
+   "name_en": "Aspect of the Bear",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "natural_armor_enhancement",
+     "value": 2,
+     "btype": "enhancement"
+    },
+    {
+     "target": "cmb",
+     "value": 2,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Aspect of the Bear»."
+  },
+  {
+   "id": "spellhand_ironskin",
+   "name": "Железная кожа",
+   "name_en": "Ironskin",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "natural_armor_enhancement",
+     "value": "min(7,4+max(0,level-4)/4)",
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Ironskin»."
+  },
+  {
+   "id": "spellhand_battle_trance",
+   "name": "Боевой транс",
+   "name_en": "Battle Trance",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "temp_hp",
+     "value": {
+      "dice": "1d6",
+      "plus": "level",
+      "max_plus": 10
+     },
+     "btype": "flat"
+    },
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "morale",
+     "situational": "против влияния на разум"
+    },
+    {
+     "target": "skill:concentration",
+     "value": -5,
+     "btype": "flat",
+     "situational": "прочие проверки концентрации"
+    }
+   ],
+   "text": "Статус заклинания «Battle Trance»."
+  },
+  {
+   "id": "spellhand_false_life",
+   "name": "Ложная жизнь",
+   "name_en": "False Life",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "temp_hp",
+     "value": {
+      "dice": "1d10",
+      "plus": "level",
+      "max_plus": 10
+     },
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «False Life»."
+  },
+  {
+   "id": "spellhand_gravity_bow",
+   "name": "Тяжёлый лук",
+   "name_en": "Gravity Bow",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "weapon_die_step",
+     "value": 1,
+     "btype": "flat",
+     "note": "только луки и арбалеты",
+     "scope": "ranged"
+    }
+   ],
+   "text": "Статус заклинания «Gravity Bow»."
+  },
+  {
+   "id": "spellhand_lead_blades",
+   "name": "Свинцовые клинки",
+   "name_en": "Lead Blades",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "weapon_die_step",
+     "value": 1,
+     "btype": "flat",
+     "note": "только оружие ближнего боя",
+     "scope": "melee"
+    }
+   ],
+   "text": "Статус заклинания «Lead Blades»."
+  },
+  {
+   "id": "spellhand_strong_jaw",
+   "name": "Крепкая челюсть",
+   "name_en": "Strong Jaw",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "weapon_die_step",
+     "value": 2,
+     "btype": "flat",
+     "note": "только естественные атаки",
+     "scope": "natural"
+    }
+   ],
+   "text": "Статус заклинания «Strong Jaw»."
+  },
+  {
+   "id": "spellhand_hollow_blades",
+   "name": "Полые клинки",
+   "name_en": "Hollow Blades",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "weapon_die_step",
+     "value": -1,
+     "btype": "flat",
+     "note": "только ближние и естественные атаки",
+     "scope": "melee_natural"
+    }
+   ],
+   "text": "Статус заклинания «Hollow Blades»."
+  },
+  {
+   "id": "spellhand_steal_size",
+   "name": "Кража размера",
+   "name_en": "Steal Size",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "size"
+    },
+    {
+     "target": "stat:dex",
+     "value": -2,
+     "btype": "size"
+    },
+    {
+     "target": "size_step",
+     "value": 1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Steal Size»."
+  },
+  {
+   "id": "spellhand_steal_size_foe",
+   "name": "Кража размера (цели)",
+   "name_en": "Steal Size",
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": 2,
+     "btype": "size"
+    },
+    {
+     "target": "stat:str",
+     "value": -2,
+     "btype": "size"
+    },
+    {
+     "target": "size_step",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Steal Size»."
+  },
+  {
+   "id": "spellhand_enlarge_person_mass",
+   "name": "Массовое увеличение персоны",
+   "name_en": "Enlarge Person, Mass",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "size"
+    },
+    {
+     "target": "stat:dex",
+     "value": -2,
+     "btype": "size"
+    },
+    {
+     "target": "size_step",
+     "value": 1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Enlarge Person, Mass»."
+  },
+  {
+   "id": "spellhand_reduce_person_mass",
+   "name": "Массовое уменьшение персоны",
+   "name_en": "Reduce Person, Mass",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": 2,
+     "btype": "size"
+    },
+    {
+     "target": "stat:str",
+     "value": -2,
+     "btype": "size"
+    },
+    {
+     "target": "size_step",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Reduce Person, Mass»."
+  },
+  {
+   "id": "spellhand_animal_growth",
+   "name": "Рост животного",
+   "name_en": "Animal Growth",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 8,
+     "btype": "size"
+    },
+    {
+     "target": "stat:con",
+     "value": 4,
+     "btype": "size"
+    },
+    {
+     "target": "stat:dex",
+     "value": -2,
+     "btype": "size"
+    },
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "natural"
+    },
+    {
+     "target": "size_step",
+     "value": 1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Animal Growth»."
+  },
+  {
+   "id": "spellhand_righteous_might",
+   "name": "Праведная мощь",
+   "name_en": "Righteous Might",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 4,
+     "btype": "size"
+    },
+    {
+     "target": "stat:con",
+     "value": 4,
+     "btype": "size"
+    },
+    {
+     "target": "stat:dex",
+     "value": -2,
+     "btype": "size"
+    },
+    {
+     "target": "natural_armor_enhancement",
+     "value": 2,
+     "btype": "enhancement"
+    },
+    {
+     "target": "dr",
+     "value": "5+5*min(1,level/15)",
+     "btype": "flat"
+    },
+    {
+     "target": "size_step",
+     "value": 1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Righteous Might»."
+  },
+  {
+   "id": "spellhand_legendary_proportions",
+   "name": "Легендарные пропорции",
+   "name_en": "Legendary Proportions",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 6,
+     "btype": "size"
+    },
+    {
+     "target": "stat:con",
+     "value": 4,
+     "btype": "size"
+    },
+    {
+     "target": "ac",
+     "value": 6,
+     "btype": "natural"
+    },
+    {
+     "target": "dr",
+     "value": 10,
+     "btype": "flat",
+     "note": "адамантин"
+    },
+    {
+     "target": "size_step",
+     "value": 1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Legendary Proportions»."
+  },
+  {
+   "id": "spellhand_frightful_aspect",
+   "name": "Пугающий облик",
+   "name_en": "Frightful Aspect",
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "size",
+     "value": 1,
+     "btype": "flat",
+     "note": "large"
+    },
+    {
+     "target": "stat:str",
+     "value": 6,
+     "btype": "size"
+    },
+    {
+     "target": "stat:con",
+     "value": 4,
+     "btype": "size"
+    },
+    {
+     "target": "ac",
+     "value": 6,
+     "btype": "natural"
+    },
+    {
+     "target": "dr",
+     "value": 10,
+     "btype": "flat",
+     "note": "магия"
+    },
+    {
+     "target": "spell_resistance",
+     "value": "10+level/2",
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Frightful Aspect»."
+  }
+ ]
+}

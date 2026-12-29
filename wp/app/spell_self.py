@@ -6,6 +6,7 @@ statuses(entry) -> ((status entry, source), ...) for apply_status: every row of 
     name of the spell.
 on_cast(spell) -> the indexes of the rows a cast puts on the caster: the buffs; a debuff lies on the enemies and stays
     in the menu "Statuses" of the row.
+picks(spell) -> the rows of which the cast starts one: the kind of energy (queue task 40).
 asks(spell) -> the cast has a buff and may go to somebody else: the window asks "On myself?" (package 75, owner).
 quick_params(state, step, ask) -> the parameters of a step "cast_spell" of a quick button with its buffs in it (none when
     the armor may spoil the spell: only the player knows how the roll ended); ask(spell) = the question of the window,
@@ -33,14 +34,20 @@ def statuses(entry):
 
 
 def on_cast(spell):
-    return tuple(i for i, row in enumerate(spell_blocks.of(spell) if spell is not None else ()) if row.kind != ef.DEBUFF)
+    return tuple(i for i, row in enumerate(spell_blocks.of(spell) if spell is not None else ()) if row.kind != ef.DEBUFF and not row.pick)
+
+
+def picks(spell):
+    """((the index of the row, its word), ...): the cast starts ONE of them, the player says which ("fire")."""
+    rows = spell_blocks.of(spell) if spell is not None else ()
+    return tuple((i, row.name.rpartition(": ")[-1]) for i, row in enumerate(rows) if row.pick)
 
 
 def asks(spell):
-    return bool(on_cast(spell)) and not spell_blocks.own_only(spell)
+    return bool(on_cast(spell) or picks(spell)) and not spell_blocks.own_only(spell)
 
 
-def quick_params(state, step, ask=None):
+def quick_params(state, step, ask=None, pick=None):
     from wp.model import spell_view
     params = dict(step.get("params") or {})
     spid = params.get("spid")
@@ -50,4 +57,8 @@ def quick_params(state, step, ask=None):
     rows = on_cast(sp)
     if rows and (ask is None or not asks(sp) or ask(sp.name)):
         params["on_self"] = rows
+    found = picks(sp)
+    if found and pick is not None and (ask is None or not asks(sp) or ask(sp.name)):
+        i = pick(sp.name, found)
+        params["on_self"] = rows + ((i,) if i is not None else ())
     return params

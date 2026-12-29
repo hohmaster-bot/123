@@ -63,7 +63,7 @@ def _run(ch, n, typed=None):
     if a == "add_status":              # package 37: an active cumulative status gets one more stack
         st = next((s for s in ch.statuses if s.sid == n.target), None)
         if st is not None and st.active and ef.uses_stacks(st):
-            return replace(ch, statuses=tuple(replace(s, stacks=max(1, s.stacks) + 1) if s.sid == n.target else s
+            return replace(ch, statuses=tuple(ef.one_more(s) if s.sid == n.target else s
                                               for s in ch.statuses))
         return REGISTRY["activate_status"](ch, sid=n.target).state
     if a in ("change_resource", changes.TYPED):

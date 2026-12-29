@@ -125,6 +125,7 @@ class SpellStatus:
     escape_dc: str = ""                # text: an ability ("Sila") or a number ("15"); shown, never rolled
     status: str = ""                   # a status catalog id (effects of a buff on oneself)
     keep_on_long_rest: bool = False    # package 63 (Q444 changed): the status stays through the long rest
+    pick: str = ""                     # queue task 40: of the rows with one word here the cast starts ONE, the player says which (an energy)
 
 
 SCORES = ("str", "dex", "con", "int", "wis", "cha")

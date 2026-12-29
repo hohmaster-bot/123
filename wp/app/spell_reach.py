@@ -17,7 +17,7 @@ WORDS = re.compile(r"/\s*(?:\d+\s+|two\s+|three\s+)?levels?\b.*\bapart\b|\bcreat
 
 def gives(session, spell):
     """Does the cast leave something on the one it is cast on."""
-    return bool(spell_self.on_cast(spell)) or any(spt.what(g) in GIVES for g in spt.groups(session.character, spell))
+    return bool(spell_self.on_cast(spell) or spell_self.picks(spell)) or any(spt.what(g) in GIVES for g in spt.groups(session.character, spell))
 
 
 def others(session, spell):

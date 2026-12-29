@@ -38,6 +38,13 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
         from wp.ui import call_ui
         if call_ui.ask(win, run, spid, dict(metamagic=metamagic, up=up, actions=actions)):
             return ui_data.cast_offer(session, spid=spid), None              # the card asks which one and casts itself
+    if win is not None and spid and rows is None:                 # queue task 40: Resist Energy: which energy; closed = nothing is paid
+        found = spell_self.picks(next((x for x in session.character.spells if x.spid == spid), None))
+        if found:
+            i = win.ask_pick(name, found)
+            if i is None:
+                return ui_data.cast_offer(session, spid=spid), None
+            rows = buffs(session, spid) + (i,)
     ticks = () if stored else tw.ticks_of(session)         # package 87A2: "for this spell", then they are off again
     keeps = tw.keeps(session.character, ticks)             # package 91: the spell goes into a thing: nothing starts, nothing is thrown
     o = ui_data.cast_offer(session, spid=spid, circle=circle, metamagic=metamagic, metamagic_up=up, ticks=ticks, stored=stored)
@@ -57,7 +64,7 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
             params.update(dict(on_self=on, **(how or {})) if on else {})
             beasts = tuple(c for c in who or () if c not in (sreach.HERO, sreach.OTHER))
             if beasts and not keeps:
-                params.update(on_creatures=beasts, rows=buffs(session, spid))
+                params.update(on_creatures=beasts, rows=buffs(session, spid) if rows is None else rows)
     before = session.character
     if ticks:
         params["ticks"] = ticks

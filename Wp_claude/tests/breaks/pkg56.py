@@ -39,7 +39,7 @@ ENTRIES = [
          old="    have = _same(ch, st)\n    if have is None:", new="    have = None\n    if have is None:",
          suites=M, rule="the same status applied again gets the new rounds (no second copy)"),
     dict(id="p56-spell-rounds", file="wp/commands/status_cmds.py",
-         old="    return int(class_view.formula_value(ch, str(row.rounds)))", new="    return 1", suites=M + U,
+         old="    return int(class_view.formula_value(ch, _by_caster(", new="    return 1 or int(class_view.formula_value(ch, _by_caster(", suites=M + U,
          rule="owner: a buff on myself for the actual rounds of its formula (caster level rounds)"),
     dict(id="p56-spell-effects", file="wp/commands/status_cmds.py",
          old="    base = dict(_shipped(row.status) or {})", new="    base = {}", suites=M,

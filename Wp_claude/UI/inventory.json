@@ -2235,7 +2235,7 @@
   {
    "id": "lite:window/DollPage.ready_tiles.unarmed",
    "area": "lite:window",
-   "label": "Источник: не указанГде: Всегда наготовеУрон: NdN",
+   "label": "Источник: не указанГде: Всегда наготовеУрон: NdN (обычно NdN",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -2247,7 +2247,7 @@
   {
    "id": "lite:window/DollPage.ready_tiles.unarmed_2",
    "area": "lite:window",
-   "label": "Источник: свой предметГде: Всегда наготовеУрон: NdN",
+   "label": "Источник: свой предметГде: Всегда наготовеУрон: NdN (обычно ",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -2499,7 +2499,7 @@
   {
    "id": "lite:window/DollPage.tiles.right_hand",
    "area": "lite:window",
-   "label": "Источник: не указанГде: В рукахУрон: NdN",
+   "label": "Источник: не указанГде: В рукахУрон: NdN (обычно NdN)",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -3003,7 +3003,7 @@
   {
    "id": "lite:window/SpellsPage.button[*]",
    "area": "lite:window",
-   "label": "Статус: Доспех мага",
+   "label": "Статус: Увеличение персоны",
    "kind": "button",
    "owner": "SpellsPage",
    "file": "wp/ui/tab_spells.py",
@@ -5965,6 +5965,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/window.py:ask_pick:ask_choice",
+   "area": "question",
+   "label": "{name}: какой вид энергии?",
+   "kind": "ask_choice",
+   "owner": "ask_pick",
+   "file": "wp/ui/window.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/window.py:ask_typed:ask_int",
    "area": "question",
    "label": "Вопрос",
@@ -6519,7 +6531,7 @@
   {
    "id": "tab:doll/DollPage.ready_tiles.unarmed",
    "area": "tab:doll",
-   "label": "Источник: не указанГде: Всегда наготовеУрон: NdN",
+   "label": "Источник: не указанГде: Всегда наготовеУрон: NdN (обычно NdN",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -6771,7 +6783,7 @@
   {
    "id": "tab:doll/DollPage.tiles.right_hand",
    "area": "tab:doll",
-   "label": "Источник: не указанГде: В рукахУрон: NdN",
+   "label": "Источник: не указанГде: В рукахУрон: NdN (обычно NdN)",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -8451,7 +8463,7 @@
   {
    "id": "tab:spells/SpellsPage.button[*]",
    "area": "tab:spells",
-   "label": "Статус: Доспех мага",
+   "label": "Статус: Увеличение персоны",
    "kind": "button",
    "owner": "SpellsPage",
    "file": "wp/ui/tab_spells.py",
@@ -20887,7 +20899,7 @@
   {
    "id": "creature_temp_hp",
    "files": [
-    "wp/ui/cast_ui.py"
+    "wp/app/temp_given.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -21841,6 +21853,7 @@
     "wp/ui/read_ui.py",
     "wp/ui/start_strip.py",
     "wp/ui/status_blocks.py",
+    "wp/app/temp_given.py",
     "wp/app/typed_ask.py"
    ],
    "frequency": "combat",
@@ -22429,10 +22442,9 @@
   {
    "id": "set_temp_hp",
    "files": [
-    "wp/ui/cast_ui.py",
     "wp/ui/ns_resources.py",
-    "wp/ui/read_ui.py",
     "wp/ui/resources_block.py",
+    "wp/app/temp_given.py",
     "wp/ui/data/demo.json"
    ],
    "frequency": "combat",

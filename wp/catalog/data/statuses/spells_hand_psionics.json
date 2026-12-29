@@ -1,0 +1,745 @@
+{
+ "kind": "statuses",
+ "format": 1,
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "licence": "Open Game License 1.0a (Open Game Content)"
+ },
+ "title": "Statuses of psionic powers, circles 0-3 (from the audit tables)",
+ "source": {
+  "id": "psionics",
+  "name": "Psionics (SRD 3.5)",
+  "name_i18n": {
+   "en": "Psionics (SRD 3.5)"
+  }
+ },
+ "entries": [
+  {
+   "id": "spellhand_psi_attraction",
+   "name": "Влечение",
+   "name_en": "Attraction",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 4,
+     "btype": "flat",
+     "situational": "общение с целью"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 4,
+     "btype": "flat",
+     "situational": "общение с целью"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": 4,
+     "btype": "flat",
+     "situational": "общение с целью"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 4,
+     "btype": "flat",
+     "situational": "общение с целью"
+    }
+   ],
+   "text": "Статус заклинания «Attraction»."
+  },
+  {
+   "id": "spellhand_psi_chameleon",
+   "name": "Хамелеон",
+   "name_en": "Chameleon",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 10,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Chameleon»."
+  },
+  {
+   "id": "spellhand_psi_conceal_thoughts",
+   "name": "Сокрытие мыслей",
+   "name_en": "Conceal Thoughts",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 10,
+     "btype": "circumstance",
+     "situational": "против Эмпатии"
+    },
+    {
+     "target": "save",
+     "value": 4,
+     "btype": "flat",
+     "situational": "против чтения мыслей"
+    }
+   ],
+   "text": "Статус заклинания «Conceal Thoughts»."
+  },
+  {
+   "id": "spellhand_psi_distract",
+   "name": "Отвлечение",
+   "name_en": "Distract",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:search",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:empathy",
+     "value": -4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Distract»."
+  },
+  {
+   "id": "spellhand_psi_elfsight",
+   "name": "Эльфийское зрение",
+   "name_en": "Elfsight",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 2,
+     "btype": "flat"
+    },
+    {
+     "target": "skill:search",
+     "value": 2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Elfsight»."
+  },
+  {
+   "id": "spellhand_psi_empathy",
+   "name": "Сопереживание",
+   "name_en": "Empathy",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 2,
+     "btype": "insight",
+     "situational": "в раунд прекращения концентрации"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 2,
+     "btype": "insight",
+     "situational": "в раунд прекращения концентрации"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": 2,
+     "btype": "insight",
+     "situational": "в раунд прекращения концентрации"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 2,
+     "btype": "insight",
+     "situational": "в раунд прекращения концентрации"
+    }
+   ],
+   "text": "Статус заклинания «Empathy»."
+  },
+  {
+   "id": "spellhand_psi_empty_mind",
+   "name": "Пустой разум",
+   "name_en": "Empty Mind",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save:will",
+     "value": 2,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Empty Mind»."
+  },
+  {
+   "id": "spellhand_psi_force_screen",
+   "name": "Силовой экран",
+   "name_en": "Force Screen",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 4,
+     "btype": "shield"
+    }
+   ],
+   "text": "Статус заклинания «Force Screen»."
+  },
+  {
+   "id": "spellhand_psi_grip_of_iron",
+   "name": "Железная хватка",
+   "name_en": "Grip of Iron",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "maneuver:grapple",
+     "value": 4,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Grip of Iron»."
+  },
+  {
+   "id": "spellhand_psi_inertial_armor",
+   "name": "Инерционный доспех",
+   "name_en": "Inertial Armor",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 4,
+     "btype": "armor"
+    }
+   ],
+   "text": "Статус заклинания «Inertial Armor»."
+  },
+  {
+   "id": "spellhand_psi_precognition",
+   "name": "Предвидение",
+   "name_en": "Precognition",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "insight",
+     "situational": "один бросок на выбор"
+    },
+    {
+     "target": "damage",
+     "value": 2,
+     "btype": "insight",
+     "situational": "один бросок на выбор"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "insight",
+     "situational": "один бросок на выбор"
+    },
+    {
+     "target": "skill",
+     "value": 2,
+     "btype": "insight",
+     "situational": "один бросок на выбор"
+    }
+   ],
+   "text": "Статус заклинания «Precognition»."
+  },
+  {
+   "id": "spellhand_psi_precognition_defensive",
+   "name": "Защитное предвидение",
+   "name_en": "Precognition, Defensive",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "insight"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "insight"
+    }
+   ],
+   "text": "Статус заклинания «Precognition, Defensive»."
+  },
+  {
+   "id": "spellhand_psi_precognition_offensive",
+   "name": "Атакующее предвидение",
+   "name_en": "Precognition, Offensive",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "insight"
+    }
+   ],
+   "text": "Статус заклинания «Precognition, Offensive»."
+  },
+  {
+   "id": "spellhand_psi_prescience_offensive",
+   "name": "Атакующее предзнание",
+   "name_en": "Prescience, Offensive",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "damage",
+     "value": 2,
+     "btype": "insight"
+    }
+   ],
+   "text": "Статус заклинания «Prescience, Offensive»."
+  },
+  {
+   "id": "spellhand_psi_synesthete",
+   "name": "Синестет",
+   "name_en": "Synesthete",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 4,
+     "btype": "circumstance"
+    },
+    {
+     "target": "skill:search",
+     "value": 4,
+     "btype": "circumstance"
+    }
+   ],
+   "text": "Статус заклинания «Synesthete»."
+  },
+  {
+   "id": "spellhand_psi_telempathic_projection",
+   "name": "Телемпатическая проекция (пси)",
+   "name_en": "Telempathic Projection",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:bluff",
+     "value": 4,
+     "btype": "flat",
+     "situational": "с этим существом"
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 4,
+     "btype": "flat",
+     "situational": "с этим существом"
+    },
+    {
+     "target": "skill:intimidate",
+     "value": 4,
+     "btype": "flat",
+     "situational": "с этим существом"
+    },
+    {
+     "target": "skill:acting",
+     "value": 4,
+     "btype": "flat",
+     "situational": "с этим существом"
+    },
+    {
+     "target": "skill:empathy",
+     "value": 4,
+     "btype": "flat",
+     "situational": "с этим существом"
+    }
+   ],
+   "text": "Статус заклинания «Telempathic Projection»."
+  },
+  {
+   "id": "spellhand_psi_aversion",
+   "name": "Отвращение",
+   "name_en": "Aversion",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "btype": "flat",
+     "situational": "действие из отвращения"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat",
+     "situational": "действие из отвращения"
+    }
+   ],
+   "text": "Статус заклинания «Aversion»."
+  },
+  {
+   "id": "spellhand_psi_control_sound",
+   "name": "Управление звуком",
+   "name_en": "Control Sound",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 4,
+     "btype": "circumstance"
+    },
+    {
+     "target": "skill:perception",
+     "value": 4,
+     "btype": "circumstance",
+     "situational": "слух"
+    }
+   ],
+   "text": "Статус заклинания «Control Sound»."
+  },
+  {
+   "id": "spellhand_psi_inflict_pain",
+   "name": "Причинение боли (пси)",
+   "name_en": "Inflict Pain",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -4,
+     "btype": "flat"
+    },
+    {
+     "target": "skill",
+     "value": -4,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Inflict Pain»."
+  },
+  {
+   "id": "spellhand_psi_danger_sense",
+   "name": "Чувство опасности",
+   "name_en": "Danger Sense",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save:ref",
+     "value": 4,
+     "btype": "insight",
+     "situational": "против ловушек"
+    },
+    {
+     "target": "ac",
+     "value": 4,
+     "btype": "insight",
+     "situational": "против ловушек"
+    }
+   ],
+   "text": "Статус заклинания «Danger Sense»."
+  },
+  {
+   "id": "spellhand_psi_graft_weapon",
+   "name": "Сращённое оружие",
+   "name_en": "Graft Weapon",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "competence",
+     "situational": "этим оружием"
+    },
+    {
+     "target": "damage",
+     "value": 1,
+     "btype": "competence",
+     "situational": "этим оружием"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "btype": "flat",
+     "situational": "проверки, где нужны руки"
+    }
+   ],
+   "text": "Статус заклинания «Graft Weapon»."
+  },
+  {
+   "id": "spellhand_psi_mental_barrier",
+   "name": "Ментальный барьер",
+   "name_en": "Mental Barrier",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 4,
+     "btype": "deflection"
+    }
+   ],
+   "text": "Статус заклинания «Mental Barrier»."
+  },
+  {
+   "id": "spellhand_psi_ubiquitous_vision",
+   "name": "Всевидение",
+   "name_en": "Ubiquitous Vision",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "skill:perception",
+     "value": 4,
+     "btype": "enhancement"
+    },
+    {
+     "target": "skill:search",
+     "value": 4,
+     "btype": "enhancement"
+    },
+    {
+     "target": "save",
+     "value": -4,
+     "btype": "flat",
+     "situational": "против взглядов"
+    }
+   ],
+   "text": "Статус заклинания «Ubiquitous Vision»."
+  },
+  {
+   "id": "spellhand_psi_biofeedback",
+   "name": "Биологическая обратная связь",
+   "name_en": "Biofeedback",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "dr",
+     "value": 2,
+     "btype": "flat",
+     "note": "-"
+    }
+   ],
+   "text": "Статус заклинания «Biofeedback»."
+  },
+  {
+   "id": "spellhand_psi_float",
+   "name": "Поплавок",
+   "name_en": "Float",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "move:swim",
+     "value": 10,
+     "btype": "flat",
+     "note": "или +10 к имеющейся скорости плавания"
+    }
+   ],
+   "text": "Статус заклинания «Float»."
+  },
+  {
+   "id": "spellhand_psi_skate",
+   "name": "Скольжение",
+   "name_en": "Skate",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "speed",
+     "value": 15,
+     "btype": "enhancement",
+     "note": "под уклон ещё +15; в гору 0"
+    }
+   ],
+   "text": "Статус заклинания «Skate»."
+  },
+  {
+   "id": "spellhand_psi_vigor",
+   "name": "Энергичность",
+   "name_en": "Vigor",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [],
+   "one_shot": [
+    {
+     "resource": "temp_hp",
+     "amount": 5
+    }
+   ],
+   "text": "Статус заклинания «Vigor»."
+  },
+  {
+   "id": "spellhand_psi_compression",
+   "name": "Сжатие",
+   "name_en": "Compression",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": 2,
+     "btype": "size"
+    },
+    {
+     "target": "stat:str",
+     "value": -2,
+     "btype": "size"
+    },
+    {
+     "target": "size_step",
+     "value": -1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Compression»."
+  },
+  {
+   "id": "spellhand_psi_expansion",
+   "name": "Расширение",
+   "name_en": "Expansion",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "size"
+    },
+    {
+     "target": "stat:dex",
+     "value": -2,
+     "btype": "size"
+    },
+    {
+     "target": "size_step",
+     "value": 1,
+     "btype": "flat"
+    }
+   ],
+   "text": "Статус заклинания «Expansion»."
+  },
+  {
+   "id": "spellhand_psi_thicken_skin",
+   "name": "Утолщение кожи",
+   "name_en": "Thicken Skin",
+   "module": "psionics",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "natural_armor_enhancement",
+     "value": 1,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Thicken Skin»."
+  }
+ ]
+}

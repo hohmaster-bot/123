@@ -4,16 +4,13 @@ Status = buff = debuff = situational. A status holds:
   - timed part: typed bonuses (target, value, bonus type) via bonuses.py;
   - one-shot part: applied once on activation (e.g. temp HP);
   - per-tick HP change (DoT < 0, heal > 0), applied in the zero-initiative phase;
-  - no combat-only condition (owner, package 8): ticks are the combat clock; DoT, regen and
-    buff durations all count down the same way, long effects are lowered by hand;
+  - no combat-only condition (owner, package 8): ticks are the combat clock, long effects are lowered by hand;
   - duration: N ticks (typed in by hand), until end of combat, infinite, instant;
   - charges (current/max), duration per charge (full_ticks); no cost of its own (Q69);
     no charges left -> cannot activate;
   - flags: temp HP stacks, ignores iterative penalty.
-Container (buffs.md, package 11): a status is either ACTIVE or not; no on/off toggle, no pause.
-An active status with a duration runs it out (ticks) unless removed by hand; the end of its
-duration makes it inactive and the entry stays. An inactive status gives no effects and does
-not tick. hidden / favorite are display only.
+Container (buffs.md, package 11): a status is either ACTIVE or not; no on/off toggle, no pause. The end of its duration
+makes it inactive and the entry stays; inactive = no effects, no ticks. hidden / favorite are display only.
 Pure functions, frozen data.
 """
 import math
@@ -44,7 +41,6 @@ AFTER_OWN, AFTER_ROUNDS, AFTER_UNTIL_ENDED, AFTER_LASTED = "", "rounds", "until_
 AFTER_RULES = (AFTER_OWN, AFTER_ROUNDS, AFTER_UNTIL_ENDED, AFTER_LASTED)
 KINDS = ("", BUFF, DEBUFF, TIMER)
 
-
 OVERLOAD = "overload"      # value source: the current overload number
 STAT_MOD = "stat_mod:"     # context key prefix: "stat_mod:str" = the CURRENT Str modifier
 ALL = "all"                # value "all": unlimited (e.g. ignore the armor slowdown completely, gear.md)
@@ -52,6 +48,7 @@ ALL_VALUE = 10 ** 6        # what "all" resolves to: more than any real number o
 COND = "cond:"             # context key prefix of a condition (wp/model/formula_vars.py, package 36)
 REPLACE, STAT_PREFIX = "replace", "stat:"      # Effect.sets_stat (package 74)
 STACKS = "stacks"          # formula variable: the stacks of the status the effect belongs to (package 37)
+EVENTS = "events"          # queue task 40: the same number, but the status begins with 0: what it counts has not happened yet
 
 
 def stat_mod_key(stat):
@@ -216,8 +213,16 @@ class Status:
 # ------------------------------------------------------------- reading
 
 def uses_stacks(status):
-    """A cumulative status: one of its effects reads the formula variable "stacks" (package 37, Hunt)."""
-    return any(isinstance(e.value, str) and STACKS in fm.variables(e.value) for e in status.effects)
+    """A cumulative status: one of its effects reads the formula variable "stacks" (package 37, Hunt) or "events"."""
+    return any(isinstance(e.value, str) and {STACKS, EVENTS} & set(fm.variables(e.value)) for e in status.effects)
+
+
+def counts_events(status):
+    return any(isinstance(e.value, str) and EVENTS in fm.variables(e.value) for e in status.effects)
+
+
+def one_more(status):
+    return replace(status, stacks=(status.stacks if counts_events(status) else max(1, status.stacks)) + 1)
 
 
 # ------------------------------------------------------------- stacks (package 81, RULES/buffs.md "Stacks")
@@ -272,7 +277,7 @@ def effects_of(status):
     """The effects of a status as they count now: what every reader of the sheet takes."""
     n = times_of(status)
     if uses_stacks(status):
-        return tuple(OfStacks(count=max(1, status.stacks), **_fields(e)) if STACKS in str(e.value) else e for e in status.effects)
+        return tuple(OfStacks(count=status.stacks, **_fields(e)) if isinstance(e.value, str) else e for e in status.effects)
     return status.effects if n == 1 else tuple(counted(e, n) for e in status.effects)
 
 
@@ -281,7 +286,7 @@ def _fields(e):
 
 
 def stack_context(context, status):
-    return _Stacks(context, max(1, status.stacks))
+    return _Stacks(context, status.stacks)
 
 
 def tick_hp(status):
@@ -308,11 +313,11 @@ def mark_of(status):
         return ""                          # the lists say "1 roll" in words (app/status_list.info)
     if status.attacks and status.active:
         return " \u00d7%d" % max(0, status.attacks - status.attacks_used)
-    return mark(status.stacks)
+    return mark(status.stacks, counts_events(status))
 
 
-def mark(stacks):
-    return " \u00d7%d" % stacks if stacks > 1 else ""
+def mark(stacks, first=False):
+    return " \u00d7%d" % stacks if stacks > (0 if first else 1) else ""
 
 
 def is_effective(status):
@@ -330,26 +335,26 @@ def bonuses_from(statuses, context=None):
     out = []
     for s in statuses:
         if is_effective(s) and s.kind != TIMER:
-            ctx = _Stacks(context, max(1, s.stacks))
+            ctx = _Stacks(context, s.stacks)
             out.extend(e.as_bonus(s.name, ctx) for e in effects_of(s))
     return tuple(out)
 
 
 class _Stacks(dict):
-    """The context of one status: the variable "stacks" (package 37) + every value of the character context."""
+    """The context of one status: the variables "stacks" (package 37), "events" + every value of the character context."""
 
     def __init__(self, base, stacks):
-        super().__init__()
-        self.base, self.stacks = (base if base is not None else {}), stacks
+        super().__init__({STACKS: max(1, stacks), EVENTS: stacks})
+        self.base = base if base is not None else {}
 
     def get(self, key, default=None):
-        return self.stacks if key == STACKS else self.base.get(key, default)
+        return self[key] if super().__contains__(key) else self.base.get(key, default)
 
-    def __getitem__(self, key):
-        return self.stacks if key == STACKS else self.base[key]
+    def __missing__(self, key):
+        return self.base[key]
 
     def __contains__(self, key):
-        return key == STACKS or key in self.base
+        return super().__contains__(key) or key in self.base
 
     def __bool__(self):
         return True

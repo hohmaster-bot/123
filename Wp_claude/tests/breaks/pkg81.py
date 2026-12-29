@@ -47,7 +47,7 @@ ENTRIES = [
          suites=PC, rule="C1: damage by rounds counts N times"),
     dict(id="p81-stack-dice", file="wp/core/tick.py", old="dc.roll(ef.tick_dice(s))", new="dc.roll(s.per_tick_dice)",
          suites=PC, rule="C1: the dice by rounds count N times"),
-    dict(id="p81-stack-mark", file=EF, old='    return " \\u00d7%d" % stacks if stacks > 1 else ""\n',
+    dict(id="p81-stack-mark", file=EF, old='    return " \\u00d7%d" % stacks if stacks > (0 if first else 1) else ""\n',
          new='    return ""\n', suites=PC, rule="C1: from 2 the number stands beside the name"),
     dict(id="p81-stack-row", file="wp/ui/status_list.py", old="            self.stack_row(m)\n",
          new="            m.stacks = []\n", suites=PW, rule="C1: the row 1 ... 9 is the first row of the menu"),

@@ -94,7 +94,7 @@ def put_on(ch, a, choice, name, amount):
         if st is not None and st.active and a.ask_pool.startswith("more:"):        # package 91: its number grows, it stays on
             return ch
         if st is not None and st.active and ef.uses_stacks(st):       # package 90: like the trigger: once more = +1
-            return replace(ch, statuses=tuple(replace(s, stacks=max(1, s.stacks) + 1) if s.sid == st.sid else s
+            return replace(ch, statuses=tuple(ef.one_more(s) if s.sid == st.sid else s
                                               for s in ch.statuses))
         return REGISTRY["activate_status"](ch, sid=a.add_status).state
     if a.choose and not choice:

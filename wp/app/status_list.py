@@ -132,9 +132,14 @@ def split(rows, flt):
     return on, tuple(r for r in mine if r not in on)
 
 
-def stack_numbers():
-    """The numbers of the stack row of a status's menu (package 81)."""
-    return range(1, int(rd.const("effect.status_stacks_max")) + 1)
+def stack_mark(st):
+    """" x2" beside the name; a status that counts events says it from the first one."""
+    return ef.mark(st.stacks, ef.counts_events(st))
+
+
+def stack_numbers(st=None):
+    """The numbers of the stack row of a status's menu (package 81); one that counts events begins with 0 (queue task 40)."""
+    return range(0 if st is not None and ef.counts_events(st) else 1, int(rd.const("effect.status_stacks_max")) + 1)
 
 
 def can_shed(session, it):
