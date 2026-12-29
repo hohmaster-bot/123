@@ -75,6 +75,8 @@
   {"id": "screen_spells_loved", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_spells_hidden", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_spells_folded", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
+  {"id": "screen_training_folded", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
+  {"id": "screen_downtime_folded", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_more", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_kinds", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_beast", "domain": "character", "type": "string", "default": "", "group": "character"},

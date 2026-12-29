@@ -5329,6 +5329,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/ns_training.py:_row:ask_choice",
+   "area": "question",
+   "label": "",
+   "kind": "ask_choice",
+   "owner": "_row",
+   "file": "wp/ui/ns_training.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/press_ask.py:focus:ask_choice",
    "area": "question",
    "label": "",
@@ -20074,6 +20086,7 @@
     "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20087,6 +20100,7 @@
     "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/grade_words.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20097,10 +20111,12 @@
    "id": "buy_attention_course",
    "files": [
     "wp/ui/action_rows.py",
+    "wp/ui/ns_downtime.py",
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20110,10 +20126,12 @@
   {
    "id": "buy_base_slot",
    "files": [
+    "wp/ui/ns_training.py",
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20127,6 +20145,7 @@
     "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20140,6 +20159,7 @@
     "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20155,7 +20175,8 @@
     "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
-    "wp/app/gear_data.py"
+    "wp/app/gear_data.py",
+    "wp/app/training_lines.py"
    ],
    "frequency": "rare",
    "target": "more",
@@ -20168,6 +20189,7 @@
     "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20179,6 +20201,7 @@
    "files": [
     "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20191,6 +20214,7 @@
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20204,6 +20228,7 @@
     "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20216,6 +20241,7 @@
     "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20229,6 +20255,7 @@
     "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/grade_words.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20243,6 +20270,7 @@
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20256,6 +20284,7 @@
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20266,7 +20295,8 @@
    "id": "buy_training",
    "files": [
     "wp/ui/tab_training.py",
-    "wp/app/creation_gifts.py"
+    "wp/app/creation_gifts.py",
+    "wp/app/training_lines.py"
    ],
    "frequency": "rare",
    "target": "more",
@@ -20280,6 +20310,7 @@
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/mastery_data.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -20871,6 +20902,7 @@
    "id": "end_cycle",
    "files": [
     "wp/ui/combat_tab.py",
+    "wp/ui/ns_downtime.py",
     "wp/app/actions.py"
    ],
    "frequency": "rare",
@@ -20881,7 +20913,8 @@
    "id": "end_mission",
    "files": [
     "wp/ui/action_table.py",
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/ui/ns_downtime.py"
    ],
    "frequency": "rare",
    "target": "actions",
@@ -20920,6 +20953,7 @@
   {
    "id": "exchange_comfort",
    "files": [
+    "wp/ui/ns_downtime.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -21021,6 +21055,7 @@
     "wp/ui/prof_card.py",
     "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -21065,6 +21100,7 @@
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -21195,6 +21231,7 @@
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -22173,7 +22210,8 @@
   {
    "id": "share_attention_course",
    "files": [
-    "wp/ui/action_rows.py"
+    "wp/ui/action_rows.py",
+    "wp/ui/ns_downtime.py"
    ],
    "frequency": "rare",
    "target": "more",
@@ -22344,6 +22382,7 @@
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
+    "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",

@@ -32,7 +32,8 @@ class Panel(QFrame):
 class NewTabs(TabsBlock):
     PAGES_OWN = {"skills": ("wp.ui.ns_skills", "NewSkills"), "spells": ("wp.ui.ns_spells", "NewSpells"),
                  "summons": ("wp.ui.ns_beasts", "NewSummons"), "inventory": ("wp.ui.ns_things", "NewBag"),
-                 "pouch": ("wp.ui.ns_things", "NewPouch"), "base": ("wp.ui.ns_things", "NewBase"), "doll": ("wp.ui.ns_things", "NewDoll")}
+                 "pouch": ("wp.ui.ns_things", "NewPouch"), "base": ("wp.ui.ns_things", "NewBase"), "doll": ("wp.ui.ns_things", "NewDoll"),
+                 "training": ("wp.ui.ns_training", "NewTraining"), "downtime": ("wp.ui.ns_downtime", "NewDowntime")}
 
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)

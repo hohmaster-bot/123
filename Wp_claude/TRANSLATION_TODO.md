@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5656)
+## Лишние ключи (нигде не нужны) (5714)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -3487,6 +3487,28 @@
 - `ns.doll.legs`
 - `ns.doll.near`
 - `ns.doll.unarmed`
+- `ns.down.ask`
+- `ns.down.ask_cycle`
+- `ns.down.course`
+- `ns.down.do.attention_con`
+- `ns.down.do.attention_con_craft`
+- `ns.down.do.attention_dex`
+- `ns.down.do.attention_int`
+- `ns.down.do.attention_str_heal`
+- `ns.down.do.attention_str_ot`
+- `ns.down.do.attention_wis`
+- `ns.down.do.exchange_comfort`
+- `ns.down.do.remove_ot_comfort`
+- `ns.down.end_cycle`
+- `ns.down.end_mission`
+- `ns.down.free`
+- `ns.down.group.attention`
+- `ns.down.group.comfort`
+- `ns.down.injury`
+- `ns.down.least`
+- `ns.down.least_of`
+- `ns.down.level`
+- `ns.down.with_course`
 - `ns.fight_log`
 - `ns.find`
 - `ns.group.always`
@@ -3602,6 +3624,42 @@
 - `ns.things.tab.base`
 - `ns.things.tab.inventory`
 - `ns.things.tab.pouch`
+- `ns.train.all`
+- `ns.train.buy`
+- `ns.train.change`
+- `ns.train.choose`
+- `ns.train.left`
+- `ns.train.limit`
+- `ns.train.mastery`
+- `ns.train.missing`
+- `ns.train.mod`
+- `ns.train.module`
+- `ns.train.name.buy_ability`
+- `ns.train.name.buy_armor_grade`
+- `ns.train.name.buy_attention_course`
+- `ns.train.name.buy_base_slot`
+- `ns.train.name.buy_combat_basics`
+- `ns.train.name.buy_hp`
+- `ns.train.name.buy_language`
+- `ns.train.name.buy_maneuver`
+- `ns.train.name.buy_professionalism`
+- `ns.train.name.buy_reaction`
+- `ns.train.name.buy_seed`
+- `ns.train.name.buy_shield_grade`
+- `ns.train.name.buy_skill_rank`
+- `ns.train.name.buy_spell_upgrade`
+- `ns.train.name.buy_weapon_grade`
+- `ns.train.name.learn_spell`
+- `ns.train.name.make_language_native`
+- `ns.train.name.promote_skill`
+- `ns.train.name.sprout_seed`
+- `ns.train.pick`
+- `ns.train.pick_long`
+- `ns.train.same`
+- `ns.train.short`
+- `ns.train.take_name`
+- `ns.train.title`
+- `ns.train.type_name`
 - `ns.with`
 - `number.attack_melee`
 - `number.attack_ranged`

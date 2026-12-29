@@ -1,6 +1,7 @@
 """Package 95: the breaks of the message of several lines, and of what the package adds after it."""
 T = ("ui/test_p95_things.py",)
 K = ("ui/test_p95_catalog.py",)
+R = ("ui/test_p95_training.py",)
 M, X = ("ui/test_p95_call.py",), ("ui/test_p95_beasts.py",)
 L, C = ("ui/test_p95_lines.py",), ("ui/test_p95_cast.py",)
 ENTRIES = [
@@ -30,4 +31,11 @@ ENTRIES = [
     dict(id="p95-whom", file="wp/ui/ns_catalog_card.py", old='cid = self.whom if cv.card(page.session, self.whom) is not None else ""', new='cid = ""', suites=K, rule="C11: a status for the chosen creature"),
     dict(id="p95-main-thing", file="wp/ui/ns_things.py", old='return next((k for k in MAIN_KEYS if k in fit), "")', new='return ""', suites=T, rule="95.3: ONE main button by the kind of the thing"),
     dict(id="p95-doll-all", file="wp/ui/ns_things.py", old='("legs", ("belt", "belt_pouch", "legs", "feet")),', new='("legs", ("belt",)),', suites=T, rule="95.3: the places from head to foot in their parts"),
+    dict(id="p95-no-row", file="wp/app/training_lines.py", old="if one is not None and (every or one.refusal is None or one.kind == LIST):", new="if one is not None:", suites=R,
+         rule="95.6 [OWNER]: no such option = no row"),
+    dict(id="p95-short", file="wp/app/training_lines.py", old="if isinstance(price, int) and price > have else", new="if False else", suites=R,
+         rule="95.6 [OWNER]: too little training = grey with 'there is 300, it takes 600'"),
+    dict(id="p95-ask", file="wp/ui/ns_confirm.py", old="            return self.turn(True)\n", new="            pass\n", suites=R, rule="95.6 [OWNER]: the end of a cycle asks once"),
+    dict(id="p95-ask-back", file="wp/ui/ns_confirm.py", old="        app.installEventFilter(self) if on else app.removeEventFilter(self)\n", new="", suites=R,
+         rule="95.6 [OWNER]: a press beside takes the question back"),
 ]

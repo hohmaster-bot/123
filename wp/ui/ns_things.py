@@ -198,6 +198,10 @@ class NewBase(ThingRows, BasePage):
     """First the things that only lie here, then the buffs of the base."""
     LOW = (("from_bag", True), ("new_base_item", False))
 
+    def __init__(self, block):
+        super().__init__(block)
+        self.downtime.setParent(self.away)       # attention is spent only in "Downtime" (package 95)
+
     def sections(self, items, gear):
         buffs = [it for it in items if it.base_buff]
         things = [it for it in items if not it.base_buff]
