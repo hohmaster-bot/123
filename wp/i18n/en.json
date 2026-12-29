@@ -6206,6 +6206,7 @@
  "journal.cmd.creature_start_status": "{cid}: status on: {sid}",
  "journal.cmd.creature_end_status": "{cid}: status ended: {sid}",
  "journal.cmd.creature_drop_status": "{cid}: status removed: {sid}",
+ "journal.cmd.creature_temp_hp": "{cid}: temporary HP {value}",
  "journal.cmd.creature_status_rounds": "{cid}: status {sid}, {rounds} left",
  "journal.cmd.creature_count": "{cid}: pieces {+delta}, {left} left",
  "journal.cmd.creature_dismiss": "Put away: {cid}",

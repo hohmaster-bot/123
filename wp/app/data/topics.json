@@ -1438,6 +1438,12 @@
    "combat",
    "log"
   ],
+  "creature_temp_hp": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
   "creature_status_stacks": [
    "summons",
    "statuses",

@@ -1,7 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
- "app": "2026.12.29.2",
+ "app": "2026.12.29.3",
  "character": {
   "_t": "Character",
   "level": 2,
@@ -4381,7 +4381,8 @@
     ],
     "morale_on": true,
     "pain_on": true,
-    "pain": 1
+    "pain": 1,
+    "temp_hp": 1
    }
   ],
   "creature_counter": 1,

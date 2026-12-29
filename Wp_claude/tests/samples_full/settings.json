@@ -1,7 +1,7 @@
 {
  "kind": "app_settings",
  "format": 1,
- "app": "2026.12.29.2",
+ "app": "2026.12.29.3",
  "values": {
   "language": "en",
   "abbreviations": "latin",
@@ -67,6 +67,7 @@
   "font_family_numbers": "word",
   "default_mode": "lite",
   "screen": "new",
+  "lite_look": "corners",
   "big_tabs": "always",
   "last_character": "word",
   "creation_rules": "word",
@@ -146,6 +147,8 @@
   "screen_kinds": [
    "word"
   ],
+  "screen_second_tab": "word",
+  "screen_lite_tab": "word",
   "screen_beast": "word",
   "screen_unfolded": [
    "word"

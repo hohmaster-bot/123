@@ -18,7 +18,28 @@ Both modes have an edit mode; it works differently in each.
   columns and grid-snapped cells; free placement only in Lite. Adaptation to a small window never rewrites the saved
   layout (D31).
 
-## Lite (packages 75 and 76; for the player: `Wp_claude/LITE.md`)
+## The new Lite: small parts at the corners (package 96)
+- Which Lite: `wp/ui/lite_pick.py`, the setting `lite_look` ("" = by itself: an untouched lite profile gets the corners, a changed one keeps its
+  panels and is told once; "corners" / "left" / "panels"). Quiet windows show the panels; `WP_LITE=corners` turns it round.
+- `lite_corner.py` CornerLite (a LiteWindow): the places, dragging, the mask (only what is really there), the clicks through. A part =
+  `lite_parts.py` (resources, statuses, buttons, message), `lite_fight.py` (actions, AC with saves, class row, creatures, keys),
+  `lite_rest.py` (the window with all tabs), `lite_beast.py` (the card of a creature). Numbers: layout_spec.json `lite_corners`.
+- `lite_engine.py`: the blocks of the new main screen, built once more and never seen. They hold the data, the commands and the cards; while
+  this Lite is on `win.blocks` IS their dictionary, so a card finds its block in either window. `near(win, at, do)` = its card beside the part.
+- The place of a moved part: `plates["<look>@<monitor><w>x<h>/<part>"]` of the lite profile. No pages here: `session.lite_corners` takes their keys out
+  of the table (`key_table.actions`) and puts `lite_rest` in.
+- Something just made measures 0 px till the next event: `Part.want` calls `blocks.fresh` first.
+
+## Wheels of package 96
+- Sources `skills` and `creature` (`place` = which one of the strip) in `radial_menus.json`; `beast_wheel.py` (app: geometry, ui: drawing and SkillWheel).
+- Whom a spell is cast on = the outer places of a spell (`radial_ways._whom`, `radial.places`); the inner part = on the hero.
+- `wheel_row.py`: the stance and the class row OVER the wheel of the attacks (`lite_fight.class_cells`, the same cells everywhere).
+- The number that was read stands in the middle (`strike_paint.thrown`).
+
+## Two panels of tabs (package 96)
+- `ns_second.py`: from width / scale 1738 (`two_tabs_from`) the board splits the place of the tabs; block `tabs_second`, never the same tab in both.
+
+## The former Lite (packages 75 and 76; for the player: `Wp_claude/LITE.md`)
 - `wp/ui/lite_mode.py` LiteMode (one per main window, `lite_mode.of(win)`): enter / leave / toggle, fold, through, page, exit,
   the global keys, the message about a taken key. D20: enter() puts the main window to sleep (`MainWindow.sleep`: hidden, its
   blocks are not refreshed), leave() wakes it. Start in Lite: the app setting default_mode.

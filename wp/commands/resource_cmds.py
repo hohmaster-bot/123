@@ -120,7 +120,8 @@ def short_rest(ch, spends=(), other_heal=0, extra_bp=0, keep_overcap=False):
         cap = max(ch.bp_current, dv.bp_pool(ch).max - ch.bp_long_rest_only)
         new = replace(new, bp_current=min(new.bp_current, cap))
     # rest.md [OWNER]: after the spends the short rest clears ALL temp HP
-    new = replace(new, temp_hp=0, statuses=tuple(replace(s, temp_hp_left=0) for s in new.statuses))
+    new = replace(new, temp_hp=0, statuses=tuple(replace(s, temp_hp_left=0) for s in new.statuses),
+                  creatures=tuple(replace(c, temp_hp=0) if c.temp_hp else c for c in new.creatures))      # package 96
     new = replace(new, statuses=ef.end_at(new.statuses, ef.SHORT_REST))     # package 72: "until the short rest"
     new = replace(new, temp_hp_spent=stg.value(new, dv.TEMP_HP_TARGET))     # own effect temp HP too (pkg 35)
     new = pools.restore_by(new, pools.SHORT_REST)      # resource pools with restore "short_rest" (package 13 C)

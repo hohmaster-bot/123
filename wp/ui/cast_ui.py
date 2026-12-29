@@ -31,35 +31,49 @@ def cast(win, run, spid, who=(sr.HERO,), **more):
     if r is not None and r.ok and sr.HERO not in who and sr.OTHER in who:
         from wp.ui import roll_copy as rc
         rc.say(win, win.tr("cast.for_other", name=sp.name))
-    if r is not None and r.ok and sr.HERO in who:
-        temp_hp(win, sp)
+    if r is not None and r.ok:
+        temp_hp(win, sp, who)
     return r
 
 
-def temp_hp(win, sp):
-    """Temporary HP by dice (Aid): nobody reads the throw = a small window for the number, the same step of the undo; Esc keeps the cast."""
+def temp_hp(win, sp, who=(sr.HERO,)):
+    """Temporary HP by dice (Aid): nobody reads the throw = a small window for the number, the same step of the undo; Esc keeps the cast.
+    Q698 (package 96): an own creature gets them too: a field for each one the spell went to; the reading of Roll20 fills in only the hero's."""
     session, tr = win.session, win.tr
     found = next((g for g in spt.groups(session.character, sp)[:1] if spt.what(g) == TEMP), None)
-    if found is None or read_ui.possible(win):
+    beasts = {cid: name for cid, name, _have, _most in sr.creatures(session) if cid in who}
+    people = ([] if sr.HERO not in who or read_ui.possible(win) else [(sr.HERO, tr("cast.you"))]) + list(beasts.items())
+    if found is None or not people:
         return None
     step = session.step_mark()
+    have = {c.cid: c.temp_hp for c in session.character.creatures}
 
     def fill(card):
         def put():
-            text = field.text().strip()
-            if text.isdigit():
-                r = session.into_step(step, "set_temp_hp", value=max(session.character.temp_hp, int(text)))
-                win.character_changed()
-                card.close()
-                return r
-            return field.setFocus()
+            typed = {k: f.text().strip() for k, f in fields.items()}
+            if not any(t.isdigit() for t in typed.values()):
+                return next(iter(fields.values())).setFocus()
+            r, mark = None, step
+            for k, text in typed.items():
+                if not text.isdigit():
+                    continue
+                if k == sr.HERO:
+                    r = session.into_step(mark, "set_temp_hp", value=max(session.character.temp_hp, int(text)))
+                else:
+                    r = session.into_step(mark, "creature_temp_hp", cid=k, value=max(have[k], int(text)))
+                mark = session.step_mark()
+            win.character_changed()
+            card.close()
+            return r
         card.head(tr("spell_what.temp_hp"), spt.dice(found))
-        field = card.field("n", enter=put)
-        card.outer.addWidget(field)
+        fields = {}
+        for i, (k, name) in enumerate(people):
+            fields[k] = card.field("n" if i == 0 else "n:" + k, enter=put)
+            card.outer.addWidget(fields[k]) if len(people) == 1 else card.named(name, fields[k])
         card.line(("put", tr("cast.temp_put"), lambda: None, {"kind": "primary"}), ("skip", tr("cast.temp_skip"), lambda: None))
         card.buttons["put"].clicked.disconnect()
         card.buttons["put"].clicked.connect(lambda _=False: put())
-        field.setFocus()
+        next(iter(fields.values())).setFocus()
     return nc.show(win, fill, None)
 
 

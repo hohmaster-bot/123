@@ -95,6 +95,9 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
 - [package 70] resource_autoswitch is gone (Q484): a flask has the size of resource_size; the width is the most it takes in a
   wide column. An old settings file that names it opens, the field is dropped.
 
+Package 96: `lite_rest` Ctrl+Alt+B (the window with the tabs of the new Lite), `menu:skills` F8, `menu:creature_1..3` F9, F10, Shift+F9 (F11 is the full
+screen of a browser, F12 cannot be registered); the former keys stay (Q703).
+
 ## Radial menus and big tabs (package 79)
 - Radial menus: the classic profile field `radial_menus` = [{id, name, source, items}], source list | pages | attacks |
   maneuvers | spells | stances; absent = the shipped ones (`wp/settings/data/radial_menus.json`, with the times and the items per wheel). It stays

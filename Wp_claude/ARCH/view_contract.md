@@ -105,7 +105,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `combat` and on the commands that refresh every panel
 - returns: map
-- window: app/main_rows.py, ui/combat_tab.py, ui/creature_play.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/lite_panels.py, ui/ns_creature.py, ui/ns_head.py, ui/ns_spells.py, ui/quick_run.py, ui/roll_copy.py, ui/state_line.py, ui/throw_ui.py
+- window: app/main_rows.py, ui/combat_tab.py, ui/creature_play.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/lite_fight.py, ui/lite_panels.py, ui/ns_creature.py, ui/ns_head.py, ui/ns_spells.py, ui/quick_run.py, ui/roll_copy.py, ui/state_line.py, ui/throw_ui.py
 - fields no window reads: `morale_active`
 - `action_squares`: tuple[tuple[bool|int]]
 - `actions`: map
@@ -177,6 +177,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `creature_start_status(cid='', sid='')`
   - `creature_status_rounds(cid='', sid='', rounds=0)`
   - `creature_status_stacks(cid='', sid='', stacks=1)`
+  - `creature_temp_hp(cid='', value=0)` reasons: bad_amount
   - `creature_throw(cid='', what='', name='', attack=None)`
   - `damage_to_balance(amount=0)`
   - `follow_groups(entries=())`
@@ -551,6 +552,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `creature_start_status(cid='', sid='')`
   - `creature_status_rounds(cid='', sid='', rounds=0)`
   - `creature_status_stacks(cid='', sid='', stacks=1)`
+  - `creature_temp_hp(cid='', value=0)` reasons: bad_amount
   - `creature_throw(cid='', what='', name='', attack=None)`
   - `creature_toggle_active(cid='', active=None)`
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
@@ -1270,6 +1272,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `creature_start_status(cid='', sid='')`
   - `creature_status_rounds(cid='', sid='', rounds=0)`
   - `creature_status_stacks(cid='', sid='', stacks=1)`
+  - `creature_temp_hp(cid='', value=0)` reasons: bad_amount
   - `creature_throw(cid='', what='', name='', attack=None)`
   - `creature_toggle_active(cid='', active=None)`
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed

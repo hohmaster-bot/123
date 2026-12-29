@@ -42,6 +42,9 @@ Every session reads CLAUDE.md, so it holds only what every task needs. Read here
 | Every throw goes through `roll_copy.put`; its look is made in `wp/app/roll_line.py` / `roll_text.py` (`d20`, `number_box`), never a "/r" by hand; a new place = a line in `tests/ui/test_p95r_look.py` EVERY | 95R |
 | A suite with exact lines of the old look imports `tests/core/old_rolls.py` | 95R |
 | Signs of the page of Roll20 only in `wp/roll20/data/page.json`; what leaves the page are numbers (`page.py` READER) | 95R |
+| A button is switched off by `cp.grey(button, on, "<reason>")` with a text `why.<reason>`; an arrow at the end of its number says it by itself (test_p96_grey) | 96 |
+| What deletes: `cp.deletes(key)` = red and apart, made by the cards and rows themselves | 96 |
+| Tests of the new Lite: `WP_LITE=corners`, `tests/ui/_p96_kit.py` | 96 |
 | Presses of one control within 1.5 s are one step: `session.join_next(key)` before the command | 94B |
 | A block is placed by `layout_spec.json` and measures itself; `tools/ds_look_shots.py --check`: no text < 12 px, no control < 24, no cut word | 70 |
 | The look: `UI/DESIGN_SYSTEM.md` is the source of truth; where they differ these win: `UI/DESIGN_DECISIONS_2026-12-22b.md`, `_2026-12-22`, `_2026-12-21b`, `_2026-12-21`, `_2026-12-17b`, `_2026-12-17`, `_2026-12-15`, `UI/DESIGN_ADDENDUM_1.md` | 65-79 |

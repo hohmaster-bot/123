@@ -6206,6 +6206,7 @@
  "journal.cmd.creature_start_status": "{cid}: статус включён: {sid}",
  "journal.cmd.creature_end_status": "{cid}: статус закончен: {sid}",
  "journal.cmd.creature_drop_status": "{cid}: статус убран: {sid}",
+ "journal.cmd.creature_temp_hp": "{cid}: временные ХП {value}",
  "journal.cmd.creature_status_rounds": "{cid}: статус {sid} — осталось {rounds}",
  "journal.cmd.creature_count": "{cid}: штук {+delta}, осталось {left}",
  "journal.cmd.creature_dismiss": "Убрано: {cid}",

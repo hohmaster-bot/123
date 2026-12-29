@@ -235,6 +235,29 @@ def _():
     return text.split(rr.DOT)[0], text.endswith(w.tr("roll_read.hit"))
 
 
+@S.case("aid", "Q698: Aid on an own creature: the window asks for the throw, 9 temporary HP stand at the creature and not at the hero; damage 11 takes them "
+        "first: HP minus 2; the cast and the number are one undo; the short rest clears them", (9, 0, 2, 0, (24, 0), 0))
+def _():
+    from wp.ui import cast_ui
+    s, w = wizard(1)
+    cid = cv.listed(s)[0]["head"]["id"]
+    beast = lambda: s.character.creatures[0]          # noqa: E731
+    assert cast_ui.cast(w, w.blocks["combat"].run, spid(s, "Aid"), (cid,)).ok
+    w.card.fields["n"].setText("9")
+    w.card.buttons["put"].click()
+    nsk.settle(1)
+    got, hero, hp = cv.card(s, cid)["head"]["temp_hp"], s.character.temp_hp, beast().hp_current
+    assert s.dispatch("creature_damage", cid=cid, amount=11).ok
+    lost, left = hp - beast().hp_current, beast().temp_hp
+    s.undo()
+    assert s.dispatch("end_combat").ok and s.dispatch("short_rest").ok
+    rested = beast().temp_hp
+    s.undo()
+    s.undo()
+    s.undo()
+    return got, hero, lost, left, (s.character.mana.current, beast().temp_hp), rested
+
+
 @S.case("shipped", "ten wheels are shipped, the former six keep their keys", (10, ["F1", "F2", "F3", "F4", "F5", "F6"]))
 def _():
     s, _w = ranger()

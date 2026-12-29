@@ -208,6 +208,16 @@ def creature_status_rounds(ch, cid="", sid="", rounds=0):
 
 
 @command
+def creature_temp_hp(ch, cid="", value=0):
+    """The temporary HP a spell gave to a creature by dice (Q698, package 96): as the hero's, damage takes them first, the short rest clears
+    them (RULES/resources.md)."""
+    cr, n = _find(ch, cid), int(value)
+    if n < 0:
+        raise CommandError("temporary HP are not below 0", "bad_amount", values=(value,))
+    return commit(_put(ch, replace(cr, temp_hp=n)), "creature_temp_hp", "%s = %d" % (cid, n), {"temp_hp": n})
+
+
+@command
 def creature_status_stacks(ch, cid="", sid="", stacks=1):
     """How many times the status hangs on it (package 95): the same numbers as for the hero."""
     return _status(ch, cid, "creature_status_stacks", "set_status_stacks", sid=sid, stacks=int(stacks))

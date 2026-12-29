@@ -23,7 +23,7 @@ SIGNS = (("+-", "-"), ("--", "+"), ("-+", "-"))
 DICE = re.compile(r"^\s*(\d*)\s*[dD]\s*(\d+)")
 STATE = ("cid", "hp_current", "rounds_left", "active", "statuses", "actions_used", "reactions_used", "attacks_made", "throws_made", "count",
          "balance_current", "link", "bond", "changed", "template", "lasted", "inventory", "notes",
-         "morale_on", "pain_on", "pain")      # what a card holds itself, whatever its ability says
+         "morale_on", "pain_on", "pain", "temp_hp")      # what a card holds itself, whatever its ability says
 STAND = "stand"
 SPEED, LAND = "speed", "land"
 CHOICE = "@choice"
@@ -158,12 +158,12 @@ def stand(ch, cr, hp_max, balance_max):
     from wp.model import creature_gear as cg
     lift += cg.guards(ch, cr, ctx) if cr.shares else ()
     out = replace(out, templates=(Template(tid=STAND, name=STAND, effects=lift),) if lift else ())
-    return replace(out, hp_current=cr.hp_current, balance_current=max(0, cr.balance_current),
+    return replace(out, hp_current=cr.hp_current, temp_hp=cr.temp_hp, balance_current=max(0, cr.balance_current),
                    negative_state=nst.STABILIZED if cr.hp_current < 0 else None)
 
 
 def back(cr, st):
     """The creature after what happened to its stand-in."""
-    return replace(cr, hp_current=st.hp_current, statuses=st.statuses, feats=st.feats,
+    return replace(cr, hp_current=st.hp_current, temp_hp=st.temp_hp, statuses=st.statuses, feats=st.feats,
                    balance_current=st.balance_current if cr.balance else cr.balance_current)
 
