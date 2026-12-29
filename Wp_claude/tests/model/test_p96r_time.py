@@ -1,5 +1,6 @@
 """Queue task 40, point 1 (owner 28 Dec 2026): the price of a cast in a fight = its casting time. Numbers by hand from
-RULES/combat.md "The price of a cast": standard 2, one round 3, swift 1, move 1, free 0, immediate 1 reaction, minutes nothing.
+RULES/combat.md "The price of a cast": standard 2, a full round 3, one round 4 (3 now, 1 in the next), swift 1, move 1, free 0,
+immediate 1 reaction, minutes nothing. Overload = the actions, 0 = 0, the long ones 4 (package 99).
 Run: python Wp_claude/tests/model/test_p96r_time.py"""
 import json
 import os
@@ -35,12 +36,12 @@ def spent(text, spell=None, **cast):
 
 
 for cid, text, want in (
-        ("standard", "1 standard action", (2, 0, 4, ())), ("round", "1 round", (3, 0, 6, ())), ("full", "1 full-round action", (3, 0, 6, ())),
+        ("standard", "1 standard action", (2, 0, 4, ())), ("round", "1 round", (3, 0, 8, ())), ("full", "1 full-round action", (3, 0, 6, ())),
         ("swift", "1 swift action", (1, 0, 2, ())), ("move", "1 move action", (1, 0, 2, ())), ("free", "1 free action", (0, 0, 0, ())),
-        ("immediate", "1 immediate action", (0, 1, 2, ())), ("minutes", "10 minutes", (0, 0, 4, ("cast_long",))),
-        ("hours", "8 hours", (0, 0, 4, ("cast_long",))), ("rounds", "3 rounds", (3, 0, 6, ("cast_rounds",))),
+        ("immediate", "1 immediate action", (0, 1, 0, ())), ("minutes", "10 minutes", (0, 0, 8, ("cast_long",))),
+        ("hours", "8 hours", (0, 0, 8, ("cast_long",))), ("rounds", "3 rounds", (3, 0, 8, ("cast_rounds",))),
         ("empty", "", (2, 0, 4, ()))):
-    S.case(cid, "a cantrip (overload = twice the actions, an immediate one counts 1, minutes 2: Q705): " + (text or "no casting time"), want)(lambda text=text: spent(text))
+    S.case(cid, "a cantrip (overload = twice the actions; the long ones count 4): " + (text or "no casting time"), want)(lambda text=text: spent(text))
 
 
 @S.case("own", "the number of the spell and the one typed for this cast win over the casting time", ((1, 0), (0, 0)))
@@ -62,7 +63,7 @@ def _():
     return r.state.actions_current, r.state.reactions_current, tuple(r.info.get("warnings", ()))
 
 
-@S.case("russian", "the words the program shows are read like the original ones", ["round", "immediate", "swift", "long", "standard"])
+@S.case("russian", "the words the program shows are read like the original ones", ["one_round", "immediate", "swift", "long", "standard"])
 def _():
     with open(os.path.join(ROOT, "wp", "i18n", "ru.json"), encoding="utf-8") as f:
         ru = json.load(f)

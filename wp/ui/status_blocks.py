@@ -14,6 +14,7 @@ from wp.app import change_text
 from wp.app import favorite_names as fn
 from wp.app import press_data as pd
 from wp.app import quick_more as qm
+from wp.app import spell_data as sd
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import creature_ref
@@ -198,7 +199,15 @@ class RemindersBlock(_Scroll):
 
     # ------------------------------------------------------------ the folded line
     def count(self):
-        return sum(len(self.data.get(k) or ()) for k in ("standing", "notes", "triggers", "actives"))
+        return sum(len(self.data.get(k) or ()) for k in ("standing", "notes", "triggers", "actives")) + (sd.casting(self.session) is not None)
+
+    def casting(self):
+        """The words of a cast that goes on into the next round (package 99); None = none."""
+        found = sd.casting(self.session) if self.session is not None and self._tr is not None else None
+        return sd.casting_words(self._tr, found, self.session.setting("language")) if found else None
+
+    def stop_cast(self):
+        return self.run("stop_cast")
 
     def here(self):
         return bool(self.count() or self.message.text() or self.striking())
@@ -298,6 +307,17 @@ class RemindersBlock(_Scroll):
             self.list.addStretch(1)
             self._fold()
             return
+        if self.casting():
+            row = QHBoxLayout()
+            lab = QLabel(self.casting())
+            lab.setWordWrap(True)
+            stop = QPushButton(tr("casting.stop_short"))
+            stop.setObjectName("small")
+            stop.setToolTip(tr("casting.stop_tip"))
+            stop.clicked.connect(lambda _=False: self.stop_cast())
+            row.addWidget(lab, 1)
+            row.addWidget(stop)
+            self.list.addLayout(row)
         for k, v in self.data["standing"]:
             lab = QLabel(tr(k, values=tuple(v)))
             lab.setWordWrap(True)
@@ -349,7 +369,7 @@ class RemindersBlock(_Scroll):
             self.trigger_rows[nid] = widgets
             self.list.addWidget(row)
         self._actives(tr)
-        if not (self.data["standing"] or self.data["notes"] or self.data.get("triggers") or self.data.get("actives")):
+        if not self.count():
             lab = QLabel(tr("reminders.empty"))
             lab.setObjectName("muted")
             self.list.addWidget(lab)

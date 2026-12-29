@@ -155,7 +155,7 @@ S.case("prof-spell", "the professionalism spell is free, 1 per purchase, then a 
 
 
 def _cast():
-    ch = replace(CLEM, overload=0)
+    ch = replace(CLEM, overload=0, in_combat=True)
     r = dispatch(ch, "cast_spell", spid="expeditious_retreat")
     n = r.state
     return (CLEM.mana.current - n.mana.current, ch.balance_current - n.balance_current, n.overload,
@@ -178,7 +178,7 @@ S.case("cast-short", "too little balance: OT 1, pain 1, concentration DC 12", (1
 
 
 def _cantrip():
-    ch = replace(CLEM, overload=0)
+    ch = replace(CLEM, overload=0, in_combat=True)
     feat = next(f for f in ch.feats if f.fid == "volsh_spellcasting")
     r = dispatch(ch, "cast_spell", circle=0)
     left = us.charges("feat", next(f for f in r.state.feats if f.fid == "volsh_spellcasting"))

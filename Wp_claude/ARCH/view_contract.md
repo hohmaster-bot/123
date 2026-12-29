@@ -43,6 +43,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `abilities`: tuple[]
   - `primary`: bool
   - `main_hand_set`: str
+  - `confirm_lines`: tuple[]
 - commands:
   - `add_attack(iid='', group='', grip='one', stat='', rid='')` reasons: attack_record_already_exists, finesse_weapon_held_one, grip_must_one_off, not_group, not_weapon, two_handed, two_handed_weapon_cannot, unarmed_attacks_use_unarmed
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
@@ -211,6 +212,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_reaction(n=1)`
+  - `stop_cast()` reasons: nothing_cast
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `throw_damage(name='', sids=(), ends='')`
   - `use_attack(rid='', way='', label='', sids=())` reasons: attack_not_available, no_attack_record
@@ -669,6 +671,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_reaction(n=1)`
   - `spend_reroll(ref='')` reasons: no_reroll_left
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
+  - `stop_cast()` reasons: nothing_cast
   - `summon_from_template(entry=None, bond='')` reasons: no_entry_given
   - `summon_of_ability(fid='', key='')` reasons: not_found
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`

@@ -416,6 +416,7 @@ class Character:
     reactions: int = rd.default("new.reactions")   # +1 reaction for 200 * the new number (package 15)
     reactions_current: Optional[int] = None   # reactions left this round; None = all (package 22 A2)
     actions_current: Optional[int] = None     # actions left this turn; None = all (package 26 A)
+    casting: Dict[str, Any] = field(default_factory=dict)   # package 99: a cast of one round: spid, name, left (actions), calls (JSON)
     seeds: Tuple[Seed, ...] = ()
     spells: Tuple[Spell, ...] = ()
     professionalism: int = 0           # professionalism purchases (package 45, owner Q105: at most <level> times)
@@ -461,8 +462,7 @@ class Character:
     race_id: str = ""                  # package 36: the race taken (its entries carry source "race:<id>")
     race_info: str = ""                # package 36: the snapshot of the taken race entry (JSON text, model/races.py)
     race_name: str = ""                # package 40 (decision 4): the race is a free name the player writes
-    name: str = ""                     # package 42 (decision 3): the character name, apart from the file name;
-                                       # "" = not stored (an old file): the file name is shown
+    name: str = ""                     # package 42 (decision 3): the character name; "" = not stored (old): the file name is shown
     bp_long_rest_only: int = 0         # package 37: BP spent with restore_only long_rest: the short rest leaves them
     trainings: Tuple[TrainingTaken, ...] = ()   # package 37: catalog trainings bought (units, model/trainings.py)
     mechanics: Mechanics = Mechanics()   # package 47: the rule set (default Classic; model/rule_set.py)

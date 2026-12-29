@@ -107,7 +107,7 @@ def _dot():
 @S.case("mage-cast", "classes_magic.md: mage standard cast -> overload 2, then 1, 0", (2, -3, -3, (1, 0)))
 def _mage():
     ch = hero(caster=mg.MAGE, mana=Pool(10, 10), mana_enabled=True, balance_current=5)
-    ch = run(ch, ("cast_spell", {"circle": 2, "mana_cost": 3}))
+    ch = run(ch, ("start_combat", {}), ("cast_spell", {"circle": 2, "mana_cost": 3}))
     ov0, mana, bal = ch.overload, ch.mana.current - 10, ch.balance_current - 5
     seq = []
     for _ in range(2):
@@ -119,7 +119,7 @@ def _mage():
 @S.case("mage-regen-blocked", "resources.md: balance regen forbidden while overload > 0", (2, 2, 5))
 def _blocked():
     ch = hero(caster=mg.MAGE, mana=Pool(10, 10), mana_enabled=True, balance_current=5)
-    ch = run(ch, ("cast_spell", {"circle": 2, "mana_cost": 3}))      # balance 2, overload 2
+    ch = run(ch, ("start_combat", {}), ("cast_spell", {"circle": 2, "mana_cost": 3}))      # balance 2, overload 2
     a = ch.balance_current
     ch = run(ch, ("tick", {}))                                        # overload 2 -> blocked
     b = ch.balance_current
@@ -131,7 +131,7 @@ def _blocked():
         (4, 1, (3, 2, 1, 0), 5))
 def _nonmage():
     ch = hero(caster=mg.SLOTS, slots={1: Pool(2, 2)})
-    ch = run(ch, ("cast_spell", {"circle": 1}))
+    ch = run(ch, ("start_combat", {}), ("cast_spell", {"circle": 1}))
     ov0, slots = ch.overload, ch.slots[1].current
     seq = []
     for _ in range(4):

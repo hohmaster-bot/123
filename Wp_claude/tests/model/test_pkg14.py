@@ -316,7 +316,7 @@ S.case("g-overload-off", "classes_magic.md: overload_enabled false: a cast adds 
     lambda: (run(hero(rules_settings=rules(overload_enabled=False), **CASTER), ("cast_spell", {"circle": 1})).overload,
              run(hero(balance_current=0, overload=3, rules_settings=rules(overload_enabled=False)), ("tick", {})).balance_current))
 S.case("g-overload-on", "classes_magic.md: by default the cast adds overload 2 and overload blocks the regen", (2, 0))(
-    lambda: (run(hero(**CASTER), ("cast_spell", {"circle": 1})).overload,
+    lambda: (run(hero(**CASTER), ("start_combat", {}), ("cast_spell", {"circle": 1})).overload,
              run(hero(balance_current=0, overload=3), ("tick", {})).balance_current))
 
 # ================================================================ H. journal

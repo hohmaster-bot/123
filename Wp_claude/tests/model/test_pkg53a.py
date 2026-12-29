@@ -43,7 +43,7 @@ def cast(ch, **kw):
 
 
 def _klem_cast():
-    ch = klem()
+    ch = replace(klem(), in_combat=True)
     c0, i0 = cast(ch, spid="daze")
     c1, i1 = cast(ch, spid="sleep")
     return ((ch.mana.current - c0.mana.current, ch.balance_current - c0.balance_current, i0["cost"].overload),
@@ -79,7 +79,7 @@ S.case("focus-armor", "owner decision 4: armor penalty 2: off 3 mana / 1 balance
 
 
 def _no_double():
-    ch = klem()
+    ch = replace(klem(), in_combat=True)
     a, _ = cast(ch, spid="sleep")
     b, _ = cast(a, spid="sleep")
     return ch.mana.current - a.mana.current, a.mana.current - b.mana.current, ch.overload, b.overload - ch.overload

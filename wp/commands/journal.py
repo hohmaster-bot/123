@@ -17,7 +17,7 @@ KIND = {
              "change_item_charges", "set_item_charges", "set_delete_when_empty", "set_money", "set_food",
              "sell_item", "repair_item", "copy_unarmed", "start_card", "arm", "keep_hands", "take_hands", "drop_hands"),
     "item_damage": ("damage_item", "set_item_hp", "hit_item"),
-    "spell": ("cast_spell", "resolve_spell_failure"),
+    "spell": ("cast_spell", "stop_cast", "resolve_spell_failure"),
     "damage": ("take_damage", "take_hit", "damage_to_balance", "pay_hp_cost", "spend_balance"),
     "heal": ("restore", "set_value", "set_temp_hp", "restore_mana"),
     "status": ("add_status", "activate_status", "remove_status", "delete_status", "set_status_duration",

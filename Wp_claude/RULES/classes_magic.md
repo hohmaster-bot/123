@@ -38,14 +38,18 @@
   non-mana spells (slots: divine, bardic) and cantrips; a mana spell costs balance = its mana cost; OT from a short
   balance -> concentration DC 10 + 2 * OT or the spell fails; a spell from a magic item: no overload, no balance, no
   mana (item activation still costs spirit).
-- Mage (mana user): balance cost = mana cost (0 mana -> 0 balance). Overload X = casting time in actions
-  (standard action = 2, usually 2) [OWNER, changed]. Spell duration does not affect overload.
+- Mage (mana user): balance cost = mana cost (0 mana -> 0 balance). Overload X = the actions of the cast [OWNER
+  2026-12-29 21:27, replaces Q705: "a spell is read for 1 to 4 actions; if 0 then 0"]: free 0, immediate 0, swift 1, standard 2,
+  full round 3, one round 4; several rounds, minutes, hours 4 [ARCHITECT]. Spell duration does not affect overload.
+- OUTSIDE A FIGHT a cast adds no overload, whatever its time [OWNER 2026-12-29 21:29]; mana, balance and slots are paid as
+  always, the counter can still be changed by hand. Tests: model/test_p99_cast.
   Default from the formula; the player may type another value at the cast.
 - Non-mana caster: spends a slot of that circle, no balance loss, overload 2X.
 - Cantrips (circle 0): characters with a circle-0 slot spend it, EVEN mana users have slots for circle 0 only.
   Characters who can cast cantrips but have no circle-0 slot at all: unlimited. Cantrip overload 2X for everyone.
 - Examples: mage, circle 2 (3 mana), standard action (2): mana -3, balance -3, overload +2.
   Non-mage circle 1, standard action (2): slot -1, overload +4. Full-round (3 actions): mage +3, non-mage +6.
+  One round (4 actions): mage +4, non-mage +8. All of these in a fight.
 - Mage with less balance than the spell cost [OWNER]: balance drops to 0, +1 pain, OT = the missing part.
   The app shows the DC at once: "Concentration DC = 10 + 2 * OT gained, otherwise the spell fails".
   Example: balance 2, cost 5 -> OT 3, pain 1, DC 16.

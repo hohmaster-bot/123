@@ -204,8 +204,8 @@ class SpellsPage(Page):
             kind, name, n = o["other"]
             return tr("tabs_page.spells.cost_" + kind, name=name, n=n, mana=o["mana"], balance=o["balance"])
         if o.get("slot") is not None:
-            return tr("tabs_page.spells.cost_slot", n=o["slot"], overload=o["overload"])
-        return tr("tabs_page.spells.cost_mana", mana=o["mana"], balance=o["balance"], overload=o["overload"])
+            return tr(tl.peace("tabs_page.spells.cost_slot", o), n=o["slot"], overload=o["overload"])
+        return tr(tl.peace("tabs_page.spells.cost_mana", o), mana=o["mana"], balance=o["balance"], overload=o["overload"])
 
     def eventFilter(self, obj, event):
         """The hover of the whole catalog is made when it is asked for, not for 2900 rows at every change (package 90)."""
@@ -315,7 +315,7 @@ class SpellsPage(Page):
                 return None
             n = win.ask_int(self._tr("tabs_page.spells.cast_as"), self._tr("tabs_page.spells.cast_as_ask"),
                             sd.cast_actions(self.session, rid))
-            return None if n is None else self.cast(rid, actions=n)
+            return None if n is None else self.cast(rid, actions=None if n == sd.cast_actions(self.session, rid) else n)
         if key == "cantrip":
             return self.cast(rid if rid and int(row[ROW_CIRCLE]) == 0 else "", circle=0)
         if key == "metamagic":
@@ -468,8 +468,8 @@ class CircleDialog(QDialog):
         c, tr = self.circle(), self.tr
         o = sd.circle_offer(self.session, c)
         cost = tr("tabs_page.spells.cost_refused") if o.get("refusal") is not None else (
-            tr("tabs_page.spells.cost_slot", n=o["slot"], overload=o["overload"]) if o.get("slot") is not None else
-            tr("tabs_page.spells.cost_mana", mana=o["mana"], balance=o["balance"], overload=o["overload"]))
+            tr(tl.peace("tabs_page.spells.cost_slot", o), n=o["slot"], overload=o["overload"]) if o.get("slot") is not None else
+            tr(tl.peace("tabs_page.spells.cost_mana", o), mana=o["mana"], balance=o["balance"], overload=o["overload"]))
         price = tr("tabs_page.spells.price", n=sd.new_price(self.session, c)) if self.key == "buy" else ""
         self.info.setText(tr("tabs_page.spells.circle_info", price=price, cost=cost))
 

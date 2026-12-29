@@ -6,7 +6,7 @@ ENTRIES = [
          new='"words": ["swift", "shift", "\u0431\u044b\u0441\u0442\u0440"], "preset": "standard"', suites=T, rule="[OWNER 28 Dec 12:43] a swift spell costs EXACTLY 1 action"),
     dict(id="p96r-immediate", file="wp/commands/cast_more.py", old="    ch, info = press_cmds.pay_reactions(ch, price.reactions, info)\n", new="", suites=T,
          rule="an immediate spell costs a reaction"),
-    dict(id="p96r-overload", file="wp/commands/combat_cmds.py", old="    x = cast_time.overload_actions(sp) if cast_actions is None else cast_actions\n",
+    dict(id="p96r-overload", file="wp/commands/combat_cmds.py", old="    x = cast_time.overload_actions(sp) if typed is None else int(typed)\n",
          new="    x = 2\n", suites=T, rule="classes_magic.md: X of the overload = the casting time in actions"),
     dict(id="p96r-temp-adds", file="wp/core/temp_hp.py", old="    return max([0] + [int(n) for n in alone]) + ", new="    return sum(int(n) for n in alone) + ", suites=H,
          rule="[OWNER 28 Dec 17:05] temporary HP of different sources do not add up"),

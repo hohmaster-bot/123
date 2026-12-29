@@ -3,10 +3,11 @@ caster, and what the ticks of the abilities do to the price and to the spell (Cl
   "cheaper": {"mana": 1, "balance": 1} taken off the price, "least" = never below this by it; "hp" = a formula ("2 * circle"): HP are paid
   instead of the mana; "balance" = a formula, lost on top of the price; "store" = the id of the status that keeps the spell:
   it is cast into a thing now and let out later for one action, free."""
+import json
 from dataclasses import replace
 
 from wp.commands import changes, press_cmds
-from wp.commands.base import REGISTRY, CommandError
+from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
 from wp.core import magic as mg
 from wp.model import actives as ac
@@ -14,6 +15,7 @@ from wp.model import cast_time, press
 from wp.rules_data import rules as rd
 
 CHEAPER = ("mana", "balance", "overload")
+BROKEN = "cast_broken"                 # the warning: a cast of one round was begun over another one
 KEPT = "spell:"                        # Status.source_ref of the status that keeps a spell: "spell:<spid>"
 
 
@@ -21,7 +23,51 @@ def let_out_actions(ch):
     return rd.const("magic.let_out_actions", ch)
 
 
-def pay_time(ch, sp, info, stored="", cast_actions=None, actions=None):
+def longer(ch, sp, stored="", cast_actions=None, actions=None):
+    """The cast goes on into the next round (package 99): its casting time is one round and nobody typed another number."""
+    return bool(ch.in_combat and not stored and cast_actions is None and actions is None and cast_time.spell(sp).now)
+
+
+def begin(ch, sp, info, price, calls):
+    """The first part of a cast of one round; what is left stands in Character.casting until the next round begins."""
+    from wp.commands.action_cmds import actions_current, pay_press
+    if ch.casting:
+        info = dict(info, warnings=tuple(info.get("warnings", ())) + ((BROKEN, ch.casting["name"]),))
+    now = min(price.now, actions_current(ch))
+    ch, info = pay_press(ch, now, info)
+    casting = {"spid": sp.spid, "name": sp.name, "left": price.actions - now, "calls": json.dumps(calls) if calls else ""}
+    return go_on(replace(ch, casting=casting), info) if casting["left"] <= 0 else (replace(ch, casting=casting), info)
+
+
+def go_on(ch, info=None):
+    """(the character, what is said) at the start of a round: the actions that are left are paid at once; paid in full = the cast is
+    finished and its creatures come."""
+    from wp.commands.action_cmds import actions_current, pay_press
+    info = dict(info or {})
+    if not ch.casting or not ch.in_combat:
+        return ch, info
+    now = min(int(ch.casting["left"]), actions_current(ch))
+    left = int(ch.casting["left"]) - now
+    ch = pay_press(ch, now)[0]
+    if left > 0:
+        return replace(ch, casting=dict(ch.casting, left=left)), info
+    done, ch = ch.casting, replace(ch, casting={})
+    info["cast_done"] = done["name"]
+    if done["calls"]:
+        ch, names = call(ch, json.loads(done["calls"]))
+        info["cast_calls"] = ", ".join(names)
+    return ch, info
+
+
+@command
+def stop_cast(ch):
+    """The player breaks off a cast of one round: what was paid stays paid, nothing comes."""
+    if not ch.casting:
+        raise CommandError("nothing is being cast", "nothing_cast")
+    return commit(replace(ch, casting={}), "stop_cast", "cast of %s broken off" % ch.casting["name"], {"name": ch.casting["name"]})
+
+
+def pay_time(ch, sp, info, stored="", cast_actions=None, actions=None, calls=None):
     """What a cast spends of the round (queue task 40; model/cast_time.py): its actions, or a reaction, or nothing and it is said."""
     from wp.commands.action_cmds import pay_press
     if stored:
@@ -29,6 +75,8 @@ def pay_time(ch, sp, info, stored="", cast_actions=None, actions=None):
     if actions is not None or cast_actions is not None:
         return pay_press(ch, press.of(sp, cast_actions) if actions is None else int(actions), info)
     price = cast_time.spell(sp)
+    if longer(ch, sp):
+        return begin(ch, sp, info, price, calls)
     ch, info = pay_press(ch, price.actions, info)
     ch, info = press_cmds.pay_reactions(ch, price.reactions, info)
     if ch.in_combat and cast_time.said(price):

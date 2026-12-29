@@ -340,11 +340,16 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 #### Actions [OWNER]
 - Swift (shift) 1, Move 1, Standard 2, Full-round 3, Complete round 4 actions. ("Shift" in the older texts = the swift action
   of Pathfinder: one and the same thing.)
-- The price of a cast [OWNER 2026-12-28, queue task 40] = its casting time: standard 2, one round 3, swift EXACTLY 1, move 1,
-  free 0; immediate = 1 reaction and no action; minutes and hours have no price in a fight, the program only says so. Several
-  rounds: the price of this round (3) and a word about the rest. No casting time on the card = standard. The number of the
-  spell itself and the number typed for one cast win. The overload reads the same actions (classes_magic.md); an immediate
-  spell counts 1 there, minutes and hours 2 (Q705). Data: `wp/rules_data/cast_times.json`. Tests: model/test_p96r_time.
+- The price of a cast [OWNER 2026-12-28, queue task 40; 2026-12-29 21:27, package 99] = its casting time: standard 2, a full
+  round ("1 full round", "1 full-round action") 3, ONE ROUND ("1 round", the summons) 4, swift EXACTLY 1, move 1, free 0;
+  immediate = 1 reaction and no action; minutes and hours have no price in a fight, the program only says so. Several rounds:
+  the price of this round (3) and a word about the rest. No casting time on the card = standard. The number of the spell
+  itself and the number typed for one cast win. Data: `wp/rules_data/cast_times.json`. Tests: model/test_p96r_time.
+- A cast of one round [OWNER 2026-12-29: "4 actions are split over the rounds"]: 3 actions (or what is left) in this round, the
+  rest at once at the start of the hero's next round; until then "Casting: ..., 1 action left" stands in "Possible now" with
+  "Break off" (what was paid does not come back). The creatures it calls come when the cast is finished [ARCHITECT]; its
+  statuses begin at once (Q725). Warn, never block; the end of the fight clears it. Tests: model/test_p99_cast.
+  Example: 3 actions, Summon Monster I: 0 left, 1 to go; the next round begins with 2 actions and the wolf.
 - [OWNER, package 26 A] Actions are a resource: 3 per turn (data constant), effects "actions_max" add more (spells,
   abilities, items, statuses; typed stacking). They come back on the zero-initiative tick and at the end of combat.
   Attack records, maneuvers, quick buttons and spells show a cost in actions (the costs above are presets).
@@ -1561,14 +1566,18 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
   non-mana spells (slots: divine, bardic) and cantrips; a mana spell costs balance = its mana cost; OT from a short
   balance -> concentration DC 10 + 2 * OT or the spell fails; a spell from a magic item: no overload, no balance, no
   mana (item activation still costs spirit).
-- Mage (mana user): balance cost = mana cost (0 mana -> 0 balance). Overload X = casting time in actions
-  (standard action = 2, usually 2) [OWNER, changed]. Spell duration does not affect overload.
+- Mage (mana user): balance cost = mana cost (0 mana -> 0 balance). Overload X = the actions of the cast [OWNER
+  2026-12-29 21:27, replaces Q705: "a spell is read for 1 to 4 actions; if 0 then 0"]: free 0, immediate 0, swift 1, standard 2,
+  full round 3, one round 4; several rounds, minutes, hours 4 [ARCHITECT]. Spell duration does not affect overload.
+- OUTSIDE A FIGHT a cast adds no overload, whatever its time [OWNER 2026-12-29 21:29]; mana, balance and slots are paid as
+  always, the counter can still be changed by hand. Tests: model/test_p99_cast.
   Default from the formula; the player may type another value at the cast.
 - Non-mana caster: spends a slot of that circle, no balance loss, overload 2X.
 - Cantrips (circle 0): characters with a circle-0 slot spend it, EVEN mana users have slots for circle 0 only.
   Characters who can cast cantrips but have no circle-0 slot at all: unlimited. Cantrip overload 2X for everyone.
 - Examples: mage, circle 2 (3 mana), standard action (2): mana -3, balance -3, overload +2.
   Non-mage circle 1, standard action (2): slot -1, overload +4. Full-round (3 actions): mage +3, non-mage +6.
+  One round (4 actions): mage +4, non-mage +8. All of these in a fight.
 - Mage with less balance than the spell cost [OWNER]: balance drops to 0, +1 pain, OT = the missing part.
   The app shows the DC at once: "Concentration DC = 10 + 2 * OT gained, otherwise the spell fails".
   Example: balance 2, cost 5 -> OT 3, pain 1, DC 16.

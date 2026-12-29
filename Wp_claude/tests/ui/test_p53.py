@@ -70,6 +70,8 @@ def row_button(p, rid, key):
 
 def _list():
     s, w, p = klementin("list")
+    s.dispatch("start_combat")             # the overload is counted in a fight only (package 99)
+    QAPP.processEvents()
     known = len([r for r in p.rows if r[0]])
     tip = p.table.item(row_of(p, "sleep"), 0).toolTip()
     cost = p.table.item(row_of(p, "sleep"), 4).text()
@@ -92,6 +94,8 @@ S.case("list", "the known list: 21 spells, circle filter 0 -> 7, search 'sle' ->
 
 def _cast():
     s, w, p = klementin("cast")
+    s.dispatch("start_combat")
+    QAPP.processEvents()
     ch = s.character
     row_button(p, "sleep", "cast").click()
     QAPP.processEvents()

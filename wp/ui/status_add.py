@@ -215,6 +215,11 @@ class StatusAddDialog(SizedDialog, QDialog):
                 lines.append(tr("cast.refused", why=i18n.text_for(o["refusal"], self.win.lang())))
             self.cast.setToolTip("\n".join(lines))
 
+    def _typed_actions(self):
+        """The number the player changed; the usual one is no number of his own: a cast of one round goes on into the next (package 99)."""
+        n = self.actions.value()
+        return None if n == sd.cast_actions(self.session, self.spell["spid"]) else n
+
     def _fill(self):
         self.rows = sa.rows(self.session, self.page, self.search.text())
         self.list.clear()
@@ -356,7 +361,7 @@ class StatusAddDialog(SizedDialog, QDialog):
             return False
         _o, r = act.cast(self.win, self.session, self.tr, self._run, self.spell["spid"], self.spell["circle"],
                          rows=self.spell["on_self"], how={"self_" + k: v for k, v in how.items()},
-                         name=self.spell["name"], actions=self.actions.value())
+                         name=self.spell["name"], actions=self._typed_actions())
         if r is None or not r.ok:
             return False
         self.accept()

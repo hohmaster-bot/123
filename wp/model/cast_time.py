@@ -15,7 +15,8 @@ from wp.rules_data import rules as rd
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "cast_times.json")
 WORD = re.compile(r"\d+|[^\W\d_]+")
-ROUND, OWN, USUAL = "round", "own", "standard"
+OWN, USUAL = "own", "standard"
+FULL, HIGHEST = "full_round", "complete_round"         # presets of actions.cost_presets
 LONG = "cast_long"                     # the warnings of a cast in a fight
 ROUNDS = "cast_rounds"
 
@@ -27,6 +28,7 @@ class Price:
     reactions: int = 0
     long: bool = False                 # minutes and hours: nothing is spent, it is only said
     rounds: int = 1                    # "3 rounds": the price of this round is paid, the rest is said
+    now: int = 0                       # "1 round" (4 actions): at most so many in this round, the rest at the start of the next; 0 = all at once
 
 
 @functools.lru_cache(maxsize=1)
@@ -55,23 +57,23 @@ def of(text):
         return Price(kind["id"], long=True)
     if kind.get("free") or kind.get("reactions"):
         return Price(kind["id"], reactions=int(kind.get("reactions", 0)))
-    return Price(kind["id"], int(rd.const("actions.cost_presets")[kind["preset"]]), rounds=n if kind["id"] == ROUND else 1)
+    presets = rd.const("actions.cost_presets")
+    if n > 1 and kind["preset"] in (FULL, HIGHEST):
+        return Price(kind["id"], int(presets[FULL]), rounds=n)
+    return Price(kind["id"], int(presets[kind["preset"]]), now=int(presets[kind["split"]]) if "split" in kind else 0)
 
 
 def spell(sp):
     price = of(getattr(sp, "casting_time", ""))
     own = press.of(sp, -1)
-    return price if own < 0 else replace(price, kind=OWN, actions=own, reactions=0, long=False, rounds=1)
+    return price if own < 0 else replace(price, kind=OWN, actions=own, reactions=0, long=False, rounds=1, now=0)
 
 
 def overload_actions(sp):
-    """X of the overload (RULES/classes_magic.md: the casting time in actions). An immediate spell has its own number in
-    the data (1), minutes and hours count as a standard action (Q705)."""
-    text = getattr(sp, "casting_time", "")
-    price, own = of(text), read(text)[0].get("overload")
-    if own is not None:
-        return int(own)
-    return int(rd.const("actions.standard")) if price.long else price.actions
+    """X of the overload (RULES/classes_magic.md) = the actions of the cast, 0 = 0 (free, immediate); several rounds, minutes and
+    hours = the highest price (owner 29 Dec 2026)."""
+    price = spell(sp)
+    return int(rd.const("actions.cost_presets")[HIGHEST]) if price.long or price.rounds > 1 else price.actions
 
 
 def said(price):

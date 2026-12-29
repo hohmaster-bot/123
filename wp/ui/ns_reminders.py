@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from wp.app import main_rows as mr
 from wp.app import miss_chance as mc
+from wp.app import spell_data as sd
 from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import miss_throw
@@ -105,11 +106,16 @@ class NewReminders(RemindersBlock):
         for fid, aid, name, _text, hover in self.data.get("actives", ()):
             if not hover.get("refused"):
                 out.append((tr("ns.now", what="").strip(), name, lambda f=fid, a=aid, h=hover, n=name: self.press_active(f, a, h, n)))
-        out = self._miss_chance() + out
+        out = self._casting() + self._miss_chance() + out
         for nid, row in self.trigger_rows.items():
             b = row.get("action")
             out.append((row["text"].text(), b.text() if b is not None else "", b.click if b is not None else None))
         return out + [(t, "", None) for t in self.texts()]
+
+    def _casting(self):
+        """A cast that goes on into the next round: its line, and the button that breaks it off (package 99)."""
+        words = self.casting()
+        return [(words, "", None), (words, self._tr("casting.stop", name=sd.casting(self.session)[0]), self.stop_cast)] if words else []
 
     def _miss_chance(self):
         """An enemy has hit the hero and a miss chance is on him: the button that throws it (package 95R C4)."""
@@ -124,7 +130,7 @@ class NewReminders(RemindersBlock):
         self._line()
 
     def press_line(self):
-        found = self.entries()
+        found = self.entries()[1 if self.casting() else 0:]
         if found and found[self.at][2] is not None:
             found[self.at][2]()
 
@@ -135,6 +141,7 @@ class NewReminders(RemindersBlock):
             rows += [((name or words) if do else words, words if do else "", do) for words, name, do in found]
             self.home.show_now(rows, self.toggle)
             return
+        found = found[1:] if self.casting() else found         # one line holds the words and the button at once
         n = len(found)
         self.at = self.at % n if n else 0
         words, name, do = found[self.at] if n else (tr("start_strip.title") if self.striking() else "", "", None)

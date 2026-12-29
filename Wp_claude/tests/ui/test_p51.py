@@ -195,6 +195,7 @@ S.case("choice-window", "G3: the catalog Add of the familiar opens the choice wi
 
 def _spells():
     s, w = klementin("cast")
+    s.dispatch("start_combat")             # the overload is counted in a fight only (package 99)
     w.blocks["tabs"].select("spells")
     page = w.blocks["tabs"].pages["spells"]
     QAPP.processEvents()

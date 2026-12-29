@@ -150,7 +150,7 @@ S.case("gb-spells", "Godbound: Koldun learns a Volshebnik spell; Classic too (la
 def _gb_mana():
     out = []
     for mid in ("classic", "godbound"):
-        c = dispatch(ruled(caster(), mid), "cast_spell", circle=1).state
+        c = dispatch(replace(ruled(caster(), mid), in_combat=True), "cast_spell", circle=1).state
         out.append((c.slots[1].current, c.mana.current, c.balance_current, c.overload, len(sn.slot_pools(c))))
     return out
 

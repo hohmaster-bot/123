@@ -165,7 +165,7 @@ def with_feat(ch, fid):
 
 def _metamagic():
     from wp.app import spell_data as sd
-    ch = klem(level=5, balance_current=10)
+    ch = klem(level=5, balance_current=10, in_combat=True)
     s0 = Stub(ch)
     none = sd.metamagic_options(s0, "sleep")
     ch = with_feat(with_feat(ch, "empower_spell"), "heighten_spell")

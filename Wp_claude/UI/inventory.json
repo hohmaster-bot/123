@@ -23261,6 +23261,15 @@
    "note": "Новый экран (пакет 94Б)"
   },
   {
+   "id": "stop_cast",
+   "files": [
+    "wp/ui/status_blocks.py"
+   ],
+   "frequency": "combat",
+   "target": "reminders",
+   "note": "Прервать сотворение в один раунд (пакет 99)"
+  },
+  {
    "id": "summon_from_template",
    "files": [
     "wp/ui/bond_block.py",

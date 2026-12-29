@@ -65,22 +65,22 @@ def is_refused(fn):
     return "allowed"
 
 
-@S.case("chain", "the chain of the mage: 1 mana and 1 balance off every spell, never below 1; circle 1 costs 1 and stays",
-        ((20, 17, 17, 2), (20, 18, 18, 2), (20, 19, 19)))
+@S.case("chain", "outside a fight (no overload), the chain of the mage: 1 mana and 1 balance off every spell, never below 1; circle 1 costs 1 and stays",
+        ((20, 17, 17, 0), (20, 18, 18, 0), (20, 19, 19)))
 def _():
     ch, t = caster(MAGE, "volsh_bond_book_3"), ("volsh_bond_book_3", "chain")
     return left(cast(ch, 2).state), left(cast(ch, 2, t).state), left(cast(ch, 1, t).state)[:3]
 
 
 @S.case("tears", "HP for mana: circle 2 = 4 HP, 4 balance on top of its 3, no mana; half of 20 HP goes to an ally",
-        ((16, 20, 13, 2), 10))
+        ((16, 20, 13, 0), 10))
 def _():
     ch = caster(WARLOCK, "koldun_sacro_tears")
     return left(cast(ch, 2, ("koldun_sacro_tears", "tears")).state), press(ch, "koldun_sacro_tears", "give").hp_current
 
 
 @S.case("reserve", "a spell kept in the thing is paid when it is kept, one action and free when it is let out, once",
-        ((20, 17, 17, 2), True, (0, 0, 0), 1, False, "press_nothing_kept"))
+        ((20, 17, 17, 0), True, (0, 0, 0), 1, False, "press_nothing_kept"))
 def _():
     ch = caster(MAGE, "volsh_bond_jewelry_1")          # (a combat cuts his balance to its most: only the price is compared)
     kept = cast(ch, 2, ("volsh_bond_jewelry_1", "keep")).state

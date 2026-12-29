@@ -212,6 +212,17 @@ def cast_actions(session, spid):
     return cast_price(session, spid).actions
 
 
+def casting(session):
+    """(the name, the actions left) of a cast of one round that is not finished yet; None = none (package 99)."""
+    now = session.character.casting if session is not None and session.character is not None else None
+    return (now["name"], int(now["left"])) if now else None
+
+
+def casting_words(tr, found, lang):
+    from wp.i18n import i18n
+    return tr("casting.line." + i18n.plural_form(found[1], lang), name=found[0], n=found[1])
+
+
 def cast_price(session, spid):
     """The price in a fight (model/cast_time.Price): actions, or a reaction, or nothing (minutes and hours)."""
     from wp.model import cast_time

@@ -111,8 +111,8 @@ S.case("t-spell-cost", "classes_magic.md: circle 2 = 3 mana: 10 -> 7; spell_cost
     lambda: (run(mage(), ("cast_spell", {"circle": 2})).mana.current,
              run(mage(Effect("spell_cost", 1)), ("cast_spell", {"circle": 2})).mana.current))
 S.case("t-spell-overload", "classes_magic.md: mage standard circle 2 -> overload 2; spell_overload +1 -> 3", (2, 3))(
-    lambda: (run(mage(), ("cast_spell", {"circle": 2})).overload,
-             run(mage(Effect("spell_overload", 1)), ("cast_spell", {"circle": 2})).overload))
+    lambda: (run(mage(), ("start_combat", {}), ("cast_spell", {"circle": 2})).overload,
+             run(mage(Effect("spell_overload", 1)), ("start_combat", {}), ("cast_spell", {"circle": 2})).overload))
 S.case("t-mana-level", "gear.md Q49: level 1, circle 2 (3 mana) refused; mana_level +2 -> 3 -> allowed", (1, 3, "allowed"))(
     lambda: (sv.mana_level(mage(level=1, hp_rolls=(8,))), sv.mana_level(mage(Effect("mana_level", 2), level=1, hp_rolls=(8,))),
              reason(mage(Effect("mana_level", 2), level=1, hp_rolls=(8,)), "cast_spell", circle=2)))

@@ -180,7 +180,7 @@ def end_combat_state(ch):
                           fight_ot=fc.ot_gained(ch) if known else None, combat_ot_start=None, combat_ot_gained=0))
     new = replace(weapon_props.all_loaded(movement.clear(ch)), in_combat=False, combat_round=0, overload=0, morale_scale=0, balance_cap_hits=0, balance_cap_start=None,
                   statuses=counted.end_combat(ef.end_combat(ch.statuses)), iterative_count=0, reactions_current=None,
-                  actions_current=None)
+                  actions_current=None, casting={})
     from wp.commands import creature_cmds, mechanics_cmds
     new = asleep.combat_over(creature_cmds.combat_over(new))        # package 89A; package 87C: the counters of a combat
     new = mechanics_cmds.after_combat(ch, new)      # Ranniag exhaustion: the lost max stays lost (package 47)

@@ -3,8 +3,8 @@ T, Z = ("model/test_p96r_time.py",), ("model/test_p96r_size.py",)
 F, U = ("model/test_p98f_feats.py",), ("ui/test_p98f_tree.py",)
 M, W = ("model/test_p98f_shop.py",), ("ui/test_p98f_shop_ui.py",)
 ENTRIES = [
-    dict(id="p98f-immediate", file="wp/rules_data/cast_times.json", old='"reactions": 1, "overload": 1}', new='"reactions": 1, "overload": 2}', suites=T,
-         rule="Q705: the overload of an immediate spell counts 1"),
+    dict(id="p98f-immediate", file="wp/model/cast_time.py", old='Price(kind["id"], reactions=', new='Price(kind["id"], 1, reactions=', suites=T,
+         rule="[OWNER 29 Dec 21:27, replaces Q705] an immediate spell: no action, overload 0"),
     dict(id="p98f-hide", file="wp/core/ac.py", old="            values[t] += 0 if touch or _blocked(inp, bo.NATURAL) else inp.natural_bonus\n", new="", suites=Z,
          rule="Q710: the natural armor of a spell is added to the own one"),
     dict(id="p98f-hide-largest", file="wp/model/derived_view.py", old="natural_bonus=max([0] + [n for _src, n, _note in stg.entries(ch, \"natural_armor_bonus\")])",

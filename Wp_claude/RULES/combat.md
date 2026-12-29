@@ -3,11 +3,16 @@
 ## Actions [OWNER]
 - Swift (shift) 1, Move 1, Standard 2, Full-round 3, Complete round 4 actions. ("Shift" in the older texts = the swift action
   of Pathfinder: one and the same thing.)
-- The price of a cast [OWNER 2026-12-28, queue task 40] = its casting time: standard 2, one round 3, swift EXACTLY 1, move 1,
-  free 0; immediate = 1 reaction and no action; minutes and hours have no price in a fight, the program only says so. Several
-  rounds: the price of this round (3) and a word about the rest. No casting time on the card = standard. The number of the
-  spell itself and the number typed for one cast win. The overload reads the same actions (classes_magic.md); an immediate
-  spell counts 1 there, minutes and hours 2 (Q705). Data: `wp/rules_data/cast_times.json`. Tests: model/test_p96r_time.
+- The price of a cast [OWNER 2026-12-28, queue task 40; 2026-12-29 21:27, package 99] = its casting time: standard 2, a full
+  round ("1 full round", "1 full-round action") 3, ONE ROUND ("1 round", the summons) 4, swift EXACTLY 1, move 1, free 0;
+  immediate = 1 reaction and no action; minutes and hours have no price in a fight, the program only says so. Several rounds:
+  the price of this round (3) and a word about the rest. No casting time on the card = standard. The number of the spell
+  itself and the number typed for one cast win. Data: `wp/rules_data/cast_times.json`. Tests: model/test_p96r_time.
+- A cast of one round [OWNER 2026-12-29: "4 actions are split over the rounds"]: 3 actions (or what is left) in this round, the
+  rest at once at the start of the hero's next round; until then "Casting: ..., 1 action left" stands in "Possible now" with
+  "Break off" (what was paid does not come back). The creatures it calls come when the cast is finished [ARCHITECT]; its
+  statuses begin at once (Q725). Warn, never block; the end of the fight clears it. Tests: model/test_p99_cast.
+  Example: 3 actions, Summon Monster I: 0 left, 1 to go; the next round begins with 2 actions and the wolf.
 - [OWNER, package 26 A] Actions are a resource: 3 per turn (data constant), effects "actions_max" add more (spells,
   abilities, items, statuses; typed stacking). They come back on the zero-initiative tick and at the end of combat.
   Attack records, maneuvers, quick buttons and spells show a cost in actions (the costs above are presets).

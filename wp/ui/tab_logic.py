@@ -103,7 +103,14 @@ def time_lines(tr, price):
         return [tr("cast.time_long")]
     if price.reactions:
         return [tr("cast.time_reactions", n=price.reactions)]
+    if price.now:
+        return [tr("cast.time_split", n=price.actions, now=price.now)]
     return [tr("cast.time_actions", n=price.actions)] + ([tr("warning.cast_rounds", values=(price.rounds,))] if price.rounds > 1 else [])
+
+
+def peace(key, o):
+    """Outside a fight a cast adds no overload, so its price does not name it (the owner, 29 Dec 2026)."""
+    return key if o.get("overload") is not None else key + "_peace"
 
 
 def cast_lines(tr, o):
@@ -115,7 +122,7 @@ def cast_lines(tr, o):
         lines.append(tr("cast.cantrips", cur=o["cantrips"][0], max=o["cantrips"][1]))
     if o.get("refusal") is not None:
         return lines
-    lines.append(tr("cast.cost", mana=o["mana"], balance=o["balance"], overload=o["overload"]))
+    lines.append(tr(peace("cast.cost", o), mana=o["mana"], balance=o["balance"], overload=o["overload"]))
     lines += time_lines(tr, o.get("price"))
     if o.get("slot") is not None:
         lines.append(tr("cast.slot", n=o["slot"]))

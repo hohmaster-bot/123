@@ -306,6 +306,7 @@
   ["^(end_cycle|end_mission|gain_fight_comfort)$", "rare", "actions", ""],
   ["^tower_", "rare", "more", "Башня волшебника"],
   ["^(cast_spell|resolve_spell_failure|fire_trigger|use_consumable|spend_charge|equip_hands|unequip_hands|move_hand_item)$", "combat", "tabs", "Можно положить в ячейку"],
+  ["^stop_cast$", "combat", "reminders", "Прервать сотворение в один раунд (пакет 99)"],
   ["^(use_active|run_trigger_action)$", "combat", "reminders", "Можно положить в ячейку"],
   ["^set_pool_rule$", "rare", "resources", "Что меняет ресурс само (пакет 88)"],
   ["^bond_creature$", "rare", "tabs", "Связь с животным, вкладка «Класс» (пакет 88)"],

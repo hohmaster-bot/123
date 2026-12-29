@@ -729,6 +729,11 @@
    "maneuvers",
    "log"
   ],
+  "stop_cast": [
+   "combat",
+   "reminders",
+   "log"
+  ],
   "return_action": [
    "combat",
    "resources",

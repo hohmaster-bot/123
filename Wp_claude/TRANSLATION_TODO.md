@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5964)
+## Лишние ключи (нигде не нужны) (5978)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -307,6 +307,7 @@
 - `cast.choose`
 - `cast.circle`
 - `cast.cost`
+- `cast.cost_peace`
 - `cast.failed.cancel`
 - `cast.failed.zero_balance`
 - `cast.failure`
@@ -332,6 +333,7 @@
 - `cast.time_actions`
 - `cast.time_long`
 - `cast.time_reactions`
+- `cast.time_split`
 - `cast.title`
 - `cast.you`
 - `cast_tick.dc`
@@ -353,6 +355,13 @@
 - `cast_time.30_minutes`
 - `cast_time.3_rounds`
 - `cast_time.8_hours`
+- `casting.line.few`
+- `casting.line.many`
+- `casting.line.one`
+- `casting.line.other`
+- `casting.stop`
+- `casting.stop_short`
+- `casting.stop_tip`
 - `catalog.field.brings`
 - `catalog.field.creatures`
 - `catalog.field.points`
@@ -2749,6 +2758,7 @@
 - `journal.cmd.start_card`
 - `journal.cmd.start_combat`
 - `journal.cmd.step_status`
+- `journal.cmd.stop_cast`
 - `journal.cmd.summon_from_template`
 - `journal.cmd.summon_of_ability`
 - `journal.cmd.swap_slots`
@@ -2794,6 +2804,7 @@
 - `journal.field.base_points_tenths`
 - `journal.field.bp_current`
 - `journal.field.bp_long_rest_only`
+- `journal.field.casting`
 - `journal.field.char_settings`
 - `journal.field.class_id`
 - `journal.field.class_info`
@@ -5643,9 +5654,11 @@
 - `tabs_page.spells.copy`
 - `tabs_page.spells.cost_charges`
 - `tabs_page.spells.cost_mana`
+- `tabs_page.spells.cost_mana_peace`
 - `tabs_page.spells.cost_pool`
 - `tabs_page.spells.cost_refused`
 - `tabs_page.spells.cost_slot`
+- `tabs_page.spells.cost_slot_peace`
 - `tabs_page.spells.damage_line`
 - `tabs_page.spells.edit_spell`
 - `tabs_page.spells.empty`
@@ -5834,6 +5847,7 @@
 - `warning.below_level`
 - `warning.block_outside_window`
 - `warning.block_under_minimum`
+- `warning.cast_broken`
 - `warning.cast_long`
 - `warning.cast_rounds`
 - `warning.choice_needed`
