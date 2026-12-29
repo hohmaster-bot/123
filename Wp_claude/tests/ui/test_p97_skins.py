@@ -208,5 +208,18 @@ def _titles():
 
 S.case("titles", "1.4: titles in the font of the skin; the name of the hero and the numbers in Inter", ("Marck Script", "Inter", {"Inter"}))(_titles)
 
+def _parted():
+    """The name in the wheel: 12 px Inter, the width of the drawing."""
+    from PySide6.QtGui import QFont, QFontMetrics
+    from wp.ui import strike_paint as sp
+    f = QFont("Inter")
+    f.setPixelSize(12)
+    m = QFontMetrics(f)
+    word = "\u0410\u0433\u0440\u0435\u0441\u0441\u0438\u0432\u043d\u0430\u044f"
+    return sp.broken(word, m, m.horizontalAdvance(word[:6] + "-") + 1)
+
+
+S.case("parted", "3.3: 'Agres-/sivnaya': a doubled letter is parted between the two lines", ["\u0410\u0433\u0440\u0435\u0441-", "\u0441\u0438\u0432\u043d\u0430\u044f"])(_parted)
+
 if __name__ == "__main__":
     sys.exit(S.run())

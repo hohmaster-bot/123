@@ -94,6 +94,8 @@ def broken(text, m, wide, most=2):
             cut -= 1
         if cut < len(word):
             cut = min(cut, len(word) - FEWEST)
+            if cut > FEWEST + 1 and word[cut - 1] == word[cut - 2]:            # package 97: a doubled letter is parted: "Agres-siv"
+                cut -= 1
             words.insert(0, word[cut:])
             word = word[:cut] + "-"
         else:

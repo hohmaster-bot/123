@@ -146,11 +146,13 @@ def _training():
     heads = [b for k, b in page.kept.items() if k.startswith("group:")]
     cut = [b.text() for b in page.inner.findChildren(nk.Button) if b.isVisibleTo(page) and b.cut()]
     lost = [k["change"].full for k in page.kept.values() if isinstance(k, dict) and "change" in k and k["change"].cut()]
-    return bool(names), {b.property("bare") for b in names}, {b.property("ns") for b in heads}, cut, lost
+    from wp.ui import ns_width as nw
+    narrow = [k["buy"].text() for k in page.kept.values() if isinstance(k, dict) and "buy" in k and k["buy"].width() < nw.natural(nk.Button(k["buy"].text(), "b"), 0) - 6]
+    return narrow, bool(names), {b.property("bare") for b in names}, {b.property("ns") for b in heads}, cut, lost
 
 
 S.case("training", "C1, C2: the name of a row is words without a frame, so is the head of a group; no word of a button and no change is cut",
-       (True, {True}, {"plain"}, [], []))(_training)
+       ([], True, {True}, {"plain"}, [], []))(_training)
 
 
 def _kinds():
