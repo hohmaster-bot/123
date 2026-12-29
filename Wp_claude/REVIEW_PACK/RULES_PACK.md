@@ -4215,6 +4215,8 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
   of combat nothing is spent.
 - The zero initiative of the owner is the creature's too: its statuses tick, the damage of a status burns it, its
   actions, its reaction and its row are back. The end of the combat and the long rest end what they end for the character.
+- Temporary HP a spell gives it by dice (Aid; Q698, owner 29 December, package 96) are its own field: damage takes them first, the short rest
+  clears them, the larger of two counts. Test: 18 HP + 9, damage 11 -> 16 HP, 0 temporary.
 - A status stands on the creature, never on the owner by it. A change of a score by a status counts only when the card
   names its scores (Q613).
 - Damage to a creature goes through its damage reduction; its HP may go below 0; the owner does not become unstable.

@@ -45,7 +45,7 @@ def menu_name(tr, m, session=None):
     beast = beast_of(session, m) if session is not None and m["source"] == CREATURE else None
     if beast is not None:
         found = [b["head"]["name"] for b in _strip(session)]
-        return short_names(found)[found.index(beast["head"]["name"])]
+        return short_names(found)[int(m.get("place") or 1) - 1]
     return tr("menu.name." + m["id"]) if m["id"] in SHIPPED_IDS else tr("menu.unnamed")
 
 

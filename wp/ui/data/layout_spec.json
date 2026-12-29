@@ -117,7 +117,7 @@
   "opacity": 62, "opacity_through": 35, "edge": 8, "right": 248, "gap": 6, "tight": 5, "pad_x": 9, "pad_y": 5, "font": 13,
   "resource": 150, "resource_gap": 12, "resource_most": 4, "line": 21, "bar": 7, "arrow": 18, "chip": 24, "chips_w": 658, "button": 25, "menu_w": 118,
   "square": 24, "save": [112, 24], "class_cell": 140, "beast": [118, 32], "beasts_row": 5, "beast_card": 360, "say_w": 468, "rest": [452, 464], "rest_least": 300, "rest_whole": [900, 600],
-  "left_w": 334
+  "left_w": 334, "key_name": 96
  },
  "lite": {
   "number": 16, "hp": 20, "caption": 12, "button": 28, "pad": 8, "gap": 8, "row": 24,

@@ -16177,6 +16177,18 @@
    "note": "Переход в «Лайт» (пакет 75)"
   },
   {
+   "id": "window:PageWindow:settings/LiteBox.look",
+   "area": "window:PageWindow:settings",
+   "label": "Вид",
+   "kind": "list",
+   "owner": "LiteBox",
+   "file": "wp/ui/lite_settings.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "",
+   "note": "Раздел «Лайт»: клавиши, страницы, вид (пакет 75)"
+  },
+  {
    "id": "window:PageWindow:settings/LiteBox.opacity",
    "area": "window:PageWindow:settings",
    "label": "Непрозрачность подложек",
@@ -20758,6 +20770,7 @@
    "files": [
     "wp/ui/creature_card.py",
     "wp/ui/creature_play.py",
+    "wp/ui/lite_beast.py",
     "wp/ui/ns_beasts.py",
     "wp/ui/ns_creature.py"
    ],
@@ -20816,6 +20829,7 @@
    "id": "creature_heal",
    "files": [
     "wp/ui/creature_card.py",
+    "wp/ui/lite_beast.py",
     "wp/ui/ns_beasts.py",
     "wp/ui/ns_creature.py"
    ],
@@ -20865,6 +20879,15 @@
    "id": "creature_take",
    "files": [
     "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_temp_hp",
+   "files": [
+    "wp/ui/cast_ui.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -21794,6 +21817,7 @@
    "id": "return_action",
    "files": [
     "wp/ui/combat_tab.py",
+    "wp/ui/lite_fight.py",
     "wp/ui/ns_combat.py"
    ],
    "frequency": "combat",
@@ -21804,6 +21828,7 @@
    "id": "return_reaction",
    "files": [
     "wp/ui/combat_tab.py",
+    "wp/ui/lite_fight.py",
     "wp/ui/ns_combat.py"
    ],
    "frequency": "combat",
@@ -21971,6 +21996,7 @@
   {
    "id": "set_creature_mind",
    "files": [
+    "wp/ui/lite_beast.py",
     "wp/ui/ns_creature.py"
    ],
    "frequency": "combat",
@@ -21980,6 +22006,7 @@
   {
    "id": "set_creature_pain",
    "files": [
+    "wp/ui/lite_beast.py",
     "wp/ui/ns_creature.py"
    ],
    "frequency": "combat",
@@ -22566,6 +22593,7 @@
    "id": "spend_actions",
    "files": [
     "wp/ui/combat_tab.py",
+    "wp/ui/lite_fight.py",
     "wp/ui/ns_combat.py"
    ],
    "frequency": "combat",
@@ -22616,6 +22644,7 @@
    "id": "spend_reaction",
    "files": [
     "wp/ui/combat_tab.py",
+    "wp/ui/lite_fight.py",
     "wp/ui/ns_combat.py"
    ],
    "frequency": "combat",

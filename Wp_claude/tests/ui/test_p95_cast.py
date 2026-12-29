@@ -248,6 +248,22 @@ def _():
     return [short, lines.rows[0][1] if lines is not None else short, len(whole) > 3 * len(short)]
 
 
+@S.case("page-buttons", "package 96 (the random mouse): the buttons of the former page still work on the new one: 'Change' of the editor mode opens, nothing falls",
+        (True, []))
+def _():
+    s, w, p = wizard()
+    s.set_editor_mode(True)
+    nsk.settle(2)
+    said = []
+    for key in list(p.buttons):
+        try:
+            p.press(key)
+        except (AttributeError, TypeError) as e:
+            said.append((key, str(e)))
+    s.set_editor_mode(False)
+    return any(k.startswith("edit") for k in p.buttons), said
+
+
 if __name__ == "__main__":
     assert nk
     sys.exit(S.run())

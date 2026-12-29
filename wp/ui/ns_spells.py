@@ -364,7 +364,7 @@ class NewSpells(SpellsPage):
         do = kept["cast"] = nk.Button(tr("ns.spells.cast"), "b")
         do.setEnabled(not why)
         do.setToolTip(why or tr("ns.spells.cast_tip"))
-        do.clicked.connect(lambda _=False: self.press(sp))
+        do.clicked.connect(lambda _=False: self.cast_now(sp))
         other = None
         if sreach.others(s, sp):
             other = kept["other"] = nk.Button(PERSON, "b", look=lk.OPEN)
@@ -396,7 +396,7 @@ class NewSpells(SpellsPage):
             self._fill()
         return r
 
-    def press(self, sp):
+    def cast_now(self, sp):
         return self._over(cast_ui.cast(self.block.win, self.run, sp.spid, both=False, **self._chosen()))
 
     def press_others(self, sp, at):
@@ -442,7 +442,7 @@ class NewSpells(SpellsPage):
             card.note(sd.description(sp), "line")
             if why:
                 card.note(tr("cast.refused", why=why))
-            main = [("cast", tr("ns.spells.cast"), lambda: self.press(sp), {"kind": "primary", "enabled": not why})]
+            main = [("cast", tr("ns.spells.cast"), lambda: self.cast_now(sp), {"kind": "primary", "enabled": not why})]
             if sreach.others(s, sp):
                 main.append(("other", tr("cast.other"), lambda: self.press_others(sp, at), {"enabled": not why}))
             card.line(*main)

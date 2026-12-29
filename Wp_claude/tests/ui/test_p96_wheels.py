@@ -90,7 +90,7 @@ def who(w_):
 
 
 @S.case("ring", "L2: 'To another' straight over the spell, the first creature left, the second right; 36 degrees each; Shield has no such ring; "
-        "nobody there: only 'To another'", (3, 1, ("dog", "wolf"), 36.0, True, 0, 1))
+        "nobody there: only 'To another'; one creature: it stands left, 'To another' stays over the spell", (3, 1, ("dog", "wolf"), 36.0, True, 0, True, 1))
 def _():
     s, w = wizard(2)
     names = [b["head"]["id"] for b in cv.listed(s)]
@@ -99,8 +99,11 @@ def _():
     cells = geo.places(ring, 0, rw.widths(found), rw.middle(found))
     order = tuple({names[0]: "dog", names[1]: "wolf"}.get(x.do[2], "") for x in (found[0], found[2]))
     shield = [x for x in ways(s, w, "Shield") if x.do[0] in rw.WHOM]
+    s, w = wizard(1)
+    alone = ways(s, w, "Mage Armor")
+    over = geo.places(ring, 0, rw.widths(alone), rw.middle(alone))[1]
     s, w = wizard(0)
-    return len(found), rw.middle(found), order, cells[1][1] - cells[1][0], abs(sum(cells[1])) < 0.01, len(shield), len(ways(s, w, "Mage Armor"))
+    return len(found), rw.middle(found), order, cells[1][1] - cells[1][0], abs(sum(cells[1])) < 0.01, len(shield), abs(sum(over)) < 0.01, len(ways(s, w, "Mage Armor"))
 
 
 @S.case("ring-many", "five creatures: five places, the last one opens the list; Haste (for many): 'All of mine 6' two places wide and 'Choose'",

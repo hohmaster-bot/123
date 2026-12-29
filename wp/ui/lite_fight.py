@@ -19,6 +19,7 @@ from wp.ui import ns_head as nh
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui import ns_number
+from wp.ui.blocks import fresh
 from wp.ui.lite_engine import near
 from wp.ui.lite_parts import CORNERS, Bar, Part, Row, arrows, px, small
 from wp.ui.ns_res_rows import Press
@@ -293,15 +294,15 @@ class Keys(Part):
 
     def __init__(self, lite):
         super().__init__(lite)
-        self.lay = QHBoxLayout(self)
         self.words = {}
 
     def fill(self, tr, session):
-        nk.clear(self.lay)
-        s = self.scale
-        self.lay.setContentsMargins(px(s, "pad_x"), 1, px(s, "pad_x"), 2)
-        self.lay.setSpacing(px(s, "resource_gap"))
-        self.words = {}
+        cp.drop_focus(self)
+        for w in self.words.values():
+            w.hide()
+            w.setParent(None)
+            w.deleteLater()
+        s, self.words = self.scale, {}
         wanted = kt.wanted(session, True, False)
         for m in rm.menus(session):
             key = wanted.get(kt.MENU + m["id"])
@@ -314,8 +315,28 @@ class Keys(Part):
             cap = small(key)
             nk.paint(cap, "cap", True)
             row.addWidget(cap)
-            row.addWidget(small(tr("lite.corner.tabs") if m["source"] == "pages" else rm.menu_name(tr, m, session)))
-            self.lay.addWidget(w)
+            name = tr("lite.corner.tabs") if m["source"] == "pages" else rm.menu_name(tr, m, session)
+            said = small(name)
+            said.setText(said.fontMetrics().elidedText(name, Qt.ElideRight, px(s, "key_name")))
+            w.setToolTip(name)
+            row.addWidget(said)
+            w.setParent(self)
+            w.show()
 
     def here(self):
         return bool(self.words)
+
+    def want(self, room):
+        """One row; more wheels than the room beside the AC holds: a second one."""
+        fresh(self)
+        s = self.scale
+        pad, gap = px(s, "pad_x"), px(s, "resource_gap")
+        x, y, high, most = pad, 1, 0, 0
+        for w in self.words.values():
+            size = w.sizeHint()
+            if x > pad and x + size.width() + pad > room:
+                x, y, high = pad, y + high + 1, 0
+            w.setGeometry(x, y, size.width(), size.height())
+            x, high = x + size.width() + gap, max(high, size.height())
+            most = max(most, x - gap + pad)
+        return most, y + high + 2

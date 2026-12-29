@@ -249,7 +249,7 @@ class CornerLite(LiteWindow):
             out[CLASS] = (end - pw, top, pw, ph)
         dw, dh = self._size(DEFENSE, end - edge)
         out[DEFENSE] = (end - dw, tall - edge - dh - up, dw, dh)
-        low = self._foot(there, out, edge, tall, end - edge)
+        low = self._foot(there, out, edge, tall, out[DEFENSE][0] - edge - gap)
         if SAY in there:
             pw, ph = self._size(SAY, dw)
             out[SAY] = (end - pw, tall - edge - dh - up - gap - ph - up, pw, ph)
