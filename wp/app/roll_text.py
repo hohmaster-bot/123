@@ -18,7 +18,7 @@ ROLLS, LABELS, LINES = ("rolls", "labels", "lines")
 NAMED = (LABELS, LINES)               # the looks that say the sources inside the box
 FORMATS = (LINES, LABELS, ROLLS)             # as the list of the settings shows them
 ATTACK, DAMAGE, LUCKY = PARTS = ("attack", "damage", "lucky")
-TWICE = 2                              # the x2 of an ability: a word of the macro, no number of a rule
+TWICE, THRICE = 2, 3                   # the x2 and x3 of an ability: words of the macro, no numbers of a rule
 FORBIDDEN = re.compile(r"[\[\]{}|\\@%&#?]")        # Roll20 reads these signs: never inside a label or a name
 SPACES = re.compile(r"\s+")
 NL = "\n"
@@ -104,6 +104,7 @@ class Mods(NamedTuple):
     adds: tuple = ()
     as_type: str = ""                  # package 87D N6: the own damage is of this type
     said: tuple = ()                   # the words of the switches ("nonlethal"), the damage together with the attack
+    triple: bool = False               # queue task 65: x3 in the place of x2 (a lance)
 
 
 PLAIN = Mods()
@@ -134,20 +135,26 @@ def damage_formula(tr, row, lines=None, mods=PLAIN):
             terms.append(_term(flat, label))
     text = _join(terms)
     if row.get("halved"):                                # package 87D N3: the whole of this press, x2 or half of it
+        if mods.triple:
+            return "floor((%s)*%d/%d)" % (text, THRICE, TWICE)
         return text if mods.double or row.get("doubled") else "floor((%s)/%d)" % (text, TWICE)
-    n = (TWICE if mods.double else 1) * (TWICE if row.get("doubled") else 1)
+    n = (THRICE if mods.triple else TWICE if mods.double else 1) * (TWICE if row.get("doubled") else 1)
     return "(%s)*%d" % (text, n) if n > 1 else text
 
 
 def mods_words(tr, mods):
     """" x2, maksimum": what is in the damage besides the attack itself ("" = nothing)."""
-    out = (" " + tr("strike.word.double")) if mods.double else ""
+    out = (" " + tr("strike.word.triple" if mods.triple else "strike.word.double")) if mods.triple or mods.double else ""
     more = ([tr("strike.word.max")] if mods.maxed else []) + [clean(name) if name.startswith(tr("strike.addon").lower()) else "+" + clean(name) for _d, _f, _t, name in mods.adds if name]
     return out + "".join(", " + x for x in more + [clean(x) for x in mods.said])
 
 
 def confirm_bonus(row):
-    """RULES/combat.md "Crit": +0 / +4 / +8 to the confirmation by the multiplier of the weapon."""
+    """RULES/combat.md "Crit": +0 / +4 / +8 to the confirmation by the multiplier of the weapon, and what feats and switches add."""
+    return crit_hint(row) + sum(n for _label, n, _sources in row.get("confirm_lines") or ())
+
+
+def crit_hint(row):
     return int(row["crit_hint"] or 0)
 
 

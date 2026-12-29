@@ -103,7 +103,7 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
 
 - [OWNER] Both attacks are ONE combination (one action, one attack tag). Class and race features may lower the
   penalty down to 0: effect "two-weapon penalty reduction" (a number; the final penalty is never below 0, never a bonus).
-- Feat "Two-Weapon Fighting" (base) is in the catalog (default price 200, editable). Improved and Greater versions are not added.
+- Feat "Two-Weapon Fighting" (base) is in the catalog (default price 200, editable). II and III: training.md "Feats that count".
 - An attack record has the toggle "combination of two attacks" (available with two weapons in the hands or a double
   weapon). A weapon takes 1 or 2 hand slots. When on, both attacks get the table penalties (feat? light/finesse off
   hand?). The second attack of a double weapon uses the lower damage row. The view marks which attack is the main

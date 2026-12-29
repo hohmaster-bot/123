@@ -13,6 +13,9 @@ A switch is a status of the sheet with `strike` (a mapping, all parts may be lef
   hit                a number to the attack as well (package 87B: a favoured enemy)
   flat_by            queue task 60: {"two": ..., "light": ...} the number in the place of `flat` with a weapon in both hands / with a light
                      one, the other hand
+  turn_actions       queue task 65: the actions it takes to switch it on in a combat
+  confirm            queue task 65: a number to the confirmation of a crit
+  triple_names       queue task 65: x3 in the place of x2 with a weapon that has one of these words in its name (a lance)
   action_back, morale, give_status, give_pool + give_amount      what the owner gets by the throw
   cost_balance, cost_spirit, cost_mana, cost_pool + cost_pool_amount      its price; its uses = the charges of the status
   kinds (melee / ranged / thrown), groups, weapon_kinds, maneuvers       the attacks it fits; left out = every one
@@ -34,7 +37,7 @@ from wp.model import pool_view as pv
 COSTS = ("balance", "spirit", "mana")
 KIND, WEAPON, TECHNIQUE, CONDITION, CHARGES, SHORT = "kind", "weapon", "technique", "condition", "charges", "short"
 FREE = "free"
-FORMULAS = ("flat", "hit")
+FORMULAS = ("flat", "hit", "confirm")
 
 
 class Target(NamedTuple):
@@ -45,6 +48,7 @@ class Target(NamedTuple):
     maneuver: str = ""
     free: bool = False                 # an attack out of turn (package 88)
     grip: str = ""                     # queue task 60: "two" / "light"; "" = one hand
+    called: str = ""                   # queue task 65: the name of the weapon
 
 
 class Price(NamedTuple):
@@ -80,7 +84,9 @@ def switches(ch, then=None):
 
 
 def held(st, target):
-    """The switch as it is with the grip of this attack (Power Attack: 3 with both hands, 1 with a light weapon)."""
+    """The switch as it is with the grip and the weapon of this attack (Power Attack: 3 with both hands, 1 with a light weapon)."""
+    if any(w in target.called.casefold() for w in words(st, "triple_names")):
+        st = replace(st, strike=dict(st.strike, triple=True))
     by = st.strike.get("flat_by") or {}
     return replace(st, strike=dict(st.strike, flat=by[target.grip])) if target.grip in by else st
 
@@ -125,7 +131,7 @@ def words(st, key) -> Tuple[str, ...]:
 
 def adds(st):
     """An add-on: it brings more dice or a number (the outer ring of the wheel)."""
-    return bool(st.strike.get("dice") or st.strike.get("flat") or st.strike.get("hit") or addon(st))
+    return bool(st.strike.get("dice") or st.strike.get("flat") or st.strike.get("hit") or st.strike.get("confirm") or addon(st))
 
 
 def addon(st):

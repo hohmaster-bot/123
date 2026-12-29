@@ -262,7 +262,8 @@ def set_negative_state(ch, state=""):
         raise CommandError("HP below 0 need a state (HP %d)" % ch.hp_current, "negative_state_needed",
                            values=(ch.hp_current,))
     info = {}
-    if state == nst.STABILIZED and not ch.traits.auto_stabilize:
+    from wp.model import feat_marks as fm
+    if state == nst.STABILIZED and not fm.traits(ch).auto_stabilize:
         info["warnings"] = ("stabilize_roll",)
     new = replace(ch, negative_state=state or None)
     return commit(new, "set_negative_state", "state below 0 HP: %s" % (state or "-"), info)

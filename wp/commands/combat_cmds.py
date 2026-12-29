@@ -280,6 +280,9 @@ def _start(ch, st, ticks=None):
     if st.active:
         raise CommandError("status %s is already active" % st.name, "status_already_active", values=(st.name,))
     if st.strike:                              # package 87A: a switch of the damage pays at the throw
+        from wp.commands import action_cmds
+        turn = int(st.strike.get("turn_actions") or 0)      # queue task 65: switching it on is a swift action
+        ch = action_cmds.spend_actions(ch, turn).state if turn and ch.in_combat else ch
         return ch, replace(st, active=True)
     if not ef.can_activate(st):
         raise CommandError("no charges left: %s" % st.name, "no_charges_left", values=(st.name,))

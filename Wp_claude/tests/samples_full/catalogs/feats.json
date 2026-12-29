@@ -1,7 +1,7 @@
 {
  "kind": "feats",
  "format": 1,
- "app": "2026.12.29.4",
+ "app": "2026.12.29.7",
  "title": "Mine",
  "counter": 7,
  "retired": [
@@ -65,7 +65,22 @@
    "needs_groups": [
     "word"
    ],
-   "needs_text": "word_needs_text"
+   "needs_text": "word_needs_text",
+   "needs": "word_needs",
+   "actives": [
+    "word"
+   ],
+   "maneuvers": [
+    "word"
+   ],
+   "repeatable": true,
+   "choice": "word_choice",
+   "choice_options": [
+    "word"
+   ],
+   "triggers": [
+    "word"
+   ]
   }
  ]
 }

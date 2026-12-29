@@ -15,6 +15,7 @@ from typing import Any, NamedTuple, Optional, Tuple
 
 from wp.catalog import store as cs
 from wp.core import effects as ef
+from wp.model import feat_marks as fm
 from wp.model import spell_blocks
 from wp.model import status_kinds as sk
 
@@ -237,7 +238,7 @@ def state_row(ch):
         return None
     from wp.core import statuses as nst
     return Row(key=STATE + ":" + ch.negative_state, name=ch.negative_state, kind=DEBUFF, place=STATE, category=STATE,
-               active=True, remaining=int(nst.hp_loss_per_tick(ch.negative_state, ch.traits)))
+               active=True, remaining=int(nst.hp_loss_per_tick(ch.negative_state, fm.traits(ch))))
 
 
 def _rows(session, ch, source):
@@ -302,3 +303,8 @@ def actions(row):
     else:
         out += ["apply", "timer", "save"]
     return tuple(out)
+
+
+def state_tip(ch, state):
+    """The text key about a state below 0 HP; with the trait "tough nut" dying takes no HP (queue task 65)."""
+    return "defense_row.tip_state." + state + ("_tough" if state == "dying" and fm.traits(ch).diehard else "")

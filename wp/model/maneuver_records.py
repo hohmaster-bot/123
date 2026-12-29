@@ -112,6 +112,7 @@ class Special:
     # package 87D
     count_damage: Tuple[int, ...] = ()     # damage by the number of the attack in the round (0, 2, 4), the last one stays
     dice_times: int = 1                # the dice of the weapon so many times
+    base_dice: int = 0                 # queue task 65: the base dice of the weapon once more, so many times, as a part of their own
     if_dice_times: int = 0             # the same under the condition of if_text: written beside, never added
     if_formula: str = ""               # the damage under that condition as a formula ("2*str_mod")
     damage_double: bool = False        # the whole damage of this press x2

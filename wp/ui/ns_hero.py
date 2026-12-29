@@ -2,6 +2,7 @@
 in "Class", all others in "Feats". What is taken and what can be chosen stand apart."""
 from PySide6.QtWidgets import QHBoxLayout
 
+from wp.app import choice_words
 from wp.app import gear_data as cc
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
@@ -35,7 +36,7 @@ class AbilityRows(HeroRows):
     def ability(self, tr, s, f, depth=0, more=(), tail=""):
         name = f.title or f.fid
         links = s.view("links")
-        said = [f.text] + ([tr("ns.hero.chosen", value=f.choice)] if f.choice else []) + [t for t, _lost in tl.link_lines(links, "feat:" + f.fid, tr)]
+        said = [f.text] + ([tr("ns.hero.chosen", value=choice_words.said(s, f))] if f.choice else []) + [t for t, _lost in tl.link_lines(links, "feat:" + f.fid, tr)]
         want = f.choice_kind and not f.choice
         return self.row(self.key_of(f), name, tail or (tr("ns.hero.choose") if want else charges(f)), "\n".join(x for x in said if x),
                         lambda: self.offers(tr, s, f) + list(more), depth)

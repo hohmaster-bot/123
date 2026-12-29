@@ -179,12 +179,13 @@ def _negative_default(result):
     if not negative_default_on(state):
         return result
     from wp.model import derived_view as dv
+    from wp.model import feat_marks as fm
     from wp.rules_data import rules as rd
     state = replace(state, negative_state=nst.DYING)
     info = dict(result.info, negative_state=nst.DYING)
     with rd.using(state):
         dead = dv.is_dead(state)
-        loss = int(nst.hp_loss_per_tick(nst.DYING, state.traits))
+        loss = int(nst.hp_loss_per_tick(nst.DYING, fm.traits(state)))
     if not dead:                       # a dead character is not asked (the combat tab shows death)
         info["warnings"] = tuple(info.get("warnings", ())) + ((NEGATIVE_DEFAULT, loss),)
         info[NEGATIVE_ASK] = True

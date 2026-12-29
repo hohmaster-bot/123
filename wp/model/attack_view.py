@@ -30,6 +30,7 @@ from wp.model import classes as klass
 from wp.model import counted
 from wp.model import damage_parts as dp
 from wp.model import derived_view as dv
+from wp.model import feat_marks as fm
 from wp.model import iterative as itv
 from wp.model import items as itm
 from wp.model import mastery as mst
@@ -93,6 +94,7 @@ class AttackView:
     abilities: tuple = ()              # stored-only picks of the record's group as flags (package 25 E, pick_flags)
     primary: bool = False              # the record is the primary attack (set_primary_attack; review 5 F16)
     main_hand_set: str = ""            # the main hand typed by the player ("" = the default; review 5 F16)
+    confirm_lines: Tuple[Line, ...] = ()   # queue task 65: what is added to the confirmation of a crit, by its source
 
 
 # ------------------------------------------------------------------ helpers
@@ -293,8 +295,13 @@ def crit_range(ch, record, item, bonuses, ids):
     """Crit range shown on the attack (combat.md "Crit", package 10 R8): the weapon's base range, keen
     doubles it, each mastery pick "crit +1" and each feat effect (target "crit_range") widen it by 1."""
     base = itm.crit_from(item) if item is not None else int(wpn.D20)
-    keen = item.keen if item is not None else False
+    keen = item is not None and item.keen or fm.crit_doubled(ch, record.group)      # queue task 65: doubled once, never twice
     return wpn.crit_threshold(base, keen, rec.group_picks(ch, record.group), _scoped(bonuses, bo.CRIT_RANGE, ids))
+
+
+def confirm_lines(ch, bonuses, ids):
+    """Queue task 65: the bonuses to the confirmation of a crit, a line for each type with its sources."""
+    return tuple(typed_lines(blk.unblocked(ch, [b for b in bonuses if b.target == bo.CRIT], bo.CRIT), bo.CRIT, ids))
 
 
 def proficiency_penalty(ch):
@@ -318,6 +325,8 @@ def attack(ch, record, extra=()):
     ch = counted.view(ch, record.group)          # package 84: a status for N attacks of another group gives nothing
     item = wpr.card(ch, _item(ch, record), record.group)      # package 87D N8: what it becomes by its level
     if record.grip == TWO and item is not None and item.hands == 1 and ch.item(record.item).hands > 1:
+        record = replace(record, grip=ONE)
+    if record.grip == OFF and has_flag(ch, fm.OFF_STR):         # queue task 65: the whole Str for the other hand
         record = replace(record, grip=ONE)
     ids = scope_ids(record, item)
     st = attack_stat(ch, item, record)
@@ -379,6 +388,7 @@ def attack(ch, record, extra=()):
                       extra_dice=extra_dice(ch, item), parts=dp.parts(ch, item, ids), types=dp.own_types(item), cmb=record_cmb(ch, record),
                       available=ok, missing=why["missing"], in_hands=why["in_hands"],
                       drops_shield_ac=item is not None and rec.is_shield(item), iterative=it_pen,
+                      confirm_lines=confirm_lines(ch, bonuses, ids),
                       abilities=pick_flags.abilities(ch, record.group), primary=record.primary,
                       main_hand_set=record.main_hand, **hand_fields(ch, record))
 

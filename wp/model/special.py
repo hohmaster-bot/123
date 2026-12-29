@@ -14,6 +14,7 @@ from wp.model import attack_view as av
 from wp.model import counted
 from wp.model import damage_parts as dp
 from wp.model import derived_view as dv
+from wp.model import feat_marks as fm
 from wp.model import formulas as fx
 from wp.model import mastery as mst
 from wp.model import movement
@@ -224,6 +225,8 @@ def view(ch, m, record, extra):
         a = replace(a, cmb=std.number(base, sp.maneuver, record))
     if sp.die_steps and sp.damage_mode in (WEAPON, PLUS):
         a = replace(a, dice=tuple(step_die(d, sp.die_steps, ch) for d in a.dice))
+    if sp.base_dice and sp.damage_mode in (WEAPON, PLUS):
+        a = _more_dice(ch, m, record, item, a)
     if sp.damage_mode == NONE:
         return replace(a, damage=0, damage_lines=(), dice=("", ""), extra_dice=(), parts=(), types=())
     if sp.damage_mode == WEAPON:
@@ -245,6 +248,23 @@ def view(ch, m, record, extra):
         lines.append(av.Line("stat:str", av.str_damage(dv.ability_mod(ch, "str"), record.grip)))
     return replace(a, damage=sum(x.value for x in lines), damage_lines=tuple(lines), dice=(dice, dice), extra_dice=(),
                    parts=tuple(dp.of_effects(ch, None, ())), types=(sp.damage_type,) if sp.damage_type else ())
+
+
+def _more_dice(ch, m, record, item, a):
+    """Queue task 65: the base dice N times more (they follow the size) and what a feat gives for each time."""
+    from wp.model import sheet_targets as stg
+    from wp.model import size_view
+    n = of(m).base_dice
+    die = size_view.die(ch, *a.dice, die_kind(ch, record, item)) if any(a.dice) else ""
+    if die:
+        a = replace(a, parts=a.parts + (dp.Part(times(die, n), 0, "", "", m.mid),))
+    names = lambda target: tuple(src for src, _v, _n in stg.entries(ch, target))      # noqa: E731
+    more, sure = n * stg.value(ch, fm.DICE_DAMAGE), n * stg.value(ch, fm.DICE_CONFIRM)
+    if more:
+        a = replace(a, damage=a.damage + more, damage_lines=a.damage_lines + (av.Line("bonuses", more, names(fm.DICE_DAMAGE)),))
+    if sure:
+        a = replace(a, confirm_lines=a.confirm_lines + (av.Line("bonuses", sure, names(fm.DICE_CONFIRM)),))
+    return a
 
 
 def times(dice, n):

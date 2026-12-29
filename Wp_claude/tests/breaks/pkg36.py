@@ -51,7 +51,7 @@ ENTRIES += [
          new='    for prefix, test in (("pressure_eq:", lambda a, b: a != b),', suites=M2,
          rule="owner (Reflected): +4 while the pressure is exactly 0"),
     dict(id="p36-heal-pct", file="wp/commands/resource_cmds.py",
-         old='        amount = sw.percent(amount, sw.value(ch, "heal_percent"))', new="        pass", suites=M2,
+         old='sw.percent(amount, sw.value(ch, "heal_percent"))', new="amount", suites=M2,
          rule="decision 3: heal_percent changes the Heal button"),
     dict(id="p36-exp-pct", file="wp/commands/xp_cmds.py",
          old='        amount = sw.percent(amount, sw.value(ch, "exp_percent"))', new="        pass", suites=M2,

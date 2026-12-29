@@ -326,6 +326,10 @@ class FeatsPage(QWidget):
     def buy(self, row, own=None):
         r = self.run("catalog_buy", **fr.take(self.session, row.fid, own))
         if r.ok:
+            new = self.session.character.feats[-1]
+            if new.choice_kind and self.block.win is not None:          # queue task 65: the group, the kind of the shield
+                from wp.ui.dialogs import open_choices
+                open_choices(self.block.win, new.fid)
             self.own.pop(row.fid, None)
             self.said = self._tr("ns.feats.done", name=row.name)
             self.show_data()

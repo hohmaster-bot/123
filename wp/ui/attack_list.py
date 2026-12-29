@@ -225,7 +225,7 @@ class AttackList(QWidget):
     def _second(self, tr, r):
         """The damage of the second weapon alone (package 87B)."""
         win, run, rid = self.block.win, self.block.run, self.first
-        b = strip.damage_button(win, run, damage_text(tr, r), lambda: rc.row_damage(win, run, "attack", rid, only=1))
+        b = strip.damage_button(win, run, damage_text(tr, r), lambda: rc.row_damage(win, run, "attack", rid, only=r.get("again", 1)))
         hc.attach(b, self._hurt(tr, r), sides=hc.UNDER)
         return b
 

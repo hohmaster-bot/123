@@ -189,7 +189,7 @@ class ChoicesDialog(_Base):
             c = QComboBox()
             c.addItem(tr("choices.not_chosen"), "")
             for value, label in options:
-                c.addItem(tr("stat." + label) if kind == "stat" else tr(list_word(label)) if kind == "list" else label if kind in ("weapon", "held") else _skill_label(tr, label), value)   # p62: no ids
+                c.addItem(tr("stat." + label) if kind == "stat" else tr(list_word(label)) if kind == "list" else label if kind in ("weapon", "held", "group") else _skill_label(tr, label), value)   # p62: no ids
             i = c.findData(choice)
             c.setCurrentIndex(max(0, i))
             if fid in own:                     # package 88: or a word of the player
@@ -216,12 +216,19 @@ def _skill_label(tr, name):
     return skill_name(tr, name)
 
 
+def _grouped(session, row):
+    """A row whose choice is a weapon group says the names of the groups (queue task 65)."""
+    from wp.app import mastery_data
+    fid, title, kind, choice, options = row
+    return (fid, title, kind, choice, tuple((v, mastery_data.group_name(session, v)) for v, _label in options)) if kind == "group" else row
+
+
 def open_choices(win, focus=""):
     s = win.session
     if s.character is None:
         return None
     view = s.view("choices")
-    rows = [r for r in view["choices"] if not focus or r[0] == focus]
+    rows = [_grouped(s, r) for r in view["choices"] if not focus or r[0] == focus]
     dlg = ChoicesDialog(win, win.tr, rows, view["own"])
     dlg.accepted.connect(lambda: apply_choices(win, dlg))
     win.choices_dialog = dlg

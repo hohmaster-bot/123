@@ -102,9 +102,21 @@ def _way(ch, item, group):
     return group
 
 
+def target_of(row, maneuver="", free=False):
+    """The attack of a row as a switch sees it."""
+    return stk.Target(row["type"], row["group"], row.get("wkind", ""), maneuver, free, row.get("grip", ""), row.get("called", ""))
+
+
+def surer(row, switches):
+    """The row with what these switches add to the confirmation of a crit (queue task 65)."""
+    more = tuple(("bonuses", stk.number(s, "confirm"), (s.name,)) for s in switches if stk.number(s, "confirm"))
+    return dict(row, confirm_lines=tuple(row.get("confirm_lines") or ()) + more) if more else row
+
+
 def _switched(ch, row, maneuver=""):
-    """The row with what the switches of the damage that are on add to the attack (package 87B)."""
-    more = stk.to_hit(ch, stk.Target(row["type"], row["group"], row["wkind"], maneuver))
+    """The row with what the switches of the damage that are on add to the attack (package 87B) and to its confirmation (task 65)."""
+    row = surer(row, stk.chosen(ch, ch, target_of(row, maneuver)))
+    more = stk.to_hit(ch, target_of(row, maneuver))
     return dict(row, to_hit=row["to_hit"] + sum(n for _name, n in more),
                 hit_lines=row["hit_lines"] + tuple(("bonuses", n, (name,)) for name, n in more)) if more else row
 
@@ -131,7 +143,8 @@ def _attack_row(ch, a):
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
             "group": a.group, "wkind": item.wkind if item is not None else a.weapon, "unqualified": bool(av.qualification(ch, record, item)) if record is not None else False,
             "way": _way(ch, item, a.group), "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
-            "grip": _grip(record, item),
+            "grip": _grip(record, item), "called": item.name if item is not None else "",
+            "confirm_lines": source_lines(ch, a.confirm_lines),
             "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a, spc.die_kind(ch, record, seen)),
             "marks": damage_marks(ch), "types": tuple(a.types),           # package 73: the types of the own dice and the parts of every source
             "parts": tuple(_part(ch, p) for p in a.parts), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
@@ -156,9 +169,20 @@ def attack_rows(ch):
             pair = twf.combination(ch, a.record)
             said = {"pair": (pair.light_name, pair.main_penalty, pair.off_penalty, pair.full)}      # package 87B: why
             out += [dict(attack_row(ch, pair.main), **said), dict(attack_row(ch, pair.off), kind="off", grip=LIGHT, twf=None, **said)]
+            out += [dict(attack_row(ch, x), kind="off", grip=LIGHT, twf=None, again=n, id="%s#%d" % (x.record, n), **said) for n, x in enumerate((pair.off,) + pair.more, 1) if n > 1]      # queue task 65
         else:
             out.append(row)
     return tuple(out)
+
+
+def offs(rows, i):
+    """The strikes of the other hand that belong to the attack at i: one, or more with the feats (queue task 65)."""
+    out = []
+    for r in rows[i + 1:]:
+        if r["kind"] != "off":
+            break
+        out.append(r)
+    return out
 
 
 def _own_dice(m, a):
@@ -206,7 +230,7 @@ def _maneuver_row(ch, m):
             "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons),
             "rows": tuple(dict(attack_row(ch, w.view, m.mid), **_whole(record), **_own_dice(record, w.view)) for w in m.weapons
                           if w.view is not None),    # the copied roll
-            "seconds": tuple(dict(attack_row(ch, w.second, m.mid), **_whole(record), **_own_dice(record, w.second)) if w.second is not None else None
+            "seconds": tuple(dict(attack_row(ch, w.second, m.mid), grip=LIGHT, **_whole(record), **_own_dice(record, w.second)) if w.second is not None else None
                              for w in m.weapons if w.view is not None)}      # package 87B: of a paired technique
 
 

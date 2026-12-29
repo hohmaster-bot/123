@@ -12,6 +12,7 @@ from wp.core.tick import TickState
 from wp.model import blocks as blk
 from wp.model import derived_view as dv
 from wp.model import classes as klass
+from wp.model import feat_marks as fm
 from wp.model import pool_view as pv
 
 OVERFLOW = "balance overflow"
@@ -159,7 +160,7 @@ def to_tick(ch):
     from wp.model import sheet_targets as stg      # package 55: fast healing / regeneration of the sheet
     return TickState(vitals=to_vitals(ch), statuses=ch.statuses, overload=ch.overload,
                      balance_regen=dv.balance_regen(ch), negative_state=_negative(ch),
-                     traits=ch.traits, regen_blocked=blk.regen_blocked_by_effect(ch),
+                     traits=fm.traits(ch), regen_blocked=blk.regen_blocked_by_effect(ch),
                      pools={p.pid: pv.current(ch, p) for p in ch.pools},
                      heal_blocked=blk.restore_blocked(ch, "hp"), hp_regen=ch.rules_settings.hp_regen_per_tick,
                      overload_enabled=ch.rules_settings.overload_enabled,

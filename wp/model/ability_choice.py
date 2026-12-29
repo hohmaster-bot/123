@@ -19,9 +19,10 @@ from wp.model import template
 
 PLACEHOLDER = "@choice"
 ITEM = "item"                          # any thing of the character (package 87C)
+GROUP = "group"                        # a weapon group (queue task 65)
 SKILL, STAT, LIST, WEAPON, HELD = "skill", "stat", "list", "weapon", "held"      # list (package 87A2): the words of the entry (Feat.choice_options)
 NOT_CHOSEN = "?"
-KINDS = (SKILL, STAT, LIST, WEAPON, HELD)                  # package 51 (G3): a stat choice too ("+2 to a stat of the player's choice":
+KINDS = (SKILL, STAT, LIST, WEAPON, HELD, GROUP)                  # package 51 (G3): a stat choice too ("+2 to a stat of the player's choice":
                                        # effect target "stat:@choice"), race abilities may ask a choice as well
 
 
@@ -53,10 +54,20 @@ def options(ch, kind, feat=None):
         return tuple((it.iid, it.name) for it in ch.items if it.kind == "weapon" and mst.can_be_named(it))
     if kind == ITEM:
         return tuple((it.iid, it.name) for it in ch.items)
+    if kind == GROUP:                                    # the groups he knows and the ones of his weapons
+        from wp.model import mastery as mst
+        from wp.model import records as rec
+        found = [e.gid for e in ch.weapons if not mst.is_named(e.gid)] + [g for it in ch.items for g in rec.attack_groups(it, ch)]
+        return tuple(sorted(((g, mst.stored_title(ch, g) or g) for g in dict.fromkeys(found) if not mst.is_named(g)), key=lambda x: x[1].casefold()))
     if kind == HELD:                                     # package 89B: any weapon he owns, for a device that holds it
         from wp.model import records as rec
         return tuple((it.iid, it.name) for it in ch.items if it.groups and not rec.is_shield(it))
     return ()
+
+
+def said(ch, f):
+    """The chosen thing in words, never its id (queue task 65)."""
+    return next((label for value, label in options(ch, f.choice_kind, f) if value == f.choice), f.choice)
 
 
 def view(ch):

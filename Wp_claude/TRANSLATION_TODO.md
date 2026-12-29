@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5949)
+## Лишние ключи (нигде не нужны) (5964)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -676,6 +676,7 @@
 - `choice.where.class_tab`
 - `choice.where.reminder`
 - `choice.where.resources`
+- `choices.kind.group`
 - `choices.kind.held`
 - `choices.kind.list`
 - `choices.kind.skill`
@@ -1562,6 +1563,7 @@
 - `defense_row.tip_stance`
 - `defense_row.tip_state.dead`
 - `defense_row.tip_state.dying`
+- `defense_row.tip_state.dying_tough`
 - `defense_row.tip_state.resting`
 - `defense_row.tip_state.stabilized`
 - `defense_row.title`
@@ -1688,6 +1690,8 @@
 - `drive_type.triumph`
 - `effect.events`
 - `effect.said.activation_consumable_free`
+- `effect.said.cmd_shield`
+- `effect.said.crit_double`
 - `effect.said.damage_mark`
 - `effect.said.free_charge`
 - `effect.said.half_damage`
@@ -1710,6 +1714,8 @@
 - `effect_target.attention_per_cycle`
 - `effect_target.balance_max`
 - `effect_target.balance_regen`
+- `effect_target.base_dice_confirm`
+- `effect_target.base_dice_damage`
 - `effect_target.base_slots`
 - `effect_target.bp_max`
 - `effect_target.cannot_be_flanked`
@@ -1717,10 +1723,13 @@
 - `effect_target.check`
 - `effect_target.cmb`
 - `effect_target.cmd`
+- `effect_target.cmd_shield`
 - `effect_target.comfort_max`
 - `effect_target.comfort_rate_bonus`
 - `effect_target.craft_trained`
 - `effect_target.creature_rounds`
+- `effect_target.crit`
+- `effect_target.crit_double`
 - `effect_target.crit_mult`
 - `effect_target.crit_range`
 - `effect_target.damage`
@@ -1737,6 +1746,7 @@
 - `effect_target.free_charge`
 - `effect_target.half_damage`
 - `effect_target.heal_percent`
+- `effect_target.heal_taken`
 - `effect_target.hp_max`
 - `effect_target.initiative`
 - `effect_target.item_hardness`
@@ -1779,6 +1789,7 @@
 - `effect_target.rolls`
 - `effect_target.round_actions`
 - `effect_target.save`
+- `effect_target.shield_bonus`
 - `effect_target.shield_cells`
 - `effect_target.shield_off`
 - `effect_target.short_rest_bp`
@@ -3713,6 +3724,7 @@
 - `ns.restore_actions`
 - `ns.restore_reactions`
 - `ns.second_hand`
+- `ns.second_hand_again`
 - `ns.shed_free`
 - `ns.skills.all`
 - `ns.skills.armor`
@@ -5256,6 +5268,7 @@
 - `strike.targets`
 - `strike.title`
 - `strike.title_spell`
+- `strike.turn_actions`
 - `strike.wheel.again`
 - `strike.wheel.again_none`
 - `strike.wheel.aggressive`
@@ -5270,9 +5283,11 @@
 - `strike.why.condition`
 - `strike.why.pool`
 - `strike.why.short`
+- `strike.word.confirm`
 - `strike.word.double`
 - `strike.word.hit`
 - `strike.word.max`
+- `strike.word.triple`
 - `style.ask`
 - `style.lack`
 - `style.lack_price`

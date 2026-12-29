@@ -42,7 +42,8 @@ def feat(ch, entry, cost):
     one = Feat(fid=fid, title=t.name, flags=t.flags, source=source, cost=cost, effects=t.effects,
                granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools,
                natural_attacks=t.natural_attacks, metamagic=t.metamagic, usage=usage, actives=actives, text=t.desc,
-               moves=bool(entry.get("moves", False)), brought=tuple(brought))
+               moves=bool(entry.get("moves", False)), brought=tuple(brought), choice_kind=str(entry.get("choice", "")),
+               triggers=races._triggers(entry), choice_options=tuple(str(x) for x in entry.get("choice_options", ())))
     return replace(ch, feats=ch.feats + (one,), **fields)
 
 

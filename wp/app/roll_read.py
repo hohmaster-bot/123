@@ -149,8 +149,9 @@ def threatens(row, dice):
 
 def confirm_text(tr, row, name="", fmt=rt.LABELS):
     """The throw that confirms: the same bonuses as that attack and the hint of the multiplier (RULES/combat.md "Crit")."""
-    more = rt.confirm_bonus(row)
-    parts = rt.lines_of(tr, row["hit_lines"]) + ([(tr("roll_read.confirm_part", n=row["crit_mult"]), more)] if more else [])
+    more, hint = rt.confirm_bonus(row), rt.crit_hint(row)
+    parts = rt.lines_of(tr, row["hit_lines"]) + ([(tr("roll_read.confirm_part", n=row["crit_mult"]), hint)] if hint else [])
+    parts += rt.lines_of(tr, row.get("confirm_lines") or ())            # queue task 65: feats and switches
     box = rt.number_box(row["to_hit"] + more, parts, rl.HIT, row, row["crit_range"])
     if fmt == rt.LINES:
         return rls.joined((rls.head(tr, name or row["name"]), rls.thrown(tr("roll.line.confirm"), box)))

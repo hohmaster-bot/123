@@ -440,7 +440,7 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
 
 - [OWNER] Both attacks are ONE combination (one action, one attack tag). Class and race features may lower the
   penalty down to 0: effect "two-weapon penalty reduction" (a number; the final penalty is never below 0, never a bonus).
-- Feat "Two-Weapon Fighting" (base) is in the catalog (default price 200, editable). Improved and Greater versions are not added.
+- Feat "Two-Weapon Fighting" (base) is in the catalog (default price 200, editable). II and III: training.md "Feats that count".
 - An attack record has the toggle "combination of two attacks" (available with two weapons in the hands or a double
   weapon). A weapon takes 1 or 2 hand slots. When on, both attacks get the table penalties (feat? light/finesse off
   hand?). The second attack of a double weapon uses the lower damage row. The view marks which attack is the main
@@ -3872,6 +3872,26 @@ Mechanism: ARCH/mechanisms.md#training-purchases.
 - 44 feats have a button as data: a technique (`maneuvers`), a button (`actives`), a switch (`statuses`), a reroll. Tests:
   model/test_p98f_feats, ui/test_p98f_tree.
 
+#### Feats that count [OWNER 2026-12-29, queue task 65]
+The mechanisms: `wp/model/feat_marks.py`, the data: `feats/core.json`. Tests: model/test_p98g_feats, ui/test_p98g_ui.
+- Two-Weapon Fighting II, III: a second and a third strike of the other hand in the double attack, at -5 and -10 (the step of the
+  series), with the penalty of the pair. Only with the first attack of the round (Q721). Double Slice: the other hand has the whole Str.
+  Tests: BAB 6, Str 18, a light second weapon: 8 / 8 / 3 / -2; damage 4 and 2, with Double Slice 4 and 4.
+- Shield Focus I, II: +1 each to the bonus of the shield itself, only with a shield in the hand, not to the balance. Shield
+  Specialization I: a kind is chosen (buckler, light, heavy, tower); its base + the focus go into the CMD, not the enchantment.
+  Tests: heavy +2 with both: AC +2, CMD +4. A buckler is known by its name (constant shield.buckler_names).
+- Fatal Strike I, II, III: a technique, 2 actions, no penalty of the series: the base dice of the weapon once / twice / three times
+  more; they follow the size. Devastating Strike: +2 damage for each time, II: +2 to the confirmation for each time.
+  Tests: 1d8: 1d8+1d8, 1d8+2d8, 1d8+3d8; large 2d6+2d6; III: +6 and +6.
+- The confirmation of a crit = the hint of the multiplier (+0 / +4 / +8) + the effects "crit" + the switches with `confirm`. Critical
+  Focus +4 (circumstance); the hating crit +4 while its tick is on. A crit never changes the damage.
+- Improved Critical: a weapon group is chosen, its base range doubles (19-20 -> 17-20, 20 -> 19-20), once: not with keen beside it.
+- «Как на собаке»: half of the Con modifier, at least 1, more at a short rest and at every healing of the hero (the heal button, a potion).
+- «Крепкий орешек»: below 0 HP dying takes no HP and stabilized needs no roll; the 1 HP of a standard action is a reminder (Q722).
+- Defensive Combat Training: the CMD has the level in the place of BAB; II: +4 CMD (Q719 answered: CMD).
+- Spirited Charge: x2, with a lance x3; a lance is known by its name, the catalogs have none (Q723).
+- Deadly Aim: switching it on in a fight costs 1 action.
+
 ## File: crafting.md
 
 ### Recipes and crafting [OWNER]
@@ -4568,6 +4588,8 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | morale.winning_at | 5 | scale | package 58 (defense.md Morale): at this scale or higher the pressure control says 'We are winning!' |
 | morale.divisor | 2 |  | morale bonus = trunc(scale / this) |
 | ac.vulnerability_margin | 10 | AC | package 81: an enemy attack roll at the AC minus this or lower gives the enemy Vulnerability (a hint on hover) |
+| shield.buckler_names | {"ru": "баклер", "en": "buckler"} | words | a light shield with one of these words in its name is a buckler (queue task 65) |
+| shield.kind_words | {"buckler": "Баклер", "light": "Лёгкий", "heavy": "Тяжёлый", "tower": "Башенный"} | words | the kinds of a shield as the feat that asks for one calls them (queue task 65) |
 | ac.base | 10 | AC | AC base before layers |
 | ac.encumbrance_dodge_cap | 2 | AC | heavy load or above (package 61): Dex + dodge at most |
 | ac.armor_grade_parry | {"none": 0, "light": 2, "medium": 4, "heavy": 6} | map | parry by armor proficiency grade |
@@ -4760,16 +4782,21 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | attention_per_cycle | attention at the end of a cycle |
 | balance_max | balance max (also inside the start-of-combat snapshot) |
 | balance_regen | balance regen per tick |
+| base_dice_confirm | the same for the confirmation of a crit (queue task 65) |
+| base_dice_damage | damage for each time a technique adds the base dice of the weapon once more (queue task 65) |
 | base_slots | base slots |
 | bp_max | max BP |
 | cannot_be_flanked | you cannot be flanked; the value is not used, write 1 |
 | cannot_be_surprised | the status "flat-footed" does nothing (package 88, Supernatural reflexes); the value is not used, write 1 |
 | check: | an ability check (check:con): situational texts only, the sheet has no check number (package 38, Endurance) |
+| cmd_shield: | the shield of this kind (the word of the kind) counts for the CMD: its base and the focus, not the enchantment (queue task 65); write 1 |
 | comfort_max | max comfort |
 | comfort_rate_bonus | training per comfort point in exchange_comfort |
 | const: | any numeric rule constant (const:<id> of wp/rules_data/constants.json): the value is added, or replaces it with the note 'replace' (package 37, owner decision 1) |
 | craft_trained | added to every advanced or specialised craft (package 89B) |
 | creature_rounds | above 0: the rounds of the creatures you called do not run out (package 91); write 1 |
+| crit | added to the confirmation of a crit (queue task 65); by its type; never a damage |
+| crit_double: | the base crit range of this weapon group doubled (queue task 65), not added to another doubling; write 1 |
 | crit_mult | crit multiplier (weapon id = that weapon only) |
 | damage_mark | the damage of every attack carries this word (the note: magic, silver ...); no number, write 1 (package 87C) |
 | damage_part: | one more part of the damage of every weapon attack (package 73): Effect.dice + the value, of this damage type; shown only |
@@ -4784,6 +4811,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | free_charge | above 0: the next charge of a thing is not spent, then the status that says it goes (package 87C) |
 | half_damage | the window of received damage offers a tick: half of this damage (the note says of what); write 1 (package 87C) |
 | heal_percent | healing by the Heal button changed by this percent (-50 = half; package 36, rule switch) |
+| heal_taken | added to every healing of the hero but the rests (queue task 65) |
 | hp_max | max HP |
 | item_hardness | hardness of items (Effect.weapon = one item id; none = every item); never below 0 |
 | item_hp | max HP of items (Effect.weapon = one item id; none = every item); not from item tabs |
@@ -4821,6 +4849,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | reminder: | a standing reminder (reminder:<key>, text reminder.<key>): shown while the sum of its effects is above 0 (package 38: the Mordon bleeding x2, removed by the buy-out -1) |
 | resist: | flat resistance to one damage type (resist:fire ...); never stacks, the larger wins |
 | round_actions | added to the actions every new round of a combat begins with (package 87C, a hymn: -1) |
+| shield_bonus | added to the bonus of the shield in the hand itself (queue task 65); two of them add up when untyped; nothing without a shield |
 | shield_cells | AC cells a held shield covers: cells added (value >= 0) or removed (value < 0) (package 24 B2) |
 | shield_off | above 0: the shield bonus does not count (after an attack with the shield, until the next round; package 87C) |
 | short_rest_bp | extra BP gained by the short rest |

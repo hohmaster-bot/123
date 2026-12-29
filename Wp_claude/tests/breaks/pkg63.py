@@ -89,6 +89,6 @@ ENTRIES = [
          old="        self.negative.setVisible(below)", new="        self.negative.setVisible(False)",
          suites=U, rule="owner Q426: the combat tab line has the state choice while HP < 0"),
     dict(id="p63-neg-loss", file="wp/app/views.py",
-         old="    return {s: int(nst.hp_loss_per_tick(s, ch.traits))", new="    return {s: 0",
+         old="    return {s: int(nst.hp_loss_per_tick(s, fm.traits(ch)))", new="    return {s: 0",
          suites=A, rule="resources.md: the HP lost per tick in each state (2, 1, 0)"),
 ]

@@ -22,6 +22,7 @@ from wp.model import hands as hd
 from wp.model import records as rec
 from wp.model import items as itm
 from wp.model import derived_view as dv
+from wp.model import feat_marks as fm
 from wp.model import weapon_props as wpr
 from wp.model.character import AttackRecord
 from wp.rules_data import rules as rd
@@ -46,6 +47,7 @@ class TwfView:
     feat: bool
     light_name: str = ""               # which one
     full: bool = False                 # the second one with all of the Str too (a double weapon)
+    more: tuple = ()                   # queue task 65: the second and the third strike of the other hand
 
 
 def penalties(light_off, feat, reduction=0):
@@ -90,6 +92,12 @@ def _penalised(first, second, light, feat, less=0, free=False):
     return _with_penalty(first, a), _with_penalty(second, b), a, b
 
 
+def _more(ch):
+    """The further strikes of the other hand (queue task 65): only with the first attack of the round, so that a series does not
+    give them again; each one has the penalty of its number, -5, -10."""
+    return 0 if ch.iterative_count else fm.off_strikes(ch)
+
+
 def combination(ch, rid):
     """The two attacks of a record with the two-weapon toggle on. The record begins: it is the FIRST one (all of the Str,
     the smaller penalty), the other weapon the second (half of the Str), whatever hands they lie in; one light weapon
@@ -101,17 +109,18 @@ def combination(ch, rid):
     first = av.attack(ch, replace(main_rec, grip=av.ONE))
     if main_rec.twf_off:
         off_rec = replace(_record(ch, main_rec.twf_off), grip=av.OFF)
-        second, lights = av.attack(counted.later(ch), off_rec), [x for x in (main_item, _item(ch, off_rec.item, off_rec.group)) if is_light(x)]
+        strike, lights = lambda c: av.attack(counted.later(c), off_rec), [x for x in (main_item, _item(ch, off_rec.item, off_rec.group)) if is_light(x)]
         light, name = bool(lights), next((x.name for x in lights if x is not None), "")
     else:                              # double weapon: the other end
         light, name = True, ""
         off_rec = AttackRecord(rid=main_rec.rid + ":off", item=main_rec.item, group=main_rec.group,
                                grip=av.ONE, stat=main_rec.stat)
-        second = replace(av.attack(counted.later(ch), off_rec), dice=av.dice_row(main_item, 2))
+        strike = lambda c: replace(av.attack(counted.later(c), off_rec), dice=av.dice_row(main_item, 2))      # noqa: E731
     feat = has_flag(ch, TWF_FLAG) or not main_rec.twf_off and main_item.twf_trained      # package 93: a staff that needs no feat
-    first, second, a, b = _penalised(first, second, light, feat, reduction(ch))
+    first, second, a, b = _penalised(first, strike(ch), light, feat, reduction(ch))
+    more = tuple(_with_penalty(strike(replace(ch, iterative_count=n)), b) for n in range(1, 1 + _more(ch)))
     return TwfView(main=first, off=second, main_penalty=a, off_penalty=b, light_off=light, feat=feat, light_name=name,
-                   full=not main_rec.twf_off)
+                   full=not main_rec.twf_off or has_flag(ch, fm.OFF_STR), more=more)
 
 
 def paired(ch, sp, first, second, items):

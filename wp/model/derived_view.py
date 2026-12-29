@@ -34,7 +34,7 @@ from wp.model.load_view import (WeightView, bag_weight_l, carried_weight_l, cond
 from wp.model.item_view import (  # noqa: F401  the item part (package 44 P2), re-exported
     picks, works, _equipped, _in_hands, hands_used, item_active, enchant,
     item_tab, item_durability, item_hp_max, item_hp_current, item_state, ItemView, item_view,
-    armor_value, touch_value, touch_armor, shield_value, armor_bonus, shield_bonus, SHIELD_RANK,
+    armor_value, touch_value, touch_armor, shield_value, shield_held, armor_bonus, shield_bonus, SHIELD_RANK,
     SHIELD_NEED, BALANCE_SHIELDS, shield_rank, shield_proficient, ARMOR_RANK, ARMOR_NEED, is_armor,
     armor_proficient, proficient, non_proficient_penalties, shield_balance_bonus, item_effects, BROKEN_DIVISOR)
 from wp.rules_data import rules as rd

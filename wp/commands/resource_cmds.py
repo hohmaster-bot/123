@@ -12,6 +12,7 @@ from wp.model import bridge
 from wp.model import creature_live as cl
 from wp.model import derived_view as dv
 from wp.model import blocks as blk
+from wp.model import feat_marks as fm
 from wp.model import ids
 from wp.model import restores as rst
 from wp.model import sheet_targets as stg
@@ -59,7 +60,7 @@ def restore(ch, resource="hp", amount=0):
         raise CommandError("restoring %s is blocked by %s" % (resource, ", ".join(blk.restore_block_reasons(ch, resource))), "restoring_blocked", values=(resource, ", ".join(blk.restore_block_reasons(ch, resource))))
     if resource == "hp":               # owner decision 3: every heal by the button is positive energy (heal_percent)
         from wp.model import switches as sw
-        amount = sw.percent(amount, sw.value(ch, "heal_percent"))
+        amount = fm.healed(ch, sw.percent(amount, sw.value(ch, "heal_percent")))      # queue task 65: a feat adds to it
     before = _get(ch, resource)
     after = dm.restore(before, amount)
     return commit(_put(ch, resource, after), "restore", "%s %d -> %d" % (

@@ -11,6 +11,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QWidget
 
 from wp.app import number_tips as nt
+from wp.app import status_window as sw
 from wp.ui import stance_pick
 from wp.ui import tab_logic as tl
 
@@ -101,7 +102,7 @@ class DefenseRow(QWidget):
         self.iterative.setVisible(shown)
         state = "dead" if combat.get("dead") else (combat.get("negative_state") or "")
         self.state.setText(tl.label(tr, "defense_row.state." + state, state) if state else "")
-        self.state.setToolTip(tl.label(tr, "defense_row.tip_state." + state, "") if state else "")
+        self.state.setToolTip(tl.label(tr, sw.state_tip(self.block.session.character, state), "") if state else "")
         self.state.setVisible(bool(state))
         below = self._negative(tr, combat)
         st = combat["stance"]

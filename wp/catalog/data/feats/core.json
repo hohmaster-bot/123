@@ -840,13 +840,22 @@
   {
    "id": "diehard",
    "name": "Крепкий орешек",
-   "desc": "Когда ваши хиты опустились ниже отметки \"0\", но вы еще живы, Вы автоматически стабилизируетесь. Вы можете остаться сражаться, или же мгновенно теряете сознание.\n\nЕсли вы решили сражаться, Вы получаете статус \"Шатается\" и можете без проблем использовать действия движения. Стандартное действие будет вызывать у вас потерю одного хита, после выполнения действия.",
+   "desc": "Когда ваши хиты опустились ниже отметки \"0\", но вы еще живы, Вы автоматически стабилизируетесь. Вы можете остаться сражаться, или же мгновенно теряете сознание.\n\nЕсли вы решили сражаться, Вы получаете статус \"Шатается\" и можете без проблем использовать действия движения. Стандартное действие будет вызывать у вас потерю одного хита, после выполнения действия.\nВ программе: ниже 0 ХП состояние «при смерти» больше не отнимает ХП. 1 ХП за стандартное действие отмечаете сами.",
    "needs": "Выносливость",
    "name_en": "Diehard",
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "flags": [
+    "diehard"
+   ],
+   "triggers": [
+    {
+     "tid": "diehard",
+     "event": "hp_below_one",
+     "text": "Крепкий орешек: ниже 0 ХП Вы стабильны и «Шатаетесь». Стандартное действие отнимает 1 ХП после него."
+    }
+   ]
   },
   {
    "id": "fast_healer",
@@ -857,7 +866,18 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "effects": [
+    {
+     "target": "short_rest_heal",
+     "value": "max(1, con_mod/2)",
+     "btype": "flat"
+    },
+    {
+     "target": "heal_taken",
+     "value": "max(1, con_mod/2)",
+     "btype": "flat"
+    }
+   ]
   },
   {
    "id": "great_fortitude",
@@ -1022,7 +1042,13 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "effects": [
+    {
+     "target": "shield_bonus",
+     "value": 1,
+     "btype": "flat"
+    }
+   ]
   },
   {
    "id": "greater_shield_focus",
@@ -1033,7 +1059,13 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "effects": [
+    {
+     "target": "shield_bonus",
+     "value": 1,
+     "btype": "flat"
+    }
+   ]
   },
   {
    "id": "shield_specialization",
@@ -1044,7 +1076,27 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "effects": [
+    {
+     "target": "cmd_shield:@choice",
+     "value": 1,
+     "btype": "flat"
+    },
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "flat",
+     "situational": "при подтверждении крита по вам, щит: @choice"
+    }
+   ],
+   "choice": "list",
+   "choice_options": [
+    "Баклер",
+    "Лёгкий",
+    "Тяжёлый",
+    "Башенный"
+   ],
+   "repeatable": true
   },
   {
    "id": "greater_shield_specialization",
@@ -1232,8 +1284,13 @@
       "kinds": [
        "melee"
       ],
-      "text": "разгон верхом (тройной урон пикой не считается)",
-      "owner": "черта"
+      "text": "разгон верхом",
+      "owner": "черта",
+      "triple_names": [
+       "пика",
+       "лэнс",
+       "lance"
+      ]
      }
     }
    ]
@@ -1337,7 +1394,8 @@
        "ranged",
        "thrown"
       ],
-      "owner": "черта"
+      "owner": "черта",
+      "turn_actions": 1
      }
     }
    ]
@@ -1762,24 +1820,28 @@
   {
    "id": "improved_two_weapon_fighting",
    "name": "Бой двумя оружиями II",
-   "desc": "Вы можете сделать вторую дополнительную атаку с -5, не основным оружием.",
+   "desc": "Вы можете сделать вторую дополнительную атаку с -5, не основным оружием.\nВ программе: ещё один удар второй рукой в паре, −5. Вместе с первой атакой раунда.",
    "needs": "Ловк 17, Бой двумя руками, ББА 6",
    "name_en": "Improved Two-Weapon Fighting",
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "flags": [
+    "twf_2"
+   ]
   },
   {
    "id": "greater_two_weapon_fighting",
    "name": "Бой двумя оружиями III",
-   "desc": "Вы можете сделать третью дополнительную атаку с -5, не основным оружием.",
+   "desc": "Вы можете сделать третью дополнительную атаку с -5, не основным оружием.\nВ программе: ещё один удар второй рукой в паре, −10. Вместе с первой атакой раунда.",
    "needs": "Ловк 19, Бой двумя руками II, ББА 11",
    "name_en": "Greater Two-Weapon Fighting",
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "flags": [
+    "twf_3"
+   ]
   },
   {
    "id": "improved_shield_bash",
@@ -1969,7 +2031,9 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "flags": [
+    "off_full_str"
+   ]
   },
   {
    "id": "two_weapon_rend",
@@ -2412,7 +2476,18 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "maneuvers": [
+    {
+     "id": "vital_strike",
+     "name": "Роковой удар I",
+     "text": "Стандартным действием вы можете произвести одну атаку с максимальным ББА. Эта атака нанесет дополнительный урон, равный базовым кубикам урона. Дополнительный урон не критует.",
+     "actions": 2,
+     "special": {
+      "base_dice": 1,
+      "no_iterative": true
+     }
+    }
+   ]
   },
   {
    "id": "defensive_weapon_training",
@@ -2441,7 +2516,13 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "effects": [
+    {
+     "target": "base_dice_damage",
+     "value": 2,
+     "btype": "flat"
+    }
+   ]
   },
   {
    "id": "improved_vital_strike",
@@ -2452,7 +2533,18 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "maneuvers": [
+    {
+     "id": "improved_vital_strike",
+     "name": "Роковой удар II",
+     "text": "Стандартным действием вы можете произвести одну атаку с максимальным ББА. Эта атака нанесет дополнительный урон. Нанесите урон и добавьте к нему базовый кубик урона оружия дважды. (Для длинного меча 2д8, для двуручного 4д6). Это дополнительный, не критующийся урон.",
+     "actions": 2,
+     "special": {
+      "base_dice": 2,
+      "no_iterative": true
+     }
+    }
+   ]
   },
   {
    "id": "greater_vital_strike",
@@ -2463,7 +2555,18 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "maneuvers": [
+    {
+     "id": "greater_vital_strike",
+     "name": "Роковой удар III",
+     "text": "Стандартным действием вы можете произвести одну атаку с максимальным ББА. Эта атака нанесет дополнительный урон. Нанесите урон и добавьте к нему базовый кубик урона оружия трижды. (Для длинного меча 3д8, для двуручного 6д6). Это дополнительный, не критующийся урон.",
+     "actions": 2,
+     "special": {
+      "base_dice": 3,
+      "no_iterative": true
+     }
+    }
+   ]
   },
   {
    "id": "critical_focus",
@@ -2474,7 +2577,13 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "effects": [
+    {
+     "target": "crit",
+     "value": 4,
+     "btype": "circumstance"
+    }
+   ]
   },
   {
    "id": "accursed_critical",
@@ -2578,7 +2687,13 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "effects": [
+    {
+     "target": "base_dice_confirm",
+     "value": 2,
+     "btype": "flat"
+    }
+   ]
   },
   {
    "id": "improved_dirty_trick",
@@ -2732,7 +2847,15 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "effects": [
+    {
+     "target": "crit_double:@choice",
+     "value": 1,
+     "btype": "flat"
+    }
+   ],
+   "choice": "group",
+   "repeatable": true
   },
   {
    "id": "obratnyy_prizyv_prizyvatel",
@@ -2785,7 +2908,19 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "statuses": [
+    {
+     "id": "nenavidyashchiy_krit",
+     "name": "Ненавидящий крит",
+     "standing": "yes",
+     "duration": "infinite",
+     "strike": {
+      "confirm": 4,
+      "text": "цель проклята вашей способностью",
+      "owner": "черта"
+     }
+    }
+   ]
   },
   {
    "id": "welcome_pain",
@@ -2796,7 +2931,14 @@
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "text_only": "описание",
+   "triggers": [
+    {
+     "tid": "welcome_pain",
+     "event": "hp_below_one",
+     "text": "Чем больше боли, тем выше храм: ХП уходят до 0 или ниже от повторяющегося урона? Воля, КС 25: успех, и этот урон не считается. Каждый раунд КС +1."
+    }
+   ]
   },
   {
    "id": "krepkiy_dukh",
@@ -2835,22 +2977,34 @@
   {
    "id": "defensive_combat_training",
    "name": "Защитная Боевая Подготовка",
-   "desc": "Вы считаете свою общую Кость Хитов за свой ББА при подсчете ЦМБ (Защита от боевых маневров).",
+   "desc": "Вы считаете свою общую Кость Хитов за свой ББА при подсчете ЦМБ (Защита от боевых маневров).\nВ программе: в БЗМ стоит уровень вместо ББА.",
    "name_en": "Defensive Combat Training",
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "effects": [
+    {
+     "target": "cmd",
+     "value": "level-bab",
+     "btype": "flat"
+    }
+   ]
   },
   {
    "id": "zashchitnaya_boevaya_podgotovka_ii",
    "name": "Защитная Боевая Подготовка II",
-   "desc": "Добавьте +4 к вашему ЦМБ",
+   "desc": "Добавьте +4 к вашему ЦМБ\nВ программе: +4 к БЗМ.",
    "needs": "Защитная Боевая Подготовка",
    "module": "core",
    "cost": 200,
    "sample": false,
-   "text_only": "описание"
+   "effects": [
+    {
+     "target": "cmd",
+     "value": 4,
+     "btype": "flat"
+    }
+   ]
   }
  ]
 }

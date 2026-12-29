@@ -124,6 +124,10 @@ def crit_row(tr, row):
 def crit(tr, row):
     """The card of the word "crit" in the list."""
     rows = [sc.Row((tr("card.confirm"), sc.signed(rt.confirm_bonus(row))))]
+    if row.get("confirm_lines"):                   # queue task 65: whose bonus it is
+        hint = rt.crit_hint(row)
+        rows += [sc.Row((tr("roll_read.confirm_part", n=row["crit_mult"]), sc.signed(hint)))] if hint else []
+        rows += list(_lines(tr, row["confirm_lines"]))
     if row.get("lucky"):
         rows.append(sc.Row((tr("card.lucky"), num.plain(row["lucky"]) + "+")))
     return sc.Card((tr("card.crit"), crit_text(row)), tuple(rows))

@@ -69,7 +69,7 @@ def apart(session):
 
 # ------------------------------------------------------------------ the rows of one attack
 def _hit(row, maneuver="", free=False):
-    return Hit(row, stk.Target(row["type"], row["group"], row.get("wkind", ""), maneuver, free, row.get("grip", "")))
+    return Hit(row, ar.target_of(row, maneuver, free))
 
 
 def aimed(tr, session, rows):
@@ -86,7 +86,7 @@ def rows_of(tr, session, rid, ch=None, way=""):
     rows = ar.rows(session, ch)
     for i, r in enumerate(rows):
         if r["kind"] == "attack" and r["id"] == rid:
-            off = [x for x in rows[i + 1:][:1] if x["kind"] == "off"]
+            off = ar.offs(rows, i)
             named = [dict(x, name=qm.attack_name(tr, x)) for x in [r] + off]
             return aimed(tr, session, named) if way == pd.AIMED else named
     return []
@@ -285,12 +285,10 @@ def _effect_words(tr, s):
     d, out = s.strike, []
     if d.get("max"):
         out.append(tr("strike.word.max"))
-    if d.get("double"):
-        out.append(tr("strike.word.double"))
+    out += [tr("strike.word." + key) for key in ("triple", "double") if d.get(key)][:1]
     if d.get("as_type"):
         out.append(rt.type_word(tr, d["as_type"]))
-    if stk.number(s, "hit"):
-        out.append(tr("strike.word.hit", n="%+d" % stk.number(s, "hit")))
+    out += [tr("strike.word." + key, n="%+d" % stk.number(s, key)) for key in ("hit", "confirm") if stk.number(s, key)]
     if stk.adds(s) and add_text(s) != "0":
         out.append("+" + add_text(s))
     for key in ("action_back", "morale"):
@@ -317,6 +315,7 @@ def boosted(session, row, sids):
     """The row with what these switches add to its attack (package 93: the numbers of a boost before it is pressed)."""
     names = {s.sid: s.name for s in stk.switches(session.character)}
     more = tuple(("bonuses", hit_of(session, sid), (names[sid],)) for sid in sids if hit_of(session, sid))
+    row = ar.surer(row, [s for s in stk.switches(session.character) if s.sid in sids and not ef.is_effective(s)])
     return dict(row, to_hit=row["to_hit"] + sum(n for _l, n, _s in more), hit_lines=tuple(row["hit_lines"]) + more) if more else row
 
 
@@ -333,7 +332,8 @@ def add_text(s):
 
 
 def price_words(tr, ch, s):
-    out = [tr("special.price." + p.kind, n=p.need, name=p.name) for p in stk.prices(ch, (s,))]
+    turn = [tr("strike.turn_actions", n=stk.number(s, "turn_actions"))] if stk.number(s, "turn_actions") else []
+    out = turn + [tr("special.price." + p.kind, n=p.need, name=p.name) for p in stk.prices(ch, (s,))]
     if s.charges is not None:
         out.append(tr("strike.charges", n=s.charges.current, max=s.charges.max))
     return ", ".join(out)
@@ -410,7 +410,8 @@ def ticks(tr, session, moment):
 def mods_of(tr, chosen):
     return rt.Mods(any(s.strike.get("max") for s in chosen), any(s.strike.get("double") for s in chosen),
                    tuple((str(s.strike.get("dice") or ""), stk.number(s, "flat"), str(s.strike.get("type") or ""), spoken(tr, s))
-                         for s in chosen if stk.adds(s)), next((str(s.strike["as_type"]) for s in chosen if s.strike.get("as_type")), ""))
+                         for s in chosen if stk.adds(s)), next((str(s.strike["as_type"]) for s in chosen if s.strike.get("as_type")), ""),
+                   triple=any(s.strike.get("triple") for s in chosen))
 
 
 def _chosen(session, moment, hit, extra=(), free_only=False):

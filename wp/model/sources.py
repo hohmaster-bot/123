@@ -235,8 +235,15 @@ def _lines(ch, number, lines, bonuses, rule="combat.md"):
             if label == "stat:dex" and number in FINESSE_NUMBERS:      # package 59 (GP42): the feat that chose Dex
                 from wp.model import source_names as sn
                 row["via"] = sn.finesse_feats(ch) if _by_finesse(ch, number) else ()
+            if label == "shield":              # queue task 65: the feat that puts it into the CMD
+                row["via"] = _givers(ch, "cmd_shield:")
             rows.append(row)
     return rows
+
+
+def _givers(ch, head):
+    """The names of what carries an effect with this head of its target."""
+    return tuple(dict.fromkeys(source_name(ch, src) for src, e in blk.active_effects(ch) if e.target.startswith(head)))
 
 
 FINESSE_NUMBERS = ("cmb", "attack_melee")
@@ -348,6 +355,10 @@ def _ac(ch, cell):
     rows = []
     for layer, value in parts:         # the manual rows are inside the flat layer: shown apart
         v = int(value) - (on_sum if layer == bo.FLAT else 0)
+        focus = [r for r in _target_rows(ch, sr.AC + cell, "shield_bonus") if r["value"]] if layer == bo.SHIELD and v else []      # queue task 65
+        if focus and sum(r["value"] for r in focus if r["counted"]) < v:
+            rows += focus
+            v -= sum(r["value"] for r in focus if r["counted"])
         if v or layer != bo.FLAT:
             rows.append(_row("layer_" + layer, "layer." + layer, RULE, v, derived=True, rule="defense_layers.md"))
     rows += [_row(r.sid, r.name, MANUAL, r.value, on=r.on, manual=True) for r in manual]

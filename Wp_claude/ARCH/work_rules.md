@@ -51,6 +51,7 @@ Every session reads CLAUDE.md, so it holds only what every task needs. Read here
 | Tests of the new Lite: `WP_LITE=corners`, `tests/ui/_p96_kit.py` | 96 |
 | A frame with a background = `skins.sheet.Sheet`, a button outside the grid = `ns_button.Word` (never a bare QPushButton in a new window); a part of a wheel = `menu.wedge`; after a change of a painter or a skin colour `tools/make_skin_images.py`; look at a new window in one special style too | 97 |
 | The price of a feat = `wp/model/feat_needs.py` (the entry + 50 for each need not met), never the bare `cost`; a feat brings `statuses`, `maneuvers`, `actives` by `commands/feat_take.py`; a new feat of the tree = its entry + a line in `feats_tree_catalog.json` | 98F |
+| What a feat gives beyond a plain bonus = a flag or a target read in `wp/model/feat_marks.py`, never the id of the feat; a feat that asks something = `choice` in its entry; the strikes of the other hand = `attack_rows.offs(rows, i)`, never "the next row" | 98G |
 | What a thing cost = `gear_data.worth`; what the shop does with it now = `gear_data.trade` | 98F |
 | A style is offered through `theme_logic.names / fill`, never a list of its own | 97 |
 | Presses of one control within 1.5 s are one step: `session.join_next(key)` before the command | 94B |

@@ -20,6 +20,7 @@ from wp.core import pain as pn
 from wp.core import triggers as tg
 from wp.model import blocks as blk
 from wp.model import derived_view as dv
+from wp.model import feat_marks as fm
 from wp.model import restores as rst
 from wp.model.character import ABILITIES
 
@@ -110,7 +111,7 @@ def apply(ch, target, n, source=""):
     if n > 0 and resource and blk.restore_blocked(ch, target):
         return ch                          # only a resource is "restored": OT, pain ... come with "any" blocked too
     if rst.valid(target):
-        new = _restored(ch, target, n)
+        new = _restored(ch, target, fm.healed(ch, n) if target == "hp" else n)
         if target == "hp":
             from wp.commands import combat_cmds
             new = combat_cmds._negative_hp(ch, new)

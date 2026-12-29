@@ -105,7 +105,7 @@ class StatusWindowPage(Page):
     def tip(self, tr, r):
         if r.place == sw.STATE:
             return NEWLINE.join([tr("status_window.tip.source", src=self.place_text(tr, r)),
-                                 tr("defense_row.tip_state." + r.name), tr("defense_row.tip_negative")])
+                                 tr(sw.state_tip(self.session.character, r.name)), tr("defense_row.tip_negative")])
         lines = [tr("status_window.tip.source", src=self.place_text(tr, r) + (" (%s)" % r.source if r.source else "")),
                  tr("status_window.tip.kind", kind=self.kind_text(tr, r.kind)),
                  tr("status_window.tip.state", state=self.state_text(tr, r))]

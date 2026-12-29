@@ -63,7 +63,7 @@ def shields(ch, hand=None):
     out = []
     for it in ch.items:
         if itm.in_hand(it) and (rec.is_shield(it) or it.shield):
-            out.append((it.shield_type, hand or sides.get(it.iid) or hd.LEFT, dv.shield_value(it, dv.picks(ch, it))))
+            out.append((it.shield_type, hand or sides.get(it.iid) or hd.LEFT, dv.shield_held(ch, it)))
     return tuple(out)
 
 

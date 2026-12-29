@@ -81,9 +81,11 @@ def cmb(ch):
 
 
 def cmd(ch):
+    from wp.model import feat_marks as fm
+    shield = fm.cmd_shield(ch)                 # queue task 65: a feat puts the shield in
     return _stat("cmd", [("base", CMD_BASE), ("bab", klass.bab(ch)), ("stat:str", dv.ability_mod(ch, "str")),
-                         ("stat:dex", dv.ability_mod(ch, "dex")), ("size", dv.size_cmb(ch)),
-                         ("bonuses", _typed(ch, bo.CMD))])
+                         ("stat:dex", dv.ability_mod(ch, "dex")), ("size", dv.size_cmb(ch))]
+                 + ([("shield", shield)] if shield else []) + [("bonuses", _typed(ch, bo.CMD))])
 
 
 def per_tick_heal(ch, target):

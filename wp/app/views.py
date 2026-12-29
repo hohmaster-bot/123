@@ -20,6 +20,7 @@ from wp.model import defense_view as dfv
 from wp.model import derived_view as dv
 from wp.model import doll
 from wp.model import experience
+from wp.model import feat_marks as fm
 from wp.model import flask
 from wp.model import iterative as itv
 from wp.model import load_view as lv
@@ -91,7 +92,7 @@ def _resource_buttons(session):
 def _negative_loss(ch):
     """Package 63: the HP lost per zero-initiative tick in each state below 0 HP (RULES/resources.md, with the traits)."""
     from wp.core import statuses as nst
-    return {s: int(nst.hp_loss_per_tick(s, ch.traits)) for s in (nst.DYING, nst.RESTING, nst.STABILIZED)}
+    return {s: int(nst.hp_loss_per_tick(s, fm.traits(ch))) for s in (nst.DYING, nst.RESTING, nst.STABILIZED)}
 
 
 def combat(ch, session=None):

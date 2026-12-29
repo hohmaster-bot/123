@@ -228,7 +228,7 @@ def tip(tr, session, it):
         return NL.join([tr("statuses.tip.source", src=tr("status_window.source.state")), tr("statuses.pain_tip")])
     if it.what == STATE:
         return NL.join([tr("statuses.tip.source", src=tr("status_window.source.state")),
-                        tr("defense_row.tip_state." + it.name), tr("defense_row.tip_negative")])
+                        tr(sw.state_tip(ch, it.name)), tr("defense_row.tip_negative")])
     if it.what == ENTRY:
         e = it.data
         return NL.join(x for x in (tr("statuses.tip.source", src=kind), tr("statuses.tip.press"),

@@ -92,7 +92,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   (`ability_choice.skills`: the roll, the free ranks up to the level, the tier prices, the skills view; the stored
   tier is never written).
 
-- Package 96R (queue task 40): the targets `size_step`, `weapon_die_step` (Effect.scope), `natural_armor_enhancement`, `natural_armor_bonus` (Q710); a switch `strike.flat_by` = the number by the grip (queue task 60); `temp_hp` with dice
+- Package 96R (queue task 40): the targets `size_step`, `weapon_die_step` (Effect.scope), `natural_armor_enhancement`, `natural_armor_bonus` (Q710); a switch `strike.flat_by` = the number by the grip (queue task 60), `strike.confirm`, `triple_names`, `turn_actions` and the targets `shield_bonus`, `cmd_shield:`, `crit`, `crit_double:`, `base_dice_damage`, `base_dice_confirm`, `heal_taken` (queue task 65, `wp/model/feat_marks.py`); `temp_hp` with dice
   (value text "1d10 + level" or {"dice", "plus", "max_plus"} in the data -> Effect.dice + a formula: `core/dice.split`, `catalog/item_fields.effect`).
   Code: `model/size_view.py`, `core/weapon_dice.py`, `core/temp_hp.py`, `commands/status_temp.py`. Rules: combat.md "Size and speed", "The size
   and the dice", resources.md "HP and temp HP", defense_layers.md, spells.md "The statuses of the spells". Tests: test_p96r_*.

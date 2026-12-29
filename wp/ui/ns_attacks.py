@@ -279,9 +279,8 @@ class AttacksBlock(AfterStrike, Block):
         self.rows_left = self._rows_left(bool(g.things), len(attacks) - len(lost) + bool(away or gone or lost))
         for r in shown:
             i = self.rows.index(r)
-            off = next((x for x in self.rows[i + 1:i + 2] if x["kind"] == "off"), None)
             self._weapon(r)
-            if off is not None:
+            for off in ar.offs(self.rows, i):
                 self._weapon(off, r["id"])
         if self.moment is not None and not self.lit_row:
             self._other_moment()
@@ -371,7 +370,7 @@ class AttacksBlock(AfterStrike, Block):
         b.setEnabled(r["available"] and not off)
         lack = style_pick.lack(self.session, r["group"], r["weapon"], tr) if r["unqualified"] else ""
         reason = tr("card.missing", items=", ".join(r.get("missing") or ()) or "?") if not r["available"] else ""
-        b.setToolTip("\n".join(x for x in (tr("ns.second_hand") if off else name, lack, reason) if x))
+        b.setToolTip("\n".join(x for x in (tr("ns.second_hand_again", n=r["again"]) if r.get("again") else tr("ns.second_hand") if off else name, lack, reason) if x))
         line.addWidget(b)
         out, unfolded = {"button": b}, bool(mine) and self.unfolded(r)
         if mine:
@@ -383,7 +382,7 @@ class AttacksBlock(AfterStrike, Block):
         hit = out["hit"] = self._size(nk.Number(al.signed(shown["to_hit"])), HIT if mine else HIT_ALONE)
         nk.paint(hit, "tone", "bad" if shown["to_hit"] < r["to_hit"] else "")
         line.addWidget(hit)
-        out["damage"] = self._damage(shown, "attack", rid, "", 1 if off else None)
+        out["damage"] = self._damage(shown, "attack", rid, "", r.get("again", 1) if off else None)
         line.addWidget(out["damage"])
         b.mark, words = ("", "") if off else ncr.mode_words(self, self.chosen, shown)
         words = nk.DOT.join(x for x in (words, cr.kind_words(self.session)) if x)

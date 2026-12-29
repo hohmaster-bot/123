@@ -137,13 +137,27 @@ def shield_value(it, p=()):
     return _defense_value(it, it.shield, p)
 
 
+def shield_base(it, p=()):
+    """The bonus of the shield without its enchantment (queue task 65)."""
+    if not itm.works(it, p):
+        return 0
+    return it.shield // BROKEN_DIVISOR if itm.broken(it, p) else it.shield
+
+
+def shield_held(ch, it):
+    """The bonus of the shield in the hand with the focus of its owner (queue task 65); a destroyed one gives nothing."""
+    from wp.model import feat_marks as fm
+    v = shield_value(it, picks(ch, it))
+    return v + fm.shield_focus(ch, it) if v > 0 else v
+
+
 def armor_bonus(ch):
     return max([armor_value(it, picks(ch, it)) for it in _equipped(ch)] or [0])
 
 
 def shield_bonus(ch):
     """Shield bonus counts only while the shield is held in a hand (gear.md)."""
-    return max([shield_value(it, picks(ch, it)) for it in _in_hands(ch)] or [0])
+    return max([shield_held(ch, it) for it in _in_hands(ch)] or [0])
 
 
 # Shield proficiency (training.md, package 8 D1): grade rank 0 none, 1 light, 2 heavy, 3 tower.

@@ -246,6 +246,10 @@ def set_ability_choice(ch, fid="", value=""):
         raise CommandError("no stat %r" % (value,), "not_found", values=("stats", value))
     if value and feat.choice_kind == "list" and not feat.choice_own and value not in feat.choice_options:      # package 87A2
         raise CommandError("no choice %r" % (value,), "not_found", values=("choice", value))
+    if value and feat.choice_kind == "group":                          # queue task 65
+        from wp.model import ability_choice as ach
+        if value not in {v for v, _label in ach.options(ch, ach.GROUP)}:
+            raise CommandError("no weapon group %r" % (value,), "not_found", values=("weapons", value))
     was = -1
     if value and feat.choice_kind == "weapon":                         # the weapon gets a row of its own at level 0
         from wp.commands.mastery_cmds import ensure_node

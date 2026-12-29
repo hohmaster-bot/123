@@ -258,3 +258,23 @@ Mechanism: ARCH/mechanisms.md#training-purchases.
 - «Крепкий дух»: the own pain counts 1 less, at least 0; it may be taken again, each time 1 more. Combat Reflexes: +1 reaction.
 - 44 feats have a button as data: a technique (`maneuvers`), a button (`actives`), a switch (`statuses`), a reroll. Tests:
   model/test_p98f_feats, ui/test_p98f_tree.
+
+## Feats that count [OWNER 2026-12-29, queue task 65]
+The mechanisms: `wp/model/feat_marks.py`, the data: `feats/core.json`. Tests: model/test_p98g_feats, ui/test_p98g_ui.
+- Two-Weapon Fighting II, III: a second and a third strike of the other hand in the double attack, at -5 and -10 (the step of the
+  series), with the penalty of the pair. Only with the first attack of the round (Q721). Double Slice: the other hand has the whole Str.
+  Tests: BAB 6, Str 18, a light second weapon: 8 / 8 / 3 / -2; damage 4 and 2, with Double Slice 4 and 4.
+- Shield Focus I, II: +1 each to the bonus of the shield itself, only with a shield in the hand, not to the balance. Shield
+  Specialization I: a kind is chosen (buckler, light, heavy, tower); its base + the focus go into the CMD, not the enchantment.
+  Tests: heavy +2 with both: AC +2, CMD +4. A buckler is known by its name (constant shield.buckler_names).
+- Fatal Strike I, II, III: a technique, 2 actions, no penalty of the series: the base dice of the weapon once / twice / three times
+  more; they follow the size. Devastating Strike: +2 damage for each time, II: +2 to the confirmation for each time.
+  Tests: 1d8: 1d8+1d8, 1d8+2d8, 1d8+3d8; large 2d6+2d6; III: +6 and +6.
+- The confirmation of a crit = the hint of the multiplier (+0 / +4 / +8) + the effects "crit" + the switches with `confirm`. Critical
+  Focus +4 (circumstance); the hating crit +4 while its tick is on. A crit never changes the damage.
+- Improved Critical: a weapon group is chosen, its base range doubles (19-20 -> 17-20, 20 -> 19-20), once: not with keen beside it.
+- «Как на собаке»: half of the Con modifier, at least 1, more at a short rest and at every healing of the hero (the heal button, a potion).
+- «Крепкий орешек»: below 0 HP dying takes no HP and stabilized needs no roll; the 1 HP of a standard action is a reminder (Q722).
+- Defensive Combat Training: the CMD has the level in the place of BAB; II: +4 CMD (Q719 answered: CMD).
+- Spirited Charge: x2, with a lance x3; a lance is known by its name, the catalogs have none (Q723).
+- Deadly Aim: switching it on in a fight costs 1 action.

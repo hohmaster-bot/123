@@ -1,7 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
- "app": "2026.12.29.4",
+ "app": "2026.12.29.7",
  "character": {
   "_t": "Character",
   "level": 2,
@@ -1912,6 +1912,7 @@
         3
        ],
        "dice_times": 2,
+       "base_dice": 1,
        "if_dice_times": 1,
        "if_formula": "if_formula_713",
        "damage_double": true,
@@ -2696,6 +2697,7 @@
       3
      ],
      "dice_times": 2,
+     "base_dice": 1,
      "if_dice_times": 1,
      "if_formula": "if_formula_1013",
      "damage_double": true,

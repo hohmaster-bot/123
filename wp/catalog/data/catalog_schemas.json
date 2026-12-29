@@ -268,7 +268,8 @@
    {"name": "pools", "type": "list"}, {"name": "natural_attacks", "type": "list"},
    {"name": "metamagic", "type": "dict"},
    {"name": "statuses", "type": "list"}, {"name": "needs_groups", "type": "list"}, {"name": "needs_text", "type": "str"},
-   {"name": "needs", "type": "str"}, {"name": "actives", "type": "list"}, {"name": "maneuvers", "type": "list"}, {"name": "repeatable", "type": "bool"}
+   {"name": "needs", "type": "str"}, {"name": "actives", "type": "list"}, {"name": "maneuvers", "type": "list"}, {"name": "repeatable", "type": "bool"},
+   {"name": "choice", "type": "str"}, {"name": "choice_options", "type": "list"}, {"name": "triggers", "type": "list"}
   ],
   "drive_types": [
    {"name": "description", "type": "str"}

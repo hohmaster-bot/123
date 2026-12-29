@@ -35,11 +35,13 @@ def target(tr, ch, name):
 
 
 SAID = ("size", "stat_max", "load_light", "load_most", "sleep", "damage_mark", "activation_consumable_free", "free_charge",
-        "half_damage", "shield_off")
+        "half_damage", "shield_off", "crit_double", "cmd_shield")
 
 
 def _named(ch, fid):
-    return next((f.title or f.fid for f in (ch.feats if ch is not None else ()) if f.fid == fid), fid)
+    from wp.model import mastery as mst
+    found = next((f.title or f.fid for f in (ch.feats if ch is not None else ()) if f.fid == fid), "")
+    return found or (mst.stored_title(ch, fid) if ch is not None else "") or fid       # queue task 65: a weapon group too
 
 
 def _formula(tr, v):
