@@ -7372,6 +7372,8 @@
  "lite.set.look.panels": "The former panels and pages",
  "settings.lite_look": "Look of Lite",
  "settings.lite_look.desc": "At the corners, at the left or the former panels; empty = the program chooses",
+ "settings.screen_second_tab": "Second panel of tabs",
+ "settings.screen_second_tab.desc": "Which tab is open in the second panel: remembered for the hero",
  "settings.screen_lite_tab": "Tab of \"The rest\"",
  "settings.screen_lite_tab.desc": "Which tab was open in Lite: remembered for the hero",
  "keys.lite_rest": "\"The rest\" in Lite: open and close",

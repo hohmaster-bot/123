@@ -143,3 +143,17 @@ def blocks_apart(w):
     """The blocks that lie over one another."""
     r = [(k, QRect(*v)) for k, v in w.board.done["rects"].items()]
     return [(a, b) for i, (a, x) in enumerate(r) for b, y in r[i + 1:] if x.intersects(y)]
+
+
+def empty_part(block, near=10):
+    """The share of a block that is empty: its picture without `near` px round everything drawn (ux2 L4)."""
+    from PySide6.QtGui import QImage, QRegion
+    img = block.grab().toImage().convertToFormat(QImage.Format_RGB32)
+    ground, step = img.pixel(4, img.height() // 2), 4
+    region = QRegion()
+    for y in range(4, img.height() - 4, step):
+        for x in range(4, img.width() - 4, step):
+            if img.pixel(x, y) != ground:
+                region += QRegion(QRect(x - near, y - near, 2 * near + step, 2 * near + step))
+    filled = sum(r.width() * r.height() for r in region.intersected(QRect(0, 0, img.width(), img.height())))
+    return 1 - filled / (img.width() * img.height())

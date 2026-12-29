@@ -7372,6 +7372,8 @@
  "lite.set.look.panels": "Прежние панели и страницы",
  "settings.lite_look": "Вид «Лайта»",
  "settings.lite_look.desc": "По углам, слева или прежние панели; пусто = программа выбирает сама",
+ "settings.screen_second_tab": "Вторая панель вкладок",
+ "settings.screen_second_tab.desc": "Какая вкладка открыта во второй панели: запоминается для героя",
  "settings.screen_lite_tab": "Вкладка «Остального»",
  "settings.screen_lite_tab.desc": "Какая вкладка была открыта в «Лайте»: запоминается для героя",
  "keys.lite_rest": "«Остальное» в «Лайте»: открыть и закрыть",

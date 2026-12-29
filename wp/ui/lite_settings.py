@@ -1,9 +1,9 @@
 """The section "Lite" of the settings (packages 75 D, 76 B): the mode switch, the opacity of the plates, the scale of Lite, its
-pages with their keys, "Page editor...", "Put the panels back".
+pages with their keys, "Page editor...", "Put the panels back"; package 96: which Lite is shown (wp/ui/lite_pick.py), its pages are asked for only where it has some.
 
 The opacity, the scale, the pages and the places are the active lite layout profile (wp/settings/lite.py), the keys are the ones
 of the program (wp/settings/keys.py); the whole table of keys: the section "Keys" (keys_box.py)."""
-from PySide6.QtWidgets import QFormLayout, QGridLayout, QLabel, QPushButton, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QComboBox, QFormLayout, QGridLayout, QLabel, QPushButton, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import key_table as kt
 from wp.app import lite_data as ld
@@ -11,7 +11,9 @@ from wp.app import ui_data
 from wp.theme import contrast as ct
 from wp.theme import themes
 from wp.ui import lite_mode
+from wp.ui import lite_pick
 from wp.ui.key_edit import KeyRow
+from wp.ui.layout_spec import SPEC
 from wp.ui.keys_box import fill
 
 PERCENT = " %"
@@ -31,6 +33,12 @@ class LiteBox(QWidget):
         form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         lay.addLayout(form)
         self.names, self.opacity, self.scale = {}, self._spin("opacity"), self._spin("scale")
+        self.look = QComboBox()                # package 96
+        for value in lite_pick.LOOKS:
+            self.look.addItem("", value)
+        self.look.activated.connect(lambda _i: self.set_look(self.look.currentData()))
+        self.names["look"] = QLabel()
+        form.addRow(self.names["look"], self.look)
         self.pale = self._line("warning")
         for name, w in (("opacity", self.opacity), ("scale", self.scale)):
             self.names[name] = QLabel()
@@ -82,8 +90,18 @@ class LiteBox(QWidget):
             return None
         return self.run("profile_set", mode=ld.MODE, pid=self.profile()["id"], **{field: value})
 
+    def set_look(self, value):
+        if value == self.session.setting(lite_pick.SETTING):
+            return None
+        r = self.run("settings_set", key=lite_pick.SETTING, value=value)
+        self.mode.relook()                     # Lite that is on changes at once
+        self._show()
+        return r
+
     # ------------------------------------------------------------ show
     def now_opacity(self):
+        if lite_pick.shown(self.win) != lite_pick.PANELS and not self.profile().get("opacity"):
+            return int(SPEC["lite_corners"]["opacity"])
         return int(self.profile().get("opacity") or self.win.theme()["overlay_opacity"])
 
     def _rows(self):
@@ -115,6 +133,12 @@ class LiteBox(QWidget):
             return
         prof, self._busy = self.profile(), True
         try:
+            for i, value in enumerate(lite_pick.LOOKS):
+                self.look.setItemText(i, self._tr("lite.set.look." + (value or "auto")))
+            self.look.setCurrentIndex(lite_pick.LOOKS.index(self.session.setting(lite_pick.SETTING)))
+            panels = lite_pick.shown(self.win) == lite_pick.PANELS             # the parts at the corners have no pages
+            for w in [self.names["pages"], self.edit] + [x for r in self.pages.values() for x in (r.name, r.key) + tuple(r.buttons.values())]:
+                w.setVisible(panels)
             self.opacity.setValue(self.now_opacity())
             self.scale.setValue(int(prof["scale"]))
             worst, _all = ct.overlay_contrast(dict(self.win.theme(), overlay_opacity=self.now_opacity()))

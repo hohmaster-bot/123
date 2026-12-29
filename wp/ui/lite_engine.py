@@ -32,7 +32,7 @@ class Speaks:
             self.lite.adapt_soon()
 
     def tell(self, ok):
-        text = plain(self.message.text()) if self.lite is not None and not self.message.isHidden() else ""
+        text = plain(self.message.text()) if self.lite is not None and hasattr(self, "message") and not self.message.isHidden() else ""
         if text:
             self.lite.say(text, cp.WARNING if ok else cp.ERROR)
 

@@ -169,8 +169,13 @@ class NewTabs(TabsBlock):
         if not self.narrow and tab not in self.PAGES_OWN:      # a narrow window has the panel instead; the new pages fit into their column
             super().picked(tab)
 
+    twin = None                            # the other panel of tabs (ns_second.py)
+
     def show_tab(self, tab):
+        other, was = self.twin, self.tab
         super().show_tab(tab)
+        if other is not None and other.tab == tab and was != tab and not other.isHidden():       # never the same tab in both
+            other.bar.setCurrentIndex(other.tabs.index(was))
         if hasattr(self, "last"):
             self.last[self.group_of(tab)] = tab
             self._groups()

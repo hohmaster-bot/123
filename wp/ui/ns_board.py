@@ -11,6 +11,7 @@ from wp.ui import blocks
 from wp.ui import layout_profile as lp
 from wp.ui import layout_spec as ls
 from wp.ui import ns_kit as nk
+from wp.ui import ns_second
 from wp.ui import screen_pick as sp
 from wp.ui.board import CLASSIC, HEAD, Board, LivePlan
 from wp.ui.ns_head import NewHeader
@@ -159,7 +160,10 @@ class NewBoard(Board):
             body = {"row": [{"id": "one", "stretch": 1, "col": [self.expanded]}]}
         else:
             body = self.bodies[bp["id"]]
-        return NewPlan(self, bp, squeeze, self.spec, body).run(width, height)
+        got = NewPlan(self, bp, squeeze, self.spec, body).run(width, height)
+        if self.expanded not in self.parts:
+            got["rects"] = ns_second.split(self, got["rects"], width)
+        return got
 
     def arrange(self, width, height, keep=False):
         got = super().arrange(width, height, keep)

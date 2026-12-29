@@ -5,6 +5,7 @@ from PySide6.QtCore import QObject
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QMenu, QSystemTrayIcon
 
+from wp.ui import lite_pick
 from wp.ui.overlay_win import tray_pixmap
 
 ACTIONS = ("full", "lite", None, "fold", "through", "editor", "pages", "menus", "settings", None, "exit")
@@ -51,6 +52,7 @@ class Tray(QObject):
         self.acts["editor"].setChecked(bool(m.win.session.editor_mode))
         for key in ("fold", "through"):
             self.acts[key].setEnabled(m.on)
+        self.acts["pages"].setVisible(lite_pick.shown(m.win) == lite_pick.PANELS)      # package 96: the parts at the corners have none
         if self.icon is not None:
             self.icon.setIcon(QIcon(tray_pixmap(m.on and not m.folded, m.passing)))
             self.icon.setToolTip(self.tooltip())

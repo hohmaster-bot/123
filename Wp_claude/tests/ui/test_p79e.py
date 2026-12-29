@@ -31,7 +31,7 @@ def names(listw):
     return [listw.item(i).text() for i in range(listw.count())]
 
 
-@S.case("shown", "the six shipped menus with their keys; the hint of one line; the picture of the circle", (True, 6, True, True))
+@S.case("shown", "the ten shipped menus with their keys; the hint of one line; the picture of the circle", (True, 10, True, True))
 def _():
     s, w, m, b = box("shown")
     rows = names(b.menus)
@@ -39,7 +39,7 @@ def _():
     return ok, b.menus.count(), b.note.text() == w.tr("menus.hint"), not b.preview.pixmap().isNull()
 
 
-@S.case("add-rename-delete", "add with a name, rename, delete with a question (no = stays)", ("Spells", "Magic", 7, 6, ""))
+@S.case("add-rename-delete", "add with a name, rename, delete with a question (no = stays)", ("Spells", "Magic", 11, 10, ""))
 def _():
     s, w, m, b = box("add")
     w.answer_text = "Spells"
@@ -60,7 +60,8 @@ def _():
     return added, renamed, kept, b.menus.count(), b.chooser or ""
 
 
-@S.case("order", "the Actions menu goes up: it is second now", ["pages", "actions", "attacks", "maneuvers", "spells", "stances"])
+@S.case("order", "the Actions menu goes up: it is second now", ["pages", "actions", "attacks", "maneuvers", "spells", "stances", "skills",
+                                                                      "creature_1", "creature_2", "creature_3"])
 def _():
     s, w, m, b = box("order")
     b.menus.setCurrentRow(2)

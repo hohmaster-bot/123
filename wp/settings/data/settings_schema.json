@@ -80,6 +80,7 @@
   {"id": "screen_downtime_folded", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_more", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
   {"id": "screen_kinds", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},
+  {"id": "screen_second_tab", "domain": "character", "type": "string", "default": "", "group": "character"},
   {"id": "screen_lite_tab", "domain": "character", "type": "string", "default": "", "group": "character"},
   {"id": "screen_beast", "domain": "character", "type": "string", "default": "", "group": "character"},
   {"id": "screen_unfolded", "domain": "character", "type": "list", "item": "string", "default": [], "group": "character"},

@@ -18,6 +18,7 @@ from wp.ui import ns_look as lk
 from wp.ui import ns_statuses as nst
 from wp.ui import tube_logic as tl
 from wp.ui import vulnerable
+from wp.ui.blocks import fresh
 from wp.ui.layout_spec import SPEC
 from wp.ui.lite_engine import near
 from wp.ui.ns_res_rows import Press, SupplyRow
@@ -90,7 +91,8 @@ class Part(QFrame):
         """What it shows now."""
 
     def want(self, room):
-        """(width, height) for at most so much width."""
+        """(width, height) for at most so much width; what was just made is measured now, not an event later."""
+        fresh(self)
         self.layout().activate()
         got = self.layout().totalSizeHint()
         return min(room, got.width()), got.height()
