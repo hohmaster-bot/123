@@ -20,7 +20,9 @@ from dataclasses import fields, replace
 from wp.core import bonuses as bo
 from wp.core import effects as ef
 from wp.core import formula as fm
+from wp.core import pain as pn
 from wp.core.triggers import TriggerNote
+from wp.model import body_view as body
 from wp.model import creature_ac as cac
 from wp.model import creature_bond as cb
 from wp.model import creature_gear as cg
@@ -81,12 +83,19 @@ def _item_bonuses(it, ctx):
     return out + [e.as_bonus(it.iid, ctx) for e in tab]
 
 
+def mind(ch, cr):
+    """Package 95 [OWNER]: with their ticks the morale of the owner (as it acts on him now) and its own pain, both on every roll."""
+    out = [bo.morale(body.morale_bonus(ch))] if cr.morale_on else []
+    return out + ([pn.penalty_bonus(cr.pain)] if cr.pain_on else [])
+
+
 def bonuses(ch, cr, ctx=None):
     ctx = cl.Context(ch, cr) if ctx is None else ctx
     out = [e.as_bonus(f.title or f.fid, ctx) for f in cr.feats for e in f.effects]
     out += list(ef.bonuses_from(cr.statuses, ctx))
     out += cg.bonuses(ch, cr, ctx) if cr.shares else []
     out += cb.bonuses(ch, cr) if cr.bond else ()
+    out += mind(ch, cr)
     if cr.tier == stt.COMPANION:
         for it in cr.inventory:
             if it.equipped or it.in_hands:
@@ -212,7 +221,8 @@ def block(ch, cr):
             "reactions": reactions_left(ch, cr), "reactions_max": reactions_max(ch, cr), "acts": acts(ch, cr),
             "attacks_made": cr.attacks_made, "penalty": penalty(ch, cr), "card": cr.card, "keeps": bool(cr.keeps), "count": cr.count, "most": value(ctx, cr.most),
             "balance": cr.balance_current, "balance_max": balance_max(ch, cr), "link": cr.link, "cr": cr.cr,
-            "bond": getattr(cb.carrier(ch, cr), "title", ""),
+            "bond": getattr(cb.carrier(ch, cr), "title", ""), "morale_on": cr.morale_on, "pain_on": cr.pain_on, "pain": cr.pain,
+            "morale": body.morale_bonus(ch),
             "changed": cl.differs(ch, cr), "temp_hp": sum(s.temp_hp_left for s in cr.statuses if s.active),
             "stats": {k: v for k, v in ((a, value(ctx, cr.stats.get(a, ""))) for a in ABILITIES) if v is not None}}
     defence = {**{k: n[k] for k in cac.KEYS}, "saves": n["saves"], "cmd": n["cmd"], "other": tuple((d.name, cl.dice(ctx, d.value)) for d in cr.defences if there(ctx, d)),

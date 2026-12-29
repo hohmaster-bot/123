@@ -1,5 +1,6 @@
 """Package 95: the breaks of the message of several lines, and of what the package adds after it."""
 T = ("ui/test_p95_things.py",)
+P = ("model/test_p95_mind.py",)
 H = ("ui/test_p95_hero.py",)
 N = ("ui/test_p95_creation.py",)
 K = ("ui/test_p95_catalog.py",)
@@ -47,6 +48,10 @@ ENTRIES = [
     dict(id="p95-fold", file="wp/ui/ns_rows.py", old="        self.unfolded ^= {key}\n", new="", suites=H, rule="95.5: one row for each ability, its text folded"),
     dict(id="p95-four", file="wp/ui/sheet_window.py", old="four = is_new(self.win) and", new="four = False and", suites=H, rule="95.8: four columns, everything on one screen"),
     dict(id="p95-injury-price", file="wp/ui/ns_life.py", old='"enabled": have >= need[sv]', new='"enabled": True', suites=H, rule="a price that cannot be paid = grey"),
+    dict(id="p95-morale", file="wp/model/summons.py", old="if cr.morale_on else []", new="if True else []", suites=P, rule="95.4 [OWNER 21:14]: the ticks are off at first"),
+    dict(id="p95-pain", file="wp/model/summons.py", old="pn.penalty_bonus(cr.pain)", new="pn.penalty_bonus(body.pain_total(ch))", suites=P,
+         rule="95.4 [OWNER 21:14]: pain = its own"),
+    dict(id="p95-harmless", file="wp/app/roll_lines.py", old='if "harmless" not in x.lower())', new="if True)", suites=L, rule="Q697: a harmless save = no DC in the chat"),
     dict(id="p95-ask-back", file="wp/ui/ns_confirm.py", old="        app.installEventFilter(self) if on else app.removeEventFilter(self)\n", new="", suites=R,
          rule="95.6 [OWNER]: a press beside takes the question back"),
 ]

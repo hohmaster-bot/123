@@ -131,6 +131,9 @@ class Creature:
     cr: str = ""                       # package 88: its challenge rating, words of the player ("1/2"); "" = not said
     bond: str = ""                     # the ability of the owner it is bound to (model/creature_bond.py); "" = none
     changed: Tuple[str, ...] = ()      # the fields the player changed by hand over the ability
+    morale_on: bool = False            # package 95: the morale of the owner acts on its rolls
+    pain_on: bool = False              # package 95: its own pain acts on its rolls
+    pain: int = 0                      # its own pain, a number of the player
 
     def __post_init__(self):
         freeze_fields(self, ("ac_cells", "saves", "speeds", "stats", "pay"))

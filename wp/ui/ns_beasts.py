@@ -111,6 +111,24 @@ class NewSummons(SummonsPage):
         self.summary.setText("" if found or self.refs else tr("creature.none"))
         self.summary.setVisible(not (found or self.refs))
 
+    def new_one(self):
+        """First a sample ("like a wolf"), then its card; "empty card" = the form with every field (package 95.4)."""
+        tr, s = self._tr, self.session
+        found = [(e["name"], e) for e in cv.animals(s)]
+        return nc.actions(self.win, self.new, tr("creature.new_like"), [("empty", tr("creature.new_empty"), super().new_one)] + [
+            ("like:%s" % e["id"], name, lambda e=e: self.like(e)) for name, e in found])
+
+    def like(self, entry):
+        """An own creature with the numbers of the sample; its page opens, everything on it can be changed."""
+        name = self.win.ask_text(self._tr("creature.new"), self._tr("creature.new_name"), entry["name"])
+        if not (name or "").strip():
+            return None
+        fields = {k: v for k, v in entry.items() if k not in ("id", "sample", "called_by", "name_en")}
+        r = self.block.run("create_creature", fields=dict(fields, name=name.strip(), origin_kind="own", origin=""))
+        if r is not None and r.ok:
+            self.win.creatures.show_creature(r.info["id"])
+        return r
+
     def _turn(self):
         self.open_off = not self.open_off
         self._show()

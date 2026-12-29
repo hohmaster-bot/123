@@ -7300,5 +7300,16 @@
  "ns.life.quirk.active": "Burn",
  "ns.life.quirk.burned": "Bring back",
  "ns.life.take": "{name} · {~ot.nom} −{n}",
- "char_sheet.section.attacks": "Attacks"
+ "char_sheet.section.attacks": "Attacks",
+ "journal.cmd.set_creature_mind": "{cid}: do morale and pain act",
+ "journal.cmd.set_creature_pain": "{cid}: pain {value}",
+ "creature.morale": "Morale acts",
+ "creature.morale_acts": "Morale acts: {n}",
+ "creature.morale_tip": "The morale of the hero acts on the rolls of the creature as on him: only in combat",
+ "creature.pain": "Pain acts",
+ "creature.pain_tip": "Its own pain: each point is -1 on all its rolls",
+ "creature.pain_now": "Pain",
+ "creature.new_like": "New creature: start from",
+ "creature.new_empty": "Empty card",
+ "creature.new_name": "Name of the creature"
 }

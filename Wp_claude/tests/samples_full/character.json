@@ -1,7 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
- "app": "2026.12.28.5",
+ "app": "2026.12.29.1",
  "character": {
   "_t": "Character",
   "level": 2,
@@ -4378,7 +4378,10 @@
     "bond": "bond_1660",
     "changed": [
      "changed_1661"
-    ]
+    ],
+    "morale_on": true,
+    "pain_on": true,
+    "pain": 1
    }
   ],
   "creature_counter": 1,

@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5758)
+## Лишние ключи (нигде не нужны) (5769)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1432,7 +1432,13 @@
 - `creature.less`
 - `creature.less_tip`
 - `creature.loses_dex_tip`
+- `creature.morale`
+- `creature.morale_acts`
+- `creature.morale_tip`
 - `creature.new`
+- `creature.new_empty`
+- `creature.new_like`
+- `creature.new_name`
 - `creature.no_abilities`
 - `creature.no_attacks`
 - `creature.no_combat`
@@ -1445,6 +1451,9 @@
 - `creature.open_tip`
 - `creature.over_most`
 - `creature.owner_actions`
+- `creature.pain`
+- `creature.pain_now`
+- `creature.pain_tip`
 - `creature.picture`
 - `creature.picture_tip`
 - `creature.pieces`
@@ -2627,6 +2636,8 @@
 - `journal.cmd.set_condition_tag`
 - `journal.cmd.set_creature_actions`
 - `journal.cmd.set_creature_hp`
+- `journal.cmd.set_creature_mind`
+- `journal.cmd.set_creature_pain`
 - `journal.cmd.set_creature_reactions`
 - `journal.cmd.set_creature_row`
 - `journal.cmd.set_delete_when_empty`

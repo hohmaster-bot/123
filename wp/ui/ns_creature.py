@@ -16,6 +16,7 @@ from wp.ui import layout_spec as ls
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import ns_parts as np
 from wp.ui import tube
 from wp.ui.ns_res_rows import Press
 from wp.ui.ns_strip import tl_words
@@ -179,7 +180,25 @@ class NewCreature(cc.CreatureCard):
         lay.addWidget(two)
         if h["balance_max"]:
             self._pair(lay, tr("resource.balance"), num.of(h["balance"], h["balance_max"]))
+        self._mind(h, lay)
         lay.addStretch(1)
+
+    def _mind(self, h, lay):
+        """Package 95.4: two lamps, off at first; its own pain between arrows while it acts."""
+        tr = self.tr_
+        lay.addWidget(nk.line())
+        for key, on, text in (("morale", h["morale_on"], tr("creature.morale_acts", n=num.signed(h["morale"])) if h["morale_on"] else tr("creature.morale")),
+                              ("pain", h["pain_on"], tr("creature.pain"))):
+            b = self._button(key + "_on", text, lambda k=key, v=not on: self.run("set_creature_mind", cid=self.cid, **{k: v}), tr("creature.%s_tip" % key))
+            b.dress(lk.LAMP)
+            b.setCheckable(True)
+            b.setChecked(on)
+            lay.addWidget(b)
+        if h["pain_on"]:
+            c = self.buttons["pain"] = np.Counter(lambda d: self.run("set_creature_pain", cid=self.cid, value=max(0, h["pain"] + d)), lambda _b: None)
+            c.put(tr("creature.pain_now"), h["pain"], least=h["pain"] <= 0)
+            c.set_scale(self.scale)
+            lay.addWidget(c)
 
     def _pair(self, lay, name, value):
         row = QHBoxLayout()

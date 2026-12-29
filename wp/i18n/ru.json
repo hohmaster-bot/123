@@ -7300,5 +7300,16 @@
  "ns.life.quirk.active": "Сжечь",
  "ns.life.quirk.burned": "Вернуть",
  "ns.life.take": "{name} · {~ot.nom} −{n}",
- "char_sheet.section.attacks": "Атаки"
+ "char_sheet.section.attacks": "Атаки",
+ "journal.cmd.set_creature_mind": "{cid}: мораль и боль, действуют ли они",
+ "journal.cmd.set_creature_pain": "{cid}: боль {value}",
+ "creature.morale": "Мораль действует",
+ "creature.morale_acts": "Мораль действует: {n}",
+ "creature.morale_tip": "Мораль героя действует на броски существа, как на него самого: только в бою",
+ "creature.pain": "Боль действует",
+ "creature.pain_tip": "Своя боль существа: каждая единица даёт −1 ко всем его броскам",
+ "creature.pain_now": "Боль",
+ "creature.new_like": "Новое существо: с кого начать",
+ "creature.new_empty": "Пустая карточка",
+ "creature.new_name": "Имя существа"
 }

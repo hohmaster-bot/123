@@ -209,7 +209,7 @@ def numbers(ctx, row):
     tr, e = ctx.tr, row.entry
     if row.kind == SPELLS:
         from wp.app import roll_lines as rls
-        save = rls.save_words(tr, e.get("save"))
+        save = rls.save_words(tr, e.get("save"), harmless=True)
         out = [(tr("ns.cat.dist"), sdi.shown(tr, ctx.s, e)), (tr("ns.cat.duration"), lasts(tr, ctx.ch, e.get("duration"))), (tr("ns.cat.time"), _time(tr, e.get("casting_time"))),
                (tr("ns.cat.save"), tr("ns.cat.no_save") if save is None else save or str(e.get("save") or ""))]
         return tuple(x for x in out if x[1])

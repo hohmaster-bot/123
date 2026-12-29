@@ -110,6 +110,14 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - It is a companion (own actions) and does not run out. Its CR has to be below the level: warned. Once a month: words.
 - Example: hero of level 6, BAB 6, Fort 5, 48 HP; the wolf (13 HP, AC 14): BAB 3, HP 24, AC 17, touch 12. Tests: model/test_p88n.
 
+## Morale and pain [OWNER 27 Dec 21:14, package 95.4]
+- Two ticks on the card, both OFF at first. "Мораль действует": the morale bonus of the HERO, as it acts on him now (only in
+  combat), on every roll of the creature. "Боль действует": its OWN pain, a number the player sets, -1 for each on every roll.
+- Rolls = attack, damage, saves, skills, CMB; never AC, CMD, speed. The pain of the hero never acts on it. From HP below 0 a
+  creature gets no pain by itself (Q701).
+- Example: bite +4, damage +1, Fort +3; the hero's scale 4 in combat (+2), pain of the creature 3: morale alone 6 / 3 / 5; both
+  3 / 0 / 2; out of combat with both 1 / -2 / 0. Tests: model/test_p95_mind.py.
+
 ## Examples (tests: Wp_claude/tests/model/test_pkg48b.py)
 - A card with HP 13: damage 20 -> -7 (red, kept); heal 5 -> -2; heal 100 -> 13.
 - Lifetime 3: tick -> 2, tick -> 1, tick -> inactive + reminder; the card stays.

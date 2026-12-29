@@ -1,7 +1,7 @@
 {
  "kind": "app_settings",
  "format": 1,
- "app": "2026.12.28.5",
+ "app": "2026.12.29.1",
  "values": {
   "language": "en",
   "abbreviations": "latin",
@@ -132,6 +132,12 @@
    "word"
   ],
   "screen_spells_folded": [
+   "word"
+  ],
+  "screen_training_folded": [
+   "word"
+  ],
+  "screen_downtime_folded": [
    "word"
   ],
   "screen_more": [

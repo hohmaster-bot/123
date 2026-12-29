@@ -1375,6 +1375,18 @@
    "combat",
    "log"
   ],
+  "set_creature_mind": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "set_creature_pain": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
   "set_creature_row": [
    "summons",
    "statuses",

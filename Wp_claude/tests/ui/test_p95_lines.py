@@ -104,7 +104,7 @@ def _():
     return got.split("\n")[1:], rl.boxes(got)
 
 
-@S.case("save words", "the save of a spell in short words; no save = None; one the program cannot read = no words", ("\u0412\u043e\u043b\u044f \u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0430", "\u0420\u0435\u0444\u043b\u0435\u043a\u0441 \u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0430", None, None, "",
+@S.case("save words", "the save of a spell in short words; no save, or only a harmless one (Q697) = None; one the program cannot read = no words", (None, "\u0420\u0435\u0444\u043b\u0435\u043a\u0441 \u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0430", None, None, "",
         "\u0412\u043e\u043b\u044f \u043e\u0442\u043c\u0435\u043d\u044f\u0435\u0442"))
 def _():
     _s, w, _saw = window()
@@ -118,7 +118,7 @@ def every():
     return EVERY[0]
 
 
-@S.case("spells", "wizard 1: DC = 10 + circle + Int; the caster level always; a buff without a throw is said too", (True, True, True, ["CL 1"]))
+@S.case("spells", "wizard 1: DC = 10 + circle + Int; the caster level always; a buff without a throw is said too; a harmless save has no DC (Q697)", (True, True, True, ["CL 1"]))
 def _():
     from wp.model import class_view
     s, w, _places = every()
@@ -129,7 +129,7 @@ def _():
         run_action.cast(w, s, w.tr, rc._run(w), spid=look.spid(s, name), both=True)
         out.append(lines(w))
     dc = class_view.spell_dc(s.character, 1)
-    return out[0][1] == "\u041a\u0421 %d (\u0412\u043e\u043b\u044f \u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0430), CL 1" % dc, out[1] == ["**Charm Person**", "\u041a\u0421 %d (\u0412\u043e\u043b\u044f \u043e\u0442\u043c\u0435\u043d\u044f\u0435\u0442), CL 1" % dc], out[2][0] == "**Shield**", [x for x in out[2][1:] if x.startswith("CL")]
+    return out[0][1] == "CL 1", out[1] == ["**Charm Person**", "\u041a\u0421 %d (\u0412\u043e\u043b\u044f \u043e\u0442\u043c\u0435\u043d\u044f\u0435\u0442), CL 1" % dc], out[2][0] == "**Shield**", [x for x in out[2][1:] if x.startswith("CL")]
 
 
 @S.case("every", "every place that throws: one message, never the name of the hero, a dash before each box, no raw key, no sign of the inside", ([], True))

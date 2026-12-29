@@ -22,6 +22,7 @@ COUNT = re.compile(r"^(.*\S) (?P<i>\d+)/(?P<n>\d+)$")
 SAVES = {"will": "will", "fortitude": "fort", "fort": "fort", "reflex": "ref", "ref": "ref"}
 HOW = {"negates": "negates", "half": "half", "halves": "half", "partial": "partial", "disbelief": "disbelief", "disbelieves": "disbelief"}
 SAVE = re.compile(r"\b(%s)\b(?:\s+(%s)\b)?" % ("|".join(SAVES), "|".join(HOW)), re.I)
+PARTS = re.compile(r"\s+or\s+|;\s*|,\s*(?![^()]*\))")      # "Will half (harmless) or Will half; see text"
 NO_SAVE = ("", "none", "no", "-", "\u2014")
 
 
@@ -154,9 +155,13 @@ def check(name, what, box):
 
 
 # ------------------------------------------------------------------ a spell
-def save_words(tr, save):
-    """None = the spell has no save; "" = it has one the program cannot read; "Will half"."""
-    text = str(save or "").strip()
+def save_words(tr, save, harmless=False):
+    """None = the spell has no save; "" = it has one the program cannot read; "Will half". A harmless save is none for the chat (Q697);
+    harmless=True: the catalog says it too."""
+    whole = str(save or "").strip()
+    text = whole if harmless else "; ".join(x for x in PARTS.split(whole) if "harmless" not in x.lower())
+    if text != whole and not SAVE.search(text):
+        return None
     found = [(SAVES[a.lower()], HOW.get(b.lower(), "")) for a, b in SAVE.findall(text)]
     if not found:
         first = re.split(r"[\s;,(]", text.lower(), maxsplit=1)[0]

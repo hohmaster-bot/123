@@ -8,7 +8,7 @@ import re
 
 ALL = ""
 SCHOOLS = ("abjuration", "conjuration", "divination", "enchantment", "evocation", "illusion", "necromancy", "transmutation", "universal")
-OWN = {"volshebnik": "wizard", "sample_mage": "wizard", "sample_cleric": "cleric"}      # the class of a hero -> the list of its spells
+OWN = {"volshebnik": "wizard", "koldun": "sorcerer", "sample_mage": "wizard", "sample_cleric": "cleric"}      # the class of a hero -> the list of its spells
 PART = re.compile(r"^\s*([A-Za-z][A-Za-z /]*?)\s+(\d)\b")
 WORD = re.compile(r"[^\W_]+", re.UNICODE)
 WHOLE, STARTS, IN_WORD, INSIDE, NO = "0", "1", "2", "3", ""

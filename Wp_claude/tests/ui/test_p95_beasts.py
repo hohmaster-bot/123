@@ -11,6 +11,7 @@ from _runner import Suite  # noqa: E402
 import _ns_kit as nsk  # noqa: E402
 
 from wp.app import creature_view as cv  # noqa: E402
+from wp.model import summons as sm  # noqa: E402
 from wp.ui import ns_beasts as nb  # noqa: E402
 
 import test_p95_cast as base  # noqa: E402
@@ -120,6 +121,36 @@ def _():
     key = next(k for k in page.buttons if k.startswith("status:"))
     page.buttons[key].click()
     return "stack:9" in w.card.buttons
+
+
+@S.case("mind", "95.4: two lamps on the page, off at first; the pain between arrows shows only while it acts and lowers the attack", ([False, False], False, True, -1))
+def _():
+    s, w, _p = eagles(1)
+    cid = ids(s)[0]
+    from wp.ui.ns_creature import NewCreature
+    page = NewCreature(w.creatures.host, cid)
+    page.refresh()
+    first = [page.buttons[k].isChecked() for k in ("morale_on", "pain_on")]
+    before, hit = "pain" in page.buttons, lambda: sm.numbers(s.character, sm.find(s.character, cid))["attacks"][0]["bonus"]      # noqa: E731
+    was = hit()
+    page.buttons["pain_on"].click()
+    page.refresh()
+    page.buttons["pain"].plus.click()
+    page.refresh()
+    return first, before, "pain" in page.buttons, hit() - was
+
+
+@S.case("sample", "a new creature begins with a sample: its card has the numbers of the sample and opens; 'empty card' is there too", (True, "Rex", True))
+def _():
+    s, w, p = eagles(1)
+    w.answer_text = "Rex"
+    p.new.click()
+    empty = "empty" in w.card.buttons
+    key = next(k for k in w.card.buttons if k.startswith("like:"))
+    sample = next(e for e in cv.animals(s) if "like:" + e["id"] == key)
+    w.card.buttons[key].click()
+    c = s.character.creatures[-1]
+    return empty, c.name, c.hp_max == str(sample["hp_max"]) and c.origin_kind == "own"
 
 
 if __name__ == "__main__":
