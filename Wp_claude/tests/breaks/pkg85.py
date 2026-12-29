@@ -40,7 +40,7 @@ ENTRIES = [
          old="    if not rs.brand_line(after):          # package 85: in another rule set only the words stay",
          new="    if False:", suites=GOODS, rule="B: in another rule set only the words of the brand stay"),
     dict(id="p85-sr-adds", file="wp/model/defense_view.py",
-         old="    return max([0, stg.value(ch, SR) - sum(alone)] + alone)", new="    return max(0, stg.value(ch, SR))",
+         old="e.stacks and e.note != REPLACE)", new="True)",
          suites=GOODS, rule="B0: SR of a brand replaces a smaller one, never adds"),
     dict(id="p85-press-scrolls", file="wp/ui/components.py", old="        f.clearFocus()", new="        pass",
          suites=("ui/test_p85d.py",), rule="a press never scrolls the list of attacks away"),

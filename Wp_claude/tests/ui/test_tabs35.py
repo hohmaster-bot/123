@@ -182,8 +182,8 @@ def _note_row():
 S.case("t-note-row", "pkg 35: a journal note shows on the open tab at once: one row more", (True, 1))(_note_row)
 
 
-S.case("t-feats", "pkg 35: no feats -> the empty state; the feat catalog count comes from the catalog data (5, pkg 37)",
-       ("No feats yet", "Feats 0; in the catalog 18", True))(_feats)  # package 54: + 9 metamagic feats; 55: + Gramotnost'; 87B: + the feat of the materials; 93: + 2
+S.case("t-feats", "pkg 35: no feats -> the empty state; the feat catalog count comes from the catalog data (queue task 60: 168; 5, pkg 37)",
+       ("No feats yet", "Feats 0; in the catalog 168", True))(_feats)  # package 54: + 9 metamagic feats; 55: + Gramotnost'; 87B: + the feat of the materials; 93: + 2
 
 
 def _catalogs():

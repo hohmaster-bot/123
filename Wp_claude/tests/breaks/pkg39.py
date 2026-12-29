@@ -93,7 +93,7 @@ ENTRIES += [
     dict(id="p39-train-lock", file=TK, old='        if not ok:\n            condition("the training',
          new='        if False:\n            condition("the training', suites=M3,
          rule="decision 5: Buy of a training checks its unlock"),
-    dict(id="p39-feat-source", file=TK, old="source=CATALOG + t.fid, cost=cost,", new='source="x", cost=cost,',
+    dict(id="p39-feat-source", file="wp/commands/feat_take.py", old="title=t.name, flags=t.flags, source=source, cost=cost,", new='title=t.name, flags=t.flags, source="x", cost=cost,',
          suites=M3, rule="decision 5: the source of a taken feat is catalog:<id>"),
     dict(id="p39-item-add", file=TK, old="    return replace(ch, items=ch.items + (cc.laid(item),))",
          new="    return ch", suites=M3, rule="decision 5: Add an item puts it in the inventory"),

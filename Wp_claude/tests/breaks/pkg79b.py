@@ -20,7 +20,7 @@ ENTRIES = [
     dict(id="p79b-card-damage", file=AKD, old="        own_stat = item.damage_stat or None\n", new="        pass\n",
          suites=PA, rule="A2: the damage stat on the weapon card"),
     # p79b-default-group: package 80 gives the group at "take" and at saving too (p80-simple-group guards it)
-    dict(id="p79b-use-button", file=TC, old="    return usage, (ClassActive(\"use\", name, \"\", spend),)",
+    dict(id="p79b-use-button", file="wp/commands/feat_take.py", old="    return usage, (ClassActive(\"use\", name, \"\", spend),)",
          new="    return usage, ()", suites=PA, rule="A1: an own ability spends what its form says"),
     dict(id="p79b-short", file='wp/commands/press_cmds.py', old='        if have is None or have < n:', new='        if have is None:',
          suites=PA, rule="A1: not enough of the resource = refused"),
