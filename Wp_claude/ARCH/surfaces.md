@@ -262,3 +262,9 @@ Package 75: the look (theme, sizes, `classic` and `lite`) is a design profile an
 ## The creation window (package 82)
 One separate window beside the main one (`wp/ui/creation_window.py`); its preview is a `MainWindow(preview=True)`.
 The whole description: ARCH/creation.md.
+
+## The window of the first setup (package 97 B)
+`wp/ui/setup_window.py`: comes before the first creation when nobody has stored a setting (`app.main` fresh -> `creation_start.first_start(setup=True)`),
+later from View > "Set up for me...". It owns no setting: style, font_size, ui_scale (Auto = the setting is absent), abbreviations, roll_target,
+roll_read. Skip / Esc puts back what was stored when it opened. The example is a real MainWindow (preview, never shown) with the demo hero in
+`example-tmp` beside the settings, removed on leaving. Its size is not remembered: a stored size would be a setting. Tests: ui/test_p97_setup.py.

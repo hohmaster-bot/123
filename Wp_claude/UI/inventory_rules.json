@@ -59,6 +59,7 @@
   ["^popup:view/(\\*|Лайт|Настройки «Лайта»|Режим редактора)$", "rare", "lite", "lite", "Меню значка у часов и кнопки «Меню» (пакет 75)"],
   ["^menu:tray/", "rare", "lite", "lite", "Меню значка у часов (пакет 75)"],
   ["^menu:view/lite$", "rare", "menu", "lite", "Переход в «Лайт»: полное окно прячется (пакет 75, D20)"],
+  ["^menu:view/setup$", "setup", "menu", "theme", "Окно первой настройки: стиль, текст, масштаб, сокращения, броски (пакет 97)"],
   ["^menu:view/(designs|design_load)$", "setup", "menu", "design", "Профили дизайна (пакет 75)"],
   ["^window:DesignDialog/", "setup", "settings.look", "design", "Окно профилей дизайна (пакет 75)"],
   ["^window:PageWindow:settings/.*w\\.designs$", "setup", "settings.look", "design", "Кнопка окна профилей (пакет 75)"],

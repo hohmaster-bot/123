@@ -10,7 +10,7 @@ import _ns_kit as nsk  # noqa: E402
 import _p74_kit as kit  # noqa: E402
 from _runner import Suite  # noqa: E402
 from _p75_kit import Keys  # noqa: E402
-from PySide6.QtWidgets import QWidget  # noqa: E402
+from PySide6.QtWidgets import QFrame, QWidget  # noqa: E402
 from test_p79be import strong  # noqa: E402
 
 from wp.app import quick_card, small_card  # noqa: E402
@@ -111,7 +111,7 @@ def _():
     w.show()
     kit.settle()
     s.editor_mode = True                   # a row by hand is a change of the editor mode
-    cells = [x for x in w.findChildren(hc.QFrame) if x.property(hc.PROP) is not None and x.isVisible() and hc.card_of(x) is not None]
+    cells = [x for x in w.findChildren(QFrame) if x.property(hc.PROP) is not None and x.isVisible() and hc.card_of(x) is not None]
 
     def change():
         assert s.dispatch("source_add", number="ac:2", name="test", value=3, btype="deflection").ok

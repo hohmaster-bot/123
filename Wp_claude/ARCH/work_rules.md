@@ -49,6 +49,8 @@ Every session reads CLAUDE.md, so it holds only what every task needs. Read here
 | The size and a weapon die: `wp/model/size_view.py` + `core/weapon_dice.py`; a status never writes "-1 to hit" beside a step of size | 96R |
 | A status that counts events uses the formula word `events` (from 0), not `stacks` (from 1); a spell with a choice = `pick` in its rows | 96R |
 | Tests of the new Lite: `WP_LITE=corners`, `tests/ui/_p96_kit.py` | 96 |
+| A frame with a background = `skins.sheet.Sheet`, a button outside the grid = `ns_button.Word` (never a bare QPushButton in a new window); a part of a wheel = `menu.wedge`; after a change of a painter or a skin colour `tools/make_skin_images.py`; look at a new window in one special style too | 97 |
+| A style is offered through `theme_logic.names / fill`, never a list of its own | 97 |
 | Presses of one control within 1.5 s are one step: `session.join_next(key)` before the command | 94B |
 | A block is placed by `layout_spec.json` and measures itself; `tools/ds_look_shots.py --check`: no text < 12 px, no control < 24, no cut word | 70 |
 | The look: `UI/DESIGN_SYSTEM.md` is the source of truth; where they differ these win: `UI/DESIGN_DECISIONS_2026-12-22b.md`, `_2026-12-22`, `_2026-12-21b`, `_2026-12-21`, `_2026-12-17b`, `_2026-12-17`, `_2026-12-15`, `UI/DESIGN_ADDENDUM_1.md` | 65-79 |

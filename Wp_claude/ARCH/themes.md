@@ -38,3 +38,14 @@
   kinds of buttons (`wp/ui/components.py`, `wp/ui/data/button_kinds.json`). No Lite plate yet: it must use overlay_opacity
   (contrast.overlay_contrast checks the text on it). Tables: `tools/theme_check.py`; literal paddings: `tools/ui_spacing.py`
   (a list only; stage 4 enforces); pictures and the size checks: `tools/ds_look_shots.py`.
+- [package 97] SIX shipped styles in ONE list with groups (`themes.STYLES`, `themes.groups`, `theme_logic.names / fill`): plain light, dark, grey_blue
+  (shown "Blue"); special gold, neon, parchment; own themes below. Over package 67: the empty bar of the light style is sand (#cfc6b4), not dark.
+  A SKIN = a theme with the field `skin` + one class in `wp/ui/skins` (`PAINTERS`); an unknown name = calm. `overlay` = its colours for Lite and
+  the wheels (`themes.over_game`, `look.over_game`), `overlay_through` = how pale the glass of "Through" may be (every text stays 4.5 : 1).
+  The tokens of the skins (`skin_tokens` of the schema) are `derived`: an own theme without them opens. `fonts.title`, `fonts.title_size`.
+  Who paints: `skins.now()` (None = calm) gets a rectangle and a `State`; it never leaves the rectangle. A frame = `skins/sheet.py Sheet`
+  (blocks, cards, plates; painted once per size), nk.Button / Cell / Strip / Counter / Tube / the parts of a wheel (`radial_paint.wedge`) ask it
+  themselves; every other QPushButton takes the pictures of `wp/theme/data/skins/<skin>` through qss_template.json "skin" (made by
+  `tools/make_skin_images.py`: run it after a change of a painter or a colour). A fault while painting ENDS the program: test_p97_skins "sizes".
+  A fourth skin = an entry of themes.json, a class, a line in PAINTERS, its name in STYLES and i18n. Contrast of the real pixels:
+  `tools/skin_contrast.py`. The drawings: `UI/skins/`.

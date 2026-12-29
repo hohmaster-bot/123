@@ -152,7 +152,7 @@ class Button(QPushButton):
             return lk.ink("disabled_text")
         if skins.now() is not None and self.objectName() in SQUARES:
             return skins.now().jewel_ink(SQUARES[self.objectName()][0])
-        if self.isChecked() and self.is_look(lk.PICK, lk.LAMP):
+        if self.isChecked() and (self.is_look(lk.PICK, lk.LAMP) or skins.now() is not None and not self.is_look(lk.TAB)):
             return lk.ink("thumb_text")
         return self.palette().color(QPalette.Active, QPalette.ButtonText)
 
