@@ -6,9 +6,9 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Package 95 (queue task 20) is IN PART done, version 2026.12.29.1: rolls as one message of lines (`wp/app/roll_lines.py`), tabs in two rows, the pages `wp/ui/ns_spells.py`,
-`ns_beasts.py`, `ns_things.py`, the catalog `ns_catalog.py`, one cast (`cast_ui.py`). Open: 95.5-95.7 and what the table of `Wp_claude/tests/PACKAGE95_REPORT.md` calls "нет".
-Open Q696-Q700. Next: go on with task 20, then the queue (`.claude/queue.md`).
+Package 95 (queue task 20) is done, version 2026.12.29.2, no installer. The new screen: `wp/ui/ns_*.py`, a page = a row of `ns_tabs.PAGES_OWN`;
+purchases `wp/app/training_lines.py`, rows with folded texts `ns_rows.py`, the creation `creation_frame.py`. Not tried in the real Roll20.
+Open Q701, Q702. Next: the queue (`.claude/queue.md`), task 30.
 Older: `Wp_claude/ARCH/history.md` (grep the package). Here at most 5 lines; what is replaced goes there, a rule to work_rules.md.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)

@@ -35,6 +35,9 @@ Every session reads CLAUDE.md, so it holds only what every task needs. Read here
 | A cast goes through `cast_ui.cast(win, run, spid, who)`; who = the hero, another, ids of creatures: one command, one undo | 95 |
 | The end of a window = `ok_box.buttons(tr, word)`: a button names its action, never "OK" (test_p95_cast "no OK") | 95 |
 | A page of the new screen = `ns_tabs.PAGES_OWN`; the former page stays for the former screen | 95 |
+| What is remembered for a hero (`hero_memory`) needs its row in `wp/settings/data/settings_schema.json`, else the command is refused silently | 95 |
+| A purchase line = `wp/app/training_lines.py` (a dry run of the command, "14 -> 15", the reason); a page of rows with folded texts = `ns_rows.HeroRows`; a button that asks by itself = `ns_confirm.Confirm`; the card at the right of a whole-window page = `ns_side.SideCard` | 95 |
+| The name of an injury is shown through `injury_words`, a duration through `catalog_words.lasts` | 95 |
 | A message with line breaks for Roll20 is made by `roll_lines.finish` alone | 95 |
 | Every throw goes through `roll_copy.put`; its look is made in `wp/app/roll_line.py` / `roll_text.py` (`d20`, `number_box`), never a "/r" by hand; a new place = a line in `tests/ui/test_p95r_look.py` EVERY | 95R |
 | A suite with exact lines of the old look imports `tests/core/old_rolls.py` | 95R |

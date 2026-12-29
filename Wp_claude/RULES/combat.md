@@ -404,6 +404,7 @@ same tick. A free attack by a maneuver is not built.
 - The crit stands in words (the last line) only while the results are not read. The distance is not written for weapons.
 - Spells: right under the name «КС 16 (Воля половина), CL 6»: the DC only of a spell with a save, the caster level always, also when the
   spell throws nothing. Abilities: the DC alone. A half of a damage (rounded once) stays ONE box: its kinds are not split.
+  A save marked «harmless» has no DC in the chat (Q697, 29 December): «Will negates (harmless)» = no DC, «Will half (harmless) or Will half» = Will half.
 
 ## Miss chance on the hero [OWNER 2026-12-28 12:42, package 95R]
 - The effect `miss_chance` N (percent) of a status or a thing: a button «Промах N %» in «Можно сейчас», with the largest N; it throws 1d100, 1-N =

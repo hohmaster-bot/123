@@ -285,3 +285,4 @@ The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where they dif
 layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
 tools/make_ui_inventory.py (test_p65a). Next: the owner installs it, makes a style and fights; stage 3 (component gallery) is not started on its own. Update this block every package.
+- 95, second half (29 December 2026, version 2026.12.29.2, queue task 20): training and downtime as rows with the price as the button, the creation in three columns, the pages of the hero as rows (an ability in ONE place), the sheet in four columns, morale and pain of a creature, a new creature from a sample, money and food as counters, "Onto a wheel", two save buttons, forms as wide as their rows; report tests/PACKAGE95_REPORT.md.
