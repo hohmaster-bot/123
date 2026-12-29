@@ -385,7 +385,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: yes
 - refreshes on its topic `items` and on the commands that refresh every panel
 - returns: map
-- window: app/icons.py, app/org_data.py, app/quick_cells.py, ui/arms_menu.py, ui/item_dialogs.py, ui/layout_facts.py, ui/ns_resources.py, ui/run_action.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
+- window: app/icons.py, app/org_data.py, app/quick_cells.py, ui/arms_menu.py, ui/item_dialogs.py, ui/layout_facts.py, ui/ns_resources.py, ui/ns_tabs.py, ui/ns_things.py, ui/run_action.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
 - `base`: tuple[bool|int]
 - `doll`: map
   - `armor`: str
@@ -1051,7 +1051,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: no
 - refreshes on its topic `sheet` and on the commands that refresh every panel
 - returns: map
-- window: app/creation_rows.py, app/creation_session.py, ui/creation_basics.py, ui/creation_pick.py, ui/header_block.py, ui/layout_facts.py, ui/lite_blocks.py, ui/rest_dialog.py, ui/screen_blocks.py, ui/sheet_page.py, ui/sheet_window.py, ui/tab_abilities.py, ui/tab_pages2.py
+- window: app/creation_rows.py, app/creation_session.py, ui/creation_basics.py, ui/creation_pick.py, ui/header_block.py, ui/layout_facts.py, ui/lite_blocks.py, ui/rest_dialog.py, ui/screen_blocks.py, ui/sheet_page.py, ui/sheet_pdf.py, ui/sheet_window.py, ui/tab_abilities.py, ui/tab_pages2.py
 - fields no window reads: `bab_override`, `save_override`
 - `abilities`: map
   - `cha`: tuple[int]

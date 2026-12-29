@@ -110,6 +110,13 @@ def _():
     return first + (second, p.selected().entry.get("name_en", "").capitalize(), len(s.character.spells) - n)
 
 
+@S.case("order of the search", "C4: the whole name, its beginning, the beginning of a word, the rest", ["Bless", "Blessing", "Baphomet's Blessing", "Unblessed"])
+def _():
+    from wp.catalog.catalog_index import Row
+    rows = [Row(n, n, "spells", "x", "x", {"name": n}) for n in ("Baphomet's Blessing", "Unblessed", "Blessing", "Bless", "Fly")]
+    return [r.name for r in cs.found(rows, "bless")]
+
+
 @S.case("circle of the class", "C5: cleric, circle 2: Hold Person for 30 (half of 60); wizard: circle 2 no, circle 3 yes, 55 (half of 110)", (True, "30", False, True, "55"))
 def _():
     _s, _w, p = window()
@@ -242,6 +249,18 @@ def _():
     said = "\n".join(t for t, _on in lines)
     e = ui_data.catalog_entry(s, "organizations", "gacha")
     return e["text"] in said, all(x["condition"] in said for x in e["lines"]), len(lines)
+
+
+@S.case("own", "C12: 'Create your own' at the weapons and at the spells: their form at once", ("weapon", "spell"))
+def _():
+    _s, _w, p = window("weapons")
+    first = p.create()
+    p.open_kind("spells")
+    second = p.create()
+    got = first.view, second.view
+    first.close()
+    second.close()
+    return got
 
 
 @S.case("speed", "a press on a filter answers quickly also with all 2905 spells", True)

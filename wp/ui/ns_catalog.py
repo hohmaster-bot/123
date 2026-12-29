@@ -99,7 +99,7 @@ class NewCatalog(CatalogsPage):
         area.setWidget(self.filters)
         low = QHBoxLayout()
         self.own_button, self.paste_button = nk.Button("", "b"), nk.Button("", "b")
-        self.own_button.clicked.connect(lambda _=False: self.press("new_entry"))
+        self.own_button.clicked.connect(lambda _=False: self.create())
         self.paste_button.clicked.connect(lambda _=False: self.press("paste_code"))
         low.addWidget(self.own_button, 1)
         low.addWidget(self.paste_button, 1)
@@ -143,6 +143,13 @@ class NewCatalog(CatalogsPage):
         self.kept = ""
         self.pick_first()
         self.find.setFocus()
+
+    def create(self):
+        """C12: "Create your own" on a kind with one form opens it at once; else the choice of the type stands before it."""
+        from wp.app import create as cr
+        from wp.ui.create_dialog import open_view
+        view = cr.BY_KIND.get(self.kind_now(), "")
+        return open_view(self.block.win, view) if view else self.press("new_entry")
 
     def kind_now(self):
         return ui_data.PACKS if self.packs_tab() else self.kind.currentData() or ""

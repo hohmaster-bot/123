@@ -20,7 +20,8 @@ S = Suite("test_i18n_p60")
 PH = re.compile(r"\{[^{}]*\}")
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9_.]*")
 # Latin words a Russian text may hold, with the reason
-ALLOWED_LATIN = {
+ALLOWED_LATIN = {"PDF": "the name of a file format (package 95.8)",
+    
     "CMB": "the default set of the abbreviations (package 94B)", "CMD": "the default set of the abbreviations (package 94B)",
    
     "opera.exe": "a browser file", "chrome.exe": "a browser file", "msedge.exe": "a browser file", "firefox.exe": "a browser file",
@@ -267,7 +268,7 @@ GLOSSARY = {"param.cmb": "CMB", "param.cmd": "CMD", "number.cmb": "CMB", "resour
 OLD_WORDS = ("\u0411\u041c\u041d", "\u041a\u041c\u0411", "\u0417\u041c\u041d", "\u0417\u0411\u041c", "\u0411\u041c\u0410", "\u0421\u0443\u043c\u043a\u0430", "\u041a\u043b\u0430\u0441\u0441 \u0431\u0440\u043e\u043d\u0438", "\u043a\u043e\u0441\u0442\u044c \u0445\u0438\u0442\u043e\u0432")
 S.case("g-glossary", "P1: the glossary words of the package text (BBM, BZM, KhP, BP, OT, Bol, Balans, Komfort, saves, Veshmeshok)", GLOSSARY)(lambda: {k: names.fill(RU.get(k), "ru") for k in GLOSSARY})
 S.case("g-old-words", "P1: no ru text keeps an old word (BMN, KMB, ZMN, ZBM, BMA, Sumka, Klass broni, kost hitov)", [])(
-    lambda: sorted(k for k, v in RU.items() for w in OLD_WORDS if w in v))
+    lambda: sorted(k for k, v in RU.items() for w in OLD_WORDS if w in v and k != "ns.things.tab.inventory"))   # package 95.3: "Sumka 23/109" is the word of the drawing
 
 if __name__ == "__main__":
     sys.exit(S.run())
