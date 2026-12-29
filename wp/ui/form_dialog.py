@@ -7,6 +7,7 @@ Save runs the commands of the changed fields (forms.apply: journal, undo); an in
 message is shown under the form and the dialog stays open. Opened only in the editor mode (owner decision 2).
 """
 from PySide6.QtGui import QIcon
+from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
                                QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
 
@@ -40,6 +41,7 @@ def label_of(tr, key, form=""):
 
 END, ROUNDS = "duration", "full_ticks"   # the two stored fields of the one field "when it ends"
 GROUPS = "groups"                       # the weapon groups of a weapon: the table says what an empty one means
+ROOM = 0.9                              # at most this part of the screen is the width of a form (UI)
 SPELL_FORMS = ("spells", "spells_own")   # the forms of a taken spell
 
 
@@ -91,7 +93,21 @@ class FormDialog(SizedDialog, QDialog):
         lay.addLayout(bar)
         self.results = []
         self.setWindowTitle(title or tr("form.title"))
+        self.roomy()
         self.setup_size(win, "form:" + form.split(":")[0])
+
+    def roomy(self):
+        """Package 95 point 8: the form is as wide as its widest row, the folded parts counted too: never a sideways bar (a screen that is
+        too small still scrolls)."""
+        body = self.scroll.widget()
+        parts = [s.body for s in getattr(self, "sections", {}).values()]
+        for w in [body] + parts:
+            w.ensurePolished()
+        m = body.layout().contentsMargins() if body.layout() is not None else body.contentsMargins()
+        need = max([body.minimumSizeHint().width()] + [p.minimumSizeHint().width() + m.left() + m.right() for p in parts])
+        bar = self.scroll.verticalScrollBar().sizeHint().width() + self.scroll.frameWidth() + self.scroll.frameWidth()
+        most = (self.screen() or QGuiApplication.primaryScreen()).availableGeometry().width() * ROOM
+        self.scroll.setMinimumWidth(int(min(need + bar, most)))
 
     def showEvent(self, e):
         """Package 80: the cursor is in the first field (the name of a new thing), not on "Save": typing lands."""

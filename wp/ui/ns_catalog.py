@@ -27,6 +27,7 @@ LEFT_W, CARD_W, LEAST_H = 222, 336, 520      # px at 100 %
 STRIP_MOST = 12                        # a filter of more values is a button with a list
 GRID3, NINE = 3, 9
 SPELLS = "spells"
+FIRST_VIEW = {"items": "thing", "armor_shields": "armor", "feats": "feat", "statuses": "buff", "weapon_groups": "group"}   # the others stand in the form
 WIDTHS = {"circle": 56, "dist": 72, "price": 76, "type": 130, "weight": 56, "hands": 48, "crit": 84, "damage": 96, "level": 124, "ac": 48, "max_dex": 72,
           "skill": 72, "penalty": 90, "category": 84, "slot": 110, "mark": 96, "scale": 72, "difficulty": 84, "mana": 56, "time": 110}
 RIGHT = ("circle", "dist", "price", "weight", "hands", "ac", "max_dex", "skill", "scale", "difficulty", "mana")
@@ -148,7 +149,7 @@ class NewCatalog(CatalogsPage):
         """C12: "Create your own" on a kind with one form opens it at once; else the choice of the type stands before it."""
         from wp.app import create as cr
         from wp.ui.create_dialog import open_view
-        view = cr.BY_KIND.get(self.kind_now(), "")
+        view = cr.BY_KIND.get(self.kind_now(), "") or FIRST_VIEW.get(self.kind_now(), "")
         return open_view(self.block.win, view) if view else self.press("new_entry")
 
     def kind_now(self):

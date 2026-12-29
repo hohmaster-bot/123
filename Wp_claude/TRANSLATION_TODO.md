@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5769)
+## Лишние ключи (нигде не нужны) (5781)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -928,6 +928,8 @@
 - `create.row.until`
 - `create.row.until_never`
 - `create.save`
+- `create.save_only`
+- `create.save_take`
 - `create.section.all`
 - `create.section.effects`
 - `create.section.extra`
@@ -3670,6 +3672,10 @@
 - `ns.things.do.take`
 - `ns.things.do.use`
 - `ns.things.drop_bag`
+- `ns.things.food_bad`
+- `ns.things.food_l`
+- `ns.things.food_n`
+- `ns.things.food_w`
 - `ns.things.from_bag`
 - `ns.things.lie`
 - `ns.things.new_base_item`
@@ -5757,6 +5763,12 @@
 - `weight.shield.heavy`
 - `weight.shield.light`
 - `weight.shield.tower`
+- `wheel.first_name`
+- `wheel.new`
+- `wheel.new_name`
+- `wheel.put`
+- `wheel.taken`
+- `wheel.to`
 - `xp.add`
 - `xp.add_tip`
 - `xp.bar`

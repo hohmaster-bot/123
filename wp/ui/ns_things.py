@@ -13,12 +13,14 @@ from wp.ui import icons as ui_icons
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import ns_parts as np
 from wp.ui import quick_drag
 from wp.ui.tab_base import BasePage
 from wp.ui.tab_doll import DollPage
 from wp.ui.tab_gear import InventoryPage, gl_view
 from wp.ui.tab_pouch import PouchPage
 
+PURSE = 52                             # px at 100 %: the number of the money, of the food
 NAME, COUNT, MAIN, PICTURE = 124, 24, 96, 18      # px at 100 %
 ROW, CELL = 32, 27
 MAIN_KEYS = ("use", "take", "equip", "hands", "activate")
@@ -178,11 +180,75 @@ class ThingRows:
 
 
 class NewBag(ThingRows, InventoryPage):
+    """Above the things the money and the food as numbers between arrows; a press on the name opens the card to type them."""
     FIND = True
     LOW = (("catalog", True), ("new_item", False), ("drop_bag", False))
 
+    def __init__(self, block):
+        super().__init__(block)
+        self.wealth.setParent(self.away)
+        self.purse = nk.Grid(2)
+        self.money = np.Counter(lambda d: self.run("set_money", value=self.session.character.coins + d), lambda _b: self.type_money())
+        self.food = np.Counter(lambda d: self.set_food(d), lambda _b: self.type_food())
+        self.purse.put(self.money)
+        self.purse.put(self.food)
+        self.layout().insertWidget(0, self.purse)
+        self.second = QHBoxLayout()              # what is about the page, not about the things
+        for b in [*self.rule_buttons] + ([self.expand_button] if self.expand_button is not None else []):
+            self.second.addWidget(b, 1)
+        self.layout().addLayout(self.second)
+
+    def set_food(self, more):
+        count, weight = self.session.view("items")["gear"]["food"]
+        return self.run("set_food", count=max(0, count + more), weight_l=weight)
+
+    def type_money(self):
+        def fill(card):
+            card.head(self._tr("gear.money"), str(gd.tidy(self.session.character.coins)))
+            keep = lambda: self.keep_money(card.fields["n"].text())        # noqa: E731
+            card.line(card.field("n", str(gd.tidy(self.session.character.coins)), lambda: card.press(keep)))
+            card.note(self._tr("gear.money_hint"))
+            card.button("save", self._tr("do.save"), keep, kind=cp.PRIMARY)
+        return self.typed(fill, self.money)
+
+    def keep_money(self, text):
+        value = gd.money_parse(text)
+        return self.say(self._tr("gear.money_bad")) if value is None else self.run("set_money", value=value)
+
+    def type_food(self):
+        count, weight = self.session.view("items")["gear"]["food"]
+
+        def fill(card):
+            keep = lambda: self.keep_food(card.fields["n"].text(), card.fields["w"].text())        # noqa: E731
+            card.head(self._tr("gear.food"), self._tr("ns.things.food_l", n=gd.tidy(count * weight)))
+            card.named(self._tr("ns.things.food_n"), card.field("n", str(count), lambda: card.press(keep)))
+            card.named(self._tr("ns.things.food_w"), card.field("w", str(gd.tidy(weight)), lambda: card.press(keep)))
+            card.note(self._tr("gear.food_hint"))
+            card.button("save", self._tr("do.save"), keep, kind=cp.PRIMARY)
+        return self.typed(fill, self.food)
+
+    def keep_food(self, count, weight):
+        n, w = gd.money_parse(count), gd.money_parse(weight)
+        return self.say(self._tr("ns.things.food_bad")) if n is None or w is None else self.run("set_food", count=int(n), weight_l=float(w))
+
+    def typed(self, fill, at):
+        card = nc.show(self.block.win, fill, at)
+        next(iter(card.fields.values())).setFocus()
+        next(iter(card.fields.values())).selectAll()
+        return card
+
     def show_data(self, tr, s):
         super().show_data(tr, s)
+        gear, scale = s.view("items")["gear"], lk.INK["scale"]
+        count, weight = gear["food"]
+        self.money.put(tr("gear.money"), gd.tidy(s.character.coins), least=False, on=False)
+        self.food.put(tr("gear.food") + (nk.DOT + tr("ns.things.food_l", n=gd.tidy(count * weight)) if count and weight else ""), count, least=count <= 0, on=False)
+        for c in (self.money, self.food):
+            c.set_scale(scale)
+            c.value.setFixedWidth(round(PURSE * scale))
+        nk.paint(self.money.value, "tone", "danger" if s.character.coins < 0 else "")
+        self.purse.set_scale(scale)
+        self.second.setSpacing(nk.px(scale, "between_x"))
         self.low_buttons["drop_bag"].setText(self.buttons["drop_bag"].text())
         self.low_buttons["drop_bag"].setToolTip(tr("gear.drop_bag_hint"))
 

@@ -145,6 +145,34 @@ def entries(win, found):
             for c in found]
 
 
+def to_wheel(win, at, cell):
+    """"Onto a wheel" (package 95 point 6): the wheels the player fills himself; a press puts the cell in or takes it out; a new wheel."""
+    from wp.app import radial_data as rd
+    from wp.ui import ns_card as nc
+    s, tr = win.session, win.tr
+    mine = [m for m in rd.menus(s) if m["source"] == rd.LIST]
+    same = lambda c: (c["kind"], c["id"]) == (cell["kind"], cell["id"])       # noqa: E731
+
+    def put_in(m):
+        there = [c for c in m["items"] if same(c)]
+        r = win.session_settings("menu_items", mid=m["id"], items=[c for c in m["items"] if not same(c)] + ([] if there else [cell]))
+        if r.ok:
+            rc.say(win, tr("wheel.taken" if there else "wheel.put", name=cell["name"], wheel=rd.menu_name(tr, m)))
+        return r
+
+    def new():
+        name = win.ask_text(tr("wheel.new"), tr("wheel.new_name"), tr("wheel.first_name"))
+        r = win.session_settings("menu_add", name=name) if (name or "").strip() else None
+        return put_in(rd.menu(s, r.info["id"])) if r is not None and r.ok else r
+
+    def fill(card):
+        card.head(tr("wheel.to"))
+        for m in mine:
+            card.button(m["id"], rd.menu_name(tr, m), lambda m=m: put_in(m), checked=any(same(c) for c in m["items"]))
+        card.button("new", tr("wheel.new"), new)
+    return nc.show(win, fill, at)
+
+
 def page_source(page):
     """A tab page whose rows can go into the panel (its table has a viewport of its own)."""
     if page.TAB in ITEMS or page.TAB in TABS:

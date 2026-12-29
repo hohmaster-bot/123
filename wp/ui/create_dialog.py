@@ -39,8 +39,56 @@ class ViewDialog(FormDialog):
         self.take.setChecked(bool(take))
         self.take.setVisible(not oid and cr.can_take(self.session, view))
         self.foot.addWidget(self.take)
+        self.only_button, self.kinds = None, None
         if not oid:
             self.save_button.setText(tr("create.save"))
+            self.two_buttons(tr)
+            self.strip_of_kinds(tr, path, take)
+
+    def two_buttons(self, tr):
+        """C12: "Save and take" (main) and "Only save" in the place of the tick; the tick stays out of sight, it is what save() reads."""
+        self.can = not self.take.isHidden()
+        self.take.hide()
+        if not self.can:
+            return
+        self.save_button.setText(tr("create.save_take"))
+        self.save_button.clicked.disconnect()
+        self.save_button.clicked.connect(lambda _=False: self.save_as(True))
+        self.only_button = QPushButton(tr("create.save_only"))
+        self.only_button.setAutoDefault(False)
+        self.only_button.clicked.connect(lambda _=False: self.save_as(False))
+        bar = self.layout().itemAt(self.layout().count() - 1).layout()
+        bar.insertWidget(bar.indexOf(self.save_button) + 1, self.only_button)
+
+    def save_as(self, take):
+        self.take.setChecked(take)
+        return self.save()
+
+    def strip_of_kinds(self, tr, path, take):
+        """C12: what exactly it is ("plain, used up, worn") stands in the form, not in a question before it."""
+        same = [v for _g, types in cr.CHOOSER for v in types if cr.kind_of(v) == self.kind]
+        if len(same) < 2:
+            return
+        row = QHBoxLayout()
+        self.kinds = {}
+        for v in same:
+            b = self.kinds[v] = cp.kind(QPushButton(tr("create.type." + v)), cp.SEGMENT)
+            b.setCheckable(True)
+            b.setAutoDefault(False)
+            b.setChecked(v == self.view)
+            b.clicked.connect(lambda _=False, x=v: self.turn_into(x, path, take))
+            row.addWidget(b)
+        row.addStretch(1)
+        self.head.insertLayout(0, row)
+
+    def turn_into(self, view, path, take):
+        """The same thing as another kind: the name goes with it."""
+        if view == self.view:
+            self.kinds[view].setChecked(True)
+            return self
+        name = self.widgets["name"].text() if "name" in self.widgets else ""
+        self.reject()
+        return open_view(self.win, view, path=path, take=take, preset={"name": name} if name.strip() else {})
 
     # ------------------------------------------------------------ the form
     def seeded(self, win, pattern):
@@ -105,6 +153,7 @@ class ViewDialog(FormDialog):
         self.start = self.seeded(self.win, eid)
         self.fields = self.load_fields()
         self.scroll.setWidget(self.make_body())
+        self.roomy()
 
     # ------------------------------------------------------------ saving
     def drafts(self):
@@ -137,7 +186,7 @@ class ViewDialog(FormDialog):
         self.results = [r]
         if r.ok:
             self.new_id = r.info["id"]
-            if self.take.isVisibleTo(self) and self.take.isChecked():
+            if self.can and self.take.isChecked():
                 self.taken = cr.take(self.session, self.kind, self.new_id)
                 if self.taken is not None and not self.taken.ok:
                     self.win.refusal(self.taken)

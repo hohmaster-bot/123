@@ -5160,7 +5160,7 @@
  "create.section.effects": "Effects",
  "create.section.use": "Use and charges",
  "create.section.extra": "More",
- "create.section.all": "All fields",
+ "create.section.all": "More",
  "create.effects_edit": "Set up the effects...",
  "create.effects_none": "No effects",
  "create.usage": "Uses",
@@ -7311,5 +7311,17 @@
  "creature.pain_now": "Pain",
  "creature.new_like": "New creature: start from",
  "creature.new_empty": "Empty card",
- "creature.new_name": "Name of the creature"
+ "creature.new_name": "Name of the creature",
+ "wheel.to": "Onto a wheel",
+ "wheel.new": "+ New wheel",
+ "wheel.new_name": "Name of the wheel",
+ "wheel.first_name": "My wheel",
+ "wheel.put": "{name}: now on the wheel \"{wheel}\"",
+ "wheel.taken": "{name}: taken off the wheel \"{wheel}\"",
+ "ns.things.food_l": "{n} b",
+ "ns.things.food_n": "How many",
+ "ns.things.food_w": "Weight of one",
+ "ns.things.food_bad": "Food: numbers are needed, for example 5 and 0.5",
+ "create.save_take": "Save and take",
+ "create.save_only": "Only save"
 }

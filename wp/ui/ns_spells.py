@@ -14,6 +14,7 @@ from wp.app import spell_distance as sdi
 from wp.app import spell_reach as sreach
 from wp.app import spell_throws as spt
 from wp.app import strikes as st
+from wp.app import throw_rows as tw
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.i18n import numbers as num
@@ -37,6 +38,7 @@ ROMAN = ("0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")
 WIDTHS = {"dist": 60, "hit": 38, "hurt": 52, "dc": 22, "mana": 32, "cast": 48, "other": 26}     # px at 100 %
 HEADS = dict(WIDTHS, dist=46, hit=52)  # the words above the columns: "hit" needs more than its number
 GAP, PICTURE = 6, 18                   # px at 100 %
+TICKS, IN_LINE = 3, 2                  # the lamps of the abilities: so many in a row, so many beside metamagic
 LEAST_ACTIONS = 3                      # the choice of the actions outside a fight
 PERSON = "\u2192"
 
@@ -54,7 +56,8 @@ class NewSpells(SpellsPage):
         self.find.setProperty("ns", "field")
         self.find.textChanged.connect(self.look_for)
         self.find.hide()
-        self.before = QHBoxLayout()
+        self.before, self.tick_rows = QHBoxLayout(), nk.Grid(TICKS)
+        self.lamps = {}
         self.meta_button, self.actions_button = nk.Button("", "b", look=lk.OPEN), nk.Button("", "b", look=lk.OPEN)
         self.meta_button.clicked.connect(lambda _=False: self.pick_meta())
         self.actions_button.clicked.connect(lambda _=False: self.pick_actions())
@@ -78,9 +81,10 @@ class NewSpells(SpellsPage):
         self.col.addWidget(self.switch)
         self.col.addWidget(self.find)
         self.col.addLayout(self.before)
+        self.col.addWidget(self.tick_rows)
         self.col.addWidget(self.area, 1)
         self.col.addLayout(self.low)
-        self.former = [self.summary, self.expand_button, self.table, self.details, self.mode, self.circle, self.school, self.search] + list(self.buttons.values())
+        self.former = [self.ticks, self.summary, self.expand_button, self.table, self.details, self.mode, self.circle, self.school, self.search] + list(self.buttons.values())
         self.layout().addWidget(self.view, 1)
         self.sync_expand()
 
@@ -133,7 +137,6 @@ class NewSpells(SpellsPage):
             return
         if self._filling:
             return
-        self.ticks.show_data(tr, s)
         self._fill()
         self.sync_expand()
 
@@ -213,9 +216,30 @@ class NewSpells(SpellsPage):
         name = self.meta_name() if self.meta else "\u2014"
         self.meta_button.setText(tr("ns.spells.meta", name=name))
         nk.paint(self.meta_button, "shown", self.meta is not None or None)
+        self._ticks(tr, s)
         self.actions_button.setVisible(bool(spells))
         self.actions_button.setText(tr("ns.spells.actions", n="\u2014" if self.actions is None else self.actions))
         nk.paint(self.actions_button, "shown", self.actions is not None or None)
+
+    def _ticks(self, tr, s):
+        """The abilities that go with the next cast ("+1 to the DC"), as lamps: the first two beside metamagic, the others under them."""
+        for b in self.lamps.values():
+            self.before.removeWidget(b)
+        cp.drop_focus(self.tick_rows)
+        self.tick_rows.clear()
+        self.tick_rows.set_scale(self.scale())
+        old, self.lamps, on = self.lamps, {}, tw.ticks_of(s)
+        for b in old.values():
+            b.hide()
+            b.deleteLater()
+        for i, (fid, aid, a, f) in enumerate(tw.active_ticks(s.character)):
+            b = self.lamps[(fid, aid)] = nk.Button(a.name, "b", look=lk.LAMP)
+            b.setCheckable(True)
+            b.setChecked((fid, aid) in on)
+            b.setToolTip(f.text.split("\n\n", 1)[-1])
+            b.clicked.connect(lambda _=False, k=(fid, aid): (tw.toggle(s, *k), self._fill()))
+            self.before.addWidget(b, 1) if i < IN_LINE else self.tick_rows.put(b)
+        self.tick_rows.setVisible(len(self.lamps) > IN_LINE)
 
     def meta_name(self):
         f = next(f for f in sd.metamagic_feats(self.session) if f.fid == self.meta[0])
@@ -427,6 +451,9 @@ class NewSpells(SpellsPage):
             card.line(("upgrades", tr("tabs_page.spells.upgrades"), lambda: self.upgrades(sp.spid)),
                       ("edit", tr("tabs_page.spells.edit_spell"), lambda: self.edit_spell(sp.spid)))
             wheel = [("wheel", text, do) for text, do in quick_drag.entries(win, quick_drag.cells(win, "spell", sp.spid))[:1]]
+            found = quick_drag.cells(win, "spell", sp.spid)
+            if found:
+                wheel.append(("circle", tr("wheel.to"), lambda: quick_drag.to_wheel(win, at, found[0])))
             card.line(*(wheel + [("picture", tr("spell_picture.choose"), lambda: spell_picture.choose(win, sp.spid, sp.name))]))
         return nc.show(win, fill, at)
 

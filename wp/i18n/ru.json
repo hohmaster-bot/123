@@ -5160,7 +5160,7 @@
  "create.section.effects": "Эффекты",
  "create.section.use": "Использование и заряды",
  "create.section.extra": "Дополнительно",
- "create.section.all": "Все поля",
+ "create.section.all": "Ещё",
  "create.effects_edit": "Настроить эффекты...",
  "create.effects_none": "Эффектов нет",
  "create.usage": "Заряды",
@@ -7311,5 +7311,17 @@
  "creature.pain_now": "Боль",
  "creature.new_like": "Новое существо: с кого начать",
  "creature.new_empty": "Пустая карточка",
- "creature.new_name": "Имя существа"
+ "creature.new_name": "Имя существа",
+ "wheel.to": "На колесо",
+ "wheel.new": "+ Новое колесо",
+ "wheel.new_name": "Название колеса",
+ "wheel.first_name": "Моё колесо",
+ "wheel.put": "{name}: теперь на колесе «{wheel}»",
+ "wheel.taken": "{name}: убрано с колеса «{wheel}»",
+ "ns.things.food_l": "{n} б",
+ "ns.things.food_n": "Сколько штук",
+ "ns.things.food_w": "Вес одной штуки",
+ "ns.things.food_bad": "Еда: нужны числа, например 5 и 0,5",
+ "create.save_take": "Сохранить и взять",
+ "create.save_only": "Только сохранить"
 }
