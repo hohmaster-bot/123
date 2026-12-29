@@ -5941,6 +5941,30 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/tab_gear.py:trade:ask",
+   "area": "question",
+   "label": "Продать «{name}»? На нём остались заряды.",
+   "kind": "ask",
+   "owner": "trade",
+   "file": "wp/ui/tab_gear.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/tab_gear.py:trade:ask_text",
+   "area": "question",
+   "label": "",
+   "kind": "ask_text",
+   "owner": "trade",
+   "file": "wp/ui/tab_gear.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/tab_pages.py:cell_clicked:info",
    "area": "question",
    "label": "Квест драйва",
@@ -13804,6 +13828,18 @@
    "id": "window:ItemCard/ItemCard.buttons.plus",
    "area": "window:ItemCard",
    "label": "+1",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.sell",
+   "area": "window:ItemCard",
+   "label": "Продать...",
    "kind": "button",
    "owner": "ItemCard",
    "file": "wp/ui/item_dialogs.py",
@@ -21910,6 +21946,13 @@
    "note": "Записи листа"
   },
   {
+   "id": "repair_item",
+   "files": [],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
+  },
+  {
    "id": "reset_char_setting",
    "files": [],
    "frequency": "editor",
@@ -22063,6 +22106,13 @@
    "frequency": "combat",
    "target": "reminders",
    "note": "Можно положить в ячейку"
+  },
+  {
+   "id": "sell_item",
+   "files": [],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
   },
   {
    "id": "set_ability_choice",

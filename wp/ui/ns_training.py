@@ -68,11 +68,18 @@ class NewTraining(TrainingPage):
         self.wide_button.clicked.connect(lambda _=False: self.toggle_expand())
         low = self.low = QHBoxLayout()
         low.addWidget(self.locked_button, 1)
+        self.feats_button = nk.Button("", "b")
+        self.feats_button.clicked.connect(lambda _=False: self.open_feats())
+        low.addWidget(self.feats_button, 1)
         low.addWidget(self.wide_button, 1)
         self.layout().addLayout(head)
         self.layout().addWidget(self.chips)
         self.layout().addLayout(self.middle, 1)
         self.layout().addLayout(low)
+
+    def open_feats(self):
+        from wp.ui.ns_feats import open_tree
+        return open_tree(self.block.win)
 
     def arrange_columns(self):
         """The two columns of the former table are out of sight."""
@@ -108,6 +115,7 @@ class NewTraining(TrainingPage):
         self.title.setText(tr("ns.train.title", n=s.character.training))
         self.find.setPlaceholderText(tr("ns.find"))
         self.locked_button.setText(tr("tabs_page.training.show_locked"))
+        self.feats_button.setText(tr("ns.feats.title"))
         self.wide_button.setText(tr("tabs_page.collapse" if whole else "tabs_page.expand"))
         self.wide_button.sign = lk.LEFT if whole else lk.RIGHT
         for lay in (self.low, self.middle):

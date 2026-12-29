@@ -32,16 +32,16 @@ from wp.catalog import race_catalog as rcat
 from wp.catalog import schema
 from wp.catalog import skills_catalog as sc
 from wp.commands.base import CommandError, command, commit, condition, is_gift, pay_money, pay_training
+from wp.commands.feat_take import feat as _feat
 from wp.commands.race_cmds import _granted, with_granted
 from wp.core import decimals as dc
 from wp.core import training as tr
+from wp.model import feat_needs as fn
 from wp.model import ids
 from wp.model import races
 from wp.model import rule_set as rs
 from wp.model import switches as sw
 from wp.model import trainings as trn
-from wp.model.character import Feat
-from wp.model.class_types import ClassActive
 from wp.model.spell_blocks import from_entry as status_block
 from wp.model.training_taken import TrainingTaken
 from wp.rules_data import rules as rd
@@ -68,8 +68,8 @@ def price(kind, entry, ch=None):
     field = schema.TAKE.get(kind, {}).get("price")
     if not field:
         return None
-    if kind == "feats":
-        return fcat.from_entries([entry]).templates[0].cost
+    if kind == "feats":                # queue task 60 A2: the price of the entry and more for each need that is not met
+        return fn.price(ch, entry["id"], fcat.from_entries([entry]).templates[0].cost)
     v = entry.get(field)
     return v if v not in (None, "", 0) else None
 
@@ -94,46 +94,6 @@ def unchecked_price(kind, entry):
 def _food(ch, entry):
     """Package 93 5.6: a catalog thing that is food goes into the line "Food", not into the bag as a thing."""
     return replace(ch, food_count=ch.food_count + int(entry["food"]))
-
-
-def _feat(ch, entry, cost):
-    if any(f.fid == entry["id"] for f in ch.feats):
-        raise CommandError("feat already on the sheet: %s" % entry["id"], "feat_already_sheet", values=(entry["id"],))
-    t = fcat.from_entries([entry]).templates[0]
-    try:
-        usage, actives = use_of(entry, t.fid, t.name)
-    except (KeyError, ValueError, TypeError, AttributeError) as e:
-        raise CommandError("bad entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
-    feat = Feat(fid=t.fid, title=t.name, flags=t.flags, source=CATALOG + t.fid, cost=cost, effects=t.effects,
-                granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools,
-                natural_attacks=t.natural_attacks, metamagic=t.metamagic, usage=usage, actives=actives, text=t.desc,
-                moves=bool(entry.get("moves", False)))
-    from wp.model import races                 # package 93: a feat brings its statuses (a switch at the attacks) like an ability
-    have = {s.sid for s in ch.statuses}
-    new = tuple(races._status("", d, CATALOG + t.fid) for d in entry.get("statuses", ()) if d["id"] not in have)
-    feat = replace(feat, brought=tuple("statuses:" + s.sid for s in new))
-    return replace(ch, feats=ch.feats + (feat,), statuses=ch.statuses + new)
-
-
-def use_of(entry, fid, name):
-    """Package 79b (RULES/resources.md "Cost of a use"): the charges and the "use" button of an own ability from its
-    entry ("usage", "use_cost"): the button is an ordinary active, so it spends exactly what the entry says."""
-    usage = itf.decode("usage", entry.get("usage"))
-    cost = entry.get("use_cost") or {}
-    what, n = str(cost.get("resource", "")), int(cost.get("amount", 1))
-    if not what:
-        return usage, ()
-    if what == "charges":
-        spend = "feat:" + fid
-    elif what in ("mana", "spirit"):
-        spend = "res:%s:%d" % (what, n)
-    elif what == "slots":
-        spend = "res:slots:%d:%d" % (int(cost.get("circle", 0)), n)
-    elif what in ("pool", "grant"):                  # a resource of the sheet / the one this ability brings
-        spend = "%s:%s:%d" % (what, cost.get("pool", ""), n)
-    else:
-        raise ValueError("unknown cost %r" % what)
-    return usage, (ClassActive("use", name, "", spend),)
 
 
 def _race_ability(ch, entry, grants, cost, check):
@@ -397,13 +357,15 @@ def run_purchase(ch, e, params=None):
 
 @command
 def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, params=None, parents=(),
-                statuses=(), organisation=None, unchecked=False):
+                statuses=(), organisation=None, unchecked=False, own_price=None):
     e = _with_circle(kind, _entry(kind, entry), circle)
     if purchase_of(kind, e):
         return run_purchase(ch, e, params)
     if schema.TAKE[kind].get("money"):
         return _buy_for_money(ch, kind, e, levels, statuses, organisation, unchecked)
-    cost = price(kind, e, ch)
+    cost = price(kind, e, ch) if own_price is None or kind != "feats" else own_price      # queue task 60 A2: the GM's own price
+    if cost is not None and int(cost) < 0:
+        raise CommandError("a price below 0", "out_of_range", values=(cost, 0, None), min=0)
     if cost is None:
         if not is_gift():
             raise CommandError("%s has no price in training" % e["id"], "no_price",

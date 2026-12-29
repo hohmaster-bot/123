@@ -84,11 +84,20 @@ class AbilityRows(HeroRows):
 
 
 class NewFeats(AbilityRows, FeatsPage):
-    KIND, LOW = "feats", ((CATALOG, False),)
+    KIND, LOW = "feats", (("tree", True), (CATALOG, False))
 
     def __init__(self, block):
         super().__init__(block)
         self.holder.setParent(self.away)
+
+    def low_words(self, tr, key):
+        return tr("ns.feats.title") if key == "tree" else super().low_words(tr, key)
+
+    def press(self, key):
+        if key == "tree":
+            from wp.ui.ns_feats import open_tree
+            return open_tree(self.block.win)
+        return super().press(key)
 
     def _conditions(self, tr, s):
         """They are lamps among the rows."""

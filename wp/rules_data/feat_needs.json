@@ -1,0 +1,50 @@
+{
+ "format": "wipefinder.feat_needs",
+ "note": "Queue task 60 A2: what a need in words of the tree of the feats means for the sheet (wp/model/feat_needs.py). group_level = a weapon group of this level; group / race / class = the beginnings or parts of names; shield = trained with shields; {} = the program cannot know it (open question Q716).",
+ "words": {
+  "группа «Опытный» (вместо фокусировки на оружии)": {
+   "group_level": 4
+  },
+  "группа «Опытный», вторая ступень (вместо фокусировки II)": {},
+  "ступень тренировки «Владение щитами»": {
+   "shield": true
+  },
+  "оружейная группа огнестрел или арбалеты": {
+   "group": [
+    "огнестрел",
+    "арбалет"
+   ]
+  },
+  "оружейная группа «Контактное»": {
+   "group": [
+    "контактн"
+   ]
+  },
+  "оружейная группа": {
+   "group_level": 1
+  },
+  "раса: эльф": {
+   "race": [
+    "эльф",
+    "elf"
+   ]
+  },
+  "есть «Проклятие» или «Великое проклятие»": {},
+  "размер: Малый или меньше": {
+   "size": [
+    "small",
+    "tiny"
+   ]
+  },
+  "класс: призыватель": {
+   "class": [
+    "призыватель",
+    "summoner"
+   ]
+  },
+  "есть книга заклинаний": {
+   "spellbook": true
+  },
+  "жрец злого бога": {}
+ }
+}

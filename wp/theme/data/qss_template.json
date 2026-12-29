@@ -300,6 +300,8 @@
    {"selector": "QLabel[ns=\"word\"]", "declarations": [["font-size", "{font_caption}px"], ["color", "{muted}"]]},
    {"selector": "QLabel[ns=\"value\"]", "declarations": [["font-size", "{font_value}px"], ["font-weight", "600"], ["font-family", "\"{font_numbers}\""]]},
    {"selector": "QLabel[ns=\"value\"][tone=\"good\"]", "declarations": [["color", "{stat_good}"]]},
+   {"selector": "QLabel[ns=\"line\"][tone=\"good\"]", "declarations": [["color", "{stat_good}"]]},
+   {"selector": "QLabel[ns=\"line\"][tone=\"warn\"]", "declarations": [["color", "{warning}"]]},
    {"selector": "QLabel[ns=\"value\"][tone=\"bad\"]", "declarations": [["color", "{stat_bad}"]]},
    {"selector": "QLabel[ns=\"value\"][tone=\"danger\"]", "declarations": [["color", "{button_danger_text}"]]},
    {"selector": "QLabel[ns=\"value\"][tone=\"warn\"]", "declarations": [["color", "{warning}"]]},

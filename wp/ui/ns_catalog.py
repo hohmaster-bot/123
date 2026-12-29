@@ -224,6 +224,11 @@ class NewCatalog(CatalogsPage):
         ix = ui_data.catalog_index(s, ui_data.ALL, kind)
         if kind == SPELLS:
             self._spell_filters(tr, s, ix["rows"])
+        if kind == "feats":
+            from wp.ui.ns_feats import open_tree
+            b = self.parts["tree"] = nk.Button(tr("ns.feats.title"), "b", look=lk.OPEN)
+            b.clicked.connect(lambda _=False: open_tree(self.block.win))
+            self.filter_lay.addWidget(b)
         for f in ix["filters"]:
             field, now = f["field"], self.field_choice().get(f["field"], "")
             if field == "module" or kind == SPELLS and field in ("circle", "classes"):

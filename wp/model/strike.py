@@ -11,6 +11,8 @@ A switch is a status of the sheet with `strike` (a mapping, all parts may be lef
   btype              package 88: a typed bonus: only what is above the one of this type that acts already is added
   covered_by         the id of a status that gives the same already: while it is on, nothing is added
   hit                a number to the attack as well (package 87B: a favoured enemy)
+  flat_by            queue task 60: {"two": ..., "light": ...} the number in the place of `flat` with a weapon in both hands / with a light
+                     one, the other hand
   action_back, morale, give_status, give_pool + give_amount      what the owner gets by the throw
   cost_balance, cost_spirit, cost_mana, cost_pool + cost_pool_amount      its price; its uses = the charges of the status
   kinds (melee / ranged / thrown), groups, weapon_kinds, maneuvers       the attacks it fits; left out = every one
@@ -42,6 +44,7 @@ class Target(NamedTuple):
     wkind: str = ""
     maneuver: str = ""
     free: bool = False                 # an attack out of turn (package 88)
+    grip: str = ""                     # queue task 60: "two" / "light"; "" = one hand
 
 
 class Price(NamedTuple):
@@ -58,6 +61,8 @@ def solved(ch, st):
     for key in FORMULAS:
         if isinstance(d.get(key), str):
             now[key] = fx.safe_value(d[key], ch)
+    if d.get("flat_by"):
+        now["flat_by"] = {grip: fx.safe_value(v, ch) if isinstance(v, str) else int(v) for grip, v in d["flat_by"].items()}
     if d.get("btype"):
         from wp.core import bonuses as bo
         from wp.model import derived_view as dv
@@ -72,6 +77,12 @@ def solved(ch, st):
 def switches(ch, then=None):
     """Every switch of the sheet; its formulas are read at the moment `then` (left out = now)."""
     return tuple(_whose(ch, solved(then or ch, s)) for s in ch.statuses if s.strike)
+
+
+def held(st, target):
+    """The switch as it is with the grip of this attack (Power Attack: 3 with both hands, 1 with a light weapon)."""
+    by = st.strike.get("flat_by") or {}
+    return replace(st, strike=dict(st.strike, flat=by[target.grip])) if target.grip in by else st
 
 
 def _whose(ch, st):
@@ -201,7 +212,7 @@ def grey(now, then, st):
 
 def chosen(now, then, target, extra=()):
     """The switches the damage of this attack takes: the ones that are on (and `extra` ids), fit and work."""
-    got = [s for s in switches(now, then) if (ef.is_effective(s) or s.sid in extra)
+    got = [held(s, target) for s in switches(now, then) if (ef.is_effective(s) or s.sid in extra)
            and not unfit(then, s, target) and not grey(now, then, s) and not covered(now, s)]
     best = {}
     for s in got:

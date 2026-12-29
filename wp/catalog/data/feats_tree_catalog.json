@@ -1,0 +1,3097 @@
+{
+ "power_attack": {
+  "num": "1",
+  "new": true,
+  "branch": "Мощь",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "str",
+    "value": 13
+   },
+   {
+    "kind": "bab",
+    "value": 1
+   }
+  ],
+  "needs_text": "Сила 13, ББА 1",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/power-attack-combat"
+ },
+ "cleave": {
+  "num": "2",
+  "new": true,
+  "branch": "Мощь",
+  "depth": 1,
+  "parents": [
+   "power_attack"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "power_attack"
+   }
+  ],
+  "needs_text": "Мощная атака",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/cleave-combat"
+ },
+ "great_cleave": {
+  "num": "3",
+  "new": true,
+  "branch": "Мощь",
+  "depth": 2,
+  "parents": [
+   "cleave"
+  ],
+  "reqs": [
+   {
+    "kind": "bab",
+    "value": 4
+   },
+   {
+    "kind": "feat",
+    "id": "cleave"
+   }
+  ],
+  "needs_text": "ББА 4, Разрубание I",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/great-cleave-combat"
+ },
+ "cleaving_finish": {
+  "num": "4",
+  "new": true,
+  "branch": "Мощь",
+  "depth": 2,
+  "parents": [
+   "cleave"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "cleave"
+   }
+  ],
+  "needs_text": "Разрубание I",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/cleaving-finish-combat"
+ },
+ "improved_cleaving_finish": {
+  "num": "5",
+  "new": true,
+  "branch": "Мощь",
+  "depth": 3,
+  "parents": [
+   "great_cleave",
+   "cleaving_finish"
+  ],
+  "reqs": [
+   {
+    "kind": "bab",
+    "value": 6
+   },
+   {
+    "kind": "feat",
+    "id": "great_cleave"
+   },
+   {
+    "kind": "feat",
+    "id": "cleaving_finish"
+   }
+  ],
+  "needs_text": "ББА 6, Разрубание II, Мясорубка I",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-cleaving-finish-combat"
+ },
+ "dodge": {
+  "num": "5a",
+  "new": true,
+  "branch": "Мобильность",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 13
+   }
+  ],
+  "needs_text": "Ловк 13.",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/dodge-combat"
+ },
+ "close_quarters_thrower": {
+  "num": "6",
+  "new": true,
+  "branch": "Мобильность",
+  "depth": 1,
+  "parents": [
+   "dodge"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "dodge"
+   },
+   {
+    "kind": "group",
+    "text": "группа «Опытный» (вместо фокусировки на оружии)"
+   }
+  ],
+  "needs_text": "Уклонение, оружейная фокусировка(метательное)",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/close-quarters-thrower-combat"
+ },
+ "disorienting_maneuver": {
+  "num": "7",
+  "new": true,
+  "branch": "Мобильность",
+  "depth": 1,
+  "parents": [
+   "dodge"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "dodge"
+   },
+   {
+    "kind": "skill",
+    "id": "acrobatics",
+    "value": 5
+   }
+  ],
+  "needs_text": "Уклонение, Акробатика 5",
+  "price": 200,
+  "url": null
+ },
+ "mobility": {
+  "num": "8",
+  "new": true,
+  "branch": "Мобильность",
+  "depth": 1,
+  "parents": [
+   "dodge"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "dodge"
+   }
+  ],
+  "needs_text": "Уклонение",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/mobility-combat"
+ },
+ "combat_expertise": {
+  "num": "9",
+  "new": true,
+  "branch": "Мобильность",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "int",
+    "value": 13
+   }
+  ],
+  "needs_text": "Инт 13",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/combat-expertise-combat"
+ },
+ "nimble_moves": {
+  "num": "10",
+  "new": true,
+  "branch": "Мобильность",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 13
+   }
+  ],
+  "needs_text": "Ловк 13",
+  "price": 200,
+  "url": null
+ },
+ "just_out_of_reach": {
+  "num": "11",
+  "new": true,
+  "branch": "Мобильность",
+  "depth": 2,
+  "parents": [
+   "mobility"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mobility"
+   }
+  ],
+  "needs_text": "Мобильность",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/just-out-of-reach-combat"
+ },
+ "landing_roll": {
+  "num": "12",
+  "new": true,
+  "branch": "Мобильность",
+  "depth": 2,
+  "parents": [
+   "mobility"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mobility"
+   }
+  ],
+  "needs_text": "Мобильность",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/landing-roll-combat"
+ },
+ "spring_attack": {
+  "num": "13",
+  "new": true,
+  "branch": "Мобильность",
+  "depth": 2,
+  "parents": [
+   "mobility"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mobility"
+   },
+   {
+    "kind": "bab",
+    "value": 4
+   }
+  ],
+  "needs_text": "Мобильность, ББА 4",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/spring-attack-combat"
+ },
+ "whirlwind_attack": {
+  "num": "14",
+  "new": true,
+  "branch": "Мобильность",
+  "depth": 3,
+  "parents": [
+   "combat_expertise",
+   "spring_attack"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "combat_expertise"
+   },
+   {
+    "kind": "feat",
+    "id": "spring_attack"
+   }
+  ],
+  "needs_text": "Боевая экспертность, Гибкая атака",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/whirlwind-attack-combat"
+ },
+ "gang_up": {
+  "num": "17",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 1,
+  "parents": [
+   "combat_expertise"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "combat_expertise"
+   }
+  ],
+  "needs_text": "Боевая экспертность",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/gang-up-combat"
+ },
+ "team_up": {
+  "num": "18",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 2,
+  "parents": [
+   "gang_up"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "gang_up"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Сговор, ББА 6",
+  "price": 200,
+  "url": null
+ },
+ "improved_trip": {
+  "num": "19",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 1,
+  "parents": [
+   "combat_expertise"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "combat_expertise"
+   }
+  ],
+  "needs_text": "Боевая экспертность",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-trip-combat"
+ },
+ "felling_escape": {
+  "num": "20",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 2,
+  "parents": [
+   "improved_trip"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_trip"
+   }
+  ],
+  "needs_text": "Улучшенная подсечка",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/felling-escape-combat"
+ },
+ "drag_down": {
+  "num": "21",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 2,
+  "parents": [
+   "improved_trip"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_trip"
+   }
+  ],
+  "needs_text": "Улучшенная подсечка",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/drag-down-combat"
+ },
+ "felling_smash": {
+  "num": "22",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 2,
+  "parents": [
+   "improved_trip",
+   "power_attack"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_trip"
+   },
+   {
+    "kind": "feat",
+    "id": "power_attack"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Улучшенная подсечка, Мощная атака, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/felling-smash-combat"
+ },
+ "fury_s_fall": {
+  "num": "23",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 2,
+  "parents": [
+   "improved_trip"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_trip"
+   }
+  ],
+  "needs_text": "Улучшенная подсечка",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/fury-s-fall-combat"
+ },
+ "tripping_strike": {
+  "num": "24",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 2,
+  "parents": [
+   "improved_trip"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_trip"
+   },
+   {
+    "kind": "bab",
+    "value": 9
+   }
+  ],
+  "needs_text": "Улучшенная подсечка, ББА 9",
+  "price": 200,
+  "url": null
+ },
+ "swift_aid": {
+  "num": "25",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 1,
+  "parents": [
+   "combat_expertise"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "combat_expertise"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Боевая экспертность, ББА 6",
+  "price": 200,
+  "url": null
+ },
+ "improved_initiative": {
+  "num": "26",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-initiative-combat"
+ },
+ "pin_down": {
+  "num": "27",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 1,
+  "parents": [
+   "combat_reflexes"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "combat_reflexes"
+   }
+  ],
+  "needs_text": "Боевые рефлексы",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/pin-down-combat"
+ },
+ "combat_reflexes": {
+  "num": "28",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/combat-reflexes-combat"
+ },
+ "bodyguard": {
+  "num": "29",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 1,
+  "parents": [
+   "combat_reflexes"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "combat_reflexes"
+   }
+  ],
+  "needs_text": "Боевые рефлексы",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/bodyguard-combat"
+ },
+ "in_harm_s_way": {
+  "num": "30",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 2,
+  "parents": [
+   "bodyguard"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "bodyguard"
+   }
+  ],
+  "needs_text": "Телохранитель",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/in-harm-s-way-combat"
+ },
+ "step_up": {
+  "num": "31",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "bab",
+    "value": 1
+   }
+  ],
+  "needs_text": "ББА 1",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/step-up-combat"
+ },
+ "following_step": {
+  "num": "32",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 1,
+  "parents": [
+   "step_up"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "step_up"
+   }
+  ],
+  "needs_text": "По пятам I",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/following-step-combat"
+ },
+ "step_up_and_strike": {
+  "num": "33",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 2,
+  "parents": [
+   "following_step"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "following_step"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "По пятам II, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/step-up-and-strike-combat"
+ },
+ "lunge": {
+  "num": "34",
+  "new": true,
+  "branch": "Тактика",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/lunge-combat"
+ },
+ "toughness": {
+  "num": "35",
+  "new": false,
+  "branch": "Улучшения",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": null
+ },
+ "endurance": {
+  "num": "36",
+  "new": false,
+  "branch": "Улучшения",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": null
+ },
+ "diehard": {
+  "num": "37",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 1,
+  "parents": [
+   "endurance"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "endurance"
+   }
+  ],
+  "needs_text": "Выносливость",
+  "price": 200,
+  "url": null
+ },
+ "fast_healer": {
+  "num": "38",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 2,
+  "parents": [
+   "diehard"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "con",
+    "value": 13
+   },
+   {
+    "kind": "feat",
+    "id": "diehard"
+   }
+  ],
+  "needs_text": "Вын 13, Крепкий орешек",
+  "price": 200,
+  "url": null
+ },
+ "great_fortitude": {
+  "num": "39",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/general-feats/great-fortitude"
+ },
+ "improved_great_fortitude": {
+  "num": "40",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 1,
+  "parents": [
+   "great_fortitude"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "great_fortitude"
+   }
+  ],
+  "needs_text": "Великая стойкость I",
+  "price": 200,
+  "url": null
+ },
+ "lightning_reflexes": {
+  "num": "41",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/general-feats/lightning-reflexes"
+ },
+ "improved_lightning_reflexes": {
+  "num": "42",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 1,
+  "parents": [
+   "lightning_reflexes"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "lightning_reflexes"
+   }
+  ],
+  "needs_text": "Молниеносные рефлексы I",
+  "price": 200,
+  "url": null
+ },
+ "iron_will": {
+  "num": "43",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/general-feats/iron-will"
+ },
+ "improved_iron_will": {
+  "num": "44",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 1,
+  "parents": [
+   "iron_will"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "iron_will"
+   }
+  ],
+  "needs_text": "Железная воля I",
+  "price": 200,
+  "url": null
+ },
+ "blind_fight": {
+  "num": "45",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/blind-fight-combat"
+ },
+ "improved_blind_fight": {
+  "num": "46",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 1,
+  "parents": [
+   "blind_fight"
+  ],
+  "reqs": [
+   {
+    "kind": "skill",
+    "id": "perception",
+    "value": 10
+   },
+   {
+    "kind": "feat",
+    "id": "blind_fight"
+   }
+  ],
+  "needs_text": "Внимательность 10, Бой в слепую I",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-blind-fight-combat"
+ },
+ "greater_blind_fight": {
+  "num": "47",
+  "new": true,
+  "branch": "Улучшения",
+  "depth": 2,
+  "parents": [
+   "improved_blind_fight"
+  ],
+  "reqs": [
+   {
+    "kind": "skill",
+    "id": "perception",
+    "value": 15
+   },
+   {
+    "kind": "feat",
+    "id": "improved_blind_fight"
+   }
+  ],
+  "needs_text": "Внимательность 15, Бой в слепую II",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/greater-blind-fight-combat"
+ },
+ "saving_shield": {
+  "num": "52",
+  "new": true,
+  "branch": "Оружейное",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "group",
+    "text": "ступень тренировки «Владение щитами»"
+   }
+  ],
+  "needs_text": "Владение щитами",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/saving-shield-combat"
+ },
+ "shield_focus": {
+  "num": "56",
+  "new": true,
+  "branch": "Оружейное",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "group",
+    "text": "ступень тренировки «Владение щитами»"
+   },
+   {
+    "kind": "bab",
+    "value": 1
+   }
+  ],
+  "needs_text": "Владение щитами, ББА 1",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/shield-focus-combat"
+ },
+ "greater_shield_focus": {
+  "num": "57",
+  "new": true,
+  "branch": "Оружейное",
+  "depth": 1,
+  "parents": [
+   "shield_focus"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "shield_focus"
+   }
+  ],
+  "needs_text": "Фокусировка на щите I",
+  "price": 200,
+  "url": null
+ },
+ "shield_specialization": {
+  "num": "58",
+  "new": true,
+  "branch": "Оружейное",
+  "depth": 1,
+  "parents": [
+   "shield_focus"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "shield_focus"
+   },
+   {
+    "kind": "bab",
+    "value": 4
+   }
+  ],
+  "needs_text": "Фокусировка на щите, ББА 4",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/shield-specialization-combat"
+ },
+ "greater_shield_specialization": {
+  "num": "59",
+  "new": true,
+  "branch": "Оружейное",
+  "depth": 2,
+  "parents": [
+   "greater_shield_focus"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "greater_shield_focus"
+   },
+   {
+    "kind": "bab",
+    "value": 12
+   }
+  ],
+  "needs_text": "Фокусировка на щите II, ББА12",
+  "price": 200,
+  "url": null
+ },
+ "finesse_training": {
+  "num": "64",
+  "new": false,
+  "branch": "Оружейное",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/weapon-finesse-combat"
+ },
+ "dazzling_display": {
+  "num": "65",
+  "new": true,
+  "branch": "Оружейное",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "group",
+    "text": "группа «Опытный» (вместо фокусировки на оружии)"
+   }
+  ],
+  "needs_text": "Фокусировка на оружии",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/dazzling-display-combat"
+ },
+ "gory_finish": {
+  "num": "66",
+  "new": true,
+  "branch": "Оружейное",
+  "depth": 1,
+  "parents": [
+   "dazzling_display"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "dazzling_display"
+   }
+  ],
+  "needs_text": "Ослепительное шоу",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/gory-finish-combat"
+ },
+ "shatter_defenses": {
+  "num": "67",
+  "new": true,
+  "branch": "Оружейное",
+  "depth": 1,
+  "parents": [
+   "dazzling_display"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "dazzling_display"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Ослепительное шоу, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/shatter-defenses-combat"
+ },
+ "deadly_stroke": {
+  "num": "68",
+  "new": true,
+  "branch": "Оружейное",
+  "depth": 2,
+  "parents": [
+   "shatter_defenses"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "shatter_defenses"
+   },
+   {
+    "kind": "group",
+    "text": "группа «Опытный», вторая ступень (вместо фокусировки II)"
+   },
+   {
+    "kind": "bab",
+    "value": 11
+   }
+  ],
+  "needs_text": "Разбить оборону, Фокусировка на оружии II, ББА 11",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/deadly-stroke-combat"
+ },
+ "mounted_combat": {
+  "num": "69",
+  "new": true,
+  "branch": "Бой верхом",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "skill",
+    "id": "animal_handling",
+    "value": 1
+   }
+  ],
+  "needs_text": "Обращение с животными 1",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/mounted-combat-combat"
+ },
+ "indomitable_mount": {
+  "num": "70",
+  "new": true,
+  "branch": "Бой верхом",
+  "depth": 1,
+  "parents": [
+   "mounted_combat"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mounted_combat"
+   },
+   {
+    "kind": "skill",
+    "id": "animal_handling",
+    "value": 5
+   }
+  ],
+  "needs_text": "Бой верхом, обр. с животным 5",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/indomitable-mount-combat-local"
+ },
+ "mounted_archery": {
+  "num": "71",
+  "new": true,
+  "branch": "Бой верхом",
+  "depth": 1,
+  "parents": [
+   "mounted_combat"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mounted_combat"
+   }
+  ],
+  "needs_text": "Бой верхом",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/mounted-archery-combat"
+ },
+ "mounted_shield": {
+  "num": "72",
+  "new": true,
+  "branch": "Бой верхом",
+  "depth": 1,
+  "parents": [
+   "mounted_combat",
+   "shield_focus"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mounted_combat"
+   },
+   {
+    "kind": "feat",
+    "id": "shield_focus"
+   }
+  ],
+  "needs_text": "Бой верхом, фокусировка на щите",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/mounted-shield-combat"
+ },
+ "ride_by_attack": {
+  "num": "73",
+  "new": true,
+  "branch": "Бой верхом",
+  "depth": 1,
+  "parents": [
+   "mounted_combat"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mounted_combat"
+   }
+  ],
+  "needs_text": "Бой верхом",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/ride-by-attack-combat"
+ },
+ "spirited_charge": {
+  "num": "74",
+  "new": true,
+  "branch": "Бой верхом",
+  "depth": 2,
+  "parents": [
+   "ride_by_attack"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "ride_by_attack"
+   }
+  ],
+  "needs_text": "Кавалерийская атака",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/spirited-charge-combat"
+ },
+ "trample": {
+  "num": "75",
+  "new": true,
+  "branch": "Бой верхом",
+  "depth": 1,
+  "parents": [
+   "mounted_combat"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mounted_combat"
+   }
+  ],
+  "needs_text": "Бой верхом",
+  "price": 200,
+  "url": null
+ },
+ "trick_riding": {
+  "num": "76",
+  "new": true,
+  "branch": "Бой верхом",
+  "depth": 1,
+  "parents": [
+   "mounted_combat"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mounted_combat"
+   },
+   {
+    "kind": "skill",
+    "id": "animal_handling",
+    "value": 9
+   }
+  ],
+  "needs_text": "Бой верхом, обр. с животным 9",
+  "price": 200,
+  "url": null
+ },
+ "mounted_skirmisher": {
+  "num": "77",
+  "new": true,
+  "branch": "Бой верхом",
+  "depth": 2,
+  "parents": [
+   "trick_riding"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "trick_riding"
+   },
+   {
+    "kind": "skill",
+    "id": "animal_handling",
+    "value": 14
+   }
+  ],
+  "needs_text": "Хитрости верховой езды, обр. с животным 14",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/mounted-skirmisher-combat"
+ },
+ "unseat": {
+  "num": "78",
+  "new": true,
+  "branch": "Бой верхом",
+  "depth": 2,
+  "parents": [
+   "mounted_combat",
+   "improved_bull_rush"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mounted_combat"
+   },
+   {
+    "kind": "feat",
+    "id": "improved_bull_rush"
+   }
+  ],
+  "needs_text": "Бой верхом, Улучшенный таран I",
+  "price": 200,
+  "url": null
+ },
+ "point_blank_shot": {
+  "num": "79",
+  "new": false,
+  "branch": "Стрелковое",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/point-blank-shot-combat"
+ },
+ "precise_shot": {
+  "num": "80",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 1,
+  "parents": [
+   "point_blank_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "point_blank_shot"
+   }
+  ],
+  "needs_text": "Выстрел в упор I",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/precise-shot-combat"
+ },
+ "improved_precise_shot": {
+  "num": "81",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "precise_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 19
+   },
+   {
+    "kind": "feat",
+    "id": "precise_shot"
+   },
+   {
+    "kind": "bab",
+    "value": 11
+   }
+  ],
+  "needs_text": "Ловк 19, Меткий выстрел I, ББА 11",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-precise-shot-combat"
+ },
+ "deadly_aim": {
+  "num": "82",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 13
+   },
+   {
+    "kind": "bab",
+    "value": 1
+   }
+  ],
+  "needs_text": "Ловк 13, ББА 1",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/deadly-aim-combat"
+ },
+ "rapid_shot": {
+  "num": "83",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 1,
+  "parents": [
+   "point_blank_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 13
+   },
+   {
+    "kind": "feat",
+    "id": "point_blank_shot"
+   }
+  ],
+  "needs_text": "Ловк 13, Выстрел в упор",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/rapid-shot-combat"
+ },
+ "manyshot": {
+  "num": "84",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "rapid_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 17
+   },
+   {
+    "kind": "feat",
+    "id": "rapid_shot"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Ловк 17, Быстрая стрельба, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/manyshot-combat"
+ },
+ "clustered_shots": {
+  "num": "85",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "precise_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "precise_shot"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Меткий выстрел, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/clustered-shots-combat"
+ },
+ "warning_shot": {
+  "num": "86",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "precise_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "precise_shot"
+   },
+   {
+    "kind": "group",
+    "text": "группа «Опытный» (вместо фокусировки на оружии)"
+   }
+  ],
+  "needs_text": "Меткий выстрел, Фокусировка на оружии",
+  "price": 200,
+  "url": null
+ },
+ "bullseye_shot": {
+  "num": "87",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "precise_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "precise_shot"
+   },
+   {
+    "kind": "bab",
+    "value": 5
+   }
+  ],
+  "needs_text": "Меткий выстрел, ББА 5",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/bullseye-shot-combat"
+ },
+ "prone_shooter": {
+  "num": "88",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "bab",
+    "value": 1
+   }
+  ],
+  "needs_text": "ББА 1",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/prone-shooter-combat"
+ },
+ "opening_volley": {
+  "num": "89",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/opening-volley-combat"
+ },
+ "vystrel_v_dogonku": {
+  "num": "90",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "-",
+  "price": 200,
+  "url": null
+ },
+ "charging_hurler": {
+  "num": "91",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 1,
+  "parents": [
+   "point_blank_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "point_blank_shot"
+   }
+  ],
+  "needs_text": "Выстрел в упор",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/charging-hurler-combat"
+ },
+ "improved_charging_hurler": {
+  "num": "92",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "charging_hurler"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "charging_hurler"
+   }
+  ],
+  "needs_text": "Метание с разбега",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-charging-hurler-combat"
+ },
+ "impact_critical_shot": {
+  "num": "93",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 1,
+  "parents": [
+   "point_blank_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 13
+   },
+   {
+    "kind": "feat",
+    "id": "point_blank_shot"
+   },
+   {
+    "kind": "bab",
+    "value": 9
+   }
+  ],
+  "needs_text": "Ловк 13, Выстрел в упор, ББА 9",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/impact-critical-shot-combat-critical"
+ },
+ "ricochet_shot": {
+  "num": "94",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 3,
+  "parents": [
+   "blind_fight",
+   "improved_precise_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 19
+   },
+   {
+    "kind": "feat",
+    "id": "blind_fight"
+   },
+   {
+    "kind": "feat",
+    "id": "improved_precise_shot"
+   },
+   {
+    "kind": "bab",
+    "value": 11
+   }
+  ],
+  "needs_text": "Ловк 19, Бой в слепую I, Меткий выстрел II, ББА 11",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/circuitous-shot-combat"
+ },
+ "relentless_shot": {
+  "num": "95",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 1,
+  "parents": [
+   "point_blank_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "point_blank_shot"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Выстрел в упор, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/relentless-shot-combat"
+ },
+ "stabbing_shot": {
+  "num": "96",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "rapid_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "rapid_shot"
+   },
+   {
+    "kind": "text",
+    "text": "раса: эльф"
+   }
+  ],
+  "needs_text": "Скорострел, Эльф",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/stabbing-shot-combat"
+ },
+ "far_shot": {
+  "num": "97",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 1,
+  "parents": [
+   "point_blank_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "point_blank_shot"
+   }
+  ],
+  "needs_text": "Выстрел в упор",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/far-shot-combat"
+ },
+ "lob_shot": {
+  "num": "98",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "far_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "far_shot"
+   }
+  ],
+  "needs_text": "Дальний выстрел",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/lob-shot-combat"
+ },
+ "shot_on_the_run": {
+  "num": "99",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "mobility",
+   "point_blank_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "mobility"
+   },
+   {
+    "kind": "feat",
+    "id": "point_blank_shot"
+   },
+   {
+    "kind": "bab",
+    "value": 4
+   }
+  ],
+  "needs_text": "Мобильность, Выстрел в упор, ББА 4",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/shot-on-the-run-combat"
+ },
+ "parting_shot": {
+  "num": "100",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 3,
+  "parents": [
+   "shot_on_the_run"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "shot_on_the_run"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Выстрел на бегу, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/parting-shot-combat"
+ },
+ "pinpoint_targeting": {
+  "num": "101",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 3,
+  "parents": [
+   "improved_precise_shot"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 19
+   },
+   {
+    "kind": "feat",
+    "id": "improved_precise_shot"
+   },
+   {
+    "kind": "bab",
+    "value": 16
+   }
+  ],
+  "needs_text": "Ловк 19, Меткий выстрел II, ББА 16",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/pinpoint-targeting-combat"
+ },
+ "rapid_reload": {
+  "num": "102",
+  "new": false,
+  "branch": "Стрелковое",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "group",
+    "text": "оружейная группа огнестрел или арбалеты"
+   }
+  ],
+  "needs_text": "Оружейная группа огнестрел или арбалеты",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/rapid-reload-combat"
+ },
+ "crossbow_mastery": {
+  "num": "103",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "rapid_shot",
+   "rapid_reload"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 15
+   },
+   {
+    "kind": "feat",
+    "id": "rapid_shot"
+   },
+   {
+    "kind": "feat",
+    "id": "rapid_reload"
+   }
+  ],
+  "needs_text": "Ловк 15, Быстрая стрельба, Быстрая перезарядка",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/crossbow-mastery-combat"
+ },
+ "sword_and_pistol": {
+  "num": "104",
+  "new": true,
+  "branch": "Стрелковое",
+  "depth": 2,
+  "parents": [
+   "rapid_shot",
+   "two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "rapid_shot"
+   },
+   {
+    "kind": "feat",
+    "id": "two_weapon_fighting"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Быстрая стрельба, Бой двумя оружиями, ББА 6",
+  "price": 200,
+  "url": null
+ },
+ "two_weapon_fighting": {
+  "num": "105",
+  "new": false,
+  "branch": "Два оружия",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 15
+   }
+  ],
+  "needs_text": "Ловк 15",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/two-weapon-fighting-combat"
+ },
+ "improved_two_weapon_fighting": {
+  "num": "106",
+  "new": true,
+  "branch": "Два оружия",
+  "depth": 1,
+  "parents": [
+   "two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 17
+   },
+   {
+    "kind": "feat",
+    "id": "two_weapon_fighting"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Ловк 17, Бой двумя руками, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-two-weapon-fighting-combat"
+ },
+ "greater_two_weapon_fighting": {
+  "num": "107",
+  "new": true,
+  "branch": "Два оружия",
+  "depth": 2,
+  "parents": [
+   "improved_two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 19
+   },
+   {
+    "kind": "feat",
+    "id": "improved_two_weapon_fighting"
+   },
+   {
+    "kind": "bab",
+    "value": 11
+   }
+  ],
+  "needs_text": "Ловк 19, Бой двумя руками II, ББА 11",
+  "price": 200,
+  "url": null
+ },
+ "improved_shield_bash": {
+  "num": "108",
+  "new": true,
+  "branch": "Удар щитом",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "group",
+    "text": "ступень тренировки «Владение щитами»"
+   }
+  ],
+  "needs_text": "Владение щитами",
+  "price": 200,
+  "url": null
+ },
+ "shield_slam": {
+  "num": "109",
+  "new": true,
+  "branch": "Удар щитом",
+  "depth": 1,
+  "parents": [
+   "improved_shield_bash",
+   "two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_shield_bash"
+   },
+   {
+    "kind": "feat",
+    "id": "two_weapon_fighting"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Улучшенный удар щитом, Бой двумя оружиями, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/shield-slam-combat"
+ },
+ "shield_master": {
+  "num": "110",
+  "new": true,
+  "branch": "Удар щитом",
+  "depth": 2,
+  "parents": [
+   "shield_slam",
+   "two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "shield_slam"
+   },
+   {
+    "kind": "feat",
+    "id": "two_weapon_fighting"
+   },
+   {
+    "kind": "bab",
+    "value": 11
+   }
+  ],
+  "needs_text": "Улучшенный удар щитом II, Бой двумя оружиями, ББА 11",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/shield-master-combat"
+ },
+ "shield_snag": {
+  "num": "111",
+  "new": true,
+  "branch": "Удар щитом",
+  "depth": 1,
+  "parents": [
+   "improved_shield_bash",
+   "two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_shield_bash"
+   },
+   {
+    "kind": "feat",
+    "id": "two_weapon_fighting"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Улучшенный удар щитом, Бой двумя оружиями, ББА 6",
+  "price": 200,
+  "url": null
+ },
+ "bashing_finish": {
+  "num": "112",
+  "new": true,
+  "branch": "Удар щитом",
+  "depth": 3,
+  "parents": [
+   "shield_master"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "shield_master"
+   }
+  ],
+  "needs_text": "Мастер щита",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/bashing-finish-combat"
+ },
+ "hammer_the_gap": {
+  "num": "113",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/hammer-the-gap-combat"
+ },
+ "quick_draw": {
+  "num": "114",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "bab",
+    "value": 1
+   }
+  ],
+  "needs_text": "ББА 1",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/quick-draw-combat"
+ },
+ "improved_disarm": {
+  "num": "115",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 1,
+  "parents": [
+   "combat_expertise"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "int",
+    "value": 13
+   },
+   {
+    "kind": "feat",
+    "id": "combat_expertise"
+   }
+  ],
+  "needs_text": "Инт 13, боевая экспертность",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-disarm-combat"
+ },
+ "break_guard": {
+  "num": "116",
+  "new": true,
+  "branch": "Два оружия",
+  "depth": 2,
+  "parents": [
+   "improved_disarm",
+   "two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_disarm"
+   },
+   {
+    "kind": "feat",
+    "id": "two_weapon_fighting"
+   }
+  ],
+  "needs_text": "Улучшенное обезоруживание, Бой двумя оружиями",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/break-guard-combat"
+ },
+ "double_slice": {
+  "num": "117",
+  "new": true,
+  "branch": "Два оружия",
+  "depth": 1,
+  "parents": [
+   "two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "two_weapon_fighting"
+   }
+  ],
+  "needs_text": "Бой двумя оружиями",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/double-slice-combat"
+ },
+ "two_weapon_rend": {
+  "num": "118",
+  "new": true,
+  "branch": "Два оружия",
+  "depth": 2,
+  "parents": [
+   "double_slice",
+   "improved_two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 17
+   },
+   {
+    "kind": "feat",
+    "id": "double_slice"
+   },
+   {
+    "kind": "feat",
+    "id": "improved_two_weapon_fighting"
+   }
+  ],
+  "needs_text": "Ловк 17, Двойной разрез, Бой двумя оружиями II",
+  "price": 200,
+  "url": null
+ },
+ "two_weapon_feint": {
+  "num": "119",
+  "new": true,
+  "branch": "Два оружия",
+  "depth": 1,
+  "parents": [
+   "combat_expertise",
+   "two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "combat_expertise"
+   },
+   {
+    "kind": "feat",
+    "id": "two_weapon_fighting"
+   }
+  ],
+  "needs_text": "Боевая экспертность, Бой двумя оружиями",
+  "price": 200,
+  "url": null
+ },
+ "improved_two_weapon_feint": {
+  "num": "120",
+  "new": true,
+  "branch": "Два оружия",
+  "depth": 2,
+  "parents": [
+   "combat_expertise",
+   "improved_two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "combat_expertise"
+   },
+   {
+    "kind": "feat",
+    "id": "improved_two_weapon_fighting"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Боевая экспертность, Бой двумя оружиями II, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-two-weapon-feint-combat"
+ },
+ "two_weapon_defense": {
+  "num": "121",
+  "new": true,
+  "branch": "Два оружия",
+  "depth": 1,
+  "parents": [
+   "two_weapon_fighting"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "two_weapon_fighting"
+   }
+  ],
+  "needs_text": "Бой двумя оружиями",
+  "price": 200,
+  "url": null
+ },
+ "death_from_above": {
+  "num": "124",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/death-from-above-combat"
+ },
+ "quick_stow": {
+  "num": "125",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 1,
+  "parents": [
+   "quick_draw"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "quick_draw"
+   }
+  ],
+  "needs_text": "Быстрое выхватывание",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/quick-stow-combat"
+ },
+ "improved_bull_rush": {
+  "num": "126",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 1,
+  "parents": [
+   "power_attack"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "power_attack"
+   }
+  ],
+  "needs_text": "Мощная атака",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-bull-rush-combat"
+ },
+ "bull_rush_strike": {
+  "num": "127",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_bull_rush"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_bull_rush"
+   },
+   {
+    "kind": "bab",
+    "value": 9
+   }
+  ],
+  "needs_text": "Улучшенный таран, ББА 9",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/bull-rush-strike-combat"
+ },
+ "greater_bull_rush": {
+  "num": "128",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_bull_rush"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_bull_rush"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Улучшенный таран, ББА 6",
+  "price": 200,
+  "url": null
+ },
+ "improved_drag": {
+  "num": "129",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 1,
+  "parents": [
+   "power_attack"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "power_attack"
+   }
+  ],
+  "needs_text": "Мощная атака",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-drag-combat"
+ },
+ "greater_drag": {
+  "num": "130",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_drag"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_drag"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Тягач / Улучшенное утаскивание, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/greater-drag-combat"
+ },
+ "improved_overrun": {
+  "num": "131",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 1,
+  "parents": [
+   "power_attack"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "power_attack"
+   }
+  ],
+  "needs_text": "Мощная атака",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-overrun-combat"
+ },
+ "greater_overrun": {
+  "num": "132",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_overrun"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_overrun"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Улучшенное набег I, ББА 6",
+  "price": 200,
+  "url": null
+ },
+ "charge_through": {
+  "num": "133",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_overrun"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_overrun"
+   }
+  ],
+  "needs_text": "Улучшенное набег",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/charge-through-combat"
+ },
+ "elephant_stomp": {
+  "num": "134",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_overrun"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_overrun"
+   }
+  ],
+  "needs_text": "Улучшенное набег",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/elephant-stomp-combat"
+ },
+ "ki_throw": {
+  "num": "135",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_trip"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_trip"
+   },
+   {
+    "kind": "group",
+    "text": "оружейная группа «Контактное»"
+   }
+  ],
+  "needs_text": "Улучшенная подсечка, Контактное",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/ki-throw-combat"
+ },
+ "improved_ki_throw": {
+  "num": "136",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 3,
+  "parents": [
+   "improved_bull_rush",
+   "ki_throw"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_bull_rush"
+   },
+   {
+    "kind": "feat",
+    "id": "ki_throw"
+   }
+  ],
+  "needs_text": "Улучшенный таран, Бросок через плечо",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-ki-throw-combat"
+ },
+ "improved_sunder": {
+  "num": "137",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 1,
+  "parents": [
+   "power_attack"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "power_attack"
+   }
+  ],
+  "needs_text": "Мощная атака",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-sunder-combat"
+ },
+ "greater_sunder": {
+  "num": "138",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_sunder"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_sunder"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Улучшенное разрушение I, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/greater-sunder-combat"
+ },
+ "sundering_strike": {
+  "num": "139",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_sunder"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_sunder"
+   },
+   {
+    "kind": "bab",
+    "value": 9
+   }
+  ],
+  "needs_text": "Улучшенное разрушение I, ББА 9",
+  "price": 200,
+  "url": null
+ },
+ "pushing_assault": {
+  "num": "140",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 1,
+  "parents": [
+   "power_attack"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "str",
+    "value": 15
+   },
+   {
+    "kind": "feat",
+    "id": "power_attack"
+   }
+  ],
+  "needs_text": "Сила 15, Мощная атака",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/pushing-assault-combat"
+ },
+ "shield_of_swings": {
+  "num": "141",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 1,
+  "parents": [
+   "power_attack"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "power_attack"
+   }
+  ],
+  "needs_text": "Мощная атака",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/shield-of-swings-combat"
+ },
+ "vital_strike": {
+  "num": "142",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/vital-strike-combat"
+ },
+ "defensive_weapon_training": {
+  "num": "143",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "bab",
+    "value": 5
+   },
+   {
+    "kind": "stat",
+    "id": "int",
+    "value": 13
+   }
+  ],
+  "needs_text": "ББА 5, Инт 13",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/defensive-weapon-training-combat"
+ },
+ "devastating_strike": {
+  "num": "144",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 1,
+  "parents": [
+   "vital_strike"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "vital_strike"
+   },
+   {
+    "kind": "bab",
+    "value": 9
+   }
+  ],
+  "needs_text": "Роковой удар, ББА 9",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/devastating-strike-combat"
+ },
+ "improved_vital_strike": {
+  "num": "145",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 1,
+  "parents": [
+   "vital_strike"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "vital_strike"
+   },
+   {
+    "kind": "bab",
+    "value": 11
+   }
+  ],
+  "needs_text": "Роковой удар I, ББА 11",
+  "price": 200,
+  "url": null
+ },
+ "greater_vital_strike": {
+  "num": "146",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 2,
+  "parents": [
+   "improved_vital_strike"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_vital_strike"
+   },
+   {
+    "kind": "bab",
+    "value": 16
+   }
+  ],
+  "needs_text": "Роковой удар II, ББА 16",
+  "price": 200,
+  "url": null
+ },
+ "critical_focus": {
+  "num": "147",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "bab",
+    "value": 9
+   }
+  ],
+  "needs_text": "ББА 9",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/critical-focus-combat"
+ },
+ "accursed_critical": {
+  "num": "148",
+  "new": true,
+  "branch": "Магия и класс",
+  "depth": 1,
+  "parents": [
+   "critical_focus"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "critical_focus"
+   },
+   {
+    "kind": "level",
+    "value": 9,
+    "of": "caster"
+   },
+   {
+    "kind": "text",
+    "text": "есть «Проклятие» или «Великое проклятие»"
+   }
+  ],
+  "needs_text": "Требования",
+  "price": 200,
+  "url": null
+ },
+ "improved_grapple": {
+  "num": "149",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 13
+   },
+   {
+    "kind": "group",
+    "text": "оружейная группа «Контактное»"
+   }
+  ],
+  "needs_text": "Ловкость 13, Контактное",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-grapple-combat"
+ },
+ "binding_throw": {
+  "num": "150",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 4,
+  "parents": [
+   "improved_ki_throw"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_ki_throw"
+   }
+  ],
+  "needs_text": "Бросок через плечо II",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/binding-throw-combat"
+ },
+ "stunning_fist": {
+  "num": "151",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "dex",
+    "value": 13
+   },
+   {
+    "kind": "stat",
+    "id": "wis",
+    "value": 13
+   },
+   {
+    "kind": "bab",
+    "value": 8
+   },
+   {
+    "kind": "group",
+    "text": "оружейная группа «Контактное»"
+   }
+  ],
+  "needs_text": "Лов 13, Муд 13, ББА 8, Контактное",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/stunning-fist-combat"
+ },
+ "improved_devastating_strike": {
+  "num": "152",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 2,
+  "parents": [
+   "devastating_strike"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "devastating_strike"
+   },
+   {
+    "kind": "bab",
+    "value": 13
+   }
+  ],
+  "needs_text": "Разрушительный удар, ББА 13",
+  "price": 200,
+  "url": null
+ },
+ "improved_dirty_trick": {
+  "num": "153",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 1,
+  "parents": [
+   "combat_expertise"
+  ],
+  "reqs": [
+   {
+    "kind": "stat",
+    "id": "int",
+    "value": 13
+   },
+   {
+    "kind": "feat",
+    "id": "combat_expertise"
+   }
+  ],
+  "needs_text": "Инт 13, боевая экспертность",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-dirty-trick-combat"
+ },
+ "greater_dirty_trick": {
+  "num": "154",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_dirty_trick"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_dirty_trick"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Улучшенный грязный трюк, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/greater-dirty-trick-combat"
+ },
+ "greater_disarm": {
+  "num": "156",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 2,
+  "parents": [
+   "improved_disarm"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_disarm"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Улучшенное обезоруживание, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/greater-disarm-combat"
+ },
+ "deceptive_exchange": {
+  "num": "158",
+  "new": true,
+  "branch": "Финт и отвлечение",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "Улучшенный финт",
+  "price": 200,
+  "url": null
+ },
+ "disengaging_feint": {
+  "num": "159",
+  "new": true,
+  "branch": "Финт и отвлечение",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "Улучшенный финт",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/disengaging-feint-combat"
+ },
+ "disengaging_flourish": {
+  "num": "160",
+  "new": true,
+  "branch": "Финт и отвлечение",
+  "depth": 1,
+  "parents": [
+   "disengaging_feint"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "disengaging_feint"
+   }
+  ],
+  "needs_text": "Отвлечение",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/disengaging-flourish-combat"
+ },
+ "disengaging_shot": {
+  "num": "161",
+  "new": true,
+  "branch": "Финт и отвлечение",
+  "depth": 2,
+  "parents": [
+   "disengaging_flourish",
+   "mobility"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "disengaging_flourish"
+   },
+   {
+    "kind": "feat",
+    "id": "mobility"
+   }
+  ],
+  "needs_text": "Отвлечение II, Мобильность",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/disengaging-shot-combat"
+ },
+ "passing_trick": {
+  "num": "163",
+  "new": true,
+  "branch": "Финт и отвлечение",
+  "depth": 2,
+  "parents": [
+   "mobility"
+  ],
+  "reqs": [
+   {
+    "kind": "text",
+    "text": "размер: Малый или меньше"
+   },
+   {
+    "kind": "feat",
+    "id": "mobility"
+   }
+  ],
+  "needs_text": "Размер: Малый или меньше, Мобильность, Улучшенный финт",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/passing-trick-combat"
+ },
+ "improved_critical": {
+  "num": "165",
+  "new": true,
+  "branch": "Оружие, удары, криты",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "group",
+    "text": "оружейная группа"
+   },
+   {
+    "kind": "bab",
+    "value": 8
+   }
+  ],
+  "needs_text": "Оружейная группа, ББА 8",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/improved-critical-combat-"
+ },
+ "obratnyy_prizyv_prizyvatel": {
+  "num": "166",
+  "new": true,
+  "branch": "Магия и класс",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "text",
+    "text": "класс: призыватель"
+   },
+   {
+    "kind": "level",
+    "value": 3,
+    "of": "caster"
+   }
+  ],
+  "needs_text": "Призыватель, Ур.Заклинателя 3",
+  "price": 200,
+  "url": null
+ },
+ "obratnyy_prizyv_obshchee": {
+  "num": "167",
+  "new": true,
+  "branch": "Магия и класс",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "level",
+    "value": 3,
+    "of": "caster"
+   }
+  ],
+  "needs_text": "Ур.Заклинателя 3",
+  "price": 200,
+  "url": null
+ },
+ "gorkiy_opyt": {
+  "num": "168",
+  "new": true,
+  "branch": "Магия и класс",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "text",
+    "text": "есть книга заклинаний"
+   }
+  ],
+  "needs_text": "Книга заклинаний",
+  "price": 200,
+  "url": null
+ },
+ "nenavidyashchiy_krit": {
+  "num": "172",
+  "new": true,
+  "branch": "Магия и класс",
+  "depth": 0,
+  "parents": [],
+  "reqs": [
+   {
+    "kind": "level",
+    "value": 4,
+    "of": "class:проклятый"
+   }
+  ],
+  "needs_text": "Класс: проклятый 4",
+  "price": 200,
+  "url": null
+ },
+ "welcome_pain": {
+  "num": "173",
+  "new": true,
+  "branch": "Магия и класс",
+  "depth": 1,
+  "parents": [
+   "iron_will"
+  ],
+  "reqs": [
+   {
+    "kind": "text",
+    "text": "жрец злого бога"
+   },
+   {
+    "kind": "feat",
+    "id": "iron_will"
+   }
+  ],
+  "needs_text": "Жрец злого бога, Железная воля",
+  "price": 200,
+  "url": null
+ },
+ "krepkiy_dukh": {
+  "num": "174",
+  "new": true,
+  "branch": "Магия и класс",
+  "depth": 1,
+  "parents": [
+   "iron_will",
+   "great_fortitude"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "iron_will",
+    "or_id": [
+     "great_fortitude"
+    ]
+   }
+  ],
+  "needs_text": "Железная воля или Великая стойкость",
+  "price": 200,
+  "url": null
+ },
+ "greater_grapple": {
+  "num": "175",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 1,
+  "parents": [
+   "improved_grapple"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "improved_grapple"
+   },
+   {
+    "kind": "bab",
+    "value": 6
+   }
+  ],
+  "needs_text": "Улучшенный захват, ББА 6",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/greater-grapple-combat"
+ },
+ "defensive_combat_training": {
+  "num": "176",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 0,
+  "parents": [],
+  "reqs": [],
+  "needs_text": "",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/defensive-combat-training-combat"
+ },
+ "zashchitnaya_boevaya_podgotovka_ii": {
+  "num": "177",
+  "new": true,
+  "branch": "Манёвры и рукопашная",
+  "depth": 1,
+  "parents": [
+   "defensive_combat_training"
+  ],
+  "reqs": [
+   {
+    "kind": "feat",
+    "id": "defensive_combat_training"
+   }
+  ],
+  "needs_text": "Защитная Боевая Подготовка",
+  "price": 200,
+  "url": "https://www.d20pfsrd.com/feats/combat-feats/advanced-defensive-combat-training-combat-faction"
+ }
+}

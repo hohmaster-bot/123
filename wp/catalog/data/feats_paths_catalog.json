@@ -1,0 +1,205 @@
+{
+ "paths": [
+  {
+   "name": "Двуручная мощь",
+   "mark": "[моё]",
+   "why": "мощная атака, разрубание по толпе, сильный одиночный удар",
+   "feats": [
+    "power_attack",
+    "improved_bull_rush",
+    "greater_bull_rush",
+    "cleave",
+    "great_cleave",
+    "cleaving_finish",
+    "improved_cleaving_finish",
+    "pushing_assault",
+    "vital_strike",
+    "improved_vital_strike"
+   ],
+   "price_max_total": 2850
+  },
+  {
+   "name": "Два оружия",
+   "mark": "[моё]",
+   "why": "больше атак второй рукой и полная Сила на ней",
+   "feats": [
+    "two_weapon_fighting",
+    "double_slice",
+    "improved_two_weapon_fighting",
+    "two_weapon_defense",
+    "two_weapon_rend",
+    "greater_two_weapon_fighting"
+   ],
+   "price_max_total": 1800
+  },
+  {
+   "name": "Лучник",
+   "mark": "[моё]",
+   "why": "сначала точность, потом количество стрел и пробитие укрытий",
+   "feats": [
+    "point_blank_shot",
+    "precise_shot",
+    "rapid_shot",
+    "deadly_aim",
+    "clustered_shots",
+    "manyshot",
+    "improved_precise_shot",
+    "pinpoint_targeting"
+   ],
+   "price_max_total": 2400
+  },
+  {
+   "name": "Метатель",
+   "mark": "[моё]",
+   "why": "метание без провокаций, с разбега и на дальность",
+   "feats": [
+    "dodge",
+    "close_quarters_thrower",
+    "point_blank_shot",
+    "precise_shot",
+    "charging_hurler",
+    "improved_charging_hurler",
+    "rapid_shot",
+    "far_shot",
+    "lob_shot"
+   ],
+   "price_max_total": 2300
+  },
+  {
+   "name": "Щитоносец",
+   "mark": "[моё]",
+   "why": "щит как защита и как второе оружие",
+   "feats": [
+    "shield_focus",
+    "greater_shield_focus",
+    "improved_shield_bash",
+    "two_weapon_fighting",
+    "shield_slam",
+    "shield_master",
+    "bashing_finish",
+    "shield_specialization",
+    "greater_shield_specialization"
+   ],
+   "price_max_total": 2600
+  },
+  {
+   "name": "Всадник",
+   "mark": "[моё]",
+   "why": "отводить удары от скакуна и бить в разгоне",
+   "feats": [
+    "mounted_combat",
+    "mounted_archery",
+    "ride_by_attack",
+    "spirited_charge",
+    "trample",
+    "indomitable_mount",
+    "power_attack",
+    "improved_bull_rush",
+    "unseat"
+   ],
+   "price_max_total": 2400
+  },
+  {
+   "name": "Мастер манёвров",
+   "mark": "[моё]",
+   "why": "сбивать, обезоруживать и бросать противников",
+   "feats": [
+    "combat_expertise",
+    "improved_trip",
+    "fury_s_fall",
+    "improved_disarm",
+    "greater_disarm",
+    "power_attack",
+    "improved_bull_rush",
+    "greater_bull_rush",
+    "ki_throw",
+    "improved_ki_throw",
+    "binding_throw"
+   ],
+   "price_max_total": 3050
+  },
+  {
+   "name": "Критовик",
+   "mark": "[моё]",
+   "why": "расширить крит, чаще подтверждать и бить сериями",
+   "feats": [
+    "two_weapon_fighting",
+    "improved_two_weapon_fighting",
+    "critical_focus",
+    "improved_critical",
+    "hammer_the_gap",
+    "combat_expertise",
+    "improved_trip",
+    "tripping_strike"
+   ],
+   "price_max_total": 2200
+  },
+  {
+   "name": "Подвижный боец",
+   "mark": "[моё]",
+   "why": "бить и уходить, не отпускать врага",
+   "feats": [
+    "dodge",
+    "mobility",
+    "spring_attack",
+    "combat_expertise",
+    "whirlwind_attack",
+    "step_up",
+    "following_step",
+    "step_up_and_strike"
+   ],
+   "price_max_total": 2150
+  },
+  {
+   "name": "Защитник",
+   "mark": "[моё]",
+   "why": "держать удар и прикрывать соседей",
+   "feats": [
+    "dodge",
+    "mobility",
+    "combat_expertise",
+    "combat_reflexes",
+    "bodyguard",
+    "in_harm_s_way",
+    "toughness",
+    "great_fortitude",
+    "iron_will"
+   ],
+   "price_max_total": 2050
+  },
+  {
+   "name": "Тактика и поддержка",
+   "mark": "[моё]",
+   "why": "помогать союзникам и фланкировать вдвоём",
+   "feats": [
+    "improved_initiative",
+    "combat_expertise",
+    "gang_up",
+    "team_up",
+    "swift_aid",
+    "combat_reflexes",
+    "bodyguard",
+    "pin_down"
+   ],
+   "price_max_total": 2000
+  },
+  {
+   "name": "Живучесть",
+   "mark": "[моё]",
+   "why": "больше хитов и надёжные спасброски",
+   "feats": [
+    "toughness",
+    "endurance",
+    "diehard",
+    "fast_healer",
+    "great_fortitude",
+    "improved_great_fortitude",
+    "iron_will",
+    "improved_iron_will",
+    "lightning_reflexes",
+    "improved_lightning_reflexes"
+   ],
+   "price_max_total": 2300
+  }
+ ]
+}

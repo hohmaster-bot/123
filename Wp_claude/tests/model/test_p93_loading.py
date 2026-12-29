@@ -93,17 +93,17 @@ def _():
     return tuple(out + [s.character.items[-1].unloaded])
 
 
-@S.case("needs", "Rapid Reload without a trained group warns and is taken; with the group it says nothing", (True, True, False))
+@S.case("needs", "Rapid Reload without a trained group warns and is taken for 50 more (queue task 60: a need that is not met): 250; with the group 200 and it says nothing", (True, True, False))
 def _():
     s = hero("godbound", "light_crossbow")
     entry = next(e for e in cs.load_shipped("feats").entries if e["id"] == "rapid_reload")
     s.character = replace(s.character, training=1000)
     r = do(s, "catalog_buy", kind="feats", entry=entry)
-    out = [any(w[0] == "feat_needs" for w in r.info.get("warnings", ())), s.character.training == 800]
+    out = [any(w[0] == "feat_needs" for w in r.info.get("warnings", ())), s.character.training == 750]
     s.undo()
     do(s, "catalog_add", **ui_data.take_params(s, "weapon_groups", "gb_crossbows"))
     r = do(s, "catalog_buy", kind="feats", entry=entry)
-    return tuple(out + ["warnings" in r.info])
+    return tuple(out + ["warnings" in r.info or s.character.training != 800])
 
 
 @S.case("point-blank", "Point Blank Shot: +1 to hit and +1 damage with the crossbow while it is on, nothing with a club in the hand; it stays on",

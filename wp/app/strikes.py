@@ -69,7 +69,7 @@ def apart(session):
 
 # ------------------------------------------------------------------ the rows of one attack
 def _hit(row, maneuver="", free=False):
-    return Hit(row, stk.Target(row["type"], row["group"], row.get("wkind", ""), maneuver, free))
+    return Hit(row, stk.Target(row["type"], row["group"], row.get("wkind", ""), maneuver, free, row.get("grip", "")))
 
 
 def aimed(tr, session, rows):
@@ -396,6 +396,7 @@ def ticks(tr, session, moment):
         for s in stk.switches(ch, moment.then):
             if stk.unfit(moment.then, s, moment.hits[0].target):
                 continue
+            s = stk.held(s, moment.hits[0].target)
             why, name = why_words(tr, moment.then, s, stk.grey(ch, moment.then, s)), s.name
             if stk.addon(s) and not stk.number(s, "hit"):
                 name = "%s: %s" % (tr("strike.addon"), s.name)

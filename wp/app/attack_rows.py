@@ -38,6 +38,7 @@ from wp.model.cache import cached
 
 UNARMED = rec.UNARMED
 SMALL = "small"
+LIGHT = "light"
 KEY = "source."
 
 
@@ -108,6 +109,15 @@ def _switched(ch, row, maneuver=""):
                 hit_lines=row["hit_lines"] + tuple(("bonuses", n, (name,)) for name, n in more)) if more else row
 
 
+def _grip(record, item):
+    """How a switch that asks about the grip sees it (strike.held): both hands, a light weapon or the other hand, else one hand."""
+    if record is None:
+        return ""
+    if record.grip == av.TWO and item is not None:
+        return av.TWO
+    return LIGHT if record.grip == av.OFF or item is not None and item.finesse else ""
+
+
 def attack_row(ch, a, maneuver=""):
     return _switched(ch, _attack_row(ch, a), maneuver)
 
@@ -121,6 +131,7 @@ def _attack_row(ch, a):
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
             "group": a.group, "wkind": item.wkind if item is not None else a.weapon, "unqualified": bool(av.qualification(ch, record, item)) if record is not None else False,
             "way": _way(ch, item, a.group), "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
+            "grip": _grip(record, item),
             "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a, spc.die_kind(ch, record, seen)),
             "marks": damage_marks(ch), "types": tuple(a.types),           # package 73: the types of the own dice and the parts of every source
             "parts": tuple(_part(ch, p) for p in a.parts), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
@@ -144,7 +155,7 @@ def attack_rows(ch):
         if row["twf"] and a.available:
             pair = twf.combination(ch, a.record)
             said = {"pair": (pair.light_name, pair.main_penalty, pair.off_penalty, pair.full)}      # package 87B: why
-            out += [dict(attack_row(ch, pair.main), **said), dict(attack_row(ch, pair.off), kind="off", twf=None, **said)]
+            out += [dict(attack_row(ch, pair.main), **said), dict(attack_row(ch, pair.off), kind="off", grip=LIGHT, twf=None, **said)]
         else:
             out.append(row)
     return tuple(out)

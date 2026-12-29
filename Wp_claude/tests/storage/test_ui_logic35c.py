@@ -50,8 +50,8 @@ def _catalogs():
         ui_data.profile_field_range("classic", "quick_cells"), ui_data.background_path(s)
 
 
-S.case("r-ui-data", "D25: the catalog browser reads the data (5 shipped feats, pkg 37); setting ranges 12-48 (package 67, addendum 1 item 8: was 6-48), quick cells "
-       "4-24 (package 74); no background picture by default (package 54: + 9 classic metamagic feats = 14; package 55: + Gramotnost' = 15; package 87B: + the feat of the materials = 16; package 93: + 2 = 18)", (True, 18, "shipped", (12, 48), (4, 24), ""))(_catalogs)
+S.case("r-ui-data", "D25: the catalog browser reads the data (queue task 60: + 150 feats = 168; 5 shipped feats, pkg 37); setting ranges 12-48 (package 67, addendum 1 item 8: was 6-48), quick cells "
+       "4-24 (package 74); no background picture by default (package 54: + 9 classic metamagic feats = 14; package 55: + Gramotnost' = 15; package 87B: + the feat of the materials = 16; package 93: + 2 = 18)", (True, 168, "shipped", (12, 48), (4, 24), ""))(_catalogs)
 
 if __name__ == "__main__":
     try:
