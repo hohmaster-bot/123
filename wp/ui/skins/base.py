@@ -320,7 +320,9 @@ class Skin:
         p.save()
         p.setRenderHint(QPainter.Antialiasing)
         r = QRectF(rect)
-        self.medal(p, r.center().x(), r.center().y(), r.height() / 2 - 1.5)
+        x, y, side = r.center().x(), r.center().y(), r.height() / 2 - 1.5
+        self.medal(p, x, y, side)
+        self.pointer(p, x, y, side)
         p.restore()
 
     def medal(self, p, x, y, r):

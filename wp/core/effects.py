@@ -185,8 +185,7 @@ class Status:
     held_kept: bool = True
     tags: Tuple[str, ...] = ()         # package 38: free tags ("bleeding"): the condition status_tag:<tag>
     refresh_on_reuse: bool = False     # package 44 (Q286): used again while active -> the full duration again, no stack
-    # package 56 (owner 2026-12-08, the status window): what kind of status, the escape DC, the aftermath, own source
-    kind: str = ""                     # "" / "buff" / "debuff" / "timer" ("prosto tajmer": no effects, rounds only)
+    kind: str = ""                     # package 56, the status window: "" / "buff" / "debuff" / "timer" ("prosto tajmer": no effects, rounds only)
     escape_dc: str = ""                # text: an ability ("Sila") or a number / formula ("15"); shown, never rolled
     aftermath: str = ""                # a status id applied when this one ENDS (by the tick or by hand); "" = none
     aftermath_ask: bool = False        # False = applied automatically; True = a reminder with an "apply" button
@@ -205,6 +204,7 @@ class Status:
     # ("Ne snimaetsya dlinnym otdykhom"); an until-ended status is never touched by the long rest
     keep_on_long_rest: bool = False
     source_kind: str = ""              # package 72: the source kind of a catalog status (wp/model/status_kinds.py)
+    tone: str = ""                     # package 100 (Q712): good / bad / neutral; "" = by its kind (status_kinds.tone_of)
 
     def __post_init__(self):
         freeze_fields(self, ("per_tick_restore", "strike"))     # read-only (package 16 A7)

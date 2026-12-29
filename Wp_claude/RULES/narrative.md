@@ -81,6 +81,10 @@
 - Buying a level with comfort: +1 level for 3 comfort (drives.buy_up_cost), -1 level for 2 comfort
   (drives.buy_down_cost); the level stays 0-5 (out_of_range); not enough comfort -> not_enough_comfort. In edit mode
   the level changes for free (edit_drive).
+- [OWNER 29 Dec 2026, queue task 80] All ten types are always shown, a type without a record stands at level 0. A press on a digit goes straight
+  to that level (`drive_to_level`): every step is paid (3 up, 2 down), one command, one undo; not enough comfort = refused, nothing is spent.
+  The editor mode is free. Tests: 0 to 2 with 6 comfort -> level 2, comfort 0; with 5 -> refused; 4 to 2 costs 4.
+- The quest of a drive that is taken or closed also stands among the quests of the tab "Narrative": one record, two places.
 - Attention at the end of cycle is unchanged: 1 + one per level multiple of 3 + 1 per drive at 4+.
 - Tests: level 7 and two drives at 4+ -> 5 attention; level 3 with a taken quest -> the end-of-cycle reminder, closed
   -> none; level 1 -> no flags; level 2 without a principle -> principle missing; level 4 without a quest -> quest

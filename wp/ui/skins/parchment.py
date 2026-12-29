@@ -8,16 +8,48 @@ from PySide6.QtGui import QPainterPath
 
 from wp.ui.skins import textures
 from wp.ui.skins.base import Skin, circle, polygon, rounded
+from wp.ui.skins.signs import Signs
 
 SEED = 100                             # the same block always has the same edge
 STEP = 4.5                             # px between two points of the torn edge
 FAR = 4.0                              # px: the edge never comes further in
 
 
-class Parchment(Skin):
+class Parchment(Signs, Skin):
     TITLE = "Marck Script"
     COLORS = {"mag": "#ffc068", "magi": "#b4560f", "night": "#1d0f0a", "inkc": "#3d2410", "red": "#6d100c", "cell0": "#f6e8c2", "cell1": "#efdcae",
               "wheel0": "#170d10", "wheel1": "#33180f"}
+
+    STATUS = {True: ("#1f5a38", "#123420", "#8fe0a8"), False: ("#6a2038", "#3a0f1f", "#ff9d94")}
+    BETWEEN, POINTER, YOU = "mag", ("#ffe2a8", "#d9822b"), "#ffe6b4"
+
+    def plate_of(self, p, path, r, top, bottom, line):
+        self.draw(p, path, self.down(r, (0, top), (1, bottom)))
+        self.light(p, path, line, 1.2, 0.8)
+
+    def line_of(self, p, x, right, y):
+        """A line of a quill from a ring to a rhombus."""
+        a, b, m = x + 9, right - 9, (x + right) / 2
+        self.draw(p, circle(x + 5, y, 2.6), None, "magi", 1.1)
+        self.draw(p, polygon(((a, y - 0.3), (m, y - 0.9), (b, y - 0.2), (b, y + 0.2), (m, y + 0.8), (a, y + 0.3))), "magi")
+        self.draw(p, polygon(((right - 4, y - 3.5), (right - 0.5, y), (right - 4, y + 3.5), (right - 7.5, y))), "magi")
+
+    def locket(self, p, x, y, r):
+        self.glow(p, x, y, r * 1.35, r * 1.35, "#ff9a2e", 0.7)
+        self.draw(p, circle(x, y, r), "night")
+        near = r * 0.74
+        self.draw(p, circle(x, y, near), self.down(QRectF(x - r, y - r, 2 * r, 2 * r), (0, "#f8ebc6"), (1, "#cfae72")))
+        return near
+
+    def locket_rim(self, p, x, y, r):
+        self.light(p, circle(x, y, r), w=1.4)
+        self.draw(p, circle(x, y, r * 0.74), None, "mag", 1)
+        for i in range(12):
+            b = math.radians(i * 30)
+            self.rune(p, x + r * 0.87 * math.cos(b), y + r * 0.87 * math.sin(b), 1.8, i + 60, "#ffdca0", 1, 0.8, i * 30 + 90)
+
+    def mark_line(self, c):
+        return self.q("inkc")
 
     def shape(self, r):
         return rounded(r, min(14.0, r.height() / 2) if r.width() > 30 else 6)

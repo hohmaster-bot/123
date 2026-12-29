@@ -29,6 +29,7 @@ from wp.model import creature_gear as cg
 from wp.model import creature_live as cl
 from wp.model import iterative as itv
 from wp.model import size_view as sv
+from wp.model import status_kinds
 from wp.model import summon_types as stt
 from wp.model.character import ABILITIES, Item
 from wp.model.summon_types import Creature, CreatureAttack, CreatureLine, CreatureSkill
@@ -243,7 +244,8 @@ def block(ch, cr):
                        "charges": None if f.usage is None else (f.usage.charges_current, f.usage.charges_max)}
                       for f in cr.feats)
     statuses = tuple({"id": s.sid, "name": s.name, "active": ef.is_effective(s), "mark": ef.mark_of(s),
-                      "rounds": s.remaining if s.active and s.duration == ef.TICKS else None, "note": s.note, "stacks": s.stacks}
+                      "rounds": s.remaining if s.active and s.duration == ef.TICKS else None, "note": s.note, "stacks": s.stacks,
+                      "tone": status_kinds.tone_of(ch, s)}
                      for s in cr.statuses)
     companion = None
     if cr.tier == stt.COMPANION:

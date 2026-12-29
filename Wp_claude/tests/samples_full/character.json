@@ -1,7 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
- "app": "2026.12.30.1",
+ "app": "2026.12.30.2",
  "character": {
   "_t": "Character",
   "level": 2,
@@ -887,16 +887,17 @@
       "duration_text": "duration_text_327",
       "nominal_rounds": 1,
       "keep_on_long_rest": true,
-      "source_kind": "source_kind_328"
+      "source_kind": "source_kind_328",
+      "tone": "tone_329"
      }
     ],
-    "text": "text_329",
-    "tier": "tier_330",
-    "tier_name": "tier_name_331",
-    "group": "group_332",
+    "text": "text_330",
+    "tier": "tier_331",
+    "tier_name": "tier_name_332",
+    "group": "group_333",
     "scores": [
      [
-      "scores_333",
+      "scores_334",
       3,
       3
      ]
@@ -904,20 +905,20 @@
     "asks": [
      {
       "_t": "TemplateAsk",
-      "key": "key_334",
-      "kind": "kind_335",
-      "name": "name_336",
-      "value": "value_337",
-      "label": "label_338",
-      "tier": "tier_339",
+      "key": "key_335",
+      "kind": "kind_336",
+      "name": "name_337",
+      "value": "value_338",
+      "label": "label_339",
+      "tier": "tier_340",
       "families": [
-       "families_340"
+       "families_341"
       ],
       "at": 1,
       "raised": 1,
       "was": 1,
       "finesse": true,
-      "ability": "ability_341",
+      "ability": "ability_342",
       "upto": 1,
       "hard": 1,
       "step": 1,
@@ -929,116 +930,116 @@
   "organisations": [
    {
     "_t": "Organisation",
-    "oid": "oid_342",
-    "name": "name_343",
-    "link": "link_344",
-    "text": "text_345",
+    "oid": "oid_343",
+    "name": "name_344",
+    "link": "link_345",
+    "text": "text_346",
     "effects": [
      {
       "_t": "Effect",
-      "target": "target_346",
+      "target": "target_347",
       "value": 1,
-      "btype": "btype_347",
-      "weapon": "weapon_348",
-      "value_source": "value_source_349",
-      "dice": "dice_350",
-      "note": "note_351",
-      "stat_mod": "stat_mod_352",
+      "btype": "btype_348",
+      "weapon": "weapon_349",
+      "value_source": "value_source_350",
+      "dice": "dice_351",
+      "note": "note_352",
+      "stat_mod": "stat_mod_353",
       "multiplier": 2.5,
-      "block_type": "block_type_353",
+      "block_type": "block_type_354",
       "block_scope": [
-       "block_scope_354"
+       "block_scope_355"
       ],
       "block_stats": [
-       "block_stats_355"
+       "block_stats_356"
       ],
       "block_actions": [
-       "block_actions_356"
+       "block_actions_357"
       ],
       "block_resources": [
-       "block_resources_357"
+       "block_resources_358"
       ],
-      "when_iterative": "when_iterative_358",
+      "when_iterative": "when_iterative_359",
       "stacks": true,
       "cells": [
-       "cells_359"
+       "cells_360"
       ],
-      "condition": "condition_360",
-      "situational": "situational_361",
-      "scope": "scope_362"
+      "condition": "condition_361",
+      "situational": "situational_362",
+      "scope": "scope_363"
      }
     ],
     "lines": [
      {
       "_t": "OrgLine",
-      "lid": "lid_363",
-      "condition": "condition_364",
-      "text": "text_365",
+      "lid": "lid_364",
+      "condition": "condition_365",
+      "text": "text_366",
       "effects": [
        {
         "_t": "Effect",
-        "target": "target_366",
+        "target": "target_367",
         "value": 1,
-        "btype": "btype_367",
-        "weapon": "weapon_368",
-        "value_source": "value_source_369",
-        "dice": "dice_370",
-        "note": "note_371",
-        "stat_mod": "stat_mod_372",
+        "btype": "btype_368",
+        "weapon": "weapon_369",
+        "value_source": "value_source_370",
+        "dice": "dice_371",
+        "note": "note_372",
+        "stat_mod": "stat_mod_373",
         "multiplier": 2.5,
-        "block_type": "block_type_373",
+        "block_type": "block_type_374",
         "block_scope": [
-         "block_scope_374"
+         "block_scope_375"
         ],
         "block_stats": [
-         "block_stats_375"
+         "block_stats_376"
         ],
         "block_actions": [
-         "block_actions_376"
+         "block_actions_377"
         ],
         "block_resources": [
-         "block_resources_377"
+         "block_resources_378"
         ],
-        "when_iterative": "when_iterative_378",
+        "when_iterative": "when_iterative_379",
         "stacks": true,
         "cells": [
-         "cells_379"
+         "cells_380"
         ],
-        "condition": "condition_380",
-        "situational": "situational_381",
-        "scope": "scope_382"
+        "condition": "condition_381",
+        "situational": "situational_382",
+        "scope": "scope_383"
        }
       ],
       "triggers": [
        {
         "_t": "Trigger",
-        "tid": "tid_383",
-        "event": "event_384",
-        "text": "text_385",
-        "action": "action_386",
-        "target": "target_387",
+        "tid": "tid_384",
+        "event": "event_385",
+        "text": "text_386",
+        "action": "action_387",
+        "target": "target_388",
         "amount": 1,
         "params": {
          "_dict": [
           [
-           "params_388",
-           "params_389"
+           "params_389",
+           "params_390"
           ]
          ]
         }
        }
       ],
-      "button": "button_390",
+      "button": "button_391",
       "amount": 1,
       "chance": 1
      }
     ],
-    "form": "form_391",
-    "color": "color_392",
+    "form": "form_392",
+    "color": "color_393",
     "ticked": [
-     "ticked_393"
+     "ticked_394"
     ],
-    "source": "source_394"
+    "source": "source_395"
    }
   ],
   "base_points_tenths": 1,
@@ -1046,7 +1047,7 @@
    {
     "_t": "PainEntry",
     "amount": 1,
-    "source": "source_395",
+    "source": "source_396",
     "permanent": true
    }
   ],
@@ -1061,60 +1062,60 @@
   "trauma": 1,
   "overload": 1,
   "absorbers": [
-   "absorbers_396"
+   "absorbers_397"
   ],
   "statuses": [
    {
     "_t": "Status",
-    "name": "name_397",
-    "sid": "sid_398",
+    "name": "name_398",
+    "sid": "sid_399",
     "effects": [
      {
       "_t": "Effect",
-      "target": "target_399",
+      "target": "target_400",
       "value": 1,
-      "btype": "btype_400",
-      "weapon": "weapon_401",
-      "value_source": "value_source_402",
-      "dice": "dice_403",
-      "note": "note_404",
-      "stat_mod": "stat_mod_405",
+      "btype": "btype_401",
+      "weapon": "weapon_402",
+      "value_source": "value_source_403",
+      "dice": "dice_404",
+      "note": "note_405",
+      "stat_mod": "stat_mod_406",
       "multiplier": 2.5,
-      "block_type": "block_type_406",
+      "block_type": "block_type_407",
       "block_scope": [
-       "block_scope_407"
+       "block_scope_408"
       ],
       "block_stats": [
-       "block_stats_408"
+       "block_stats_409"
       ],
       "block_actions": [
-       "block_actions_409"
+       "block_actions_410"
       ],
       "block_resources": [
-       "block_resources_410"
+       "block_resources_411"
       ],
-      "when_iterative": "when_iterative_411",
+      "when_iterative": "when_iterative_412",
       "stacks": true,
       "cells": [
-       "cells_412"
+       "cells_413"
       ],
-      "condition": "condition_413",
-      "situational": "situational_414",
-      "scope": "scope_415"
+      "condition": "condition_414",
+      "situational": "situational_415",
+      "scope": "scope_416"
      }
     ],
     "one_shot": [
      {
       "_t": "OneShot",
-      "resource": "resource_416",
+      "resource": "resource_417",
       "amount": 1,
-      "dice": "dice_417"
+      "dice": "dice_418"
      }
     ],
     "per_tick_hp": 1,
-    "per_tick_dice": "per_tick_dice_418",
-    "dot_type": "dot_type_419",
-    "duration": "duration_420",
+    "per_tick_dice": "per_tick_dice_419",
+    "dot_type": "dot_type_420",
+    "duration": "duration_421",
     "remaining": 1,
     "charges": {
      "_t": "Pool",
@@ -1126,7 +1127,7 @@
     "attacks": 1,
     "attacks_used": 1,
     "one_roll": true,
-    "attack_group": "attack_group_421",
+    "attack_group": "attack_group_422",
     "concentration": 1,
     "this_round": true,
     "ends_on_move": true,
@@ -1134,25 +1135,25 @@
     "strike": {
      "_dict": [
       [
-       "strike_422",
-       "strike_423"
+       "strike_423",
+       "strike_424"
       ]
      ]
     },
     "lowers_balance_cap": true,
     "temp_hp_left": 1,
     "active": false,
-    "source": "source_424",
-    "condition_tag": "condition_tag_425",
-    "source_ref": "source_ref_426",
+    "source": "source_425",
+    "condition_tag": "condition_tag_426",
+    "source_ref": "source_ref_427",
     "full_ticks": 1,
-    "charge_source": "charge_source_427",
+    "charge_source": "charge_source_428",
     "charge_per_round": 1,
     "pay_every": 1,
     "per_tick_restore": {
      "_dict": [
       [
-       "per_tick_restore_428",
+       "per_tick_restore_429",
        3
       ]
      ]
@@ -1161,23 +1162,23 @@
     "cooldown_current": 1,
     "hidden": true,
     "favorite": true,
-    "standing": "standing_429",
-    "note": "note_430",
+    "standing": "standing_430",
+    "note": "note_431",
     "stacks": 1,
     "triggers": [
      {
       "_t": "Trigger",
-      "tid": "tid_431",
-      "event": "event_432",
-      "text": "text_433",
-      "action": "action_434",
-      "target": "target_435",
+      "tid": "tid_432",
+      "event": "event_433",
+      "text": "text_434",
+      "action": "action_435",
+      "target": "target_436",
       "amount": 1,
       "params": {
        "_dict": [
         [
-         "params_436",
-         "params_437"
+         "params_437",
+         "params_438"
         ]
        ]
       }
@@ -1186,104 +1187,105 @@
     "rerolls": [
      {
       "_t": "Reroll",
-      "rrid": "rrid_438",
-      "name": "name_439",
+      "rrid": "rrid_439",
+      "name": "name_440",
       "charges_max": 2,
       "charges_current": 2,
-      "recharge": "recharge_440"
+      "recharge": "recharge_441"
      }
     ],
     "pools": [
      {
       "_t": "PoolGrant",
-      "pid": "pid_441",
-      "name": "name_442",
-      "max": "max_443",
-      "start": "start_444",
-      "restore": "restore_445",
-      "where": "where_446",
+      "pid": "pid_442",
+      "name": "name_443",
+      "max": "max_444",
+      "start": "start_445",
+      "restore": "restore_446",
+      "where": "where_447",
       "order": 1,
-      "icon": "icon_447",
+      "icon": "icon_448",
       "remind": true,
       "actions": [
        {
         "_t": "PoolAction",
-        "aid": "aid_448",
-        "name": "name_449",
-        "back_name": "back_name_450",
-        "kind": "kind_451",
-        "amount": "amount_452",
-        "source": "source_453",
-        "target": "target_454",
+        "aid": "aid_449",
+        "name": "name_450",
+        "back_name": "back_name_451",
+        "kind": "kind_452",
+        "amount": "amount_453",
+        "source": "source_454",
+        "target": "target_455",
         "ratio": 2,
         "both_ways": true,
         "cost_actions": 1,
-        "gives": "gives_455",
+        "gives": "gives_456",
         "rest": true,
-        "empties": "empties_456"
+        "empties": "empties_457"
        }
       ],
-      "combat_start": "combat_start_457",
+      "combat_start": "combat_start_458",
       "auto": [
-       "auto_458"
+       "auto_459"
       ],
       "auto_off": [
-       "auto_off_459"
+       "auto_off_460"
       ]
      }
     ],
     "natural_attacks": [
      {
       "_t": "NaturalAttack",
-      "nid": "nid_460",
-      "name": "name_461",
-      "dice": "dice_462",
-      "damage_type": "damage_type_463",
-      "extra": "extra_464",
-      "extra_type": "extra_type_465",
-      "stat": "stat_466",
+      "nid": "nid_461",
+      "name": "name_462",
+      "dice": "dice_463",
+      "damage_type": "damage_type_464",
+      "extra": "extra_465",
+      "extra_type": "extra_type_466",
+      "stat": "stat_467",
       "crit_range": 21,
       "crit_mult": 3,
-      "attack_kind": "attack_kind_467",
-      "damage_stat": "damage_stat_468",
+      "attack_kind": "attack_kind_468",
+      "damage_stat": "damage_stat_469",
       "damage_mult": 1.5,
       "keen": true,
       "finesse": true,
       "iterative_step": 1,
       "cost_reactions": 1,
       "cost_actions": 1,
-      "condition": "condition_469",
+      "condition": "condition_470",
       "with_item": true,
       "to_hit": 1,
       "cost_balance": 1,
       "per_round": 1
      }
     ],
-    "held_by": "held_by_470",
+    "held_by": "held_by_471",
     "held_kept": false,
     "tags": [
-     "tags_471"
+     "tags_472"
     ],
     "refresh_on_reuse": true,
-    "kind": "kind_472",
-    "escape_dc": "escape_dc_473",
-    "aftermath": "aftermath_474",
+    "kind": "kind_473",
+    "escape_dc": "escape_dc_474",
+    "aftermath": "aftermath_475",
     "aftermath_ask": true,
-    "own_source": "own_source_475",
+    "own_source": "own_source_476",
     "rounds_lasted": 1,
-    "aftermath_rule": "aftermath_rule_476",
+    "aftermath_rule": "aftermath_rule_477",
     "aftermath_n": 1,
-    "duration_text": "duration_text_477",
+    "duration_text": "duration_text_478",
     "nominal_rounds": 1,
     "keep_on_long_rest": true,
-    "source_kind": "source_kind_478"
+    "source_kind": "source_kind_479",
+    "tone": "tone_480"
    }
   ],
   "injuries": [
    {
     "_t": "Injury",
-    "name": "name_479",
-    "severity": "severity_480",
+    "name": "name_481",
+    "severity": "severity_482",
     "heal_rating": 1,
     "permanent": true,
     "charges": {
@@ -1291,56 +1293,56 @@
      "current": 1,
      "max": 1
     },
-    "jid": "jid_481",
+    "jid": "jid_483",
     "effects": [
      {
       "_t": "Effect",
-      "target": "target_482",
+      "target": "target_484",
       "value": 1,
-      "btype": "btype_483",
-      "weapon": "weapon_484",
-      "value_source": "value_source_485",
-      "dice": "dice_486",
-      "note": "note_487",
-      "stat_mod": "stat_mod_488",
+      "btype": "btype_485",
+      "weapon": "weapon_486",
+      "value_source": "value_source_487",
+      "dice": "dice_488",
+      "note": "note_489",
+      "stat_mod": "stat_mod_490",
       "multiplier": 2.5,
-      "block_type": "block_type_489",
+      "block_type": "block_type_491",
       "block_scope": [
-       "block_scope_490"
+       "block_scope_492"
       ],
       "block_stats": [
-       "block_stats_491"
+       "block_stats_493"
       ],
       "block_actions": [
-       "block_actions_492"
+       "block_actions_494"
       ],
       "block_resources": [
-       "block_resources_493"
+       "block_resources_495"
       ],
-      "when_iterative": "when_iterative_494",
+      "when_iterative": "when_iterative_496",
       "stacks": true,
       "cells": [
-       "cells_495"
+       "cells_497"
       ],
-      "condition": "condition_496",
-      "situational": "situational_497",
-      "scope": "scope_498"
+      "condition": "condition_498",
+      "situational": "situational_499",
+      "scope": "scope_500"
      }
     ],
     "triggers": [
      {
       "_t": "Trigger",
-      "tid": "tid_499",
-      "event": "event_500",
-      "text": "text_501",
-      "action": "action_502",
-      "target": "target_503",
+      "tid": "tid_501",
+      "event": "event_502",
+      "text": "text_503",
+      "action": "action_504",
+      "target": "target_505",
       "amount": 1,
       "params": {
        "_dict": [
         [
-         "params_504",
-         "params_505"
+         "params_506",
+         "params_507"
         ]
        ]
       }
@@ -1349,11 +1351,11 @@
     "rerolls": [
      {
       "_t": "Reroll",
-      "rrid": "rrid_506",
-      "name": "name_507",
+      "rrid": "rrid_508",
+      "name": "name_509",
       "charges_max": 2,
       "charges_current": 2,
-      "recharge": "recharge_508"
+      "recharge": "recharge_510"
      }
     ],
     "halved": true,
@@ -1361,7 +1363,7 @@
    }
   ],
   "injury_counter": 1,
-  "negative_state": "negative_state_509",
+  "negative_state": "negative_state_511",
   "traits": {
    "_t": "NegativeTraits",
    "diehard": true,
@@ -1378,192 +1380,192 @@
   "items": [
    {
     "_t": "Item",
-    "iid": "iid_510",
-    "name": "name_511",
-    "kind": "kind_512",
+    "iid": "iid_512",
+    "name": "name_513",
+    "kind": "kind_514",
     "equipped": true,
     "in_hands": true,
     "hands": 1,
-    "hand": "hand_513",
+    "hand": "hand_515",
     "carried": false,
     "armor": 1,
     "shield": 1,
-    "shield_type": "shield_type_514",
+    "shield_type": "shield_type_516",
     "natural": 1,
     "max_dex": 1,
     "skill_penalty": 1,
-    "armor_type": "armor_type_515",
+    "armor_type": "armor_type_517",
     "touch_bonus": 1,
     "spell_penalty_mana": 1,
     "spell_failure_pct": 1,
     "speed_penalty_ft": 1,
     "durable": true,
-    "condition_tag": "condition_tag_516",
+    "condition_tag": "condition_tag_518",
     "weight_l": 1.5,
     "quantity": 2,
     "consumable": true,
-    "on_use_status": "on_use_status_517",
+    "on_use_status": "on_use_status_519",
     "on_use": [
      {
       "_t": "OneShot",
-      "resource": "resource_518",
+      "resource": "resource_520",
       "amount": 1,
-      "dice": "dice_519"
+      "dice": "dice_521"
      }
     ],
     "throws": [
      {
       "_t": "SpellDamage",
-      "dice_count": "dice_count_520",
+      "dice_count": "dice_count_522",
       "die_size": 7,
-      "flat": "flat_521",
-      "damage_type": "damage_type_522",
-      "area": "area_523",
-      "range": "range_524",
-      "save": "save_525",
-      "save_effect": "save_effect_526",
+      "flat": "flat_523",
+      "damage_type": "damage_type_524",
+      "area": "area_525",
+      "range": "range_526",
+      "save": "save_527",
+      "save_effect": "save_effect_528",
       "dice_per": 1,
       "per_levels": 2,
       "dice_cap": 1,
-      "what": "what_527",
-      "case": "case_528",
-      "times": "times_529"
+      "what": "what_529",
+      "case": "case_530",
+      "times": "times_531"
      }
     ],
-    "aftermath": "aftermath_530",
+    "aftermath": "aftermath_532",
     "aftermath_ask": true,
-    "aftermath_rule": "aftermath_rule_531",
+    "aftermath_rule": "aftermath_rule_533",
     "aftermath_n": 1,
     "usage": {
      "_t": "Usage",
      "charges_max": 1,
      "charges_current": 1,
-     "recharge": "recharge_532",
+     "recharge": "recharge_534",
      "cooldown_rounds": 1,
      "cooldown_current": 1
     },
     "effects_off": [
      {
       "_t": "Effect",
-      "target": "target_533",
+      "target": "target_535",
       "value": 1,
-      "btype": "btype_534",
-      "weapon": "weapon_535",
-      "value_source": "value_source_536",
-      "dice": "dice_537",
-      "note": "note_538",
-      "stat_mod": "stat_mod_539",
+      "btype": "btype_536",
+      "weapon": "weapon_537",
+      "value_source": "value_source_538",
+      "dice": "dice_539",
+      "note": "note_540",
+      "stat_mod": "stat_mod_541",
       "multiplier": 2.5,
-      "block_type": "block_type_540",
+      "block_type": "block_type_542",
       "block_scope": [
-       "block_scope_541"
+       "block_scope_543"
       ],
       "block_stats": [
-       "block_stats_542"
+       "block_stats_544"
       ],
       "block_actions": [
-       "block_actions_543"
+       "block_actions_545"
       ],
       "block_resources": [
-       "block_resources_544"
+       "block_resources_546"
       ],
-      "when_iterative": "when_iterative_545",
+      "when_iterative": "when_iterative_547",
       "stacks": true,
       "cells": [
-       "cells_546"
+       "cells_548"
       ],
-      "condition": "condition_547",
-      "situational": "situational_548",
-      "scope": "scope_549"
+      "condition": "condition_549",
+      "situational": "situational_550",
+      "scope": "scope_551"
      }
     ],
     "effects_on": [
      {
       "_t": "Effect",
-      "target": "target_550",
+      "target": "target_552",
       "value": 1,
-      "btype": "btype_551",
-      "weapon": "weapon_552",
-      "value_source": "value_source_553",
-      "dice": "dice_554",
-      "note": "note_555",
-      "stat_mod": "stat_mod_556",
+      "btype": "btype_553",
+      "weapon": "weapon_554",
+      "value_source": "value_source_555",
+      "dice": "dice_556",
+      "note": "note_557",
+      "stat_mod": "stat_mod_558",
       "multiplier": 2.5,
-      "block_type": "block_type_557",
+      "block_type": "block_type_559",
       "block_scope": [
-       "block_scope_558"
+       "block_scope_560"
       ],
       "block_stats": [
-       "block_stats_559"
+       "block_stats_561"
       ],
       "block_actions": [
-       "block_actions_560"
+       "block_actions_562"
       ],
       "block_resources": [
-       "block_resources_561"
+       "block_resources_563"
       ],
-      "when_iterative": "when_iterative_562",
+      "when_iterative": "when_iterative_564",
       "stacks": true,
       "cells": [
-       "cells_563"
+       "cells_565"
       ],
-      "condition": "condition_564",
-      "situational": "situational_565",
-      "scope": "scope_566"
+      "condition": "condition_566",
+      "situational": "situational_567",
+      "scope": "scope_568"
      }
     ],
     "activated": true,
     "activation_day": 1,
     "activation_decade": 1,
-    "active_until": "active_until_567",
+    "active_until": "active_until_569",
     "groups": [
-     "groups_568"
+     "groups_570"
     ],
-    "wkind": "wkind_569",
-    "icon": "icon_570",
+    "wkind": "wkind_571",
+    "icon": "icon_572",
     "required_level": 1,
-    "qualification": "qualification_571",
+    "qualification": "qualification_573",
     "qualification_n": 1,
     "qualified": true,
     "qualification_bought": 1,
     "qualification_abilities": [
      {
       "_t": "QualificationAbility",
-      "aid": "aid_572",
-      "text": "text_573",
+      "aid": "aid_574",
+      "text": "text_575",
       "effects": [
        {
         "_t": "Effect",
-        "target": "target_574",
+        "target": "target_576",
         "value": 1,
-        "btype": "btype_575",
-        "weapon": "weapon_576",
-        "value_source": "value_source_577",
-        "dice": "dice_578",
-        "note": "note_579",
-        "stat_mod": "stat_mod_580",
+        "btype": "btype_577",
+        "weapon": "weapon_578",
+        "value_source": "value_source_579",
+        "dice": "dice_580",
+        "note": "note_581",
+        "stat_mod": "stat_mod_582",
         "multiplier": 2.5,
-        "block_type": "block_type_581",
+        "block_type": "block_type_583",
         "block_scope": [
-         "block_scope_582"
+         "block_scope_584"
         ],
         "block_stats": [
-         "block_stats_583"
+         "block_stats_585"
         ],
         "block_actions": [
-         "block_actions_584"
+         "block_actions_586"
         ],
         "block_resources": [
-         "block_resources_585"
+         "block_resources_587"
         ],
-        "when_iterative": "when_iterative_586",
+        "when_iterative": "when_iterative_588",
         "stacks": true,
         "cells": [
-         "cells_587"
+         "cells_589"
         ],
-        "condition": "condition_588",
-        "situational": "situational_589",
-        "scope": "scope_590"
+        "condition": "condition_590",
+        "situational": "situational_591",
+        "scope": "scope_592"
        }
       ],
       "level": 2
@@ -1571,30 +1573,30 @@
     ],
     "finesse": true,
     "price_sp": 1.5,
-    "damage_small": "damage_small_591",
-    "damage_medium": "damage_medium_592",
+    "damage_small": "damage_small_593",
+    "damage_medium": "damage_medium_594",
     "crit_range": 21,
     "crit_mult": 3,
     "keen": true,
     "range_ft": 1,
-    "dmg_type": "dmg_type_593",
+    "dmg_type": "dmg_type_595",
     "damage_parts": [
      {
       "_t": "SpellDamage",
-      "dice_count": "dice_count_594",
+      "dice_count": "dice_count_596",
       "die_size": 7,
-      "flat": "flat_595",
-      "damage_type": "damage_type_596",
-      "area": "area_597",
-      "range": "range_598",
-      "save": "save_599",
-      "save_effect": "save_effect_600",
+      "flat": "flat_597",
+      "damage_type": "damage_type_598",
+      "area": "area_599",
+      "range": "range_600",
+      "save": "save_601",
+      "save_effect": "save_effect_602",
       "dice_per": 1,
       "per_levels": 2,
       "dice_cap": 1,
-      "what": "what_601",
-      "case": "case_602",
-      "times": "times_603"
+      "what": "what_603",
+      "case": "case_604",
+      "times": "times_605"
      }
     ],
     "durability": 1,
@@ -1603,38 +1605,38 @@
     "enchant": 1,
     "hp_current": 1,
     "destroyed": true,
-    "damage_small2": "damage_small2_604",
-    "damage_medium2": "damage_medium2_605",
+    "damage_small2": "damage_small2_606",
+    "damage_medium2": "damage_medium2_607",
     "double": true,
     "no_parry": true,
-    "damage_text": "damage_text_606",
+    "damage_text": "damage_text_608",
     "variable": [
-     "variable_607"
+     "variable_609"
     ],
-    "attack_kind": "attack_kind_608",
-    "slot": "slot_609",
+    "attack_kind": "attack_kind_610",
+    "slot": "slot_611",
     "ilvl": 1,
     "base_slot_cost": 2,
     "mana_missing": 1,
     "base_buff": true,
-    "source": "source_610",
+    "source": "source_612",
     "tags": [
-     "tags_611"
+     "tags_613"
     ],
     "triggers": [
      {
       "_t": "Trigger",
-      "tid": "tid_612",
-      "event": "event_613",
-      "text": "text_614",
-      "action": "action_615",
-      "target": "target_616",
+      "tid": "tid_614",
+      "event": "event_615",
+      "text": "text_616",
+      "action": "action_617",
+      "target": "target_618",
       "amount": 1,
       "params": {
        "_dict": [
         [
-         "params_617",
-         "params_618"
+         "params_619",
+         "params_620"
         ]
        ]
       }
@@ -1643,91 +1645,91 @@
     "rerolls": [
      {
       "_t": "Reroll",
-      "rrid": "rrid_619",
-      "name": "name_620",
+      "rrid": "rrid_621",
+      "name": "name_622",
       "charges_max": 2,
       "charges_current": 2,
-      "recharge": "recharge_621"
+      "recharge": "recharge_623"
      }
     ],
     "pools": [
      {
       "_t": "PoolGrant",
-      "pid": "pid_622",
-      "name": "name_623",
-      "max": "max_624",
-      "start": "start_625",
-      "restore": "restore_626",
-      "where": "where_627",
+      "pid": "pid_624",
+      "name": "name_625",
+      "max": "max_626",
+      "start": "start_627",
+      "restore": "restore_628",
+      "where": "where_629",
       "order": 1,
-      "icon": "icon_628",
+      "icon": "icon_630",
       "remind": true,
       "actions": [
        {
         "_t": "PoolAction",
-        "aid": "aid_629",
-        "name": "name_630",
-        "back_name": "back_name_631",
-        "kind": "kind_632",
-        "amount": "amount_633",
-        "source": "source_634",
-        "target": "target_635",
+        "aid": "aid_631",
+        "name": "name_632",
+        "back_name": "back_name_633",
+        "kind": "kind_634",
+        "amount": "amount_635",
+        "source": "source_636",
+        "target": "target_637",
         "ratio": 2,
         "both_ways": true,
         "cost_actions": 1,
-        "gives": "gives_636",
+        "gives": "gives_638",
         "rest": true,
-        "empties": "empties_637"
+        "empties": "empties_639"
        }
       ],
-      "combat_start": "combat_start_638",
+      "combat_start": "combat_start_640",
       "auto": [
-       "auto_639"
+       "auto_641"
       ],
       "auto_off": [
-       "auto_off_640"
+       "auto_off_642"
       ]
      }
     ],
     "natural_attacks": [
      {
       "_t": "NaturalAttack",
-      "nid": "nid_641",
-      "name": "name_642",
-      "dice": "dice_643",
-      "damage_type": "damage_type_644",
-      "extra": "extra_645",
-      "extra_type": "extra_type_646",
-      "stat": "stat_647",
+      "nid": "nid_643",
+      "name": "name_644",
+      "dice": "dice_645",
+      "damage_type": "damage_type_646",
+      "extra": "extra_647",
+      "extra_type": "extra_type_648",
+      "stat": "stat_649",
       "crit_range": 21,
       "crit_mult": 3,
-      "attack_kind": "attack_kind_648",
-      "damage_stat": "damage_stat_649",
+      "attack_kind": "attack_kind_650",
+      "damage_stat": "damage_stat_651",
       "damage_mult": 1.5,
       "keen": true,
       "finesse": true,
       "iterative_step": 1,
       "cost_reactions": 1,
       "cost_actions": 1,
-      "condition": "condition_650",
+      "condition": "condition_652",
       "with_item": true,
       "to_hit": 1,
       "cost_balance": 1,
       "per_round": 1
      }
     ],
-    "brand": "brand_651",
-    "org": "org_652",
+    "brand": "brand_653",
+    "org": "org_654",
     "pouch": true,
-    "text": "text_653",
-    "requirements": "requirements_654",
+    "text": "text_655",
+    "requirements": "requirements_656",
     "requirements_met": true,
-    "worn_slot": "worn_slot_655",
+    "worn_slot": "worn_slot_657",
     "delete_when_empty": true,
-    "attack_stat": "attack_stat_656",
-    "damage_stat": "damage_stat_657",
+    "attack_stat": "attack_stat_658",
+    "damage_stat": "damage_stat_659",
     "damage_mult": 1.5,
-    "continues": "continues_658",
+    "continues": "continues_660",
     "reload": 1,
     "unloaded": true,
     "str_rating": 1,
@@ -1736,53 +1738,53 @@
     "parry_hardness": 1,
     "twf_trained": true,
     "hidden_techniques": [
-     "hidden_techniques_659"
+     "hidden_techniques_661"
     ],
     "maneuvers": [
      {
       "_t": "Maneuver",
-      "mid": "mid_660",
-      "name": "name_661",
-      "description": "description_662",
+      "mid": "mid_662",
+      "name": "name_663",
+      "description": "description_664",
       "required_tags": [
-       "required_tags_663"
+       "required_tags_665"
       ],
-      "tag_mode": "tag_mode_664",
+      "tag_mode": "tag_mode_666",
       "to_hit": 1,
       "damage": 1,
       "effects": [
        {
         "_t": "Effect",
-        "target": "target_665",
+        "target": "target_667",
         "value": 1,
-        "btype": "btype_666",
-        "weapon": "weapon_667",
-        "value_source": "value_source_668",
-        "dice": "dice_669",
-        "note": "note_670",
-        "stat_mod": "stat_mod_671",
+        "btype": "btype_668",
+        "weapon": "weapon_669",
+        "value_source": "value_source_670",
+        "dice": "dice_671",
+        "note": "note_672",
+        "stat_mod": "stat_mod_673",
         "multiplier": 2.5,
-        "block_type": "block_type_672",
+        "block_type": "block_type_674",
         "block_scope": [
-         "block_scope_673"
+         "block_scope_675"
         ],
         "block_stats": [
-         "block_stats_674"
+         "block_stats_676"
         ],
         "block_actions": [
-         "block_actions_675"
+         "block_actions_677"
         ],
         "block_resources": [
-         "block_resources_676"
+         "block_resources_678"
         ],
-        "when_iterative": "when_iterative_677",
+        "when_iterative": "when_iterative_679",
         "stacks": true,
         "cells": [
-         "cells_678"
+         "cells_680"
         ],
-        "condition": "condition_679",
-        "situational": "situational_680",
-        "scope": "scope_681"
+        "condition": "condition_681",
+        "situational": "situational_682",
+        "scope": "scope_683"
        }
       ],
       "cost_actions": 1,
@@ -1790,16 +1792,16 @@
       "cost_balance": 1,
       "cost_spirit": 1,
       "cost_reactions": 1,
-      "required_feat": "required_feat_682",
-      "condition_tag": "condition_tag_683",
+      "required_feat": "required_feat_684",
+      "condition_tag": "condition_tag_685",
       "favorite": true,
-      "source": "source_684",
-      "notes": "notes_685",
+      "source": "source_686",
+      "notes": "notes_687",
       "extra": {
        "_dict": [
         [
-         "extra_686",
-         "extra_687"
+         "extra_688",
+         "extra_689"
         ]
        ]
       },
@@ -1807,25 +1809,25 @@
        "_t": "Usage",
        "charges_max": 1,
        "charges_current": 1,
-       "recharge": "recharge_688",
+       "recharge": "recharge_690",
        "cooldown_rounds": 1,
        "cooldown_current": 1
       },
-      "required_group": "required_group_689",
+      "required_group": "required_group_691",
       "required_level": 1,
       "counts_attack": true,
       "special": {
        "_t": "Special",
-       "roll": "roll_690",
-       "with_what": "with_what_691",
+       "roll": "roll_692",
+       "with_what": "with_what_693",
        "only_kinds": [
-        "only_kinds_692"
+        "only_kinds_694"
        ],
-       "stance": "stance_693",
+       "stance": "stance_695",
        "stance_free": true,
-       "damage_mode": "damage_mode_694",
-       "extra_dice": "extra_dice_695",
-       "damage_type": "damage_type_696",
+       "damage_mode": "damage_mode_696",
+       "extra_dice": "extra_dice_697",
+       "damage_type": "damage_type_698",
        "die_steps": 1,
        "add_str": true,
        "crit_wider": 1,
@@ -1839,42 +1841,42 @@
        "extra_to_hit": 1,
        "cost_mana": 1,
        "balance_all": true,
-       "cost_pool": "cost_pool_697",
+       "cost_pool": "cost_pool_699",
        "cost_pool_amount": 1,
        "pool_all": true,
-       "give_pool": "give_pool_698",
+       "give_pool": "give_pool_700",
        "give_amount": 1,
        "give_balance": 1,
        "give_status": {
         "_dict": [
          [
-          "give_status_699",
-          "give_status_700"
+          "give_status_701",
+          "give_status_702"
          ]
         ]
        },
-       "save_kind": "save_kind_701",
-       "save_dc": "save_dc_702",
-       "text_hit": "text_hit_703",
+       "save_kind": "save_kind_703",
+       "save_dc": "save_dc_704",
+       "text_hit": "text_hit_705",
        "at_start": true,
        "give_balance_max": 1,
        "iterative_step": 1,
        "first_free": true,
        "first_free_kinds": [
-        "first_free_kinds_704"
+        "first_free_kinds_706"
        ],
        "targets": true,
        "per_use_hit": 1,
        "per_use_damage": 1,
        "auto_hit": true,
        "max_damage": true,
-       "if_text": "if_text_705",
+       "if_text": "if_text_707",
        "if_to_hit": 1,
        "if_damage": 1,
-       "only_way": "only_way_706",
-       "die_set": "die_set_707",
+       "only_way": "only_way_708",
+       "die_set": "die_set_709",
        "pair_kinds": [
-        "pair_kinds_708"
+        "pair_kinds_710"
        ],
        "pair_less": 1,
        "pair_free": true,
@@ -1886,31 +1888,31 @@
        "dice_times": 2,
        "base_dice": 1,
        "if_dice_times": 1,
-       "if_formula": "if_formula_709",
+       "if_formula": "if_formula_711",
        "damage_double": true,
        "damage_half": true,
-       "maneuver": "maneuver_710",
+       "maneuver": "maneuver_712",
        "later_to_hit": 1,
        "after": [
         {
          "_t": "After",
-         "aid": "aid_711",
-         "name": "name_712",
-         "damage": "damage_713",
+         "aid": "aid_713",
+         "name": "name_714",
+         "damage": "damage_715",
          "action_back": 1,
          "morale": 1,
          "status": {
           "_dict": [
            [
-            "status_714",
-            "status_715"
+            "status_716",
+            "status_717"
            ]
           ]
          },
-         "pays": "pays_716",
+         "pays": "pays_718",
          "again": true,
-         "says": "says_717",
-         "pool": "pool_718",
+         "says": "says_719",
+         "pool": "pool_720",
          "wear": 1,
          "breaks_at": 1
         }
@@ -1918,8 +1920,8 @@
       },
       "until_level": 1,
       "moves": true,
-      "icon": "icon_719",
-      "module": "module_720"
+      "icon": "icon_721",
+      "module": "module_722"
      }
     ],
     "maneuvers_on": true
@@ -1930,23 +1932,23 @@
     "_t": "WeaponEntry",
     "weapon": {
      "_t": "Weapon",
-     "name": "name_721",
+     "name": "name_723",
      "scale": 2,
      "difficulty": 2,
      "grades": 1,
      "basics": true,
      "parents": [
-      "parents_722"
+      "parents_724"
      ],
      "required_level": 1,
      "basic": true
     },
-    "title": "title_723",
+    "title": "title_725",
     "picks": [
      {
       "_t": "Pick",
       "slot": 1,
-      "bonus": "bonus_724",
+      "bonus": "bonus_726",
       "used": 1
      }
     ],
@@ -1954,48 +1956,48 @@
     "maneuvers": [
      {
       "_t": "Maneuver",
-      "mid": "mid_725",
-      "name": "name_726",
-      "description": "description_727",
+      "mid": "mid_727",
+      "name": "name_728",
+      "description": "description_729",
       "required_tags": [
-       "required_tags_728"
+       "required_tags_730"
       ],
-      "tag_mode": "tag_mode_729",
+      "tag_mode": "tag_mode_731",
       "to_hit": 1,
       "damage": 1,
       "effects": [
        {
         "_t": "Effect",
-        "target": "target_730",
+        "target": "target_732",
         "value": 1,
-        "btype": "btype_731",
-        "weapon": "weapon_732",
-        "value_source": "value_source_733",
-        "dice": "dice_734",
-        "note": "note_735",
-        "stat_mod": "stat_mod_736",
+        "btype": "btype_733",
+        "weapon": "weapon_734",
+        "value_source": "value_source_735",
+        "dice": "dice_736",
+        "note": "note_737",
+        "stat_mod": "stat_mod_738",
         "multiplier": 2.5,
-        "block_type": "block_type_737",
+        "block_type": "block_type_739",
         "block_scope": [
-         "block_scope_738"
+         "block_scope_740"
         ],
         "block_stats": [
-         "block_stats_739"
+         "block_stats_741"
         ],
         "block_actions": [
-         "block_actions_740"
+         "block_actions_742"
         ],
         "block_resources": [
-         "block_resources_741"
+         "block_resources_743"
         ],
-        "when_iterative": "when_iterative_742",
+        "when_iterative": "when_iterative_744",
         "stacks": true,
         "cells": [
-         "cells_743"
+         "cells_745"
         ],
-        "condition": "condition_744",
-        "situational": "situational_745",
-        "scope": "scope_746"
+        "condition": "condition_746",
+        "situational": "situational_747",
+        "scope": "scope_748"
        }
       ],
       "cost_actions": 1,
@@ -2003,16 +2005,16 @@
       "cost_balance": 1,
       "cost_spirit": 1,
       "cost_reactions": 1,
-      "required_feat": "required_feat_747",
-      "condition_tag": "condition_tag_748",
+      "required_feat": "required_feat_749",
+      "condition_tag": "condition_tag_750",
       "favorite": true,
-      "source": "source_749",
-      "notes": "notes_750",
+      "source": "source_751",
+      "notes": "notes_752",
       "extra": {
        "_dict": [
         [
-         "extra_751",
-         "extra_752"
+         "extra_753",
+         "extra_754"
         ]
        ]
       },
@@ -2020,25 +2022,25 @@
        "_t": "Usage",
        "charges_max": 1,
        "charges_current": 1,
-       "recharge": "recharge_753",
+       "recharge": "recharge_755",
        "cooldown_rounds": 1,
        "cooldown_current": 1
       },
-      "required_group": "required_group_754",
+      "required_group": "required_group_756",
       "required_level": 1,
       "counts_attack": true,
       "special": {
        "_t": "Special",
-       "roll": "roll_755",
-       "with_what": "with_what_756",
+       "roll": "roll_757",
+       "with_what": "with_what_758",
        "only_kinds": [
-        "only_kinds_757"
+        "only_kinds_759"
        ],
-       "stance": "stance_758",
+       "stance": "stance_760",
        "stance_free": true,
-       "damage_mode": "damage_mode_759",
-       "extra_dice": "extra_dice_760",
-       "damage_type": "damage_type_761",
+       "damage_mode": "damage_mode_761",
+       "extra_dice": "extra_dice_762",
+       "damage_type": "damage_type_763",
        "die_steps": 1,
        "add_str": true,
        "crit_wider": 1,
@@ -2052,42 +2054,42 @@
        "extra_to_hit": 1,
        "cost_mana": 1,
        "balance_all": true,
-       "cost_pool": "cost_pool_762",
+       "cost_pool": "cost_pool_764",
        "cost_pool_amount": 1,
        "pool_all": true,
-       "give_pool": "give_pool_763",
+       "give_pool": "give_pool_765",
        "give_amount": 1,
        "give_balance": 1,
        "give_status": {
         "_dict": [
          [
-          "give_status_764",
-          "give_status_765"
+          "give_status_766",
+          "give_status_767"
          ]
         ]
        },
-       "save_kind": "save_kind_766",
-       "save_dc": "save_dc_767",
-       "text_hit": "text_hit_768",
+       "save_kind": "save_kind_768",
+       "save_dc": "save_dc_769",
+       "text_hit": "text_hit_770",
        "at_start": true,
        "give_balance_max": 1,
        "iterative_step": 1,
        "first_free": true,
        "first_free_kinds": [
-        "first_free_kinds_769"
+        "first_free_kinds_771"
        ],
        "targets": true,
        "per_use_hit": 1,
        "per_use_damage": 1,
        "auto_hit": true,
        "max_damage": true,
-       "if_text": "if_text_770",
+       "if_text": "if_text_772",
        "if_to_hit": 1,
        "if_damage": 1,
-       "only_way": "only_way_771",
-       "die_set": "die_set_772",
+       "only_way": "only_way_773",
+       "die_set": "die_set_774",
        "pair_kinds": [
-        "pair_kinds_773"
+        "pair_kinds_775"
        ],
        "pair_less": 1,
        "pair_free": true,
@@ -2099,31 +2101,31 @@
        "dice_times": 2,
        "base_dice": 1,
        "if_dice_times": 1,
-       "if_formula": "if_formula_774",
+       "if_formula": "if_formula_776",
        "damage_double": true,
        "damage_half": true,
-       "maneuver": "maneuver_775",
+       "maneuver": "maneuver_777",
        "later_to_hit": 1,
        "after": [
         {
          "_t": "After",
-         "aid": "aid_776",
-         "name": "name_777",
-         "damage": "damage_778",
+         "aid": "aid_778",
+         "name": "name_779",
+         "damage": "damage_780",
          "action_back": 1,
          "morale": 1,
          "status": {
           "_dict": [
            [
-            "status_779",
-            "status_780"
+            "status_781",
+            "status_782"
            ]
           ]
          },
-         "pays": "pays_781",
+         "pays": "pays_783",
          "again": true,
-         "says": "says_782",
-         "pool": "pool_783",
+         "says": "says_784",
+         "pool": "pool_785",
          "wear": 1,
          "breaks_at": 1
         }
@@ -2131,189 +2133,189 @@
       },
       "until_level": 1,
       "moves": true,
-      "icon": "icon_784",
-      "module": "module_785"
+      "icon": "icon_786",
+      "module": "module_787"
      }
     ],
     "stances": [
      {
       "_t": "GroupStance",
-      "fid": "fid_786",
-      "title": "title_787",
-      "text": "text_788",
+      "fid": "fid_788",
+      "title": "title_789",
+      "text": "text_790",
       "effects": [
        {
         "_t": "Effect",
-        "target": "target_789",
+        "target": "target_791",
         "value": 1,
-        "btype": "btype_790",
-        "weapon": "weapon_791",
-        "value_source": "value_source_792",
-        "dice": "dice_793",
-        "note": "note_794",
-        "stat_mod": "stat_mod_795",
+        "btype": "btype_792",
+        "weapon": "weapon_793",
+        "value_source": "value_source_794",
+        "dice": "dice_795",
+        "note": "note_796",
+        "stat_mod": "stat_mod_797",
         "multiplier": 2.5,
-        "block_type": "block_type_796",
+        "block_type": "block_type_798",
         "block_scope": [
-         "block_scope_797"
+         "block_scope_799"
         ],
         "block_stats": [
-         "block_stats_798"
+         "block_stats_800"
         ],
         "block_actions": [
-         "block_actions_799"
+         "block_actions_801"
         ],
         "block_resources": [
-         "block_resources_800"
+         "block_resources_802"
         ],
-        "when_iterative": "when_iterative_801",
+        "when_iterative": "when_iterative_803",
         "stacks": true,
         "cells": [
-         "cells_802"
+         "cells_804"
         ],
-        "condition": "condition_803",
-        "situational": "situational_804",
-        "scope": "scope_805"
+        "condition": "condition_805",
+        "situational": "situational_806",
+        "scope": "scope_807"
        }
       ],
       "price": [
        [
-        "price_806",
+        "price_808",
         3
        ]
       ],
       "level": 1,
       "kinds": [
-       "kinds_807"
+       "kinds_809"
       ]
      }
     ],
     "pools": [
      {
       "_t": "PoolGrant",
-      "pid": "pid_808",
-      "name": "name_809",
-      "max": "max_810",
-      "start": "start_811",
-      "restore": "restore_812",
-      "where": "where_813",
+      "pid": "pid_810",
+      "name": "name_811",
+      "max": "max_812",
+      "start": "start_813",
+      "restore": "restore_814",
+      "where": "where_815",
       "order": 1,
-      "icon": "icon_814",
+      "icon": "icon_816",
       "remind": true,
       "actions": [
        {
         "_t": "PoolAction",
-        "aid": "aid_815",
-        "name": "name_816",
-        "back_name": "back_name_817",
-        "kind": "kind_818",
-        "amount": "amount_819",
-        "source": "source_820",
-        "target": "target_821",
+        "aid": "aid_817",
+        "name": "name_818",
+        "back_name": "back_name_819",
+        "kind": "kind_820",
+        "amount": "amount_821",
+        "source": "source_822",
+        "target": "target_823",
         "ratio": 2,
         "both_ways": true,
         "cost_actions": 1,
-        "gives": "gives_822",
+        "gives": "gives_824",
         "rest": true,
-        "empties": "empties_823"
+        "empties": "empties_825"
        }
       ],
-      "combat_start": "combat_start_824",
+      "combat_start": "combat_start_826",
       "auto": [
-       "auto_825"
+       "auto_827"
       ],
       "auto_off": [
-       "auto_off_826"
+       "auto_off_828"
       ]
      }
     ],
     "lines": [
      {
       "_t": "StyleLine",
-      "lid": "lid_827",
-      "name": "name_828",
+      "lid": "lid_829",
+      "name": "name_830",
       "level": 1,
       "kinds": [
-       "kinds_829"
+       "kinds_831"
       ],
       "stance_only": true,
       "stance_free": true,
       "effects": [
        {
         "_t": "Effect",
-        "target": "target_830",
+        "target": "target_832",
         "value": 1,
-        "btype": "btype_831",
-        "weapon": "weapon_832",
-        "value_source": "value_source_833",
-        "dice": "dice_834",
-        "note": "note_835",
-        "stat_mod": "stat_mod_836",
+        "btype": "btype_833",
+        "weapon": "weapon_834",
+        "value_source": "value_source_835",
+        "dice": "dice_836",
+        "note": "note_837",
+        "stat_mod": "stat_mod_838",
         "multiplier": 2.5,
-        "block_type": "block_type_837",
+        "block_type": "block_type_839",
         "block_scope": [
-         "block_scope_838"
+         "block_scope_840"
         ],
         "block_stats": [
-         "block_stats_839"
+         "block_stats_841"
         ],
         "block_actions": [
-         "block_actions_840"
+         "block_actions_842"
         ],
         "block_resources": [
-         "block_resources_841"
+         "block_resources_843"
         ],
-        "when_iterative": "when_iterative_842",
+        "when_iterative": "when_iterative_844",
         "stacks": true,
         "cells": [
-         "cells_843"
+         "cells_845"
         ],
-        "condition": "condition_844",
-        "situational": "situational_845",
-        "scope": "scope_846"
+        "condition": "condition_846",
+        "situational": "situational_847",
+        "scope": "scope_848"
        }
       ],
-      "text": "text_847",
+      "text": "text_849",
       "triggers": [
        {
         "_t": "Trigger",
-        "tid": "tid_848",
-        "event": "event_849",
-        "text": "text_850",
-        "action": "action_851",
-        "target": "target_852",
+        "tid": "tid_850",
+        "event": "event_851",
+        "text": "text_852",
+        "action": "action_853",
+        "target": "target_854",
         "amount": 1,
         "params": {
          "_dict": [
           [
-           "params_853",
-           "params_854"
+           "params_855",
+           "params_856"
           ]
          ]
         }
        }
       ],
       "until_level": 1,
-      "module": "module_855",
+      "module": "module_857",
       "qualified": true,
       "props": {
        "_dict": [
         [
-         "props_856",
-         "props_857"
+         "props_858",
+         "props_859"
         ]
        ]
       },
       "switches": [
        {
         "_t": "LineSwitch",
-        "key": "key_858",
-        "name": "name_859",
+        "key": "key_860",
+        "name": "name_861",
         "strike": {
          "_dict": [
           [
-           "strike_860",
-           "strike_861"
+           "strike_862",
+           "strike_863"
           ]
          ]
         },
@@ -2323,23 +2325,23 @@
       "after": [
        {
         "_t": "After",
-        "aid": "aid_862",
-        "name": "name_863",
-        "damage": "damage_864",
+        "aid": "aid_864",
+        "name": "name_865",
+        "damage": "damage_866",
         "action_back": 1,
         "morale": 1,
         "status": {
          "_dict": [
           [
-           "status_865",
-           "status_866"
+           "status_867",
+           "status_868"
           ]
          ]
         },
-        "pays": "pays_867",
+        "pays": "pays_869",
         "again": true,
-        "says": "says_868",
-        "pool": "pool_869",
+        "says": "says_870",
+        "pool": "pool_871",
         "wear": 1,
         "breaks_at": 1
        }
@@ -2347,11 +2349,11 @@
      }
     ],
     "stance_only": true,
-    "module": "module_870",
+    "module": "module_872",
     "unarmed": true,
     "arms": [
      [
-      "arms_871",
+      "arms_873",
       3
      ]
     ]
@@ -2360,75 +2362,75 @@
   "skills": [
    {
     "_t": "Skill",
-    "name": "name_872",
-    "stat": "stat_873",
+    "name": "name_874",
+    "stat": "stat_875",
     "tier": "advanced",
     "ranks": 1,
     "armor_penalty_applies": true,
-    "template": "template_874",
-    "sub": "sub_875"
+    "template": "template_876",
+    "sub": "sub_877"
    }
   ],
   "feats": [
    {
     "_t": "Feat",
-    "fid": "fid_876",
-    "title": "title_877",
+    "fid": "fid_878",
+    "title": "title_879",
     "flags": [
-     "flags_878"
+     "flags_880"
     ],
-    "source": "source_879",
+    "source": "source_881",
     "cost": 1,
-    "condition_tag": "condition_tag_880",
+    "condition_tag": "condition_tag_882",
     "effects": [
      {
       "_t": "Effect",
-      "target": "target_881",
+      "target": "target_883",
       "value": 1,
-      "btype": "btype_882",
-      "weapon": "weapon_883",
-      "value_source": "value_source_884",
-      "dice": "dice_885",
-      "note": "note_886",
-      "stat_mod": "stat_mod_887",
+      "btype": "btype_884",
+      "weapon": "weapon_885",
+      "value_source": "value_source_886",
+      "dice": "dice_887",
+      "note": "note_888",
+      "stat_mod": "stat_mod_889",
       "multiplier": 2.5,
-      "block_type": "block_type_888",
+      "block_type": "block_type_890",
       "block_scope": [
-       "block_scope_889"
+       "block_scope_891"
       ],
       "block_stats": [
-       "block_stats_890"
+       "block_stats_892"
       ],
       "block_actions": [
-       "block_actions_891"
+       "block_actions_893"
       ],
       "block_resources": [
-       "block_resources_892"
+       "block_resources_894"
       ],
-      "when_iterative": "when_iterative_893",
+      "when_iterative": "when_iterative_895",
       "stacks": true,
       "cells": [
-       "cells_894"
+       "cells_896"
       ],
-      "condition": "condition_895",
-      "situational": "situational_896",
-      "scope": "scope_897"
+      "condition": "condition_897",
+      "situational": "situational_898",
+      "scope": "scope_899"
      }
     ],
     "triggers": [
      {
       "_t": "Trigger",
-      "tid": "tid_898",
-      "event": "event_899",
-      "text": "text_900",
-      "action": "action_901",
-      "target": "target_902",
+      "tid": "tid_900",
+      "event": "event_901",
+      "text": "text_902",
+      "action": "action_903",
+      "target": "target_904",
       "amount": 1,
       "params": {
        "_dict": [
         [
-         "params_903",
-         "params_904"
+         "params_905",
+         "params_906"
         ]
        ]
       }
@@ -2437,206 +2439,206 @@
     "rerolls": [
      {
       "_t": "Reroll",
-      "rrid": "rrid_905",
-      "name": "name_906",
+      "rrid": "rrid_907",
+      "name": "name_908",
       "charges_max": 2,
       "charges_current": 2,
-      "recharge": "recharge_907"
+      "recharge": "recharge_909"
      }
     ],
     "pools": [
      {
       "_t": "PoolGrant",
-      "pid": "pid_908",
-      "name": "name_909",
-      "max": "max_910",
-      "start": "start_911",
-      "restore": "restore_912",
-      "where": "where_913",
+      "pid": "pid_910",
+      "name": "name_911",
+      "max": "max_912",
+      "start": "start_913",
+      "restore": "restore_914",
+      "where": "where_915",
       "order": 1,
-      "icon": "icon_914",
+      "icon": "icon_916",
       "remind": true,
       "actions": [
        {
         "_t": "PoolAction",
-        "aid": "aid_915",
-        "name": "name_916",
-        "back_name": "back_name_917",
-        "kind": "kind_918",
-        "amount": "amount_919",
-        "source": "source_920",
-        "target": "target_921",
+        "aid": "aid_917",
+        "name": "name_918",
+        "back_name": "back_name_919",
+        "kind": "kind_920",
+        "amount": "amount_921",
+        "source": "source_922",
+        "target": "target_923",
         "ratio": 2,
         "both_ways": true,
         "cost_actions": 1,
-        "gives": "gives_922",
+        "gives": "gives_924",
         "rest": true,
-        "empties": "empties_923"
+        "empties": "empties_925"
        }
       ],
-      "combat_start": "combat_start_924",
+      "combat_start": "combat_start_926",
       "auto": [
-       "auto_925"
+       "auto_927"
       ],
       "auto_off": [
-       "auto_off_926"
+       "auto_off_928"
       ]
      }
     ],
     "natural_attacks": [
      {
       "_t": "NaturalAttack",
-      "nid": "nid_927",
-      "name": "name_928",
-      "dice": "dice_929",
-      "damage_type": "damage_type_930",
-      "extra": "extra_931",
-      "extra_type": "extra_type_932",
-      "stat": "stat_933",
+      "nid": "nid_929",
+      "name": "name_930",
+      "dice": "dice_931",
+      "damage_type": "damage_type_932",
+      "extra": "extra_933",
+      "extra_type": "extra_type_934",
+      "stat": "stat_935",
       "crit_range": 21,
       "crit_mult": 3,
-      "attack_kind": "attack_kind_934",
-      "damage_stat": "damage_stat_935",
+      "attack_kind": "attack_kind_936",
+      "damage_stat": "damage_stat_937",
       "damage_mult": 1.5,
       "keen": true,
       "finesse": true,
       "iterative_step": 1,
       "cost_reactions": 1,
       "cost_actions": 1,
-      "condition": "condition_936",
+      "condition": "condition_938",
       "with_item": true,
       "to_hit": 1,
       "cost_balance": 1,
       "per_round": 1
      }
     ],
-    "held_by": "held_by_937",
+    "held_by": "held_by_939",
     "held_kept": false,
-    "text": "text_938",
-    "needs": "needs_939",
+    "text": "text_940",
+    "needs": "needs_941",
     "usage": {
      "_t": "Usage",
      "charges_max": 1,
      "charges_current": 1,
-     "recharge": "recharge_940",
+     "recharge": "recharge_942",
      "cooldown_rounds": 1,
      "cooldown_current": 1
     },
     "granted_maneuvers": [
-     "granted_maneuvers_941"
+     "granted_maneuvers_943"
     ],
     "is_stance": true,
     "moves": true,
     "cost_reactions": 1,
     "brought": [
-     "brought_942"
+     "brought_944"
     ],
     "type_tags": [
-     "type_tags_943"
+     "type_tags_945"
     ],
-    "group": "group_944",
-    "pick": "pick_945",
+    "group": "group_946",
+    "pick": "pick_947",
     "min_level": 1,
     "points": 2,
-    "limit": "limit_946",
+    "limit": "limit_948",
     "class_level": 1,
     "numbers": [
      {
       "_t": "ClassNumber",
-      "nid": "nid_947",
-      "name": "name_948",
-      "formula": "formula_949",
-      "note": "note_950"
+      "nid": "nid_949",
+      "name": "name_950",
+      "formula": "formula_951",
+      "note": "note_952"
      }
     ],
     "excludes": [
-     "excludes_951"
+     "excludes_953"
     ],
-    "option": "option_952",
-    "choice_kind": "choice_kind_953",
-    "choice": "choice_954",
-    "choice_tier": "choice_tier_955",
+    "option": "option_954",
+    "choice_kind": "choice_kind_955",
+    "choice": "choice_956",
+    "choice_tier": "choice_tier_957",
     "actives": [
      {
       "_t": "ClassActive",
-      "aid": "aid_956",
-      "name": "name_957",
-      "text": "text_958",
-      "spend": "spend_959",
-      "drop_status": "drop_status_960",
+      "aid": "aid_958",
+      "name": "name_959",
+      "text": "text_960",
+      "spend": "spend_961",
+      "drop_status": "drop_status_962",
       "set_overload": 0,
-      "add_status": "add_status_961",
+      "add_status": "add_status_963",
       "hover": [
-       "hover_962"
+       "hover_964"
       ],
-      "min_overload": "min_overload_963",
-      "ask": "ask_964",
-      "ask_adds": "ask_adds_965",
+      "min_overload": "min_overload_965",
+      "ask": "ask_966",
+      "ask_adds": "ask_adds_967",
       "moves": true,
-      "ask_formula": "ask_formula_966",
+      "ask_formula": "ask_formula_968",
       "counts_attack": true,
-      "once_pool": "once_pool_967",
-      "rolls": "rolls_968",
-      "per_round": "per_round_969",
+      "once_pool": "once_pool_969",
+      "rolls": "rolls_970",
+      "per_round": "per_round_971",
       "actions": 1,
       "throw": {
        "_dict": [
         [
-         "throw_970",
-         "throw_971"
+         "throw_972",
+         "throw_973"
         ]
        ]
       },
-      "choose": "choose_972",
+      "choose": "choose_974",
       "options": [
        [
-        "options_973",
-        "options_974"
+        "options_975",
+        "options_976"
        ]
       ],
-      "status_amount": "status_amount_975",
-      "needs_status": "needs_status_976",
-      "free_while": "free_while_977",
-      "ends_status": "ends_status_978",
-      "ask_pool": "ask_pool_979",
+      "status_amount": "status_amount_977",
+      "needs_status": "needs_status_978",
+      "free_while": "free_while_979",
+      "ends_status": "ends_status_980",
+      "ask_pool": "ask_pool_981",
       "tells": true,
       "toggle": true,
-      "needs_cond": "needs_cond_980",
-      "status_pay_every": "status_pay_every_981",
-      "status_rounds": "status_rounds_982",
-      "ask_max": "ask_max_983",
-      "actions_by": "actions_by_984",
+      "needs_cond": "needs_cond_982",
+      "status_pay_every": "status_pay_every_983",
+      "status_rounds": "status_rounds_984",
+      "ask_max": "ask_max_985",
+      "actions_by": "actions_by_986",
       "reactions": 1,
       "mend": {
        "_dict": [
         [
-         "mend_985",
+         "mend_987",
          3
         ]
        ]
       },
-      "to_cards": "to_cards_986",
-      "summons": "summons_987",
+      "to_cards": "to_cards_988",
+      "summons": "summons_989",
       "gives": {
        "_dict": [
         [
-         "gives_988",
-         "gives_989"
+         "gives_990",
+         "gives_991"
         ]
        ]
       },
       "shortens": 1,
-      "lets_out": "lets_out_990",
-      "back_actions": "back_actions_991",
-      "spend_too": "spend_too_992",
-      "rest": "rest_993",
-      "injury": "injury_994",
-      "unless_status": "unless_status_995",
+      "lets_out": "lets_out_992",
+      "back_actions": "back_actions_993",
+      "spend_too": "spend_too_994",
+      "rest": "rest_995",
+      "injury": "injury_996",
+      "unless_status": "unless_status_997",
       "at_cast": {
        "_dict": [
         [
-         "at_cast_996",
-         "at_cast_997"
+         "at_cast_998",
+         "at_cast_999"
         ]
        ]
       }
@@ -2644,10 +2646,10 @@
     ],
     "metamagic": {
      "_t": "Metamagic",
-     "name": "name_998",
+     "name": "name_1000",
      "circle_up": 2,
      "circle_up_max": 1,
-     "effect": "effect_999",
+     "effect": "effect_1001",
      "damage_percent": 101,
      "damage_max": true
     },
@@ -2661,69 +2663,69 @@
      "mana": [
       3
      ],
-     "stat": "stat_1000"
+     "stat": "stat_1002"
     },
     "at_start": true,
     "stance_price": [
      [
-      "stance_price_1001",
+      "stance_price_1003",
       3
      ]
     ],
     "grants": [
      [
-      "grants_1002",
-      "grants_1003"
+      "grants_1004",
+      "grants_1005"
      ]
     ],
     "choice_options": [
-     "choice_options_1004"
+     "choice_options_1006"
     ],
-    "rest_note": "rest_note_1005",
+    "rest_note": "rest_note_1007",
     "creatures": [
-     "creatures_1006"
+     "creatures_1008"
     ],
     "choice_was": 0,
     "each_cycle": [
-     "each_cycle_1007"
+     "each_cycle_1009"
     ],
     "on_still": [
      [
-      "on_still_1008",
-      "on_still_1009"
+      "on_still_1010",
+      "on_still_1011"
      ]
     ],
     "choice_own": true,
     "bond": [
      [
-      "bond_1010",
-      "bond_1011"
+      "bond_1012",
+      "bond_1013"
      ]
     ],
-    "names_choice": "names_choice_1012",
+    "names_choice": "names_choice_1014",
     "after": [
-     "after_1013"
+     "after_1015"
     ],
-    "does": "does_1014"
+    "does": "does_1016"
    }
   ],
   "attacks": [
    {
     "_t": "AttackRecord",
-    "rid": "rid_1015",
-    "item": "item_1016",
-    "group": "group_1017",
-    "grip": "grip_1018",
-    "stat": "stat_1019",
+    "rid": "rid_1017",
+    "item": "item_1018",
+    "group": "group_1019",
+    "grip": "grip_1020",
+    "stat": "stat_1021",
     "primary": true,
     "twf": true,
-    "twf_off": "twf_off_1020",
-    "main_hand": "main_hand_1021",
+    "twf_off": "twf_off_1022",
+    "main_hand": "main_hand_1023",
     "usage": {
      "_t": "Usage",
      "charges_max": 1,
      "charges_current": 1,
-     "recharge": "recharge_1022",
+     "recharge": "recharge_1024",
      "cooldown_rounds": 1,
      "cooldown_current": 1
     },
@@ -2731,56 +2733,56 @@
     "cost_reactions": 1,
     "cost_actions": 1,
     "actions": 1,
-    "kind": "kind_1023",
-    "damage_stat": "damage_stat_1024",
+    "kind": "kind_1025",
+    "damage_stat": "damage_stat_1026",
     "damage_mult": 1.5
    }
   ],
   "maneuvers": [
    {
     "_t": "Maneuver",
-    "mid": "mid_1025",
-    "name": "name_1026",
-    "description": "description_1027",
+    "mid": "mid_1027",
+    "name": "name_1028",
+    "description": "description_1029",
     "required_tags": [
-     "required_tags_1028"
+     "required_tags_1030"
     ],
-    "tag_mode": "tag_mode_1029",
+    "tag_mode": "tag_mode_1031",
     "to_hit": 1,
     "damage": 1,
     "effects": [
      {
       "_t": "Effect",
-      "target": "target_1030",
+      "target": "target_1032",
       "value": 1,
-      "btype": "btype_1031",
-      "weapon": "weapon_1032",
-      "value_source": "value_source_1033",
-      "dice": "dice_1034",
-      "note": "note_1035",
-      "stat_mod": "stat_mod_1036",
+      "btype": "btype_1033",
+      "weapon": "weapon_1034",
+      "value_source": "value_source_1035",
+      "dice": "dice_1036",
+      "note": "note_1037",
+      "stat_mod": "stat_mod_1038",
       "multiplier": 2.5,
-      "block_type": "block_type_1037",
+      "block_type": "block_type_1039",
       "block_scope": [
-       "block_scope_1038"
+       "block_scope_1040"
       ],
       "block_stats": [
-       "block_stats_1039"
+       "block_stats_1041"
       ],
       "block_actions": [
-       "block_actions_1040"
+       "block_actions_1042"
       ],
       "block_resources": [
-       "block_resources_1041"
+       "block_resources_1043"
       ],
-      "when_iterative": "when_iterative_1042",
+      "when_iterative": "when_iterative_1044",
       "stacks": true,
       "cells": [
-       "cells_1043"
+       "cells_1045"
       ],
-      "condition": "condition_1044",
-      "situational": "situational_1045",
-      "scope": "scope_1046"
+      "condition": "condition_1046",
+      "situational": "situational_1047",
+      "scope": "scope_1048"
      }
     ],
     "cost_actions": 1,
@@ -2788,16 +2790,16 @@
     "cost_balance": 1,
     "cost_spirit": 1,
     "cost_reactions": 1,
-    "required_feat": "required_feat_1047",
-    "condition_tag": "condition_tag_1048",
+    "required_feat": "required_feat_1049",
+    "condition_tag": "condition_tag_1050",
     "favorite": true,
-    "source": "source_1049",
-    "notes": "notes_1050",
+    "source": "source_1051",
+    "notes": "notes_1052",
     "extra": {
      "_dict": [
       [
-       "extra_1051",
-       "extra_1052"
+       "extra_1053",
+       "extra_1054"
       ]
      ]
     },
@@ -2805,25 +2807,25 @@
      "_t": "Usage",
      "charges_max": 1,
      "charges_current": 1,
-     "recharge": "recharge_1053",
+     "recharge": "recharge_1055",
      "cooldown_rounds": 1,
      "cooldown_current": 1
     },
-    "required_group": "required_group_1054",
+    "required_group": "required_group_1056",
     "required_level": 1,
     "counts_attack": true,
     "special": {
      "_t": "Special",
-     "roll": "roll_1055",
-     "with_what": "with_what_1056",
+     "roll": "roll_1057",
+     "with_what": "with_what_1058",
      "only_kinds": [
-      "only_kinds_1057"
+      "only_kinds_1059"
      ],
-     "stance": "stance_1058",
+     "stance": "stance_1060",
      "stance_free": true,
-     "damage_mode": "damage_mode_1059",
-     "extra_dice": "extra_dice_1060",
-     "damage_type": "damage_type_1061",
+     "damage_mode": "damage_mode_1061",
+     "extra_dice": "extra_dice_1062",
+     "damage_type": "damage_type_1063",
      "die_steps": 1,
      "add_str": true,
      "crit_wider": 1,
@@ -2837,42 +2839,42 @@
      "extra_to_hit": 1,
      "cost_mana": 1,
      "balance_all": true,
-     "cost_pool": "cost_pool_1062",
+     "cost_pool": "cost_pool_1064",
      "cost_pool_amount": 1,
      "pool_all": true,
-     "give_pool": "give_pool_1063",
+     "give_pool": "give_pool_1065",
      "give_amount": 1,
      "give_balance": 1,
      "give_status": {
       "_dict": [
        [
-        "give_status_1064",
-        "give_status_1065"
+        "give_status_1066",
+        "give_status_1067"
        ]
       ]
      },
-     "save_kind": "save_kind_1066",
-     "save_dc": "save_dc_1067",
-     "text_hit": "text_hit_1068",
+     "save_kind": "save_kind_1068",
+     "save_dc": "save_dc_1069",
+     "text_hit": "text_hit_1070",
      "at_start": true,
      "give_balance_max": 1,
      "iterative_step": 1,
      "first_free": true,
      "first_free_kinds": [
-      "first_free_kinds_1069"
+      "first_free_kinds_1071"
      ],
      "targets": true,
      "per_use_hit": 1,
      "per_use_damage": 1,
      "auto_hit": true,
      "max_damage": true,
-     "if_text": "if_text_1070",
+     "if_text": "if_text_1072",
      "if_to_hit": 1,
      "if_damage": 1,
-     "only_way": "only_way_1071",
-     "die_set": "die_set_1072",
+     "only_way": "only_way_1073",
+     "die_set": "die_set_1074",
      "pair_kinds": [
-      "pair_kinds_1073"
+      "pair_kinds_1075"
      ],
      "pair_less": 1,
      "pair_free": true,
@@ -2884,31 +2886,31 @@
      "dice_times": 2,
      "base_dice": 1,
      "if_dice_times": 1,
-     "if_formula": "if_formula_1074",
+     "if_formula": "if_formula_1076",
      "damage_double": true,
      "damage_half": true,
-     "maneuver": "maneuver_1075",
+     "maneuver": "maneuver_1077",
      "later_to_hit": 1,
      "after": [
       {
        "_t": "After",
-       "aid": "aid_1076",
-       "name": "name_1077",
-       "damage": "damage_1078",
+       "aid": "aid_1078",
+       "name": "name_1079",
+       "damage": "damage_1080",
        "action_back": 1,
        "morale": 1,
        "status": {
         "_dict": [
          [
-          "status_1079",
-          "status_1080"
+          "status_1081",
+          "status_1082"
          ]
         ]
        },
-       "pays": "pays_1081",
+       "pays": "pays_1083",
        "again": true,
-       "says": "says_1082",
-       "pool": "pool_1083",
+       "says": "says_1084",
+       "pool": "pool_1085",
        "wear": 1,
        "breaks_at": 1
       }
@@ -2916,55 +2918,55 @@
     },
     "until_level": 1,
     "moves": true,
-    "icon": "icon_1084",
-    "module": "module_1085"
+    "icon": "icon_1086",
+    "module": "module_1087"
    }
   ],
   "pools": [
    {
     "_t": "ResourcePool",
-    "pid": "pid_1086",
-    "name": "name_1087",
-    "max": "max_1088",
+    "pid": "pid_1088",
+    "name": "name_1089",
+    "max": "max_1090",
     "current": 1,
-    "restore": "restore_1089",
-    "source": "source_1090",
-    "where": "where_1091",
+    "restore": "restore_1091",
+    "source": "source_1092",
+    "where": "where_1093",
     "order": 1,
-    "icon": "icon_1092",
+    "icon": "icon_1094",
     "remind": true,
     "actions": [
      {
       "_t": "PoolAction",
-      "aid": "aid_1093",
-      "name": "name_1094",
-      "back_name": "back_name_1095",
-      "kind": "kind_1096",
-      "amount": "amount_1097",
-      "source": "source_1098",
-      "target": "target_1099",
+      "aid": "aid_1095",
+      "name": "name_1096",
+      "back_name": "back_name_1097",
+      "kind": "kind_1098",
+      "amount": "amount_1099",
+      "source": "source_1100",
+      "target": "target_1101",
       "ratio": 2,
       "both_ways": true,
       "cost_actions": 1,
-      "gives": "gives_1100",
+      "gives": "gives_1102",
       "rest": true,
-      "empties": "empties_1101"
+      "empties": "empties_1103"
      }
     ],
-    "combat_start": "combat_start_1102",
+    "combat_start": "combat_start_1104",
     "auto": [
-     "auto_1103"
+     "auto_1105"
     ],
     "auto_off": [
-     "auto_off_1104"
+     "auto_off_1106"
     ]
    }
   ],
   "counters": [
    {
     "_t": "OwnCounter",
-    "cid": "cid_1105",
-    "name": "name_1106",
+    "cid": "cid_1107",
+    "name": "name_1108",
     "value": 1,
     "max": 1
    }
@@ -2973,21 +2975,21 @@
    "_t": "RulesSettings",
    "ignore_pain": true,
    "ignore_negative_morale": true,
-   "speed_multiplier": "speed_multiplier_1107",
-   "rest_regen_multiplier": "rest_regen_multiplier_1108",
+   "speed_multiplier": "speed_multiplier_1109",
+   "rest_regen_multiplier": "rest_regen_multiplier_1110",
    "rest_regen_bonus": 1,
    "hp_regen_per_tick": 1,
    "overload_enabled": false,
    "log_limit": 1,
    "iterative_step": -4,
-   "ranged_attack_stat": "ranged_attack_stat_1109",
-   "ranged_damage_stat": "ranged_damage_stat_1110",
-   "ranged_damage_mult": "ranged_damage_mult_1111",
-   "thrown_attack_stat": "thrown_attack_stat_1112",
-   "thrown_damage_stat": "thrown_damage_stat_1113",
-   "thrown_damage_mult": "thrown_damage_mult_1114",
+   "ranged_attack_stat": "ranged_attack_stat_1111",
+   "ranged_damage_stat": "ranged_damage_stat_1112",
+   "ranged_damage_mult": "ranged_damage_mult_1113",
+   "thrown_attack_stat": "thrown_attack_stat_1114",
+   "thrown_damage_stat": "thrown_damage_stat_1115",
+   "thrown_damage_mult": "thrown_damage_mult_1116",
    "damage_order": [
-    "damage_order_1115"
+    "damage_order_1117"
    ],
    "constants": {
     "_dict": [
@@ -3001,8 +3003,8 @@
   "char_settings": {
    "_dict": [
     [
-     "char_settings_1116",
-     "char_settings_1117"
+     "char_settings_1118",
+     "char_settings_1119"
     ]
    ]
   },
@@ -3013,8 +3015,8 @@
   "languages": [
    {
     "_t": "Language",
-    "lid": "lid_1118",
-    "name": "name_1119",
+    "lid": "lid_1120",
+    "name": "name_1121",
     "native": true
    }
   ],
@@ -3024,31 +3026,31 @@
   "casting": {
    "_dict": [
     [
-     "casting_1120",
-     "casting_1121"
+     "casting_1122",
+     "casting_1123"
     ]
    ]
   },
   "seeds": [
    {
     "_t": "Seed",
-    "sid": "sid_1122",
-    "name": "name_1123",
+    "sid": "sid_1124",
+    "name": "name_1125",
     "sprouted": true
    }
   ],
   "spells": [
    {
     "_t": "Spell",
-    "spid": "spid_1124",
-    "name": "name_1125",
+    "spid": "spid_1126",
+    "name": "name_1127",
     "circle": 1,
-    "source": "source_1126",
+    "source": "source_1128",
     "cost": 1,
     "upgrades": [
      {
       "_t": "SpellUpgrade",
-      "name": "name_1127",
+      "name": "name_1129",
       "slots": 2,
       "metamagic": 1
      }
@@ -3056,117 +3058,117 @@
     "damage": [
      {
       "_t": "SpellDamage",
-      "dice_count": "dice_count_1128",
+      "dice_count": "dice_count_1130",
       "die_size": 7,
-      "flat": "flat_1129",
-      "damage_type": "damage_type_1130",
-      "area": "area_1131",
-      "range": "range_1132",
-      "save": "save_1133",
-      "save_effect": "save_effect_1134",
+      "flat": "flat_1131",
+      "damage_type": "damage_type_1132",
+      "area": "area_1133",
+      "range": "range_1134",
+      "save": "save_1135",
+      "save_effect": "save_effect_1136",
       "dice_per": 1,
       "per_levels": 2,
       "dice_cap": 1,
-      "what": "what_1135",
-      "case": "case_1136",
-      "times": "times_1137"
+      "what": "what_1137",
+      "case": "case_1138",
+      "times": "times_1139"
      }
     ],
     "moves": true,
     "cost_actions": 1,
     "actions": 1,
     "classes": [
-     "classes_1138"
+     "classes_1140"
     ],
-    "text": "text_1139",
-    "school": "school_1140",
-    "casting_time": "casting_time_1141",
-    "components": "components_1142",
-    "range": "range_1143",
-    "target": "target_1144",
-    "area": "area_1145",
-    "duration": "duration_1146",
-    "save": "save_1147",
-    "sr": "sr_1148",
-    "book": "book_1149",
-    "levels": "levels_1150",
+    "text": "text_1141",
+    "school": "school_1142",
+    "casting_time": "casting_time_1143",
+    "components": "components_1144",
+    "range": "range_1145",
+    "target": "target_1146",
+    "area": "area_1147",
+    "duration": "duration_1148",
+    "save": "save_1149",
+    "sr": "sr_1150",
+    "book": "book_1151",
+    "levels": "levels_1152",
     "mana_cost": 1,
     "status_block": [
      {
       "_t": "SpellStatus",
-      "name": "name_1151",
-      "text": "text_1152",
-      "kind": "kind_1153",
-      "rounds": "rounds_1154",
-      "escape_dc": "escape_dc_1155",
-      "status": "status_1156",
+      "name": "name_1153",
+      "text": "text_1154",
+      "kind": "kind_1155",
+      "rounds": "rounds_1156",
+      "escape_dc": "escape_dc_1157",
+      "status": "status_1158",
       "keep_on_long_rest": true,
-      "pick": "pick_1157"
+      "pick": "pick_1159"
      }
     ],
-    "use_cost": "use_cost_1158",
+    "use_cost": "use_cost_1160",
     "usage": {
      "_t": "Usage",
      "charges_max": 1,
      "charges_current": 1,
-     "recharge": "recharge_1159",
+     "recharge": "recharge_1161",
      "cooldown_rounds": 1,
      "cooldown_current": 1
     },
     "pools": [
      {
       "_t": "PoolGrant",
-      "pid": "pid_1160",
-      "name": "name_1161",
-      "max": "max_1162",
-      "start": "start_1163",
-      "restore": "restore_1164",
-      "where": "where_1165",
+      "pid": "pid_1162",
+      "name": "name_1163",
+      "max": "max_1164",
+      "start": "start_1165",
+      "restore": "restore_1166",
+      "where": "where_1167",
       "order": 1,
-      "icon": "icon_1166",
+      "icon": "icon_1168",
       "remind": true,
       "actions": [
        {
         "_t": "PoolAction",
-        "aid": "aid_1167",
-        "name": "name_1168",
-        "back_name": "back_name_1169",
-        "kind": "kind_1170",
-        "amount": "amount_1171",
-        "source": "source_1172",
-        "target": "target_1173",
+        "aid": "aid_1169",
+        "name": "name_1170",
+        "back_name": "back_name_1171",
+        "kind": "kind_1172",
+        "amount": "amount_1173",
+        "source": "source_1174",
+        "target": "target_1175",
         "ratio": 2,
         "both_ways": true,
         "cost_actions": 1,
-        "gives": "gives_1174",
+        "gives": "gives_1176",
         "rest": true,
-        "empties": "empties_1175"
+        "empties": "empties_1177"
        }
       ],
-      "combat_start": "combat_start_1176",
+      "combat_start": "combat_start_1178",
       "auto": [
-       "auto_1177"
+       "auto_1179"
       ],
       "auto_off": [
-       "auto_off_1178"
+       "auto_off_1180"
       ]
      }
     ],
     "counts_attack": true,
-    "hit": "hit_1179"
+    "hit": "hit_1181"
    }
   ],
   "professionalism": 1,
-  "shield_grade": "shield_grade_1180",
-  "armor_grade": "armor_grade_1181",
+  "shield_grade": "shield_grade_1182",
+  "armor_grade": "armor_grade_1183",
   "training": 1001,
   "base_slots": 6,
-  "size": "size_1182",
+  "size": "size_1184",
   "base_speed": 21,
   "save_base": {
    "_dict": [
     [
-     "save_base_1183",
+     "save_base_1185",
      3
     ]
    ]
@@ -3174,12 +3176,12 @@
   "save_stats": {
    "_dict": [
     [
-     "save_stats_1184",
-     "save_stats_1185"
+     "save_stats_1186",
+     "save_stats_1187"
     ]
    ]
   },
-  "active_stance": "active_stance_1186",
+  "active_stance": "active_stance_1188",
   "slots_spent": {
    "_dict": [
     [
@@ -3196,31 +3198,31 @@
    {
     "_t": "LogEntry",
     "seq": 1,
-    "command": "command_1187",
-    "kind": "kind_1188",
+    "command": "command_1189",
+    "kind": "kind_1190",
     "params": {
      "_dict": [
       [
-       "params_1189",
-       "params_1190"
+       "params_1191",
+       "params_1192"
       ]
      ]
     },
     "result": {
      "_dict": [
       [
-       "result_1191",
-       "result_1192"
+       "result_1193",
+       "result_1194"
       ]
      ]
     },
     "round": 1,
-    "at": "at_1193",
+    "at": "at_1195",
     "names": {
      "_dict": [
       [
-       "names_1194",
-       "names_1195"
+       "names_1196",
+       "names_1197"
       ]
      ]
     }
@@ -3234,7 +3236,7 @@
   "round_uses": {
    "_dict": [
     [
-     "round_uses_1196",
+     "round_uses_1198",
      3
     ]
    ]
@@ -3242,7 +3244,7 @@
   "combat_uses": {
    "_dict": [
     [
-     "combat_uses_1197",
+     "combat_uses_1199",
      3
     ]
    ]
@@ -3250,7 +3252,7 @@
   "target_counts": {
    "_dict": [
     [
-     "target_counts_1198",
+     "target_counts_1200",
      3
     ]
    ]
@@ -3258,47 +3260,47 @@
   "hand_sets": [
    {
     "_t": "HandSet",
-    "hid": "hid_1199",
-    "name": "name_1200",
+    "hid": "hid_1201",
+    "name": "name_1202",
     "items": [
      [
-      "items_1201",
-      "items_1202"
+      "items_1203",
+      "items_1204"
      ]
     ]
    }
   ],
   "start_strip": true,
   "start_used": [
-   "start_used_1203"
+   "start_used_1205"
   ],
-  "class_id": "class_id_1204",
+  "class_id": "class_id_1206",
   "class_info": {
    "_t": "ClassInfo",
-   "cid": "cid_1205",
-   "name": "name_1206",
+   "cid": "cid_1207",
+   "name": "name_1208",
    "hit_die": 1,
-   "bab_growth": "bab_growth_1207",
+   "bab_growth": "bab_growth_1209",
    "saves": {
     "_dict": [
      [
-      "saves_1208",
-      "saves_1209"
+      "saves_1210",
+      "saves_1211"
      ]
     ]
    },
    "spellbook": true,
    "divine": true,
-   "spell_failure_mode": "spell_failure_mode_1210",
+   "spell_failure_mode": "spell_failure_mode_1212",
    "own_professionalism": true,
-   "notes": "notes_1211",
+   "notes": "notes_1213",
    "typed_numbers": true,
-   "professionalism_text": "professionalism_text_1212",
-   "module": "module_1213",
+   "professionalism_text": "professionalism_text_1214",
+   "module": "module_1215",
    "spells_known": {
     "_dict": [
      [
-      "spells_known_1214",
+      "spells_known_1216",
       [
        3
       ]
@@ -3309,33 +3311,33 @@
    "fort": 1,
    "ref": 1,
    "will": 1,
-   "caster": "caster_1215",
+   "caster": "caster_1217",
    "mana": 1,
-   "cantrip_charge": "cantrip_charge_1216",
+   "cantrip_charge": "cantrip_charge_1218",
    "circle_table": [
     3
    ],
    "mana_table": [
     3
    ],
-   "progression": "progression_1217",
-   "progression_name": "progression_name_1218",
+   "progression": "progression_1219",
+   "progression_name": "progression_name_1220",
    "progression_table": [
     3
    ],
    "progression_mana": [
     3
    ],
-   "mana_mode": "mana_mode_1219",
-   "mana_progression": "mana_progression_1220",
-   "mana_progression_name": "mana_progression_name_1221",
+   "mana_mode": "mana_mode_1221",
+   "mana_progression": "mana_progression_1222",
+   "mana_progression_name": "mana_progression_name_1223",
    "caster_less": 1
   },
   "bab_override": 1,
   "save_override": {
    "_dict": [
     [
-     "save_override_1222",
+     "save_override_1224",
      3
     ]
    ]
@@ -3343,70 +3345,70 @@
   "attack_sources": {
    "_dict": [
     [
-     "attack_sources_1223",
-     "attack_sources_1224"
+     "attack_sources_1225",
+     "attack_sources_1226"
     ]
    ]
   },
   "favorites": [
-   "favorites_1225"
+   "favorites_1227"
   ],
   "xp_log": [
    {
     "_t": "XpEntry",
-    "xid": "xid_1226",
+    "xid": "xid_1228",
     "amount": 1,
-    "note": "note_1227",
-    "at": "at_1228",
+    "note": "note_1229",
+    "at": "at_1230",
     "entered": 1,
-    "kind": "kind_1229"
+    "kind": "kind_1231"
    }
   ],
   "xp_counter": 1,
   "level_history": [
    {
     "_t": "LevelRecord",
-    "lid": "lid_1230",
+    "lid": "lid_1232",
     "level": 2,
     "experience_total": 1,
     "hp_roll": 1,
-    "note": "note_1231",
-    "at": "at_1232"
+    "note": "note_1233",
+    "at": "at_1234"
    }
   ],
   "source_rows": [
    {
     "_t": "SourceRow",
-    "sid": "sid_1233",
-    "number": "number_1234",
-    "name": "name_1235",
+    "sid": "sid_1235",
+    "number": "number_1236",
+    "name": "name_1237",
     "value": 1,
     "on": false,
-    "when": "when_1236",
-    "btype": "btype_1237",
-    "formula": "formula_1238",
-    "of_row": "of_row_1239"
+    "when": "when_1238",
+    "btype": "btype_1239",
+    "formula": "formula_1240",
+    "of_row": "of_row_1241"
    }
   ],
   "manual_conditions": [
-   "manual_conditions_1240"
+   "manual_conditions_1242"
   ],
   "trigger_notes": [
    {
     "_t": "TriggerNote",
-    "nid": "nid_1241",
-    "source": "source_1242",
-    "tid": "tid_1243",
-    "event": "event_1244",
-    "text": "text_1245",
-    "action": "action_1246",
-    "target": "target_1247",
+    "nid": "nid_1243",
+    "source": "source_1244",
+    "tid": "tid_1245",
+    "event": "event_1246",
+    "text": "text_1247",
+    "action": "action_1248",
+    "target": "target_1249",
     "amount": 1,
     "params": {
      "_dict": [
       [
-       "params_1248",
-       "params_1249"
+       "params_1250",
+       "params_1251"
       ]
      ]
     },
@@ -3414,104 +3416,104 @@
    }
   ],
   "trigger_counter": 1,
-  "race_id": "race_id_1250",
-  "race_info": "race_info_1251",
-  "race_name": "race_name_1252",
-  "name": "name_1253",
+  "race_id": "race_id_1252",
+  "race_info": "race_info_1253",
+  "race_name": "race_name_1254",
+  "name": "name_1255",
   "bp_long_rest_only": 1,
   "trainings": [
    {
     "_t": "TrainingTaken",
-    "tid": "tid_1254",
-    "name": "name_1255",
+    "tid": "tid_1256",
+    "name": "name_1257",
     "units": 1,
     "effects": [
      {
       "_t": "Effect",
-      "target": "target_1256",
+      "target": "target_1258",
       "value": 1,
-      "btype": "btype_1257",
-      "weapon": "weapon_1258",
-      "value_source": "value_source_1259",
-      "dice": "dice_1260",
-      "note": "note_1261",
-      "stat_mod": "stat_mod_1262",
+      "btype": "btype_1259",
+      "weapon": "weapon_1260",
+      "value_source": "value_source_1261",
+      "dice": "dice_1262",
+      "note": "note_1263",
+      "stat_mod": "stat_mod_1264",
       "multiplier": 2.5,
-      "block_type": "block_type_1263",
+      "block_type": "block_type_1265",
       "block_scope": [
-       "block_scope_1264"
+       "block_scope_1266"
       ],
       "block_stats": [
-       "block_stats_1265"
+       "block_stats_1267"
       ],
       "block_actions": [
-       "block_actions_1266"
+       "block_actions_1268"
       ],
       "block_resources": [
-       "block_resources_1267"
+       "block_resources_1269"
       ],
-      "when_iterative": "when_iterative_1268",
+      "when_iterative": "when_iterative_1270",
       "stacks": true,
       "cells": [
-       "cells_1269"
+       "cells_1271"
       ],
-      "condition": "condition_1270",
-      "situational": "situational_1271",
-      "scope": "scope_1272"
+      "condition": "condition_1272",
+      "situational": "situational_1273",
+      "scope": "scope_1274"
      }
     ],
-    "module": "module_1273",
-    "held_by": "held_by_1274",
+    "module": "module_1275",
+    "held_by": "held_by_1276",
     "held_kept": false,
     "rerolls": [
      {
       "_t": "Reroll",
-      "rrid": "rrid_1275",
-      "name": "name_1276",
+      "rrid": "rrid_1277",
+      "name": "name_1278",
       "charges_max": 2,
       "charges_current": 2,
-      "recharge": "recharge_1277"
+      "recharge": "recharge_1279"
      }
     ]
    }
   ],
   "mechanics": {
    "_t": "Mechanics",
-   "mid": "mid_1278",
-   "name": "name_1279",
+   "mid": "mid_1280",
+   "name": "name_1281",
    "effects": [
     {
      "_t": "Effect",
-     "target": "target_1280",
+     "target": "target_1282",
      "value": 1,
-     "btype": "btype_1281",
-     "weapon": "weapon_1282",
-     "value_source": "value_source_1283",
-     "dice": "dice_1284",
-     "note": "note_1285",
-     "stat_mod": "stat_mod_1286",
+     "btype": "btype_1283",
+     "weapon": "weapon_1284",
+     "value_source": "value_source_1285",
+     "dice": "dice_1286",
+     "note": "note_1287",
+     "stat_mod": "stat_mod_1288",
      "multiplier": 2.5,
-     "block_type": "block_type_1287",
+     "block_type": "block_type_1289",
      "block_scope": [
-      "block_scope_1288"
+      "block_scope_1290"
      ],
      "block_stats": [
-      "block_stats_1289"
+      "block_stats_1291"
      ],
      "block_actions": [
-      "block_actions_1290"
+      "block_actions_1292"
      ],
      "block_resources": [
-      "block_resources_1291"
+      "block_resources_1293"
      ],
-     "when_iterative": "when_iterative_1292",
+     "when_iterative": "when_iterative_1294",
      "stacks": true,
      "cells": [
-      "cells_1293"
+      "cells_1295"
      ],
-     "condition": "condition_1294",
-     "situational": "situational_1295",
-     "scope": "scope_1296"
+     "condition": "condition_1296",
+     "situational": "situational_1297",
+     "scope": "scope_1298"
     }
    ],
    "chosen": true
@@ -3520,151 +3522,151 @@
   "creatures": [
    {
     "_t": "Creature",
-    "cid": "cid_1297",
-    "name": "name_1298",
-    "picture": "picture_1299",
-    "tier": "tier_1300",
-    "origin_kind": "origin_kind_1301",
-    "origin": "origin_1302",
-    "template": "template_1303",
-    "module": "module_1304",
-    "hp_max": "hp_max_1305",
-    "hit_dice": "hit_dice_1306",
+    "cid": "cid_1299",
+    "name": "name_1300",
+    "picture": "picture_1301",
+    "tier": "tier_1302",
+    "origin_kind": "origin_kind_1303",
+    "origin": "origin_1304",
+    "template": "template_1305",
+    "module": "module_1306",
+    "hp_max": "hp_max_1307",
+    "hit_dice": "hit_dice_1308",
     "hp_current": 1,
-    "ac": "ac_1307",
+    "ac": "ac_1309",
     "ac_cells": {
      "_dict": [
       [
-       "ac_cells_1308",
-       "ac_cells_1309"
+       "ac_cells_1310",
+       "ac_cells_1311"
       ]
      ]
     },
-    "touch": "touch_1310",
-    "flat_footed": "flat_footed_1311",
+    "touch": "touch_1312",
+    "flat_footed": "flat_footed_1313",
     "saves": {
      "_dict": [
       [
-       "saves_1312",
-       "saves_1313"
+       "saves_1314",
+       "saves_1315"
       ]
      ]
     },
-    "cmd": "cmd_1314",
-    "cmb": "cmb_1315",
+    "cmd": "cmd_1316",
+    "cmb": "cmb_1317",
     "speeds": {
      "_dict": [
       [
-       "speeds_1316",
-       "speeds_1317"
+       "speeds_1318",
+       "speeds_1319"
       ]
      ]
     },
     "attacks": [
      {
       "_t": "CreatureAttack",
-      "name": "name_1318",
-      "text": "text_1319",
-      "kind": "kind_1320",
-      "bonus": "bonus_1321",
-      "damage": "damage_1322",
+      "name": "name_1320",
+      "text": "text_1321",
+      "kind": "kind_1322",
+      "bonus": "bonus_1323",
+      "damage": "damage_1324",
       "from_bab": true,
-      "dtype": "dtype_1323",
+      "dtype": "dtype_1325",
       "actions": 2,
       "touch": true,
-      "save": "save_1324",
-      "dc": "dc_1325",
+      "save": "save_1326",
+      "dc": "dc_1327",
       "crit_range": 1,
       "crit_mult": 1,
-      "note": "note_1326",
+      "note": "note_1328",
       "spends": true,
       "bursts": true,
-      "when": "when_1327"
+      "when": "when_1329"
      }
     ],
     "skills": [
      {
       "_t": "CreatureSkill",
-      "name": "name_1328",
-      "bonus": "bonus_1329"
+      "name": "name_1330",
+      "bonus": "bonus_1331"
      }
     ],
     "defences": [
      {
       "_t": "CreatureLine",
-      "name": "name_1330",
-      "value": "value_1331",
-      "when": "when_1332"
+      "name": "name_1332",
+      "value": "value_1333",
+      "when": "when_1334"
      }
     ],
     "offences": [
      {
       "_t": "CreatureLine",
-      "name": "name_1333",
-      "value": "value_1334",
-      "when": "when_1335"
+      "name": "name_1335",
+      "value": "value_1336",
+      "when": "when_1337"
      }
     ],
     "feats": [
      {
       "_t": "Feat",
-      "fid": "fid_1336",
-      "title": "title_1337",
+      "fid": "fid_1338",
+      "title": "title_1339",
       "flags": [
-       "flags_1338"
+       "flags_1340"
       ],
-      "source": "source_1339",
+      "source": "source_1341",
       "cost": 1,
-      "condition_tag": "condition_tag_1340",
+      "condition_tag": "condition_tag_1342",
       "effects": [
        {
         "_t": "Effect",
-        "target": "target_1341",
+        "target": "target_1343",
         "value": 1,
-        "btype": "btype_1342",
-        "weapon": "weapon_1343",
-        "value_source": "value_source_1344",
-        "dice": "dice_1345",
-        "note": "note_1346",
-        "stat_mod": "stat_mod_1347",
+        "btype": "btype_1344",
+        "weapon": "weapon_1345",
+        "value_source": "value_source_1346",
+        "dice": "dice_1347",
+        "note": "note_1348",
+        "stat_mod": "stat_mod_1349",
         "multiplier": 2.5,
-        "block_type": "block_type_1348",
+        "block_type": "block_type_1350",
         "block_scope": [
-         "block_scope_1349"
+         "block_scope_1351"
         ],
         "block_stats": [
-         "block_stats_1350"
+         "block_stats_1352"
         ],
         "block_actions": [
-         "block_actions_1351"
+         "block_actions_1353"
         ],
         "block_resources": [
-         "block_resources_1352"
+         "block_resources_1354"
         ],
-        "when_iterative": "when_iterative_1353",
+        "when_iterative": "when_iterative_1355",
         "stacks": true,
         "cells": [
-         "cells_1354"
+         "cells_1356"
         ],
-        "condition": "condition_1355",
-        "situational": "situational_1356",
-        "scope": "scope_1357"
+        "condition": "condition_1357",
+        "situational": "situational_1358",
+        "scope": "scope_1359"
        }
       ],
       "triggers": [
        {
         "_t": "Trigger",
-        "tid": "tid_1358",
-        "event": "event_1359",
-        "text": "text_1360",
-        "action": "action_1361",
-        "target": "target_1362",
+        "tid": "tid_1360",
+        "event": "event_1361",
+        "text": "text_1362",
+        "action": "action_1363",
+        "target": "target_1364",
         "amount": 1,
         "params": {
          "_dict": [
           [
-           "params_1363",
-           "params_1364"
+           "params_1365",
+           "params_1366"
           ]
          ]
         }
@@ -3673,206 +3675,206 @@
       "rerolls": [
        {
         "_t": "Reroll",
-        "rrid": "rrid_1365",
-        "name": "name_1366",
+        "rrid": "rrid_1367",
+        "name": "name_1368",
         "charges_max": 2,
         "charges_current": 2,
-        "recharge": "recharge_1367"
+        "recharge": "recharge_1369"
        }
       ],
       "pools": [
        {
         "_t": "PoolGrant",
-        "pid": "pid_1368",
-        "name": "name_1369",
-        "max": "max_1370",
-        "start": "start_1371",
-        "restore": "restore_1372",
-        "where": "where_1373",
+        "pid": "pid_1370",
+        "name": "name_1371",
+        "max": "max_1372",
+        "start": "start_1373",
+        "restore": "restore_1374",
+        "where": "where_1375",
         "order": 1,
-        "icon": "icon_1374",
+        "icon": "icon_1376",
         "remind": true,
         "actions": [
          {
           "_t": "PoolAction",
-          "aid": "aid_1375",
-          "name": "name_1376",
-          "back_name": "back_name_1377",
-          "kind": "kind_1378",
-          "amount": "amount_1379",
-          "source": "source_1380",
-          "target": "target_1381",
+          "aid": "aid_1377",
+          "name": "name_1378",
+          "back_name": "back_name_1379",
+          "kind": "kind_1380",
+          "amount": "amount_1381",
+          "source": "source_1382",
+          "target": "target_1383",
           "ratio": 2,
           "both_ways": true,
           "cost_actions": 1,
-          "gives": "gives_1382",
+          "gives": "gives_1384",
           "rest": true,
-          "empties": "empties_1383"
+          "empties": "empties_1385"
          }
         ],
-        "combat_start": "combat_start_1384",
+        "combat_start": "combat_start_1386",
         "auto": [
-         "auto_1385"
+         "auto_1387"
         ],
         "auto_off": [
-         "auto_off_1386"
+         "auto_off_1388"
         ]
        }
       ],
       "natural_attacks": [
        {
         "_t": "NaturalAttack",
-        "nid": "nid_1387",
-        "name": "name_1388",
-        "dice": "dice_1389",
-        "damage_type": "damage_type_1390",
-        "extra": "extra_1391",
-        "extra_type": "extra_type_1392",
-        "stat": "stat_1393",
+        "nid": "nid_1389",
+        "name": "name_1390",
+        "dice": "dice_1391",
+        "damage_type": "damage_type_1392",
+        "extra": "extra_1393",
+        "extra_type": "extra_type_1394",
+        "stat": "stat_1395",
         "crit_range": 21,
         "crit_mult": 3,
-        "attack_kind": "attack_kind_1394",
-        "damage_stat": "damage_stat_1395",
+        "attack_kind": "attack_kind_1396",
+        "damage_stat": "damage_stat_1397",
         "damage_mult": 1.5,
         "keen": true,
         "finesse": true,
         "iterative_step": 1,
         "cost_reactions": 1,
         "cost_actions": 1,
-        "condition": "condition_1396",
+        "condition": "condition_1398",
         "with_item": true,
         "to_hit": 1,
         "cost_balance": 1,
         "per_round": 1
        }
       ],
-      "held_by": "held_by_1397",
+      "held_by": "held_by_1399",
       "held_kept": false,
-      "text": "text_1398",
-      "needs": "needs_1399",
+      "text": "text_1400",
+      "needs": "needs_1401",
       "usage": {
        "_t": "Usage",
        "charges_max": 1,
        "charges_current": 1,
-       "recharge": "recharge_1400",
+       "recharge": "recharge_1402",
        "cooldown_rounds": 1,
        "cooldown_current": 1
       },
       "granted_maneuvers": [
-       "granted_maneuvers_1401"
+       "granted_maneuvers_1403"
       ],
       "is_stance": true,
       "moves": true,
       "cost_reactions": 1,
       "brought": [
-       "brought_1402"
+       "brought_1404"
       ],
       "type_tags": [
-       "type_tags_1403"
+       "type_tags_1405"
       ],
-      "group": "group_1404",
-      "pick": "pick_1405",
+      "group": "group_1406",
+      "pick": "pick_1407",
       "min_level": 1,
       "points": 2,
-      "limit": "limit_1406",
+      "limit": "limit_1408",
       "class_level": 1,
       "numbers": [
        {
         "_t": "ClassNumber",
-        "nid": "nid_1407",
-        "name": "name_1408",
-        "formula": "formula_1409",
-        "note": "note_1410"
+        "nid": "nid_1409",
+        "name": "name_1410",
+        "formula": "formula_1411",
+        "note": "note_1412"
        }
       ],
       "excludes": [
-       "excludes_1411"
+       "excludes_1413"
       ],
-      "option": "option_1412",
-      "choice_kind": "choice_kind_1413",
-      "choice": "choice_1414",
-      "choice_tier": "choice_tier_1415",
+      "option": "option_1414",
+      "choice_kind": "choice_kind_1415",
+      "choice": "choice_1416",
+      "choice_tier": "choice_tier_1417",
       "actives": [
        {
         "_t": "ClassActive",
-        "aid": "aid_1416",
-        "name": "name_1417",
-        "text": "text_1418",
-        "spend": "spend_1419",
-        "drop_status": "drop_status_1420",
+        "aid": "aid_1418",
+        "name": "name_1419",
+        "text": "text_1420",
+        "spend": "spend_1421",
+        "drop_status": "drop_status_1422",
         "set_overload": 0,
-        "add_status": "add_status_1421",
+        "add_status": "add_status_1423",
         "hover": [
-         "hover_1422"
+         "hover_1424"
         ],
-        "min_overload": "min_overload_1423",
-        "ask": "ask_1424",
-        "ask_adds": "ask_adds_1425",
+        "min_overload": "min_overload_1425",
+        "ask": "ask_1426",
+        "ask_adds": "ask_adds_1427",
         "moves": true,
-        "ask_formula": "ask_formula_1426",
+        "ask_formula": "ask_formula_1428",
         "counts_attack": true,
-        "once_pool": "once_pool_1427",
-        "rolls": "rolls_1428",
-        "per_round": "per_round_1429",
+        "once_pool": "once_pool_1429",
+        "rolls": "rolls_1430",
+        "per_round": "per_round_1431",
         "actions": 1,
         "throw": {
          "_dict": [
           [
-           "throw_1430",
-           "throw_1431"
+           "throw_1432",
+           "throw_1433"
           ]
          ]
         },
-        "choose": "choose_1432",
+        "choose": "choose_1434",
         "options": [
          [
-          "options_1433",
-          "options_1434"
+          "options_1435",
+          "options_1436"
          ]
         ],
-        "status_amount": "status_amount_1435",
-        "needs_status": "needs_status_1436",
-        "free_while": "free_while_1437",
-        "ends_status": "ends_status_1438",
-        "ask_pool": "ask_pool_1439",
+        "status_amount": "status_amount_1437",
+        "needs_status": "needs_status_1438",
+        "free_while": "free_while_1439",
+        "ends_status": "ends_status_1440",
+        "ask_pool": "ask_pool_1441",
         "tells": true,
         "toggle": true,
-        "needs_cond": "needs_cond_1440",
-        "status_pay_every": "status_pay_every_1441",
-        "status_rounds": "status_rounds_1442",
-        "ask_max": "ask_max_1443",
-        "actions_by": "actions_by_1444",
+        "needs_cond": "needs_cond_1442",
+        "status_pay_every": "status_pay_every_1443",
+        "status_rounds": "status_rounds_1444",
+        "ask_max": "ask_max_1445",
+        "actions_by": "actions_by_1446",
         "reactions": 1,
         "mend": {
          "_dict": [
           [
-           "mend_1445",
+           "mend_1447",
            3
           ]
          ]
         },
-        "to_cards": "to_cards_1446",
-        "summons": "summons_1447",
+        "to_cards": "to_cards_1448",
+        "summons": "summons_1449",
         "gives": {
          "_dict": [
           [
-           "gives_1448",
-           "gives_1449"
+           "gives_1450",
+           "gives_1451"
           ]
          ]
         },
         "shortens": 1,
-        "lets_out": "lets_out_1450",
-        "back_actions": "back_actions_1451",
-        "spend_too": "spend_too_1452",
-        "rest": "rest_1453",
-        "injury": "injury_1454",
-        "unless_status": "unless_status_1455",
+        "lets_out": "lets_out_1452",
+        "back_actions": "back_actions_1453",
+        "spend_too": "spend_too_1454",
+        "rest": "rest_1455",
+        "injury": "injury_1456",
+        "unless_status": "unless_status_1457",
         "at_cast": {
          "_dict": [
           [
-           "at_cast_1456",
-           "at_cast_1457"
+           "at_cast_1458",
+           "at_cast_1459"
           ]
          ]
         }
@@ -3880,10 +3882,10 @@
       ],
       "metamagic": {
        "_t": "Metamagic",
-       "name": "name_1458",
+       "name": "name_1460",
        "circle_up": 2,
        "circle_up_max": 1,
-       "effect": "effect_1459",
+       "effect": "effect_1461",
        "damage_percent": 101,
        "damage_max": true
       },
@@ -3897,104 +3899,104 @@
        "mana": [
         3
        ],
-       "stat": "stat_1460"
+       "stat": "stat_1462"
       },
       "at_start": true,
       "stance_price": [
        [
-        "stance_price_1461",
+        "stance_price_1463",
         3
        ]
       ],
       "grants": [
        [
-        "grants_1462",
-        "grants_1463"
+        "grants_1464",
+        "grants_1465"
        ]
       ],
       "choice_options": [
-       "choice_options_1464"
+       "choice_options_1466"
       ],
-      "rest_note": "rest_note_1465",
+      "rest_note": "rest_note_1467",
       "creatures": [
-       "creatures_1466"
+       "creatures_1468"
       ],
       "choice_was": 0,
       "each_cycle": [
-       "each_cycle_1467"
+       "each_cycle_1469"
       ],
       "on_still": [
        [
-        "on_still_1468",
-        "on_still_1469"
+        "on_still_1470",
+        "on_still_1471"
        ]
       ],
       "choice_own": true,
       "bond": [
        [
-        "bond_1470",
-        "bond_1471"
+        "bond_1472",
+        "bond_1473"
        ]
       ],
-      "names_choice": "names_choice_1472",
+      "names_choice": "names_choice_1474",
       "after": [
-       "after_1473"
+       "after_1475"
       ],
-      "does": "does_1474"
+      "does": "does_1476"
      }
     ],
     "statuses": [
      {
       "_t": "Status",
-      "name": "name_1475",
-      "sid": "sid_1476",
+      "name": "name_1477",
+      "sid": "sid_1478",
       "effects": [
        {
         "_t": "Effect",
-        "target": "target_1477",
+        "target": "target_1479",
         "value": 1,
-        "btype": "btype_1478",
-        "weapon": "weapon_1479",
-        "value_source": "value_source_1480",
-        "dice": "dice_1481",
-        "note": "note_1482",
-        "stat_mod": "stat_mod_1483",
+        "btype": "btype_1480",
+        "weapon": "weapon_1481",
+        "value_source": "value_source_1482",
+        "dice": "dice_1483",
+        "note": "note_1484",
+        "stat_mod": "stat_mod_1485",
         "multiplier": 2.5,
-        "block_type": "block_type_1484",
+        "block_type": "block_type_1486",
         "block_scope": [
-         "block_scope_1485"
+         "block_scope_1487"
         ],
         "block_stats": [
-         "block_stats_1486"
+         "block_stats_1488"
         ],
         "block_actions": [
-         "block_actions_1487"
+         "block_actions_1489"
         ],
         "block_resources": [
-         "block_resources_1488"
+         "block_resources_1490"
         ],
-        "when_iterative": "when_iterative_1489",
+        "when_iterative": "when_iterative_1491",
         "stacks": true,
         "cells": [
-         "cells_1490"
+         "cells_1492"
         ],
-        "condition": "condition_1491",
-        "situational": "situational_1492",
-        "scope": "scope_1493"
+        "condition": "condition_1493",
+        "situational": "situational_1494",
+        "scope": "scope_1495"
        }
       ],
       "one_shot": [
        {
         "_t": "OneShot",
-        "resource": "resource_1494",
+        "resource": "resource_1496",
         "amount": 1,
-        "dice": "dice_1495"
+        "dice": "dice_1497"
        }
       ],
       "per_tick_hp": 1,
-      "per_tick_dice": "per_tick_dice_1496",
-      "dot_type": "dot_type_1497",
-      "duration": "duration_1498",
+      "per_tick_dice": "per_tick_dice_1498",
+      "dot_type": "dot_type_1499",
+      "duration": "duration_1500",
       "remaining": 1,
       "charges": {
        "_t": "Pool",
@@ -4006,7 +4008,7 @@
       "attacks": 1,
       "attacks_used": 1,
       "one_roll": true,
-      "attack_group": "attack_group_1499",
+      "attack_group": "attack_group_1501",
       "concentration": 1,
       "this_round": true,
       "ends_on_move": true,
@@ -4014,25 +4016,25 @@
       "strike": {
        "_dict": [
         [
-         "strike_1500",
-         "strike_1501"
+         "strike_1502",
+         "strike_1503"
         ]
        ]
       },
       "lowers_balance_cap": true,
       "temp_hp_left": 1,
       "active": false,
-      "source": "source_1502",
-      "condition_tag": "condition_tag_1503",
-      "source_ref": "source_ref_1504",
+      "source": "source_1504",
+      "condition_tag": "condition_tag_1505",
+      "source_ref": "source_ref_1506",
       "full_ticks": 1,
-      "charge_source": "charge_source_1505",
+      "charge_source": "charge_source_1507",
       "charge_per_round": 1,
       "pay_every": 1,
       "per_tick_restore": {
        "_dict": [
         [
-         "per_tick_restore_1506",
+         "per_tick_restore_1508",
          3
         ]
        ]
@@ -4041,23 +4043,23 @@
       "cooldown_current": 1,
       "hidden": true,
       "favorite": true,
-      "standing": "standing_1507",
-      "note": "note_1508",
+      "standing": "standing_1509",
+      "note": "note_1510",
       "stacks": 1,
       "triggers": [
        {
         "_t": "Trigger",
-        "tid": "tid_1509",
-        "event": "event_1510",
-        "text": "text_1511",
-        "action": "action_1512",
-        "target": "target_1513",
+        "tid": "tid_1511",
+        "event": "event_1512",
+        "text": "text_1513",
+        "action": "action_1514",
+        "target": "target_1515",
         "amount": 1,
         "params": {
          "_dict": [
           [
-           "params_1514",
-           "params_1515"
+           "params_1516",
+           "params_1517"
           ]
          ]
         }
@@ -4066,292 +4068,293 @@
       "rerolls": [
        {
         "_t": "Reroll",
-        "rrid": "rrid_1516",
-        "name": "name_1517",
+        "rrid": "rrid_1518",
+        "name": "name_1519",
         "charges_max": 2,
         "charges_current": 2,
-        "recharge": "recharge_1518"
+        "recharge": "recharge_1520"
        }
       ],
       "pools": [
        {
         "_t": "PoolGrant",
-        "pid": "pid_1519",
-        "name": "name_1520",
-        "max": "max_1521",
-        "start": "start_1522",
-        "restore": "restore_1523",
-        "where": "where_1524",
+        "pid": "pid_1521",
+        "name": "name_1522",
+        "max": "max_1523",
+        "start": "start_1524",
+        "restore": "restore_1525",
+        "where": "where_1526",
         "order": 1,
-        "icon": "icon_1525",
+        "icon": "icon_1527",
         "remind": true,
         "actions": [
          {
           "_t": "PoolAction",
-          "aid": "aid_1526",
-          "name": "name_1527",
-          "back_name": "back_name_1528",
-          "kind": "kind_1529",
-          "amount": "amount_1530",
-          "source": "source_1531",
-          "target": "target_1532",
+          "aid": "aid_1528",
+          "name": "name_1529",
+          "back_name": "back_name_1530",
+          "kind": "kind_1531",
+          "amount": "amount_1532",
+          "source": "source_1533",
+          "target": "target_1534",
           "ratio": 2,
           "both_ways": true,
           "cost_actions": 1,
-          "gives": "gives_1533",
+          "gives": "gives_1535",
           "rest": true,
-          "empties": "empties_1534"
+          "empties": "empties_1536"
          }
         ],
-        "combat_start": "combat_start_1535",
+        "combat_start": "combat_start_1537",
         "auto": [
-         "auto_1536"
+         "auto_1538"
         ],
         "auto_off": [
-         "auto_off_1537"
+         "auto_off_1539"
         ]
        }
       ],
       "natural_attacks": [
        {
         "_t": "NaturalAttack",
-        "nid": "nid_1538",
-        "name": "name_1539",
-        "dice": "dice_1540",
-        "damage_type": "damage_type_1541",
-        "extra": "extra_1542",
-        "extra_type": "extra_type_1543",
-        "stat": "stat_1544",
+        "nid": "nid_1540",
+        "name": "name_1541",
+        "dice": "dice_1542",
+        "damage_type": "damage_type_1543",
+        "extra": "extra_1544",
+        "extra_type": "extra_type_1545",
+        "stat": "stat_1546",
         "crit_range": 21,
         "crit_mult": 3,
-        "attack_kind": "attack_kind_1545",
-        "damage_stat": "damage_stat_1546",
+        "attack_kind": "attack_kind_1547",
+        "damage_stat": "damage_stat_1548",
         "damage_mult": 1.5,
         "keen": true,
         "finesse": true,
         "iterative_step": 1,
         "cost_reactions": 1,
         "cost_actions": 1,
-        "condition": "condition_1547",
+        "condition": "condition_1549",
         "with_item": true,
         "to_hit": 1,
         "cost_balance": 1,
         "per_round": 1
        }
       ],
-      "held_by": "held_by_1548",
+      "held_by": "held_by_1550",
       "held_kept": false,
       "tags": [
-       "tags_1549"
+       "tags_1551"
       ],
       "refresh_on_reuse": true,
-      "kind": "kind_1550",
-      "escape_dc": "escape_dc_1551",
-      "aftermath": "aftermath_1552",
+      "kind": "kind_1552",
+      "escape_dc": "escape_dc_1553",
+      "aftermath": "aftermath_1554",
       "aftermath_ask": true,
-      "own_source": "own_source_1553",
+      "own_source": "own_source_1555",
       "rounds_lasted": 1,
-      "aftermath_rule": "aftermath_rule_1554",
+      "aftermath_rule": "aftermath_rule_1556",
       "aftermath_n": 1,
-      "duration_text": "duration_text_1555",
+      "duration_text": "duration_text_1557",
       "nominal_rounds": 1,
       "keep_on_long_rest": true,
-      "source_kind": "source_kind_1556"
+      "source_kind": "source_kind_1558",
+      "tone": "tone_1559"
      }
     ],
     "rounds": 1,
     "rounds_left": 1,
     "active": false,
-    "bab": "bab_1557",
+    "bab": "bab_1560",
     "inventory": [
      {
       "_t": "Item",
-      "iid": "iid_1558",
-      "name": "name_1559",
-      "kind": "kind_1560",
+      "iid": "iid_1561",
+      "name": "name_1562",
+      "kind": "kind_1563",
       "equipped": true,
       "in_hands": true,
       "hands": 1,
-      "hand": "hand_1561",
+      "hand": "hand_1564",
       "carried": false,
       "armor": 1,
       "shield": 1,
-      "shield_type": "shield_type_1562",
+      "shield_type": "shield_type_1565",
       "natural": 1,
       "max_dex": 1,
       "skill_penalty": 1,
-      "armor_type": "armor_type_1563",
+      "armor_type": "armor_type_1566",
       "touch_bonus": 1,
       "spell_penalty_mana": 1,
       "spell_failure_pct": 1,
       "speed_penalty_ft": 1,
       "durable": true,
-      "condition_tag": "condition_tag_1564",
+      "condition_tag": "condition_tag_1567",
       "weight_l": 1.5,
       "quantity": 2,
       "consumable": true,
-      "on_use_status": "on_use_status_1565",
+      "on_use_status": "on_use_status_1568",
       "on_use": [
        {
         "_t": "OneShot",
-        "resource": "resource_1566",
+        "resource": "resource_1569",
         "amount": 1,
-        "dice": "dice_1567"
+        "dice": "dice_1570"
        }
       ],
       "throws": [
        {
         "_t": "SpellDamage",
-        "dice_count": "dice_count_1568",
+        "dice_count": "dice_count_1571",
         "die_size": 7,
-        "flat": "flat_1569",
-        "damage_type": "damage_type_1570",
-        "area": "area_1571",
-        "range": "range_1572",
-        "save": "save_1573",
-        "save_effect": "save_effect_1574",
+        "flat": "flat_1572",
+        "damage_type": "damage_type_1573",
+        "area": "area_1574",
+        "range": "range_1575",
+        "save": "save_1576",
+        "save_effect": "save_effect_1577",
         "dice_per": 1,
         "per_levels": 2,
         "dice_cap": 1,
-        "what": "what_1575",
-        "case": "case_1576",
-        "times": "times_1577"
+        "what": "what_1578",
+        "case": "case_1579",
+        "times": "times_1580"
        }
       ],
-      "aftermath": "aftermath_1578",
+      "aftermath": "aftermath_1581",
       "aftermath_ask": true,
-      "aftermath_rule": "aftermath_rule_1579",
+      "aftermath_rule": "aftermath_rule_1582",
       "aftermath_n": 1,
       "usage": {
        "_t": "Usage",
        "charges_max": 1,
        "charges_current": 1,
-       "recharge": "recharge_1580",
+       "recharge": "recharge_1583",
        "cooldown_rounds": 1,
        "cooldown_current": 1
       },
       "effects_off": [
        {
         "_t": "Effect",
-        "target": "target_1581",
+        "target": "target_1584",
         "value": 1,
-        "btype": "btype_1582",
-        "weapon": "weapon_1583",
-        "value_source": "value_source_1584",
-        "dice": "dice_1585",
-        "note": "note_1586",
-        "stat_mod": "stat_mod_1587",
+        "btype": "btype_1585",
+        "weapon": "weapon_1586",
+        "value_source": "value_source_1587",
+        "dice": "dice_1588",
+        "note": "note_1589",
+        "stat_mod": "stat_mod_1590",
         "multiplier": 2.5,
-        "block_type": "block_type_1588",
+        "block_type": "block_type_1591",
         "block_scope": [
-         "block_scope_1589"
+         "block_scope_1592"
         ],
         "block_stats": [
-         "block_stats_1590"
+         "block_stats_1593"
         ],
         "block_actions": [
-         "block_actions_1591"
+         "block_actions_1594"
         ],
         "block_resources": [
-         "block_resources_1592"
+         "block_resources_1595"
         ],
-        "when_iterative": "when_iterative_1593",
+        "when_iterative": "when_iterative_1596",
         "stacks": true,
         "cells": [
-         "cells_1594"
+         "cells_1597"
         ],
-        "condition": "condition_1595",
-        "situational": "situational_1596",
-        "scope": "scope_1597"
+        "condition": "condition_1598",
+        "situational": "situational_1599",
+        "scope": "scope_1600"
        }
       ],
       "effects_on": [
        {
         "_t": "Effect",
-        "target": "target_1598",
+        "target": "target_1601",
         "value": 1,
-        "btype": "btype_1599",
-        "weapon": "weapon_1600",
-        "value_source": "value_source_1601",
-        "dice": "dice_1602",
-        "note": "note_1603",
-        "stat_mod": "stat_mod_1604",
+        "btype": "btype_1602",
+        "weapon": "weapon_1603",
+        "value_source": "value_source_1604",
+        "dice": "dice_1605",
+        "note": "note_1606",
+        "stat_mod": "stat_mod_1607",
         "multiplier": 2.5,
-        "block_type": "block_type_1605",
+        "block_type": "block_type_1608",
         "block_scope": [
-         "block_scope_1606"
+         "block_scope_1609"
         ],
         "block_stats": [
-         "block_stats_1607"
+         "block_stats_1610"
         ],
         "block_actions": [
-         "block_actions_1608"
+         "block_actions_1611"
         ],
         "block_resources": [
-         "block_resources_1609"
+         "block_resources_1612"
         ],
-        "when_iterative": "when_iterative_1610",
+        "when_iterative": "when_iterative_1613",
         "stacks": true,
         "cells": [
-         "cells_1611"
+         "cells_1614"
         ],
-        "condition": "condition_1612",
-        "situational": "situational_1613",
-        "scope": "scope_1614"
+        "condition": "condition_1615",
+        "situational": "situational_1616",
+        "scope": "scope_1617"
        }
       ],
       "activated": true,
       "activation_day": 1,
       "activation_decade": 1,
-      "active_until": "active_until_1615",
+      "active_until": "active_until_1618",
       "groups": [
-       "groups_1616"
+       "groups_1619"
       ],
-      "wkind": "wkind_1617",
-      "icon": "icon_1618",
+      "wkind": "wkind_1620",
+      "icon": "icon_1621",
       "required_level": 1,
-      "qualification": "qualification_1619",
+      "qualification": "qualification_1622",
       "qualification_n": 1,
       "qualified": true,
       "qualification_bought": 1,
       "qualification_abilities": [
        {
         "_t": "QualificationAbility",
-        "aid": "aid_1620",
-        "text": "text_1621",
+        "aid": "aid_1623",
+        "text": "text_1624",
         "effects": [
          {
           "_t": "Effect",
-          "target": "target_1622",
+          "target": "target_1625",
           "value": 1,
-          "btype": "btype_1623",
-          "weapon": "weapon_1624",
-          "value_source": "value_source_1625",
-          "dice": "dice_1626",
-          "note": "note_1627",
-          "stat_mod": "stat_mod_1628",
+          "btype": "btype_1626",
+          "weapon": "weapon_1627",
+          "value_source": "value_source_1628",
+          "dice": "dice_1629",
+          "note": "note_1630",
+          "stat_mod": "stat_mod_1631",
           "multiplier": 2.5,
-          "block_type": "block_type_1629",
+          "block_type": "block_type_1632",
           "block_scope": [
-           "block_scope_1630"
+           "block_scope_1633"
           ],
           "block_stats": [
-           "block_stats_1631"
+           "block_stats_1634"
           ],
           "block_actions": [
-           "block_actions_1632"
+           "block_actions_1635"
           ],
           "block_resources": [
-           "block_resources_1633"
+           "block_resources_1636"
           ],
-          "when_iterative": "when_iterative_1634",
+          "when_iterative": "when_iterative_1637",
           "stacks": true,
           "cells": [
-           "cells_1635"
+           "cells_1638"
           ],
-          "condition": "condition_1636",
-          "situational": "situational_1637",
-          "scope": "scope_1638"
+          "condition": "condition_1639",
+          "situational": "situational_1640",
+          "scope": "scope_1641"
          }
         ],
         "level": 2
@@ -4359,30 +4362,30 @@
       ],
       "finesse": true,
       "price_sp": 1.5,
-      "damage_small": "damage_small_1639",
-      "damage_medium": "damage_medium_1640",
+      "damage_small": "damage_small_1642",
+      "damage_medium": "damage_medium_1643",
       "crit_range": 21,
       "crit_mult": 3,
       "keen": true,
       "range_ft": 1,
-      "dmg_type": "dmg_type_1641",
+      "dmg_type": "dmg_type_1644",
       "damage_parts": [
        {
         "_t": "SpellDamage",
-        "dice_count": "dice_count_1642",
+        "dice_count": "dice_count_1645",
         "die_size": 7,
-        "flat": "flat_1643",
-        "damage_type": "damage_type_1644",
-        "area": "area_1645",
-        "range": "range_1646",
-        "save": "save_1647",
-        "save_effect": "save_effect_1648",
+        "flat": "flat_1646",
+        "damage_type": "damage_type_1647",
+        "area": "area_1648",
+        "range": "range_1649",
+        "save": "save_1650",
+        "save_effect": "save_effect_1651",
         "dice_per": 1,
         "per_levels": 2,
         "dice_cap": 1,
-        "what": "what_1649",
-        "case": "case_1650",
-        "times": "times_1651"
+        "what": "what_1652",
+        "case": "case_1653",
+        "times": "times_1654"
        }
       ],
       "durability": 1,
@@ -4391,38 +4394,38 @@
       "enchant": 1,
       "hp_current": 1,
       "destroyed": true,
-      "damage_small2": "damage_small2_1652",
-      "damage_medium2": "damage_medium2_1653",
+      "damage_small2": "damage_small2_1655",
+      "damage_medium2": "damage_medium2_1656",
       "double": true,
       "no_parry": true,
-      "damage_text": "damage_text_1654",
+      "damage_text": "damage_text_1657",
       "variable": [
-       "variable_1655"
+       "variable_1658"
       ],
-      "attack_kind": "attack_kind_1656",
-      "slot": "slot_1657",
+      "attack_kind": "attack_kind_1659",
+      "slot": "slot_1660",
       "ilvl": 1,
       "base_slot_cost": 2,
       "mana_missing": 1,
       "base_buff": true,
-      "source": "source_1658",
+      "source": "source_1661",
       "tags": [
-       "tags_1659"
+       "tags_1662"
       ],
       "triggers": [
        {
         "_t": "Trigger",
-        "tid": "tid_1660",
-        "event": "event_1661",
-        "text": "text_1662",
-        "action": "action_1663",
-        "target": "target_1664",
+        "tid": "tid_1663",
+        "event": "event_1664",
+        "text": "text_1665",
+        "action": "action_1666",
+        "target": "target_1667",
         "amount": 1,
         "params": {
          "_dict": [
           [
-           "params_1665",
-           "params_1666"
+           "params_1668",
+           "params_1669"
           ]
          ]
         }
@@ -4431,91 +4434,91 @@
       "rerolls": [
        {
         "_t": "Reroll",
-        "rrid": "rrid_1667",
-        "name": "name_1668",
+        "rrid": "rrid_1670",
+        "name": "name_1671",
         "charges_max": 2,
         "charges_current": 2,
-        "recharge": "recharge_1669"
+        "recharge": "recharge_1672"
        }
       ],
       "pools": [
        {
         "_t": "PoolGrant",
-        "pid": "pid_1670",
-        "name": "name_1671",
-        "max": "max_1672",
-        "start": "start_1673",
-        "restore": "restore_1674",
-        "where": "where_1675",
+        "pid": "pid_1673",
+        "name": "name_1674",
+        "max": "max_1675",
+        "start": "start_1676",
+        "restore": "restore_1677",
+        "where": "where_1678",
         "order": 1,
-        "icon": "icon_1676",
+        "icon": "icon_1679",
         "remind": true,
         "actions": [
          {
           "_t": "PoolAction",
-          "aid": "aid_1677",
-          "name": "name_1678",
-          "back_name": "back_name_1679",
-          "kind": "kind_1680",
-          "amount": "amount_1681",
-          "source": "source_1682",
-          "target": "target_1683",
+          "aid": "aid_1680",
+          "name": "name_1681",
+          "back_name": "back_name_1682",
+          "kind": "kind_1683",
+          "amount": "amount_1684",
+          "source": "source_1685",
+          "target": "target_1686",
           "ratio": 2,
           "both_ways": true,
           "cost_actions": 1,
-          "gives": "gives_1684",
+          "gives": "gives_1687",
           "rest": true,
-          "empties": "empties_1685"
+          "empties": "empties_1688"
          }
         ],
-        "combat_start": "combat_start_1686",
+        "combat_start": "combat_start_1689",
         "auto": [
-         "auto_1687"
+         "auto_1690"
         ],
         "auto_off": [
-         "auto_off_1688"
+         "auto_off_1691"
         ]
        }
       ],
       "natural_attacks": [
        {
         "_t": "NaturalAttack",
-        "nid": "nid_1689",
-        "name": "name_1690",
-        "dice": "dice_1691",
-        "damage_type": "damage_type_1692",
-        "extra": "extra_1693",
-        "extra_type": "extra_type_1694",
-        "stat": "stat_1695",
+        "nid": "nid_1692",
+        "name": "name_1693",
+        "dice": "dice_1694",
+        "damage_type": "damage_type_1695",
+        "extra": "extra_1696",
+        "extra_type": "extra_type_1697",
+        "stat": "stat_1698",
         "crit_range": 21,
         "crit_mult": 3,
-        "attack_kind": "attack_kind_1696",
-        "damage_stat": "damage_stat_1697",
+        "attack_kind": "attack_kind_1699",
+        "damage_stat": "damage_stat_1700",
         "damage_mult": 1.5,
         "keen": true,
         "finesse": true,
         "iterative_step": 1,
         "cost_reactions": 1,
         "cost_actions": 1,
-        "condition": "condition_1698",
+        "condition": "condition_1701",
         "with_item": true,
         "to_hit": 1,
         "cost_balance": 1,
         "per_round": 1
        }
       ],
-      "brand": "brand_1699",
-      "org": "org_1700",
+      "brand": "brand_1702",
+      "org": "org_1703",
       "pouch": true,
-      "text": "text_1701",
-      "requirements": "requirements_1702",
+      "text": "text_1704",
+      "requirements": "requirements_1705",
       "requirements_met": true,
-      "worn_slot": "worn_slot_1703",
+      "worn_slot": "worn_slot_1706",
       "delete_when_empty": true,
-      "attack_stat": "attack_stat_1704",
-      "damage_stat": "damage_stat_1705",
+      "attack_stat": "attack_stat_1707",
+      "damage_stat": "damage_stat_1708",
       "damage_mult": 1.5,
-      "continues": "continues_1706",
+      "continues": "continues_1709",
       "reload": 1,
       "unloaded": true,
       "str_rating": 1,
@@ -4524,53 +4527,53 @@
       "parry_hardness": 1,
       "twf_trained": true,
       "hidden_techniques": [
-       "hidden_techniques_1707"
+       "hidden_techniques_1710"
       ],
       "maneuvers": [
        {
         "_t": "Maneuver",
-        "mid": "mid_1708",
-        "name": "name_1709",
-        "description": "description_1710",
+        "mid": "mid_1711",
+        "name": "name_1712",
+        "description": "description_1713",
         "required_tags": [
-         "required_tags_1711"
+         "required_tags_1714"
         ],
-        "tag_mode": "tag_mode_1712",
+        "tag_mode": "tag_mode_1715",
         "to_hit": 1,
         "damage": 1,
         "effects": [
          {
           "_t": "Effect",
-          "target": "target_1713",
+          "target": "target_1716",
           "value": 1,
-          "btype": "btype_1714",
-          "weapon": "weapon_1715",
-          "value_source": "value_source_1716",
-          "dice": "dice_1717",
-          "note": "note_1718",
-          "stat_mod": "stat_mod_1719",
+          "btype": "btype_1717",
+          "weapon": "weapon_1718",
+          "value_source": "value_source_1719",
+          "dice": "dice_1720",
+          "note": "note_1721",
+          "stat_mod": "stat_mod_1722",
           "multiplier": 2.5,
-          "block_type": "block_type_1720",
+          "block_type": "block_type_1723",
           "block_scope": [
-           "block_scope_1721"
+           "block_scope_1724"
           ],
           "block_stats": [
-           "block_stats_1722"
+           "block_stats_1725"
           ],
           "block_actions": [
-           "block_actions_1723"
+           "block_actions_1726"
           ],
           "block_resources": [
-           "block_resources_1724"
+           "block_resources_1727"
           ],
-          "when_iterative": "when_iterative_1725",
+          "when_iterative": "when_iterative_1728",
           "stacks": true,
           "cells": [
-           "cells_1726"
+           "cells_1729"
           ],
-          "condition": "condition_1727",
-          "situational": "situational_1728",
-          "scope": "scope_1729"
+          "condition": "condition_1730",
+          "situational": "situational_1731",
+          "scope": "scope_1732"
          }
         ],
         "cost_actions": 1,
@@ -4578,16 +4581,16 @@
         "cost_balance": 1,
         "cost_spirit": 1,
         "cost_reactions": 1,
-        "required_feat": "required_feat_1730",
-        "condition_tag": "condition_tag_1731",
+        "required_feat": "required_feat_1733",
+        "condition_tag": "condition_tag_1734",
         "favorite": true,
-        "source": "source_1732",
-        "notes": "notes_1733",
+        "source": "source_1735",
+        "notes": "notes_1736",
         "extra": {
          "_dict": [
           [
-           "extra_1734",
-           "extra_1735"
+           "extra_1737",
+           "extra_1738"
           ]
          ]
         },
@@ -4595,25 +4598,25 @@
          "_t": "Usage",
          "charges_max": 1,
          "charges_current": 1,
-         "recharge": "recharge_1736",
+         "recharge": "recharge_1739",
          "cooldown_rounds": 1,
          "cooldown_current": 1
         },
-        "required_group": "required_group_1737",
+        "required_group": "required_group_1740",
         "required_level": 1,
         "counts_attack": true,
         "special": {
          "_t": "Special",
-         "roll": "roll_1738",
-         "with_what": "with_what_1739",
+         "roll": "roll_1741",
+         "with_what": "with_what_1742",
          "only_kinds": [
-          "only_kinds_1740"
+          "only_kinds_1743"
          ],
-         "stance": "stance_1741",
+         "stance": "stance_1744",
          "stance_free": true,
-         "damage_mode": "damage_mode_1742",
-         "extra_dice": "extra_dice_1743",
-         "damage_type": "damage_type_1744",
+         "damage_mode": "damage_mode_1745",
+         "extra_dice": "extra_dice_1746",
+         "damage_type": "damage_type_1747",
          "die_steps": 1,
          "add_str": true,
          "crit_wider": 1,
@@ -4627,42 +4630,42 @@
          "extra_to_hit": 1,
          "cost_mana": 1,
          "balance_all": true,
-         "cost_pool": "cost_pool_1745",
+         "cost_pool": "cost_pool_1748",
          "cost_pool_amount": 1,
          "pool_all": true,
-         "give_pool": "give_pool_1746",
+         "give_pool": "give_pool_1749",
          "give_amount": 1,
          "give_balance": 1,
          "give_status": {
           "_dict": [
            [
-            "give_status_1747",
-            "give_status_1748"
+            "give_status_1750",
+            "give_status_1751"
            ]
           ]
          },
-         "save_kind": "save_kind_1749",
-         "save_dc": "save_dc_1750",
-         "text_hit": "text_hit_1751",
+         "save_kind": "save_kind_1752",
+         "save_dc": "save_dc_1753",
+         "text_hit": "text_hit_1754",
          "at_start": true,
          "give_balance_max": 1,
          "iterative_step": 1,
          "first_free": true,
          "first_free_kinds": [
-          "first_free_kinds_1752"
+          "first_free_kinds_1755"
          ],
          "targets": true,
          "per_use_hit": 1,
          "per_use_damage": 1,
          "auto_hit": true,
          "max_damage": true,
-         "if_text": "if_text_1753",
+         "if_text": "if_text_1756",
          "if_to_hit": 1,
          "if_damage": 1,
-         "only_way": "only_way_1754",
-         "die_set": "die_set_1755",
+         "only_way": "only_way_1757",
+         "die_set": "die_set_1758",
          "pair_kinds": [
-          "pair_kinds_1756"
+          "pair_kinds_1759"
          ],
          "pair_less": 1,
          "pair_free": true,
@@ -4674,31 +4677,31 @@
          "dice_times": 2,
          "base_dice": 1,
          "if_dice_times": 1,
-         "if_formula": "if_formula_1757",
+         "if_formula": "if_formula_1760",
          "damage_double": true,
          "damage_half": true,
-         "maneuver": "maneuver_1758",
+         "maneuver": "maneuver_1761",
          "later_to_hit": 1,
          "after": [
           {
            "_t": "After",
-           "aid": "aid_1759",
-           "name": "name_1760",
-           "damage": "damage_1761",
+           "aid": "aid_1762",
+           "name": "name_1763",
+           "damage": "damage_1764",
            "action_back": 1,
            "morale": 1,
            "status": {
             "_dict": [
              [
-              "status_1762",
-              "status_1763"
+              "status_1765",
+              "status_1766"
              ]
             ]
            },
-           "pays": "pays_1764",
+           "pays": "pays_1767",
            "again": true,
-           "says": "says_1765",
-           "pool": "pool_1766",
+           "says": "says_1768",
+           "pool": "pool_1769",
            "wear": 1,
            "breaks_at": 1
           }
@@ -4706,16 +4709,16 @@
         },
         "until_level": 1,
         "moves": true,
-        "icon": "icon_1767",
-        "module": "module_1768"
+        "icon": "icon_1770",
+        "module": "module_1771"
        }
       ],
       "maneuvers_on": true
      }
     ],
     "gear": true,
-    "proficiency": "proficiency_1769",
-    "notes": "notes_1770",
+    "proficiency": "proficiency_1772",
+    "notes": "notes_1773",
     "actions": 1,
     "actions_used": 1,
     "reactions": 1,
@@ -4725,40 +4728,40 @@
     "stats": {
      "_dict": [
       [
-       "stats_1771",
-       "stats_1772"
+       "stats_1774",
+       "stats_1775"
       ]
      ]
     },
-    "balance": "balance_1773",
+    "balance": "balance_1776",
     "balance_current": 1,
-    "card": "card_1774",
+    "card": "card_1777",
     "count": 2,
-    "link": "link_1775",
+    "link": "link_1778",
     "keeps": true,
     "single": true,
-    "shares": "shares_1776",
-    "weight_off": "weight_off_1777",
-    "size": "size_1778",
-    "bigger": "bigger_1779",
-    "gear_if": "gear_if_1780",
+    "shares": "shares_1779",
+    "weight_off": "weight_off_1780",
+    "size": "size_1781",
+    "bigger": "bigger_1782",
+    "gear_if": "gear_if_1783",
     "apart": true,
     "pay": {
      "_dict": [
       [
-       "pay_1781",
-       "pay_1782"
+       "pay_1784",
+       "pay_1785"
       ]
      ]
     },
     "lasted": 1,
     "every_turn": true,
-    "most": "most_1783",
+    "most": "most_1786",
     "loses_dex": false,
-    "cr": "cr_1784",
-    "bond": "bond_1785",
+    "cr": "cr_1787",
+    "bond": "bond_1788",
     "changed": [
-     "changed_1786"
+     "changed_1789"
     ],
     "morale_on": true,
     "pain_on": true,
@@ -4771,25 +4774,25 @@
   "asleep": {
    "_t": "Asleep",
    "maneuvers": [
-    "maneuvers_1787"
+    "maneuvers_1790"
    ],
    "feats": [
-    "feats_1788"
+    "feats_1791"
    ],
    "pools": [
-    "pools_1789"
+    "pools_1792"
    ],
    "places": {
     "_dict": [
      [
-      "places_1790",
+      "places_1793",
       3
      ]
     ]
    }
   },
   "hidden_techniques": [
-   "hidden_techniques_1791"
+   "hidden_techniques_1794"
   ]
  }
 }

@@ -8093,5 +8093,11 @@
  "ns.story.from.lens": "линза: {name}",
  "journal.cmd.drive_to_level": "Драйв: {did} = {level}",
  "settings.screen_narrative_folded": "Нарратив: свёрнутые части",
- "settings.screen_narrative_folded.desc": "Какие заголовки вкладки «Нарратив» свёрнуты у этого героя"
+ "settings.screen_narrative_folded.desc": "Какие заголовки вкладки «Нарратив» свёрнуты у этого героя",
+ "form.field.tone": "Хороший или плохой",
+ "catalog.field.tone": "Хороший или плохой",
+ "choice.tone.": "по виду",
+ "choice.tone.good": "хороший",
+ "choice.tone.bad": "плохой",
+ "choice.tone.neutral": "ни то ни другое"
 }

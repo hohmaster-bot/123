@@ -643,6 +643,7 @@
   },
   {
    "id": "incorporeal",
+   "tone": "neutral",
    "name": "Бестелесность",
    "name_en": "Incorporeal",
    "sample": false,

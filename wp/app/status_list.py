@@ -49,6 +49,7 @@ class Item(NamedTuple):
     data: Any = None                   # the container entry / the catalog entry
     standing: bool = False             # stays in sight when it is off (grey)
     addon: bool = False                # package 88: extra damage of an attack, not the status of the same name
+    tone: str = sk.NEUTRAL             # package 100: good / bad / neutral
 
 
 SWITCHED = (sk.CLASS, sk.RACE, sk.FEAT, sk.ABILITY, sk.TEMPLATE)
@@ -99,14 +100,15 @@ def items(session):
     out = []
     pain = session.view("resources")["pain"]
     if pain:
-        out.append(Item(PAIN, PAIN, sk.INJURY, PAIN, info=("statuses.pain", (pain,))))
+        out.append(Item(PAIN, PAIN, sk.INJURY, PAIN, info=("statuses.pain", (pain,)), tone=sk.BAD))
     state = sw.state_row(ch)
     if state is not None:
-        out.append(Item(STATE, state.name, sk.INJURY, STATE, data=state))
+        out.append(Item(STATE, state.name, sk.INJURY, STATE, data=state, tone=sk.BAD))
     have = {s.sid: s for s in ch.statuses}
     named = lambda x: x._replace(name=injury_words.said(session, x.name)) if x.what == INJURY else x       # noqa: E731
     rows = (named(_item(e)) for e in session.view("statuses")["container"].entries)
     return tuple(out) + tuple(i._replace(standing=i.what == STATUS and i.key in have and standing(ch, have[i.key], i.kind),
+                                         tone=sk.tone_of(ch, have[i.key]) if i.what == STATUS and i.key in have else sk.BAD if i.what == INJURY else sk.NEUTRAL,
                                          addon=i.what == STATUS and i.key in have and bool(have[i.key].strike.get("addon")))
                               for i in rows)
 

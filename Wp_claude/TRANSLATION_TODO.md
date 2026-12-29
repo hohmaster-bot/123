@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (6175)
+## Лишние ключи (нигде не нужны) (6180)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -674,6 +674,10 @@
 - `choice.tier.normal`
 - `choice.tier.simple`
 - `choice.tier.specialized`
+- `choice.tone.`
+- `choice.tone.bad`
+- `choice.tone.good`
+- `choice.tone.neutral`
 - `choice.usage.recharge.combat_end`
 - `choice.usage.recharge.combat_start`
 - `choice.usage.recharge.cycle_end`
@@ -2221,6 +2225,7 @@
 - `form.field.title`
 - `form.field.to_hit`
 - `form.field.to_level`
+- `form.field.tone`
 - `form.field.training`
 - `form.field.trauma`
 - `form.field.triggers`

@@ -8093,5 +8093,11 @@
  "ns.story.from.lens": "lens: {name}",
  "journal.cmd.drive_to_level": "Drive: {did} = {level}",
  "settings.screen_narrative_folded": "Narrative: folded parts",
- "settings.screen_narrative_folded.desc": "Which headings of the Narrative tab are folded for this hero"
+ "settings.screen_narrative_folded.desc": "Which headings of the Narrative tab are folded for this hero",
+ "form.field.tone": "Good or bad",
+ "catalog.field.tone": "Good or bad",
+ "choice.tone.": "by its kind",
+ "choice.tone.good": "good",
+ "choice.tone.bad": "bad",
+ "choice.tone.neutral": "neither"
 }

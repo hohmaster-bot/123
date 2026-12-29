@@ -1,10 +1,12 @@
 """The rows of the left column of the new main screen (package 94 B.3): ResRow = a resource with its bar, SupplyRow = a counted thing or
 a pool: the name, an arrow, the number, an arrow."""
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
 
 from wp.i18n import numbers as num
 from wp.ui import ns_kit as nk
+from wp.ui import skins
 from wp.ui import tube_logic as tl
 from wp.ui.resource_row import POOL, RES
 from wp.ui.tube import Tube, color
@@ -24,6 +26,18 @@ class Press(QWidget):
         super().mouseReleaseEvent(event)
 
 
+class Mark(QFrame):
+    """The mark of a resource: a small square; in a skin the form of its drawing (package 100)."""
+    kind = tint = ""
+
+    def paintEvent(self, event):
+        if skins.now() is None:
+            return super().paintEvent(event)
+        p = QPainter(self)
+        skins.now().mark(p, self.rect(), self.kind, self.tint)
+        return p.end()
+
+
 class ResRow(QWidget):
     """One resource: the row of 22 px and the bar of 14 px."""
 
@@ -36,7 +50,7 @@ class ResRow(QWidget):
         self.head = Press(lambda: block.open_card(rid, self.head))
         row = self.line = QHBoxLayout(self.head)
         row.setContentsMargins(0, 0, 0, 0)
-        self.sign = QFrame()
+        self.sign = Mark()
         self.name, self.mark = nk.Elided("", "line"), nk.label("", "word")
         self.stepper = nk.Stepper(lambda n: block.press(rid, "plus" if n > 0 else "minus"), "value")
         self.stepper.value.setAlignment(Qt.AlignCenter)
@@ -72,8 +86,8 @@ class ResRow(QWidget):
         high = nk.px(scale, "res_bar")
         self.tube.set_look(style, "big", dict(colors, target=high), 16777215, high)
         self.tube.set_values(cur, most, temp, step, temp_step)
-        self.sign.setStyleSheet("background-color: %s; border-radius: %dpx;" % (
-            color(colors.get(self.tube.token)).name(), max(1, round(2 * scale))))
+        self.sign.kind, self.sign.tint = self.kind, color(colors.get(self.tube.token)).name()
+        self.sign.setStyleSheet("background-color: %s; border-radius: %dpx;" % (self.sign.tint if skins.now() is None else "transparent", max(1, round(2 * scale))))
 
 
 class SupplyRow(QWidget):

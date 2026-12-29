@@ -14,7 +14,10 @@ AIR = 6                                # px of a button that its word never take
 SMALLEST = 12                          # px: no text is smaller
 LEAST = 26                             # px: the narrowest button with a word of its own
 ENDS, CLOSEST = 4, -1.0               # px at 100 %: what the ends of a painted button take from words at its edge; how close letters may stand
+MOODS = {"good": True, "bad": False}
 SQUARES = {"action_square": (True, False), "reaction_square": (True, True), "action_spent": (False, False), "reaction_spent": (False, True)}      # (free, a reaction)
+KEEP_AIR, CORNER = 5, 3               # px at 100 %: the air on each side of words beside a sign (package 100); what the cut corner of a skin takes
+MOOD, MOOD_EDGE = 21, 3                # px at 100 %: the place of the arrow of a good or a bad status; its coloured edge in a plain style
 BARE = ("flat", "number", "plain")     # package 97: words without a frame
 FLAT_NS = ("flat", "number", "dash", "arrow", "square")      # buttons without the thick edge of a key
 
@@ -26,6 +29,7 @@ class Button(QPushButton):
     sign at the right end; tail = words at the right edge (a number, a price): they are never cut, the name gives way first."""
     asked = Signal()
     wide, short, sign, lead, mark, tail, tail_strong, rank = 0, "", "", "", "", "", False, ""
+    mood = ""                              # package 100: "good" / "bad" of a status: a green or a red plate with an arrow, in a plain style an edge
 
     def __init__(self, text="", ns="b", kind="", look=lk.ACT):
         super().__init__(ab.shown(text))
@@ -68,9 +72,13 @@ class Button(QPushButton):
     def is_look(self, *names):
         return self.property("look") in names
 
+    def plated(self):
+        """A good or a bad status in a skin: a plate of its own with an arrow, no other sign (the drawing)."""
+        return self.mood in MOODS and skins.now() is not None
+
     def left(self):
         """Do the words begin at the left edge?"""
-        return self.is_look(lk.LAMP) or bool(self.tail) or self.property("left") is True
+        return self.plated() or self.is_look(lk.LAMP) or bool(self.tail) or self.property("left") is True
 
     def face(self):
         """The font of the words; the chosen one is bold, the room is always counted for the bold one: nothing jumps."""
@@ -82,31 +90,39 @@ class Button(QPushButton):
     def closer(self, f):
         """The letters of a skin are a little wider: a word that would be cut stands closer (package 97); not enough = one px smaller, never
         under the least text."""
-        if skins.now() is not None:
-            words = self.short or self.text()
-            wide, room, n = QFontMetrics(f).horizontalAdvance(words), self.width() - sum(self.sides()) - 1, len(words)
-            if wide > room and n:
-                if (room - wide) / n < CLOSEST and f.pixelSize() > SMALLEST:
-                    f.setPixelSize(f.pixelSize() - 1)
-                    wide = QFontMetrics(f).horizontalAdvance(words)
-                    if wide <= room:
-                        return f
-                f.setLetterSpacing(QFont.AbsoluteSpacing, max(CLOSEST, (room - wide) / n - 0.02))
-        return f
+        room = self.width() - sum(self.sides()) - 1
+        for words in (self.text(), self.short) if self.short else (self.text(),):
+            g, n = QFont(f), max(1, len(words))
+            wide = QFontMetrics(g).horizontalAdvance(words)
+            if wide > room and (room - wide) / n < CLOSEST / 2 and g.pixelSize() > SMALLEST:
+                g.setPixelSize(g.pixelSize() - 1)
+                wide = QFontMetrics(g).horizontalAdvance(words)
+            if wide > room:
+                least = CLOSEST / 4 if words != self.short and self.short else CLOSEST        # a word with a short form is not squeezed
+                g.setLetterSpacing(QFont.AbsoluteSpacing, max(least, (room - wide) / n - 0.02))
+            if QFontMetrics(g).horizontalAdvance(words) <= room + 1:
+                return g
+        return g
 
     def sides(self):
         """(px before the words, px after them): what the lamp, the signs and the tail take."""
         if self.property("bare") is True:              # the name of a row: words from the very edge (package 97)
             return 0, 0
+        if self.plated():
+            return lk.size(MOOD), lk.size(KEEP_AIR + CORNER)
         before = after = 0 if self.property("ns") == "plain" else AIR // 2 if not self.left() else lk.size(AIR)
         if skins.now() is not None and not self.left() and not self.sign and self.property("ns") == "b":
-            before = after = before + (4 if self.property("kind") == cp.DANGER else 2)      # the double frame, the slanted ends
+            before = after = before + (lk.size(KEEP_AIR) + 2 if self.property("kind") == cp.DANGER else 2)      # the double frame, the slanted ends
         if self.is_look(lk.LAMP):
             before = lk.size(lk.LAMP_LEFT + lk.RADIO + lk.LAMP_GAP)
         if self.lead:
             before += lk.size(lk.BIG_SIGN + AIR)
         if self.sign:
             after = lk.size(lk.SIGN_PART) if self.text() else 0
+            if self.text() and self.property("ns") in ("b", "small") and not self.left():
+                before, after = max(before, lk.size(KEEP_AIR) + (lk.size(CORNER) if skins.now() is not None else 0)), after + lk.size(KEEP_AIR)
+        if self.mood in MOODS:
+            before = max(before, lk.size(MOOD_EDGE + KEEP_AIR))
         if self.mark:
             after += lk.size(lk.BIG_SIGN + lk.BIG_AIR)
         if self.tail:
@@ -150,6 +166,8 @@ class Button(QPushButton):
     def ink(self):
         if not self.isEnabled():
             return lk.ink("disabled_text")
+        if self.plated():
+            return skins.now().q("#ffffff")
         if skins.now() is not None and self.objectName() in SQUARES:
             return skins.now().jewel_ink(SQUARES[self.objectName()][0])
         if self.isChecked() and (self.is_look(lk.PICK, lk.LAMP) or skins.now() is not None and not self.is_look(lk.TAB)):
@@ -162,6 +180,8 @@ class Button(QPushButton):
             self.initStyleOption(o)
             o.text, o.icon = "", QIcon()
             p.drawControl(QStyle.CE_PushButton, o)
+            if self.mood in MOODS:
+                p.fillRect(QRect(1, 2, lk.size(MOOD_EDGE), self.height() - 5), lk.ink("stat_good" if MOODS[self.mood] else "stat_bad"))
         else:
             self._skin(p)
         r, color = QRect(self.rect()), self.ink()
@@ -201,6 +221,8 @@ class Button(QPushButton):
         ns, look = self.property("ns"), self.property("look")
         st = skins.state(self, on=self.isChecked(), down=self.isDown(), main=self.property("kind") == cp.PRIMARY, danger=self.property("kind") == cp.DANGER,
                          armed=self.property("armed") in (True, "true"), dash=ns == "dash")
+        if self.plated() and self.isEnabled():
+            return skins.now().status(p, self.rect(), MOODS[self.mood], st)
         if self.objectName() in SQUARES:
             return skins.now().jewel(p, self.rect(), *SQUARES[self.objectName()], st)
         if ns in BARE or self.property("inside") is True:          # no frame of its own: only the mouse and the keyboard are seen
@@ -215,7 +237,7 @@ class Button(QPushButton):
     def _signs(self, p, r, color):
         """What stands at the right end: the arrow in its part, the sign of the mode, the number or the price."""
         right = self.width()
-        if self.sign:
+        if self.sign and not self.plated():
             part, side = lk.size(lk.SIGN_PART) if self.text() else self.width(), lk.size(lk.SIGN)
             kind = lk.UP if self.property("shown") and self.sign == lk.DOWN else self.sign
             lk.sign(p, QRect(right - part + (part - side) // 2, r.y() + (r.height() - side) // 2, side, side), kind, color)

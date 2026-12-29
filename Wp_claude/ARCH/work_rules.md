@@ -58,6 +58,9 @@ Every session reads CLAUDE.md, so it holds only what every task needs. Read here
 | A condition is chosen by `condition_box.ConditionBox`, its words `condition.<id>`; a new condition of the core = `effect_form` + `condition_words` | 99 |
 | What a thing puts on the sheet by itself = `model/thing_sources.py` (like `group_sources.py`), never by the command that wears it | 99 |
 | The overload of a cast = `cast_time.overload_actions`, 0 outside a fight; a test of the overload starts a fight first | 99 |
+| Good, bad or neutral = `status_kinds.tone_of` (the field `tone`, else the kind); a button of a status gets `b.mood`, the skin paints the plate | 100 |
+| A sign a skin draws in its own way (heading line, menu, portrait, marks of the resources) = `wp/ui/skins/signs.py`; words in a cell = `nk.CellWord`, a heading = `nk.label(text, "title")` | 100 |
+| A field that is kept when the focus leaves = `NewDrives.field` (a press of the mouse goes first, never into another hero) | 100 |
 | What a thing cost = `gear_data.worth`; what the shop does with it now = `gear_data.trade` | 98F |
 | A style is offered through `theme_logic.names / fill`, never a list of its own | 97 |
 | Presses of one control within 1.5 s are one step: `session.join_next(key)` before the command | 94B |

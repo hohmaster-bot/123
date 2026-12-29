@@ -100,7 +100,7 @@ class StepCell(QFrame):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 1, 0, 1)
         lay.setSpacing(0)
-        self.word = nk.Elided("", "word")
+        self.word = nk.CellWord("", "word")
         self.word.setAlignment(Qt.AlignCenter)
         self.stepper = nk.Stepper(lambda n: step(nid, n))
         lay.addStretch(1)
@@ -293,7 +293,7 @@ class NewExperience(hb.ExperienceStrip):
         self.hidden_parts = nk.store(self)
         self.xp_bar = XpBar(self.open_xp)
         self.sheet = nk.Button("", "b", look=lk.OPEN)
-        self.sheet.sign = lk.RIGHT
+        self.sheet.sign = ""                   # package 100: the word fills the button, the drawing has no arrow
         self.sheet.clicked.connect(self.open_sheet)
         self.box.addWidget(self.sheet)
 

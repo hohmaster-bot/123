@@ -293,6 +293,9 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
 - The kind comes from the source of the status; a catalog status says its kind itself (field source_kind); a status without
   any source is the player's own.
 - The colour of the box depends on the kind. With room: picture, name, what is left; without room: the name alone.
+- [OWNER, Q712 yes; queue task 80] A status is good, bad or neutral (Status.tone; "" = by its kind): a buff is good, a debuff or a condition bad,
+  a stance, a switch of the damage, a timer neutral; own statuses: chosen in the form. A status taken before the field asks the catalog. Good is
+  green with an arrow up, bad red with an arrow down; in the plain styles a coloured left edge. Tests: Bless good, sickened bad, a poison bad.
 - Hover: the source, the end, the effects with their sources. Click: the status window. Pain stands among the statuses.
 - [OWNER, package 87B] Always in sight: a status that an ability of the class, the race or a talent switches on (its source is
   a record of the sheet and it does something) stays in the list when it is off: grey, one click = on, with the price of its

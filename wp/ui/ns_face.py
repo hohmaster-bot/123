@@ -1,8 +1,8 @@
 """The portrait in the header of the new main screen (package 94B R6): the picture cut to a square, or the first letters of the name on
 the colour of the class. A press chooses a picture (it is copied into the pictures of the program), the card moves the face or takes
 the picture away."""
-from PySide6.QtCore import QRect, Qt
-from PySide6.QtGui import QFont, QImageReader, QPainter, QPixmap
+from PySide6.QtCore import QRect, QRectF, Qt
+from PySide6.QtGui import QFont, QImageReader, QPainter, QPainterPath, QPixmap
 from PySide6.QtWidgets import QWidget
 
 from wp.app import state_facts as sf
@@ -10,6 +10,7 @@ from wp.ui import hero_memory as hm
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import skins
 
 PICTURE, PLACE = "char_portrait", "char_portrait_at"
 MIDDLE = (50, 50)                      # percent: which part of a long picture is seen
@@ -18,6 +19,7 @@ FILES = "PNG, JPG, WEBP (*.png *.jpg *.jpeg *.webp)"
 COLORS = ("mana", "balance", "spirit", "pool", "comfort", "morale")       # the colours of the classes, in their order
 SHADE = 0.45                           # how strong the colour lies on the ground
 LETTERS, LETTER_PX = 2, 24
+RIM, ROUND_PX = 5, 18                 # px at 100 %: round the frame of a skin; the letters in it
 
 
 def letters(name):
@@ -56,6 +58,8 @@ class Face(QWidget):
     def paintEvent(self, _event):
         p = QPainter(self)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
+        if skins.now() is not None:
+            return self._round(p, skins.now())
         if self.pixmap is not None:
             p.drawPixmap(self.rect(), self.pixmap, self.part())
         else:
@@ -70,6 +74,28 @@ class Face(QWidget):
             p.setFont(f)
             p.setPen(lk.ink("text"))
             p.drawText(self.rect(), Qt.AlignCenter, self.words)
+        p.end()
+
+    def _round(self, p, look):
+        """In a skin: the picture or the letters in the round frame of the drawing (package 100)."""
+        p.setRenderHint(QPainter.Antialiasing)
+        x, y, r = self.width() / 2, self.height() / 2, min(self.width(), self.height()) / 2 - lk.size(RIM)
+        near = look.locket(p, x, y, r)
+        ring, box = QPainterPath(), QRectF(x - near, y - near, 2 * near, 2 * near)
+        ring.addEllipse(box)
+        p.save()
+        p.setClipPath(ring)
+        if self.pixmap is not None:
+            p.drawPixmap(box, self.pixmap, QRectF(self.part()))
+        else:
+            f = QFont(self.font())
+            f.setPixelSize(lk.size(ROUND_PX))
+            f.setWeight(QFont.DemiBold)
+            p.setFont(f)
+            p.setPen(lk.ink("text"))
+            p.drawText(box, Qt.AlignCenter, self.words)
+        p.restore()
+        look.locket_rim(p, x, y, r)
         p.end()
 
     def mouseReleaseEvent(self, event):

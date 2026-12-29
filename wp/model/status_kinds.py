@@ -21,6 +21,7 @@ KINDS = SOURCE_KINDS + TABS
 PREFIXES = {"spell:": SPELL, "class:": CLASS, "race:": RACE, "quirk:": QUIRK, "item:": ITEM, "template:": TEMPLATE,
             "training:": TRAINING, "mechanics:": MECHANICS, "injury:": INJURY}
 FEAT_REF, CATALOG = "feat:", "catalog:"
+TONES = GOOD, BAD, NEUTRAL = ("good", "bad", "neutral")
 WORDS = {"spell": SPELL}               # the catalog word of a kind whose filter id differs
 
 
@@ -66,6 +67,23 @@ def kind_of(ch, st):
     if src.startswith(CATALOG):
         return shipped_kind(src[len(CATALOG):]) or OWN
     return OWN
+
+
+def _tone(said, kind, strike, stance):
+    """Good, bad or neutral (package 100, Q712): what is written on it, else a buff is good, a debuff or a condition is bad; a stance, a
+    switch of the damage and a plain timer are neutral."""
+    if said in TONES:
+        return said
+    return NEUTRAL if strike or stance else {"buff": GOOD, "debuff": BAD}.get(kind, NEUTRAL)
+
+
+def tone_of(ch, st):
+    """A status taken before the field existed asks its shipped entry."""
+    said, src = st.tone, str(st.source or "")
+    if not said and src.startswith(CATALOG):
+        from wp.model import aftermath
+        said = (aftermath.catalog_entry(src[len(CATALOG):]) or {}).get("tone", "")
+    return _tone(said, st.kind, st.strike, kind_of(ch, st) == STANCE)
 
 
 def present(kinds):

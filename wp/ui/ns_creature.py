@@ -240,8 +240,9 @@ class NewCreature(cc.CreatureCard):
         row = QHBoxLayout()
         row.setSpacing(nk.px(self.scale, "between_x"))
         for text, ns in words:
-            row.addWidget(nk.label(text, ns))
-        row.addStretch(1)
+            row.addWidget(nk.label(text, ns), 1 if len(words) == 1 else 0)
+        if len(words) > 1:
+            row.addStretch(1)
         lay.addLayout(row)
 
     def _ac(self, b, lay):
@@ -315,8 +316,9 @@ class NewCreature(cc.CreatureCard):
         grid.put(nk.label(tr("status.on_hero_of"), "title"))
         for st in b["statuses"]:
             text = nb.status_text(st)
-            grid.put(self._button("status:" + st["id"], text if st["active"] else tr("creature.status_off", name=text),
+            made = grid.put(self._button("status:" + st["id"], text if st["active"] else tr("creature.status_off", name=text),
                                   lambda x=st: nb.status_card(self.win, self.run, self.cid, x["id"], self.buttons["status:" + x["id"]]), st["note"]).dress(lk.OPEN))
+            made.mood = st["tone"] if st["active"] else ""
         plus = self._button("status_add", tr("layout.status.add"), self.add_status)
         plus.dress(lk.OPEN)
         grid.put(plus)

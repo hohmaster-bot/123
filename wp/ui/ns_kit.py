@@ -6,7 +6,7 @@ every part comes from the style sheet: the property look (ns_look.py) and ns = "
 "cell" of a frame, "title" / "word" / "value" of a label."""
 import shiboken6
 from PySide6.QtCore import QEvent, QSize, Qt
-from PySide6.QtGui import QFontMetrics, QPainter
+from PySide6.QtGui import QFont, QFontMetrics, QPainter, QPalette
 from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 
 from wp.i18n import abbreviations as ab
@@ -16,7 +16,7 @@ from wp.ui import ns_look as lk
 from wp.ui import skins
 from wp.ui.hover_card import PROP
 from wp.ui.layout_spec import SPEC
-from wp.ui.ns_button import AIR, Button     # noqa: F401 - the button of the grid
+from wp.ui.ns_button import AIR, CORNER, KEEP_AIR, SMALLEST, Button     # noqa: F401 - the button of the grid
 
 NEW = SPEC["screen_new"]
 PX = NEW["px"]
@@ -24,6 +24,8 @@ DOWN, UP, LEFT, RIGHT, PLAY = "\u25be", "\u25b4", "\u25c0", "\u25b6", "\u25b8"
 DOT = " \u00b7 "
 LINES = (14, 19)                       # px at 100 %: the word and the number of a cell
 WORD_LINE = 16                         # px at 100 %: the word over a number between two arrows
+CLOSER = -0.5                          # px: how much closer the letters of a word in a cell may stand
+TAIL_GAP, YOU_PX, YOU_AT = 7, 13, 0.72       # px after a heading; "You" in the middle of the AC: its size and how low it stands
 REPEAT_AFTER, REPEAT = 400, 90         # ms: a held arrow
 
 
@@ -85,8 +87,45 @@ class Elided(QLabel):
             self._fit()
 
 
+class CellWord(Elided):
+    """The words of a cell (package 100): they keep off its edge and its cut corners: one size smaller, then closer; only then up to the edge."""
+
+    def face(self):
+        f, words = QFont(self.font()), QLabel.text(self)
+        room = self.width() - 2 * lk.size(KEEP_AIR + (CORNER if skins.now() is not None else 0))
+        wide = QFontMetrics(f).horizontalAdvance(words)
+        if wide > room and words:
+            if f.pixelSize() > SMALLEST:
+                f.setPixelSize(f.pixelSize() - 1)
+                wide = QFontMetrics(f).horizontalAdvance(words)
+            if wide > room:
+                f.setLetterSpacing(QFont.AbsoluteSpacing, max(CLOSER, (room - wide) / len(words)))
+        return f
+
+    def paintEvent(self, _event):
+        if skins.now() is not None and self.parent() is not None and self.parent().property("you") is True:
+            return                                   # the middle of the AC is one picture (cell_skin)
+        p = QPainter(self)
+        p.setFont(self.face())
+        p.setPen(self.palette().color(QPalette.WindowText))
+        p.drawText(self.contentsRect(), self.alignment() | Qt.TextSingleLine, QLabel.text(self))
+        p.end()
+
+
+class Title(QLabel):
+    """A heading; a skin draws a line with its ornament from its end to the edge of its place (package 100)."""
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        if skins.now() is None or self.wordWrap() or not self.text():
+            return
+        p = QPainter(self)
+        skins.now().tail(p, self.fontMetrics().horizontalAdvance(self.text()) + TAIL_GAP, self.width() - 1, self.height() / 2 + 1)
+        p.end()
+
+
 def label(text="", ns="word", align=None):
-    w = QLabel(ab.shown(str(text)))
+    w = (Title if ns == "title" and align is None else QLabel)(ab.shown(str(text)))
     w.setProperty("ns", ns)
     w.setTextFormat(Qt.PlainText)
     if align is not None:
@@ -196,7 +235,14 @@ def cell_skin(w):
         return False
     p = QPainter(w)
     if w.property("you") is True:                    # the middle of the AC: the instrument of the skin round "You"
-        skins.now().you(p, w.rect())
+        look, f, at = skins.now(), QFont(w.font()), round(w.height() * YOU_AT)
+        look.you(p, w.rect())
+        f.setPixelSize(lk.size(YOU_PX))
+        f.setWeight(QFont.Bold)
+        p.setFont(f)
+        p.setPen(look.q(look.YOU))
+        high = QFontMetrics(f).height()
+        p.drawText(0, at - high // 2, w.width(), high, Qt.AlignCenter, w.value.full)
     elif w.property("ns") == "cell":
         skins.now().cell(p, w.rect(), skins.state(w, on=w.property("chosen") in (True, "true")), w.property("look") == lk.ACT)
     p.end()
@@ -215,7 +261,7 @@ class Cell(QFrame):
         self.lay = QVBoxLayout(self)
         self.lay.setContentsMargins(1, 0, 1, 0)
         self.lay.setSpacing(0)
-        self.word, self.value = Elided("", "word"), Elided("", "value", Qt.ElideMiddle)
+        self.word, self.value = CellWord("", "word"), CellWord("", "value", Qt.ElideMiddle)
         self.value.setAlignment(Qt.AlignCenter)
         self.word.setAlignment(Qt.AlignCenter)
         self.lay.addStretch(1)

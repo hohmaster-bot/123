@@ -17,6 +17,7 @@ from wp.ui import rule_links_ui as rlu
 from wp.ui import screen_pick as sp
 from wp.ui import theme_logic as thl
 from wp.ui.key_edit import to_qt
+from wp.ui.menu_signs import MenuSigns
 
 PERCENT = 100                          # the label of a scale: 1.25 -> "125 %"
 LANGS = ("ru", "en")
@@ -37,6 +38,7 @@ def _act(win, menu, key, slot, checkable=False):
 
 def build(win):
     bar = win.menuBar()
+    win.menu_signs = MenuSigns(bar)
     win.actions, win.menus = {}, {}
     m = win.menus["character"] = bar.addMenu("")
     _act(win, m, "new_character",                                               # package 82: the creation window

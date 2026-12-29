@@ -189,6 +189,7 @@ class BeastCard:
             w = self._button("status:" + st["id"], text if st["active"] else tr("creature.status_off", name=text),
                              lambda x=st["id"]: nb.status_card(self.win, self.host.run, self.cid, x, self.at_now()), st["note"])
             w.dress(lk.OPEN)
+            w.mood = st["tone"] if st["active"] else ""
             made.append(w)
         plus = self._button("status_add", tr("layout.status.add"), self.add_status)
         plus.dress(lk.OPEN)

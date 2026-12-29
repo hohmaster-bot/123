@@ -31,7 +31,6 @@ from wp.ui.tube import color
 CORNERS = SPEC["lite_corners"]
 DOTS = "\u22ef"
 GOOD, BAD = "good", "bad"
-HARM, GIVEN = ("injury", "state", "pain"), ("spells", "class", "race", "item", "feat", "ability", "stance")      # by the source; the rest has no colour
 
 
 def px(scale, name):
@@ -336,7 +335,7 @@ class Statuses(Row):
                 continue
             it = items[key]
             self.chip(b.text(), lambda at, i=it: near(self.win, at, lambda: block.card(i, at)), tip=b.toolTip(),
-                      tone=BAD if it.kind in HARM or it.what in HARM else GOOD if it.kind in GIVEN else "")
+                      tone=it.tone if it.tone in (GOOD, BAD) else "")
         self.chip(tr("layout.status.add"), lambda _at: block.open_add(), tip=tr("lite.corner.status_tip"))
 
 

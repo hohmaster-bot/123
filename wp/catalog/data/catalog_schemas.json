@@ -204,6 +204,7 @@
    {"name": "use_cost", "type": "dict"}, {"name": "usage", "type": "dict"}, {"name": "pools", "type": "list"}
   ],
   "statuses": [
+   {"name": "tone", "type": "str", "allowed": ["", "good", "bad", "neutral"]},
    {"name": "duration", "type": "str", "allowed": ["ticks", "end_of_combat", "infinite", "instant", "short_rest", "long_rest"]},
    {"name": "source_kind", "type": "str", "allowed": ["", "basic", "own", "class", "race", "item", "feat", "stance", "spell", "ability", "quirk", "injury", "training", "template", "mechanics", "other"]},
    {"name": "full_ticks", "type": "int"},

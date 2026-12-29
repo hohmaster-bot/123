@@ -1192,6 +1192,9 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
 - The kind comes from the source of the status; a catalog status says its kind itself (field source_kind); a status without
   any source is the player's own.
 - The colour of the box depends on the kind. With room: picture, name, what is left; without room: the name alone.
+- [OWNER, Q712 yes; queue task 80] A status is good, bad or neutral (Status.tone; "" = by its kind): a buff is good, a debuff or a condition bad,
+  a stance, a switch of the damage, a timer neutral; own statuses: chosen in the form. A status taken before the field asks the catalog. Good is
+  green with an arrow up, bad red with an arrow down; in the plain styles a coloured left edge. Tests: Bless good, sickened bad, a poison bad.
 - Hover: the source, the end, the effects with their sources. Click: the status window. Pain stands among the statuses.
 - [OWNER, package 87B] Always in sight: a status that an ability of the class, the race or a talent switches on (its source is
   a record of the sheet and it does something) stays in the list when it is off: grey, one click = on, with the price of its
@@ -3204,6 +3207,10 @@ NAME: Novice 1, Pupil 2, Amateur 3, Experienced 4, Specialist 1 = 5, Specialist 
 - Buying a level with comfort: +1 level for 3 comfort (drives.buy_up_cost), -1 level for 2 comfort
   (drives.buy_down_cost); the level stays 0-5 (out_of_range); not enough comfort -> not_enough_comfort. In edit mode
   the level changes for free (edit_drive).
+- [OWNER 29 Dec 2026, queue task 80] All ten types are always shown, a type without a record stands at level 0. A press on a digit goes straight
+  to that level (`drive_to_level`): every step is paid (3 up, 2 down), one command, one undo; not enough comfort = refused, nothing is spent.
+  The editor mode is free. Tests: 0 to 2 with 6 comfort -> level 2, comfort 0; with 5 -> refused; 4 to 2 costs 4.
+- The quest of a drive that is taken or closed also stands among the quests of the tab "Narrative": one record, two places.
 - Attention at the end of cycle is unchanged: 1 + one per level multiple of 3 + 1 per drive at 4+.
 - Tests: level 7 and two drives at 4+ -> 5 attention; level 3 with a taken quest -> the end-of-cycle reminder, closed
   -> none; level 1 -> no flags; level 2 without a principle -> principle missing; level 4 without a quest -> quest

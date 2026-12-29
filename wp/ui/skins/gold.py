@@ -6,12 +6,13 @@ from PySide6.QtGui import QPainterPath
 
 from wp.ui.skins import textures
 from wp.ui.skins.base import Skin, circle, polygon
+from wp.ui.skins.signs import Signs
 
 R = 5                                  # px: the concave corner
 SAPPHIRE = "#4fa0ff"
 
 
-class Gold(Skin):
+class Gold(Signs, Skin):
     TITLE = "Philosopher"
     COLORS = {"bg0": "#0c1420", "bg1": "#05080e", "sf0": "#182742", "sf1": "#0c1627", "cell0": "#070d18", "cell1": "#0e1a2e", "dim": "#927540",
               "b0": "#2a4063", "b1": "#172741", "on0": "#80602a", "on1": "#46330f", "wheel0": "#0b1424", "wheel1": "#1a2c4b"}

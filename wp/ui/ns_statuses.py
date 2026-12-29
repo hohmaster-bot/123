@@ -91,6 +91,7 @@ class NewStatuses(StatusesBlock):
                 continue
             b = self.cells[it.key] = nk.Button(short(tr, it), "b", look=lk.OPEN)
             b.setProperty("src", it.kind)
+            b.mood = it.tone
             b.setToolTip(self.tip(it))
             b.clicked.connect(lambda _=False, i=it: self.card(i))
             b.asked.connect(lambda i=it: self.card(i))

@@ -38,8 +38,7 @@ class _Cells:
         self.head_line = QHBoxLayout(self.head_row)
         self.head_line.setContentsMargins(0, 0, 0, 0)
         self.words = nk.label("", "title")
-        self.head_line.addWidget(self.words)
-        self.head_line.addStretch(1)
+        self.head_line.addWidget(self.words, 1)
         self.box.addWidget(self.head_row)
         self.board = nk.Grid(COLUMNS)
         self.ns = {}
@@ -77,6 +76,7 @@ class _Cells:
                 b.clicked.connect(lambda _=False, k=bid: choose(k))
                 self.head_line.insertWidget(i, b)
             self.words.setVisible(not names)
+            self.head_line.setAlignment(Qt.AlignLeft if names else Qt.Alignment())
             self.stale = True
         for bid, b in self.switch.items():
             b.setChecked(bid == pick)

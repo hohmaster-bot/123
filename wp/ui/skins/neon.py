@@ -6,11 +6,52 @@ from PySide6.QtGui import QPainterPath, QRadialGradient
 
 from wp.ui.skins import textures
 from wp.ui.skins.base import Skin, circle, polygon
+from wp.ui.skins.signs import Signs
 
 
-class Neon(Skin):
+class Neon(Signs, Skin):
     TITLE = "Tektur"
     COLORS = {"cy": "#2fe0f5", "cyd": "#1a8296", "mg": "#ff4fa3", "cell0": "#040a13", "cell1": "#081422", "wheel0": "#06101a", "wheel1": "#0c2636"}
+
+    STATUS = {True: ("#14583f", "#0a2c20", "#5ff0a8"), False: ("#6d1f26", "#34101a", "#ff9d94")}
+    YOU = "#ffffff"
+
+    def plate_of(self, p, path, r, top, bottom, line):
+        self.draw(p, path, self.across(r, (0, top), (1, bottom)))
+        self.tube(p, path, line, 1.2, 0.7)
+
+    def fly(self, p, x, y, r, turn, c):
+        """Two chevrons one over the other."""
+        for at in (-0.45 * r, 0.45 * r):
+            self.draw(p, polygon(((x - r, y + at - turn * r * 0.45), (x, y + at + turn * r * 0.45), (x + r, y + at - turn * r * 0.45)), False), None, c, 2)
+
+    def line_of(self, p, x, right, y):
+        self.draw(p, polygon(((x, y + 3), (x + 10, y + 3), (x + 16, y - 1), (max(x + 18, right - 22), y - 1)), False), None, "cyd", 1.2)
+        for i in range(3 if right - x > 44 else 0):
+            at = right - 20 + i * 7
+            self.draw(p, polygon(((at + 3, y - 4), (at + 6, y - 4), (at + 3, y + 2), (at, y + 2))), self.q("cy", 1 - 0.28 * i))
+
+    def between(self, p, x, y):
+        self.draw(p, polygon(((x + 2.5, y - 5), (x - 2.5, y + 5)), False), None, "cyd", 1.4)
+
+    def locket(self, p, x, y, r):
+        self.draw(p, circle(x, y, r), self.down(QRectF(x - r, y - r, 2 * r, 2 * r), (0, "#0d3146"), (1, "#050c16")))
+        return r - 1
+
+    def locket_rim(self, p, x, y, r):
+        """Three arcs of light."""
+        box = QRectF(x - r, y - r, 2 * r, 2 * r)
+        for start, far, c, w in ((-50, 120, "cy", 2), (95, 95, "cy", 1.4), (205, 85, "mg", 2)):
+            arc = QPainterPath()
+            arc.arcMoveTo(box, start)
+            arc.arcTo(box, start, far)
+            self.tube(p, arc, c, w)
+
+    def mark_line(self, c):
+        return None
+
+    def pointer(self, p, x, y, r):
+        self.chevrons(p, x, y, r, "mg")
 
     def shape(self, r):
         k = 4.0 if r.width() < 30 else min(8.0, r.height() * 0.32)
