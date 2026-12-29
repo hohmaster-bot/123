@@ -15,7 +15,7 @@
   {"id": "hints_off", "domain": "app", "type": "bool", "default": false, "group": "hints"},
   {"id": "special_folded", "domain": "app", "type": "list", "item": "string", "default": [], "group": "display"},
   {"id": "standard_open", "domain": "app", "type": "bool", "default": false, "group": "display"},
-  {"id": "roll_format", "domain": "app", "type": "enum", "default": "labels", "allowed": ["rolls", "labels"], "group": "general"},
+  {"id": "roll_format", "domain": "app", "type": "enum", "default": "lines", "allowed": ["rolls", "labels", "lines"], "group": "general"},
   {"id": "roll_button_copies", "domain": "app", "type": "bool", "default": true, "group": "general"},
   {"id": "roll_attack", "domain": "app", "type": "bool", "default": true, "group": "general"},
   {"id": "roll_damage", "domain": "app", "type": "bool", "default": true, "group": "general"},

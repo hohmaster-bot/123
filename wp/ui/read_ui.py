@@ -7,6 +7,7 @@ import json
 import os
 
 from wp.app import roll_line as rl
+from wp.app import roll_lines as rls
 from wp.app import roll_read as rr
 from wp.app import roll_text as rt
 from wp.i18n import abbreviations as ab
@@ -44,7 +45,7 @@ def gives(win, moment):
 
 def possible(win):
     """Will a throw made now be read: the setting, the look with boxes, a game open in the window of Roll20. Else the old question stays."""
-    return rr.on(win.session) and win.session.setting("roll_format") == rt.LABELS and win.roll20.state() == cl.READY
+    return rr.on(win.session) and win.session.setting("roll_format") in rt.NAMED and win.roll20.state() == cl.READY
 
 
 def refresh(win):
@@ -74,11 +75,12 @@ def arrived(win, what, press, result):
 
 def confirm(win, press, strike):
     """The confirmation of a crit goes into the chat at once: no action, no place in the row of attacks, no command, no clipboard."""
+    from wp.ui import roll_copy as rc
     tr = win.tr
     rows = [n.row for n in press.notes if n.kind == rl.HIT]
     with rl.noted() as notes:
-        text = rr.confirm_text(tr, rows[strike])
-    text = ab.shown(rl.whose(press.who or win.session.character.name or win.session.name, text))
+        text = rr.confirm_text(tr, rows[strike], fmt=win.session.setting("roll_format"))
+    text = rc.message(win, text, press.who)
     name = tr("roll_read.confirm", name=rows[strike]["name"])
     more = press._replace(kind=rr.CONFIRM, notes=rl.plan(text, [n._replace(text=ab.shown(n.text)) for n in notes]), strike=strike, name=name)
     return win.roll20.throw(text, name, more)
@@ -105,7 +107,7 @@ def _give(win, press, rolls):
 
 # ------------------------------------------------------------------ the button "Check the reading"
 def check_line(tr):
-    return rt.d20(tr("roll_read.line"), TRY_BONUS, fmt=rt.LABELS)
+    return rls.finish(tr, rt.d20(tr("roll_read.line"), TRY_BONUS, fmt=rt.LINES))
 
 
 def tried(thrower, result):

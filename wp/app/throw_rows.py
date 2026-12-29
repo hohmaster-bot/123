@@ -1,6 +1,7 @@
 """A throw of an ability or a spell as an attack row (package 87A2; model/throws.py), Qt-free: the same dict as a weapon
 (app/attack_rows.py), so the text of the roll, "Damage" as a throw of its own, the crit and the switches of the damage work
 with it without a word of their own. More keys: "hit" (the way of hitting, "" = no roll), "said" (words after the damage)."""
+from wp.app import roll_lines as rls
 from wp.app import spell_throws as spt
 from wp.model import actives as ac
 from wp.model import attack_view as av
@@ -47,8 +48,8 @@ def of_active(tr, ch, f, a, choice="", asked=None):
     said = [str(t.get("note", "")).replace(OPTION, words), save_words(tr, t.get("save", ""), save[1] if save else None)]
     if t.get("range"):
         said.insert(0, tr("throw.range", n=t["range"]))
-    return _row(ch, f.title or f.fid, str(t.get("hit", "")), th.of_active(ch, a, choice, asked), said,
-                counts=a.counts_attack)
+    row = _row(ch, f.title or f.fid, str(t.get("hit", "")), th.of_active(ch, a, choice, asked), said, counts=a.counts_attack)
+    return row if save is None else dict(row, save_said=said[-1], under=rls.dc_line(tr, save[1], t.get("save", "")))
 
 
 def of_thing(tr, ch, it):
@@ -134,6 +135,8 @@ def of_spell(tr, ch, spell, ticks=(), metamagic="", case=0):
                spell.counts_attack, hurts)
     row.update(gives=(spt.what(found), spt.case(found)) if found and spt.case(found) in OWN_CASES else ("", ""), word=spt.word(tr, found) if found and spt.what(found) else "", times=spt.times(found) if found else 1,
                at_once=bool(found) and spt.at_once(found), apart=not hit or not hurts)
+    dc = sum(int(a.at_cast.get("dc") or 0) for a in (ac.find(ch, fid, aid)[1] for fid, aid in ticks or ()) if a is not None)
+    row.update(under=rls.spell_line(tr, ch, spell, dc), save_said=tr("spell_card.save", v=spell.save))
     more = class_view.spell_hit(ch) if hit else ()           # package 90: the passion of the pyromancy
     return dict(row, to_hit=row["to_hit"] + sum(n for _x, n in more),
                 hit_lines=tuple(row["hit_lines"]) + tuple(("bonuses", n, (name,)) for name, n in more)) if more else row

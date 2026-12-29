@@ -324,7 +324,7 @@ def _():
     w.roll20.try_reading()
     job, lines = came(w, (17, (12,)))
     return ("\u0437\u0430\u043a\u0440\u044b\u0442\u043e" in said[0], "\u0438\u0433\u0440" in said[1], read_ui.CHECK_FILE in said[2], off, '"why": "late"' in text and "WipeFinder" not in text,
-            job == wk.TRY and lines == ("\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 WipeFinder [[1d20+5 ]]",), "17" in w.roll20.facts and s.setting("roll_read"))
+            job == wk.TRY and lines == ("\u200b\n\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 WipeFinder - [[1d20+5 ]]",), "17" in w.roll20.facts and s.setting("roll_read"))
 
 
 @S.case("potion asks", "the old look, or no game open: the number cannot be read, so the potion asks as before", (False, False, True))

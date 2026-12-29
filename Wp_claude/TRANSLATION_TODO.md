@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5417)
+## Лишние ключи (нигде не нужны) (5438)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -3891,7 +3891,24 @@
 - `roll.damage_way.together`
 - `roll.format`
 - `roll.format.labels`
+- `roll.format.lines`
 - `roll.format.rolls`
+- `roll.hurt.acid`
+- `roll.hurt.bludgeoning`
+- `roll.hurt.cold`
+- `roll.hurt.fire`
+- `roll.hurt.force`
+- `roll.hurt.lightning`
+- `roll.hurt.negative`
+- `roll.hurt.piercing`
+- `roll.hurt.positive`
+- `roll.hurt.pure`
+- `roll.hurt.slashing`
+- `roll.hurt.sound`
+- `roll.line.confirm`
+- `roll.line.dc`
+- `roll.line.hit`
+- `roll.line.hit_touch`
 - `roll.lucky`
 - `roll.nothing`
 - `roll.src.iterative`
@@ -3969,6 +3986,10 @@
 - `rules_dialog.search`
 - `rules_dialog.set`
 - `rules_dialog.title`
+- `save_how.disbelief`
+- `save_how.half`
+- `save_how.negates`
+- `save_how.partial`
 - `scale.auto`
 - `scale.auto_word`
 - `screen.news`

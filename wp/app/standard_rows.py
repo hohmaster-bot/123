@@ -2,6 +2,7 @@
 weapon and with every armed thing, the short text; and the text of one copy."""
 from wp.app import attack_rows as ar
 from wp.app import quick_more as qm
+from wp.app import roll_lines as rls
 from wp.app import roll_text as rt
 from wp.model import records as rec
 from wp.model import standard as std
@@ -45,6 +46,8 @@ def text(tr, r, record="", fmt=rt.ROLLS):
     if found is not None:
         _rid, weapon, number = found
         shown = "%s (%s)" % (shown, rt.clean(weapon))
+    if fmt == rt.LINES:
+        return rls.joined((rt.d20(shown, number, rt.lines_of(tr, r["lines"]), tr("roll.cmb"), fmt), rls.said(r["text"]))), number
     if fmt == rt.LABELS:
         return "%s. %s" % (rt.d20(shown, number, rt.lines_of(tr, r["lines"]), tr("std.check"), fmt), rt.clean(r["text"])), number
     return rt.d20(shown, number, (), tr("std.check")) + rt.NL + "%s: %s" % (rt.clean(r["name"]), rt.clean(r["text"])), number

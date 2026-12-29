@@ -12,9 +12,11 @@ from typing import Any, NamedTuple
 
 from wp.app import number_tips as nt
 from wp.app.attack_words import FIXED, line_label
+from wp.roll20 import page
 
 HIT, HURT, LUCKY, OTHER = "hit", "hurt", "lucky", ""
 BOLD = "**"
+ONE = page.ONE                         # the first sign of a message of several lines (roll_lines.py)
 JOIN = "; "
 BOX = re.compile(r"\[\[(.*?) \]\]")
 STAT, SOURCE_SIGN = "stat:", "source."
@@ -27,6 +29,7 @@ class Note(NamedTuple):
     kind: str
     row: Any
     text: str
+    word: str = ""                     # what a damage is called ("Fire"), for the words of its result
 
 
 _open = []                             # the lists of notes that are being filled (noted)
@@ -43,10 +46,10 @@ def noted():
         _open.remove(notes)
 
 
-def box(formula, kind=OTHER, row=None):
+def box(formula, kind=OTHER, row=None, word=""):
     text = "[[%s ]]" % formula
     for notes in _open:
-        notes.append(Note(kind, row, text))
+        notes.append(Note(kind, row, text, word))
     return text
 
 

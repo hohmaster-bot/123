@@ -3,18 +3,20 @@ comes from the existing views (the attack rows, the maneuver rows, the Sources o
 formula.
 
 Roll20: "/r <formula> \\ <free text>"; "[[...]]" is a roll inside a line; "[label]" stands right after a number or a die;
-"1d20cs>19" shows the die as a critical from 19 up. Two formats: "labels" (package 95R: the default for everybody who never chose; one
-line, every part with its short name, the shape in roll_line.py) and "rolls" (a line a roll, "/r"). Negative numbers are "-2", never
+"1d20cs>19" shows the die as a critical from 19 up. Three formats: "lines" (package 95: the default for everybody who never chose; one
+message of several lines, roll_lines.py), "labels" (one line, every part with its short name, the shape in roll_line.py) and "rolls" (a line a roll, "/r"). Negative numbers are "-2", never
 "+-2"; parts of 0 are left out."""
 import re
 from typing import NamedTuple
 
 from wp.app import roll_line as rl
+from wp.app import roll_lines as rls
 from wp.core import dice as dc
 from wp.rules_data import rules as rd
 
-ROLLS, LABELS = ("rolls", "labels")
-FORMATS = (LABELS, ROLLS)             # as the list of the settings shows them
+ROLLS, LABELS, LINES = ("rolls", "labels", "lines")
+NAMED = (LABELS, LINES)               # the looks that say the sources inside the box
+FORMATS = (LINES, LABELS, ROLLS)             # as the list of the settings shows them
 ATTACK, DAMAGE, LUCKY = PARTS = ("attack", "damage", "lucky")
 TWICE = 2                              # the x2 of an ability: a word of the macro, no number of a rule
 FORBIDDEN = re.compile(r"[\[\]{}|\\@%&#?]")        # Roll20 reads these signs: never inside a label or a name
@@ -157,6 +159,8 @@ def damage_word(tr, row):
 
 def damage(tr, row, mods=PLAIN, texts=(), fmt=ROLLS, instead=False):
     """The damage of one hit as a throw of its own; texts = the words of the switches; instead = "in place of the last"."""
+    if fmt == LINES:
+        return rls.damage(tr, row, mods, texts, instead)
     name, words = clean(row["name"]), mods_words(tr, mods)
     said = "".join(" (%s)" % clean(x) for x in texts if x) + ((" - " + tr("strike.instead")) if instead else "")
     if fmt == LABELS:
@@ -177,6 +181,8 @@ def _type_words(tr, row, mods):
 
 def _roll(formula, name, what, fmt=ROLLS):
     """A plain throw; in the labels look what is done stands before it."""
+    if fmt == LINES:
+        return rls.check(name, what, rl.box(formula))
     if fmt == LABELS:
         return "%s %s" % (", ".join(x for x in (name, what) if x), rl.box(formula))
     return "/r %s \\ %s" % (formula, "%s: %s" % (name, what) if what else name)
@@ -184,6 +190,8 @@ def _roll(formula, name, what, fmt=ROLLS):
 
 def d20(name, total, parts=(), what="", fmt=ROLLS):
     """THE throw of a d20 with a number that is no attack: a check, a maneuver, a creature; parts = ((short name, value), ...)."""
+    if fmt == LINES:
+        return rls.check(name, what, number_box(total, parts))
     if fmt == LABELS:
         return "%s %s" % (", ".join(x for x in (name, what) if x), number_box(total, parts))
     return _roll(die() + _term(total), name, what)
@@ -236,6 +244,8 @@ def _labels(tr, row, parts, mods=PLAIN):
 
 def attack(tr, rows, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
     """rows: the attack rows of one press (two weapons = both hands in one text), each with "name" already in words."""
+    if fmt == LINES:
+        return NL.join(rls.attack(tr, row, _hurting(row, parts, mods), mods) for row in rows)
     if fmt == LABELS:
         return rl.JOIN.join(x for row in rows for x in _labels(tr, row, _hurting(row, parts, mods), mods))
     return NL.join(x for row in rows for x in _rolls(tr, row, _hurting(row, parts, mods), mods))
@@ -309,6 +319,9 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
     entries = row["rows"]
     every = range(len(entries)) if row["per_natural"] else (index,)
     pairs = row.get("seconds") or (None,) * len(entries)          # package 87B: the second weapon of a paired technique
+
+    def said(whose, words):                                       # in the look with lines the name stands above already
+        return rls.said(words) if fmt == LINES else "%s: %s" % (whose, words)
     rolled = []                                                   # package 95R: what lasts for one roll to hit is only in the first
 
     def struck(entry, *args):
@@ -324,7 +337,7 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
         if row["roll"] == "none":
             if damage:
                 word = tr("spell_what.heal").lower() if row.get("heals") else tr("roll.damage")       # package 91
-                named = lines_of(tr, entry["damage_lines"]) if fmt == LABELS else None
+                named = lines_of(tr, entry["damage_lines"]) if fmt in NAMED else None
                 out.append(_roll(damage_formula(tr, entry, named, PLAIN if row.get("heals") else mods), weapon, word, fmt))
             continue
         n = row["strikes"][i] * max(1, row.get("targets", 0))         # package 87A: so many targets, one press
@@ -337,7 +350,7 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
                 out.append(d20(label, check, _cmb_parts(tr, entry), tr("roll.cmb"), fmt))
             elif row.get("auto_hit"):                                  # package 87C: no roll, only its damage
                 if ATTACK in parts:
-                    out.append("%s: %s" % (label, tr("special.roll.auto_hit")))
+                    out.append(rls.joined((rls.head(tr, label), said("", tr("special.roll.auto_hit")))) if fmt == LINES else said(label, tr("special.roll.auto_hit")))
                 if DAMAGE in parts:
                     out.append(_strike(tr, entry, label, fmt, (DAMAGE,), damage, mods=mods))
             else:
@@ -350,12 +363,12 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
     word, hit, more = row.get("if") or ("", 0, "")
     more = row["if_more"][index] if row.get("if_more") else more
     if word and (hit or more) and ATTACK in parts:       # package 87A: a condition the program cannot know, said only
-        out.append("%s: %s" % (name, " ".join([clean(word)] + ([tr("strike.if_hit", n="%+d" % hit)] if hit else [])
-                                              + ([tr("strike.if_damage", n=more if isinstance(more, str) else "%+d" % more)] if more else []))))
+        out.append(said(name, " ".join([clean(word)] + ([tr("strike.if_hit", n="%+d" % hit)] if hit else [])
+                                       + ([tr("strike.if_damage", n=more if isinstance(more, str) else "%+d" % more)] if more else []))))
     if row["save"]:
-        out.append("%s: %s" % (name, clean(sr.save_text(tr, row))))
+        out.append(said(name, clean(sr.save_text(tr, row))))
     if row["text"]:
-        out.append("%s: %s" % (name, clean(row["text"])))
+        out.append(said(name, clean(row["text"])))
     if row["text_hit"]:
-        out.append("%s: %s: %s" % (name, tr("special.roll.if_hit"), clean(row["text_hit"])))
+        out.append(said(name, "%s: %s" % (tr("special.roll.if_hit"), clean(row["text_hit"]))))
     return NL.join(x for x in out if x)

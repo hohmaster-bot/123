@@ -17,6 +17,8 @@ DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "page.js
 GAME = "https://app.roll20.net/editor"
 START = "https://app.roll20.net/campaigns/search"
 
+ONE = "\u200b"                          # a text that begins with it is ONE message of several lines (package 95, 0b)
+
 SCRIPT = """(async (a) => {
   if (!location.href.startsWith(a.prefix)) return JSON.stringify({result: 'foreign', facts: {}});
   const s = a.selectors;
@@ -112,8 +114,12 @@ def rolls_in(line):
 
 
 def lines_of(text):
-    """The lines of a copied roll: a chat takes them one by one; empty ones are not sent."""
-    return [line for line in str(text).splitlines() if line.strip()]
+    """The messages of a copied roll: a text that begins with ONE is one message with its line breaks; of the other looks every line is a
+    message, empty ones are not sent."""
+    text = str(text)
+    if text.startswith(ONE):
+        return [text] if text.strip(ONE).strip() else []
+    return [line for line in text.splitlines() if line.strip()]
 
 
 def reader(line, count, prefix, page, owed=0, known=0):

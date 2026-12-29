@@ -50,7 +50,7 @@ def rid_of(w, it):
     return next(r["id"] for r in w.blocks["combat"].attack_list.rows if r["kind"] == "attack" and r.get("weapon") == it.iid)
 
 
-@S.case("default", "who never chose has the look with labels; the old look stays a choice and gives '/r'", ("labels", True))
+@S.case("default", "who never chose has the look with lines (package 95); the old look stays a choice and gives '/r'", ("lines", True))
 def _():
     s, w, saw = window()
     w.set_setting("roll_format", "rolls")

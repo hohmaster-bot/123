@@ -5,6 +5,7 @@ import re
 from typing import NamedTuple
 
 from wp.app import roll_line as rl
+from wp.app import roll_lines as rls
 from wp.app import roll_text as rt
 from wp.app import throw_rows as tr_rows
 from wp.model import attack_view as av
@@ -46,7 +47,7 @@ def attack_words(row):
 def _made(tr, block, index, fmt, **more):
     """The row of an attack for the text: with labels the name of the creature stands before everything."""
     row = attack_row(tr, block, index, **more)
-    return dict(row, name=attack_words(block["attack"]["attacks"][index])) if fmt == rt.LABELS else row
+    return dict(row, name=attack_words(block["attack"]["attacks"][index])) if fmt in rt.NAMED else row
 
 
 def attack_row(tr, block, index, maxed=False, free=False):
@@ -63,7 +64,7 @@ def attack_row(tr, block, index, maxed=False, free=False):
             "types": (a["dtype"],) if a["dtype"] else (), "parts": extra, "crit_range": int(a["crit_range"]),
             "crit_mult": int(a["crit_mult"]), "lucky": 0, "crit_hint": av.crit_hint(a["crit_mult"]),
             "hit_lines": tuple(x for x in lines if x[1]), "damage_lines": (("flat", flat, ()),) if flat else (),
-            "iterative": pen, "maxed": maxed, "hit": "" if a["bonus"] is None else a["kind"], "said": said,
+            "iterative": pen, "creature": True, "maxed": maxed, "hit": "" if a["bonus"] is None else a["kind"], "said": said,
             "available": True}
 
 
@@ -79,7 +80,9 @@ def damage_label(block, index):
     return "+".join(dice).replace("+-", "-") + ("%+d" % (flat + more) if flat + more else "")
 
 
-def _say(row):
+def _say(row, fmt=rt.ROLLS):
+    if fmt == rt.LINES:
+        return "".join(rt.NL + rls.said(x) for x in row["said"])
     return "".join(" (%s)" % rt.clean(x) for x in row["said"])
 
 
@@ -87,14 +90,20 @@ def strike(tr, block, index, fmt=rt.ROLLS, pieces=1, free=False):
     """The attack; pieces = an attack of all pieces of a reference card: a roll each."""
     row = attack_row(tr, block, index, free=free)
     said = _made(tr, block, index, fmt, free=free)
-    text = _its(block, rt.NL.join(rt.attack(tr, [said], fmt, (rt.ATTACK,)) + _say(row) for _n in range(max(1, int(pieces)))), fmt)
+    text = _its(block, rt.NL.join(rt.attack(tr, [x], fmt, (rt.ATTACK,)) + _say(row, fmt) for x in _pieces(said, pieces, fmt)), fmt)
     return Throw(text, "%s %s%+d" % (row["name"], rt.die(), row["to_hit"]) + (" x%d" % pieces if pieces > 1 else ""),
                  "creature_attack", dict({"cid": block["head"]["id"], "attack": index}, **({"free": True} if free else {})))
 
 
+def _pieces(row, n, fmt):
+    """The same row for every piece; in the look with lines each has its number."""
+    n = max(1, int(n))
+    return [row] * n if n == 1 or fmt != rt.LINES else [dict(row, name="%s %d/%d" % (row["name"], i + 1, n)) for i in range(n)]
+
+
 def hurt(tr, block, index, fmt=rt.ROLLS, mods=rt.PLAIN, pieces=1):
     row = _made(tr, block, index, fmt)
-    text = _its(block, rt.NL.join([rt.damage(tr, row, mods, row["said"], fmt)] * max(1, int(pieces))), fmt)
+    text = _its(block, rt.NL.join(rt.damage(tr, x, mods, row["said"], fmt) for x in _pieces(row, pieces, fmt)), fmt)
     name = "%s: %s" % (attack_words(block["attack"]["attacks"][index]), damage_label(block, index))
     return _other(block, HURT, name, text, attack=index)
 
@@ -112,7 +121,7 @@ def press(tr, session, block, fid, aid, asked=None, fmt=rt.ROLLS):
     made, whole = _made(tr, one, 0, fmt), attack_row(tr, one, 0)
     out = []
     if row["bonus"] is not None:
-        out.append(rt.attack(tr, [made], fmt, (rt.ATTACK,)) + _say(made))
+        out.append(rt.attack(tr, [made], fmt, (rt.ATTACK,)) + _say(made, fmt))
     if row["damage"]:
         out.append(rt.damage(tr, made, rt.PLAIN, made["said"], fmt))
     return Throw(_its(block, rt.NL.join(out), fmt) if out else "", whole["name"], "creature_press",
@@ -125,12 +134,12 @@ def _other(block, what, name, text, **more):
 
 
 def _check(block, what, name, total, fmt=rt.ROLLS):
-    full = rt.clean(name) if fmt == rt.LABELS else "%s: %s" % (rt.clean(block["head"]["name"]), rt.clean(name))
+    full = rt.clean(name) if fmt in rt.NAMED else "%s: %s" % (rt.clean(block["head"]["name"]), rt.clean(name))
     return _other(block, what, "%s %s" % (name, "%+d" % total if total else "0"), _its(block, rt.d20(full, total, fmt=fmt), fmt))
 
 
 def _its(block, text, fmt):
-    """In the look with labels the throw is the creature's: its own name in bold, not the hero's."""
+    """In the look with labels the throw is the creature's: its own name in bold, not the hero's. (The lines: Throw.who.)"""
     return rl.whose(rt.clean(block["head"]["name"]), text) if fmt == rt.LABELS else text
 
 

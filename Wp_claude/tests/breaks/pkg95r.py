@@ -2,8 +2,8 @@
 L, W = ("ui/test_p95r_look.py",), ("ui/test_p95r_read.py",)
 R, B = ("ui/test_p95r_rules.py",), ("app/test_p95r_read.py",)
 ENTRIES = [
-    dict(id="p95r-default", file="wp/settings/data/settings_schema.json", old='"type": "enum", "default": "labels", "allowed": ["rolls", "labels"]',
-         new='"type": "enum", "default": "rolls", "allowed": ["rolls", "labels"]', suites=L, rule="[OWNER 28 Dec 11:53] one look for everybody who never chose"),
+    dict(id="p95r-default", file="wp/settings/data/settings_schema.json", old='"type": "enum", "default": "lines", "allowed": ["rolls", "labels", "lines"]',
+         new='"type": "enum", "default": "rolls", "allowed": ["rolls", "labels", "lines"]', suites=L, rule="[OWNER 28 Dec 11:53] one look for everybody who never chose"),
     dict(id="p95r-creature", file="wp/app/creature_rolls.py", old="_its(block, rt.d20(full, total, fmt=fmt), fmt))", new="_its(block, rt.d20(full, total), fmt))", suites=L,
          rule="A2: a check of a creature has the look too"),
     dict(id="p95r-space", file="wp/app/roll_line.py", old='    text = "[[%s ]]" % formula\n', new='    text = "[[%s]]" % formula\n', suites=L,

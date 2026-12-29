@@ -140,7 +140,7 @@ class Thrower(QObject):
         """The text just copied goes into the chat too (roll_copy.put, the one place of it). Package 95R: with the reading on its own
         message is read (press = what was thrown); a line that cannot be read is thrown as before and says so."""
         lines = page.lines_of(text)
-        if press is not None and lines and rr.on(self.win.session):
+        if press is not None and lines and rr.on(self.win.session) and "[[" in text:
             if rr.can_read(text):
                 return self.send(wk.READ, lines, (what, press))
             return self.send(wk.THROW, lines, Unread(what))

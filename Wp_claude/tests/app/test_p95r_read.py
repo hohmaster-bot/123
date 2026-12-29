@@ -125,6 +125,18 @@ def _():
     return read(c, "**A** Bow [[1d20+5[x] ]], hurt [[3d6+2[x] ]], lucky [[1d20 ]]").rolls
 
 
+@S.case("lines", "one message of several lines (package 95, 0b): sent once with its line breaks, both boxes read, a foreign one between passed over",
+        (((23, (18,)), (7, (7,))), 1, True))
+def _():
+    c = chat()
+    told(c, [18, 7], [{"others": [[[99, [20]], [98, [19]]]]}])
+    line = page.ONE + "\n**Bow, aimed**\nHit - [[1d20+5[x] ]]\nLucky 18+ - [[1d20cs>18 ]]"
+    assert page.lines_of(line) == [line]
+    r = read(c, line)
+    sent = json.loads(js(c, "JSON.stringify(window.sent)"))
+    return r.rolls, len(sent), sent[0] == line
+
+
 @S.case("slow", "an answer after 2.5 s is read", ((15, (10,)),))
 def _():
     c = chat()

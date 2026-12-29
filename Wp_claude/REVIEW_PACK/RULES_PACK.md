@@ -534,7 +534,11 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
   no weapon group (no mastery, no qualification) and no penalty for several natural attacks (Dragon
   tail says so itself, RACES_SOURCE.md).
 - Dragon tail (Rahim): 1d8, the damage type is not given (Q517). The status of the tail (AC -2) stays a button of its own.
-- Transmutation (classes.md): its "+ overload" to natural attacks stays a situational bonus the player adds.
+- [OWNER 2026-12-28 16:27, package 94B] A blow without a weapon is NOT a weapon, but it IS a natural attack, for every hero: what is
+  given to natural attacks (to hit, damage, the touch AC of the first one of a round) is given to it; what asks for a weapon is not.
+  Brass knuckles and battle gloves are weapons. An effect names natural attacks with weapon "natural".
+- Transmutation (classes.md): "+ overload" to the damage of natural attacks is counted by the program (it was a situational bonus).
+  Test: the mark is on, overload 3 -> 4: the unarmed strike +1 to hit and +1 damage, a staff +1 to hit and no damage.
 - Tests: Str 16, Dragon tail -> +3 to hit, 1d8+3, crit 20 x2, available with a two-handed sword in the hands; used once -> the next
   one -5. Own claws with Dex 14: +2 to hit, 1d6+3 slashing, 1d4 fire beside, crit 19 x3.
 - Tests (package 77): Str 16, Dex 14: Dex to hit and to damage +2 / +2; no damage stat +3 / 0; Str x0.5 = 1, x1.5 = 4, x2 = 6; Str 6 x1.5
@@ -612,6 +616,9 @@ same tick. A free attack by a maneuver is not built.
   limited to this weapon; a weapon one is not qualified with: -4. An effect limited to a weapon counts only with it.
   Test: BAB 2, Str +2, medium: CMB 4; trip 4, with a sword (mastery +1) 5, a fist (qualified) 4, an axe without the
   qualification 0; +2 to CMB: 6 / 7 / 6 / 2; +2 to trip on the sword: sword 7, others unchanged; second attack -5.
+- [OWNER 2026-12-28 13:08 "partly", package 94B; the list as in PF1e] The enchantment +N of an ACTIVATED weapon counts for trip, disarm
+  and sunder made with it (type enhancement: it does not add up with another one); the other seven do not get it, a masterwork +1 is no
+  enchantment. Test: the sword above with +2, activated: trip 7, disarm 7, sunder 7, bull rush 5; not activated: trip 5.
 
 - [OWNER 2026-12-24, package 87A M7] A technique may have: its own step of the series (-4: 0/-4/-8/-16 for THIS press, the
   others keep -5); the first press of a round outside the series (no penalty, the count stands), by kind of weapon; "how many
@@ -707,6 +714,30 @@ same tick. A free attack by a maneuver is not built.
 - Several strikes or targets: «Попало: 1 2 3», the damage that many times. A new round takes the last attack away (the
   combat log still throws its damage again).
 - Together (the old way): the free switches that are on are in the first damage; the ticks throw a new one «вместо прошлого».
+
+#### Reading the own throw [OWNER 2026-12-28 12:42, 13:07, 17:46, package 95R]
+- Only the player's own message, sent by the program a moment ago, only while the setting «Читать результат моих бросков» is on. Not read =
+  one message, nothing happens by itself. The number stands beside the weapon for the round and in the combat log: «18 + 5 = 23».
+- The confirmation of a crit is thrown ONLY then: the natural d20 lies in the crit range of that attack = at once 1d20 + the bonuses of the same
+  attack + the hint (×2 +0, ×3 +4, ×4 +8), for each strike of a press by itself. It costs no action and does not move the iteration. The
+  crit does not multiply the damage (above, "NO CRIT IN THE PROGRAM").
+- «КД врага» (empty at first, emptied at the end of the fight): the total at or above it = «Попал», else «Мимо»; the same for the
+  confirmation. Only words: no damage and no HP depend on them. A natural 20 or 1 has no word of its own here (Q689).
+- Lucky: read at or above its number = «Счастливая!». Temporary HP and healing of the hero: the number read is written in, one undo with its throw.
+- Tests: die 19, crit 19-20, +3 -> confirmation 1d20+3; ×3: die 20 -> 1d20+3+4; AC 21: 22 hits, confirmation 21 yes, 20 no.
+
+#### The look of a throw in the chat [OWNER 2026-12-28 23:38-23:42, package 95]
+- One message of several lines, without the name of the hero: the thing and its way («Длинный лук, меткая»), then a line for each throw
+  with a dash: «Попадание - [[..]]», «Урон - [[..]]», «Счастливая 18+ - [[..]]»; two strikes: the block 1, then the block 2. Damage thrown
+  alone says so in the head and names its kinds: «Колющий - », «Огонь - ». A creature says its own name: «Волк: укус».
+- The crit stands in words (the last line) only while the results are not read. The distance is not written for weapons.
+- Spells: right under the name «КС 16 (Воля половина), CL 6»: the DC only of a spell with a save, the caster level always, also when the
+  spell throws nothing. Abilities: the DC alone. A half of a damage (rounded once) stays ONE box: its kinds are not split.
+
+#### Miss chance on the hero [OWNER 2026-12-28 12:42, package 95R]
+- The effect `miss_chance` N (percent) of a status or a thing: a button «Промах N %» in «Можно сейчас», with the largest N; it throws 1d100, 1-N =
+  the enemy missed. Never counted in a damage or the AC. Blur 20, Displacement 50, Entropic Shield 20 (ranged only, in words), Shield of
+  Darkness 50, Concealing Amorpha 20 and greater 50. What depends on the light or the place stays text.
 
 #### Movement [OWNER 2026-12-24, package 87A M1-M5]
 - Counters of the round and of the last round; a new round: last = this, this = 0; the start and the end of a combat: 0, 0.
@@ -1221,6 +1252,12 @@ of the status. Where RULES differ from PF1e, RULES win:
 - The player sets the number by hand in the status menu, any whole number; 0 removes.
 - Test: attack (0), dragon (x3), attack 0 (x2), new round (x2), attack 0 (x1), attack 0 (gone), attack 0, attack -5.
 
+#### One roll to hit: True Strike [OWNER 2026-12-28 11:51, package 95R]
+- «1 бросок» instead of rounds: gone after the next attack roll of the hero (weapon, ray, wheel, a free attack too); a maneuver without a roll to
+  hit takes nothing. Several rolls in one press (two weapons, strikes, rays): only the FIRST has it.
+- True Strike: insight, +5 for each full 5 caster levels, at least +5, in all rule sets; the number of the cast.
+- Test: level 1 / 4 / 5 / 9 / 10 / 19 / 20 -> +5 / +5 / +5 / +5 / +10 / +15 / +20.
+
 #### One-time changes [OWNER, package 73; L2]
 Owner words: "любой источник может влиять на любой. Снижать хп, давать дебаф (статус) по окончанию с другим статусом".
 Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.
@@ -1730,7 +1767,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
 - Магическая школа (group volshebnik_school, pick 1): 8 schools (package 46: the school entry + its quoted abilities,
   a pack each); the mark "магического поля" is a status (an On button) of the school entry; "КС как 10 + интеллект +
   перегрузка" = number; Превращение «Нечеловеческая мощь»: its own mark button, the mark gives attack + overload and a
-  situational damage + overload (natural attacks; "заряд поля" read as the overload, Q340).
+  damage + overload of natural attacks, the unarmed strike too (package 94B; "заряд поля" read as the overload, Q340); the first
+  natural attack of a round goes against the touch AC: the row says so until it is made.
 - Professionalism BY NUMBER (package 49; package 46 had one option pack): packs "Профессионализм Волшебник N" (1 =
   Научное колдовство + Контроль поля (an active: overload 4, a cantrip) + the spell reminder; 2 = Магическая башня +
   the spell reminder; 3-6 = the spell reminder); Магическая башня "+2 слота базы за каждый вложенный профессионализм"
@@ -4413,6 +4451,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | weapons.range_pick_ft | 10 | ft | range per 'range +10 ft' pick |
 | weapons.durability_specialist_pct | 30 | percent | hardness per specialist pick |
 | weapons.durability_expert_pct | 70 | percent | hardness per expert pick |
+| dice.d100_faces | 100 | faces | the d100 of a miss chance (package 95R) |
 | dice.d20_faces | 20 | faces | the d20 (crit base range 20+) |
 | weapons.bow_lack_attack | -2 | penalty | to hit with a bow made for more Str than one has (package 87D) |
 | weapons.keen_multiplier | 2 |  | keen multiplies the BASE crit range |
@@ -4455,6 +4494,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | special.max_strikes | 5 | strikes | strikes of one special attack at most |
 | way.aimed.base | 1 | points | aimed attack: -N to hit and +N to the lucky attack (package 83 E) |
 | way.aimed.per_levels | 4 | levels | aimed attack: N grows by one at every so many levels |
+| way.aimed.least | 2 | points | aimed attack: the lucky attack never begins under this number (package 94B, ux5 K8) |
 | way.aggressive.ac | -2 | AC | aggressive attack: the AC penalty of its status |
 | way.aggressive.rounds | 1 | rounds | aggressive attack: how long its status lasts |
 | actions.attack | 1 | actions | an attack of the round: the actions a press spends (package 83 B) |
@@ -4665,6 +4705,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | maneuver: | one of the maneuvers everybody has (package 83 E): maneuver:trip ...; typed like cmb; a weapon limit of the effect counts only with that weapon |
 | masterwork_held | a held weapon hits at least as a masterwork one (package 89B); write 1 |
 | max_dex | Dex cap of the worn armor (only when a cap exists) |
+| miss_chance | the chance in percent that an attack on the hero misses all the same (Blur 20, Displacement 50; package 95R): a button that throws the d100; the largest one counts; never in the AC or a damage; the note = against what |
 | morale_penalty_less | a morale below 0 counts as so many grades higher, 0 at most (package 87C) |
 | morale_scale | count the morale scale X higher (defense.md; the scale stays -10..10) |
 | move: | a movement mode (move:fly, move:swim, move:climb): value in feet, note = the quality text (package 36) |

@@ -12,6 +12,7 @@ from wp.app import press_data as pd
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import roll_line as rl
+from wp.app import roll_lines as rls
 from wp.app import roll_read as rr
 from wp.app import roll_text as rt
 from wp.app import special_rows as sr
@@ -49,15 +50,30 @@ def put(win, text, what, press=None, line=False):
     """THE place of every copied roll; package 86 R: when the player chose it, the same text goes into Roll20. Package 95R: in the look
     with labels one press = one line with the name of the hero (a creature has said its own); press (roll_read.Press) = what was thrown, for the
     reading of its result; line = the press made the last line of the combat log."""
-    if fmt(win.session) == rt.LABELS and win.session.character is not None:
-        text = rl.whose(win.session.character.name or win.session.name or "", text)
-    text = ab.shown(text)
+    text = message(win, text, press.who if press is not None else "")
     clipboard(win).setText(text)
     say(win, win.tr("roll.copied", what=what))
     if rr.on(win.session) and win.session.character is not None:
         roll20_ui.throw(win, text, what, read_ui.press_of(win, press or rr.Press(name=what), text, line))
     else:
         roll20_ui.throw(win, text, what)
+
+
+def say_cast(win, ch, spell, name):
+    """A cast without a throw is told too (the owner, 28 Dec 23:42): the name of the spell, its DC and caster level; only in the look with
+    lines, the older looks never did."""
+    if fmt(win.session) == rt.LINES and tw.copies(win.session):
+        put(win, rls.cast(win.tr, ch, spell), name)
+
+
+def message(win, text, who=""):
+    """The finished text of a throw in the look of the setting; who = the creature that throws."""
+    session = win.session
+    if fmt(session) == rt.LINES:
+        text = rls.finish(win.tr, text, who, rr.on(session))
+    elif fmt(session) == rt.LABELS and session.character is not None:
+        text = rl.whose(who or session.character.name or session.name or "", text)
+    return ab.shown(text)
 
 
 def fmt(session):
@@ -128,7 +144,10 @@ def copy_attack(win, run, rid, way="", alone=False, both=False, extra=()):
         text = rt.attack(tr, rows, fmt(session), chosen, mods)       # the text BEFORE the count goes on
     press = rr.Press(rr.ATTACK, (rr.ATTACK, rid), tuple(notes), name=rows[0]["name"])
     if way == pd.AGGRESSIVE and text:
-        text += rt.NL + "%s: %s" % (rt.clean(tr("way.aggressive")), rt.clean(tr("way.aggressive.text")))
+        lines = fmt(session) == rt.LINES
+        if lines:                                                    # the way stands in the name, as "aimed" does
+            text, hurt = (rls.renamed(tr, x, [r["name"] for r in rows], way) for x in (text, hurt))
+        text += rt.NL + (rls.said(tr("way.aggressive.text")) if lines else "%s: %s" % (rt.clean(tr("way.aggressive")), rt.clean(tr("way.aggressive.text"))))
     text = rt.NL.join(x for x in (text, hurt) if x)
     what = ", ".join(short(r["name"], r["to_hit"]) for r in rows)
     result, combat = None, session.view("combat")["in_combat"]
@@ -295,7 +314,7 @@ def copy_standard(win, mid, record="", run=None):
     if row is None:
         return None
     look = fmt(session)
-    text, total = sdr.text(tr, dict(row, lines=sdr.with_weapon(session, row, record)["lines"]) if look == rt.LABELS else row, record, look)
+    text, total = sdr.text(tr, dict(row, lines=sdr.with_weapon(session, row, record)["lines"]) if look in rt.NAMED else row, record, look)
     if session.view("combat")["in_combat"]:
         result = (run or _run(win))("use_standard", mid=mid, record=record)
         if not result.ok:

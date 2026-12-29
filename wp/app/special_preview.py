@@ -1,6 +1,7 @@
 """The live line of the form of a special attack (package 83 C4): how the press of this record would be copied, made on a
 copy of the character (nothing is changed)."""
 from wp.app import attack_rows as ar
+from wp.app import roll_lines as rls
 from wp.app import roll_text as rt
 from wp.commands import CommandError, dispatch
 from wp.model import maneuver_view as mv
@@ -29,4 +30,6 @@ def preview(session, tr, mid, params):
     shown = dict(row, rows=[dict(r, name=n) for r, n in zip(row["rows"], names)], weapon_names=names,
                  seconds=tuple(r and dict(r, name=r["name"] or tr("attack.unarmed")) for r in row["seconds"]))
     text = rt.special(tr, shown, 0, session.setting("roll_format"))
+    if session.setting("roll_format") == rt.LINES:
+        text = rls.finish(tr, text).strip(rls.ONE + "\n")
     return "\n".join(text.split("\n")[:SHOWN])

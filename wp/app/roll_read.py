@@ -9,7 +9,9 @@ from dataclasses import dataclass, field, replace
 from typing import Any, NamedTuple, Optional, Tuple
 
 from wp.app import roll_line as rl
+from wp.app import roll_lines as rls
 from wp.app import roll_text as rt
+from wp.roll20 import page
 
 SETTING = "roll_read"
 ATTACK, CONFIRM, MISS, GIVES, PLAIN = "attack", "confirm", "miss", "gives", "plain"
@@ -99,8 +101,8 @@ def set_ac(session, value):
 
 
 def can_read(text):
-    """One line with the boxes of the look with labels; the old look has none."""
-    return bool(rl.boxes(text)) and rl.boxes(text) == text.count("[[") and "\n" not in text.strip()
+    """One message with the boxes of the looks with names; the old look has none."""
+    return bool(rl.boxes(text)) and rl.boxes(text) == text.count("[[") and len(page.lines_of(text)) == 1
 
 
 # ------------------------------------------------------------------ the words
@@ -137,11 +139,14 @@ def threatens(row, dice):
     return bool(dice) and dice[0] >= row["crit_range"]
 
 
-def confirm_text(tr, row, name=""):
+def confirm_text(tr, row, name="", fmt=rt.LABELS):
     """The throw that confirms: the same bonuses as that attack and the hint of the multiplier (RULES/combat.md "Crit")."""
     more = rt.confirm_bonus(row)
     parts = rt.lines_of(tr, row["hit_lines"]) + ([(tr("roll_read.confirm_part", n=row["crit_mult"]), more)] if more else [])
-    return "%s %s" % (tr("roll_read.confirm", name=rt.clean(name or row["name"])), rt.number_box(row["to_hit"] + more, parts, rl.HIT, row, row["crit_range"]))
+    box = rt.number_box(row["to_hit"] + more, parts, rl.HIT, row, row["crit_range"])
+    if fmt == rt.LINES:
+        return rls.joined((rls.head(tr, name or row["name"]), rls.thrown(tr("roll.line.confirm"), box)))
+    return "%s %s" % (tr("roll_read.confirm", name=rt.clean(name or row["name"])), box)
 
 
 def _judged(total, ac):
@@ -166,6 +171,8 @@ def arrived(tr, session, press, rolls):
             more.append(tr("roll_read.hurt", n=total))
         elif press.kind == MISS:
             strikes.append(Strike(said(total, dice), total, (), MISSED if total <= press.more else HIT))
+        elif note.kind == rl.HURT and note.word and len(rolls) > 1:          # a damage of several kinds: each by its name
+            more.append("%s %d" % (note.word, total))
         else:
             strikes.append(Strike(said(total, dice), total))
     m = Mark(tuple(strikes), tuple(more), press.lid, press.name, press.kind == ATTACK)

@@ -397,6 +397,14 @@ same tick. A free attack by a maneuver is not built.
 - Lucky: read at or above its number = «Счастливая!». Temporary HP and healing of the hero: the number read is written in, one undo with its throw.
 - Tests: die 19, crit 19-20, +3 -> confirmation 1d20+3; ×3: die 20 -> 1d20+3+4; AC 21: 22 hits, confirmation 21 yes, 20 no.
 
+## The look of a throw in the chat [OWNER 2026-12-28 23:38-23:42, package 95]
+- One message of several lines, without the name of the hero: the thing and its way («Длинный лук, меткая»), then a line for each throw
+  with a dash: «Попадание - [[..]]», «Урон - [[..]]», «Счастливая 18+ - [[..]]»; two strikes: the block 1, then the block 2. Damage thrown
+  alone says so in the head and names its kinds: «Колющий - », «Огонь - ». A creature says its own name: «Волк: укус».
+- The crit stands in words (the last line) only while the results are not read. The distance is not written for weapons.
+- Spells: right under the name «КС 16 (Воля половина), CL 6»: the DC only of a spell with a save, the caster level always, also when the
+  spell throws nothing. Abilities: the DC alone. A half of a damage (rounded once) stays ONE box: its kinds are not split.
+
 ## Miss chance on the hero [OWNER 2026-12-28 12:42, package 95R]
 - The effect `miss_chance` N (percent) of a status or a thing: a button «Промах N %» in «Можно сейчас», with the largest N; it throws 1d100, 1-N =
   the enemy missed. Never counted in a damage or the AC. Blur 20, Displacement 50, Entropic Shield 20 (ranged only, in words), Shield of

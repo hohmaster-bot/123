@@ -47,6 +47,7 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
         if not failed or o["failure_mode"] == spell_self.ZERO_BALANCE:                    # there the spell works all the same
             on = () if keeps else buffs(win, session, spid) if rows is None else rows
             params.update(dict(on_self=on, **(how or {})) if on else {})
+    before = session.character
     if ticks:
         params["ticks"] = ticks
     if stored:
@@ -56,6 +57,8 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
     throws = bool(row) and (bool(row["hit"]) or row["at_once"])         # package 91: "every round" is thrown by its button
     both = both or throws and not row["hit"] and not st.apart(session)
     r = throw_ui.press(win, run, "cast_spell", params, moment if throws else None, both)
+    if win is not None and r is not None and r.ok and spid and not keeps and not throws:
+        rc.say_cast(win, before, next(x for x in before.spells if x.spid == spid), name)
     if r is not None and r.ok and ticks:
         session.cast_ticks = ()
         win is None or win.character_changed()
