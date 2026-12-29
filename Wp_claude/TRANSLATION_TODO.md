@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5916)
+## Лишние ключи (нигде не нужны) (5949)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1756,6 +1756,7 @@
 - `effect_target.morale_penalty_less`
 - `effect_target.morale_scale`
 - `effect_target.move`
+- `effect_target.natural_armor_bonus`
 - `effect_target.natural_armor_enhancement`
 - `effect_target.natural_regen_percent`
 - `effect_target.no_dodge`
@@ -2630,6 +2631,7 @@
 - `journal.cmd.remove_status`
 - `journal.cmd.remove_taken`
 - `journal.cmd.remove_template`
+- `journal.cmd.repair_item`
 - `journal.cmd.reset_char_setting`
 - `journal.cmd.reset_rule_setting`
 - `journal.cmd.reset_settings_group`
@@ -2646,6 +2648,7 @@
 - `journal.cmd.return_action`
 - `journal.cmd.return_reaction`
 - `journal.cmd.run_trigger_action`
+- `journal.cmd.sell_item`
 - `journal.cmd.set_ability_choice`
 - `journal.cmd.set_active_stance`
 - `journal.cmd.set_addon_free`
@@ -3615,6 +3618,31 @@
 - `ns.down.least_of`
 - `ns.down.level`
 - `ns.down.with_course`
+- `ns.feats.again`
+- `ns.feats.all`
+- `ns.feats.bab`
+- `ns.feats.caster`
+- `ns.feats.class_level`
+- `ns.feats.done`
+- `ns.feats.every`
+- `ns.feats.find`
+- `ns.feats.gives`
+- `ns.feats.have`
+- `ns.feats.needs`
+- `ns.feats.no_way`
+- `ns.feats.opens`
+- `ns.feats.or`
+- `ns.feats.original`
+- `ns.feats.other`
+- `ns.feats.own`
+- `ns.feats.own_ask`
+- `ns.feats.points`
+- `ns.feats.take`
+- `ns.feats.taken`
+- `ns.feats.title`
+- `ns.feats.unknown`
+- `ns.feats.way`
+- `ns.feats.way_now`
 - `ns.fight_log`
 - `ns.find`
 - `ns.group.always`
@@ -4495,6 +4523,9 @@
 - `shop.buy_open_tip`
 - `shop.buy_tip`
 - `shop.rules`
+- `shop.sell_ask`
+- `shop.sum_repair`
+- `shop.sum_sell`
 - `situational.line`
 - `slot.left_hand`
 - `slot.right_hand`
@@ -5494,6 +5525,8 @@
 - `tabs_page.inventory.paste_code`
 - `tabs_page.inventory.plus`
 - `tabs_page.inventory.qualify`
+- `tabs_page.inventory.repair`
+- `tabs_page.inventory.sell`
 - `tabs_page.inventory.set_charges`
 - `tabs_page.inventory.summary`
 - `tabs_page.inventory.to_bag`

@@ -239,7 +239,7 @@
   ["^window:PageWindow:catalogs/.*buttons\\.(add|delete|reset|duplicate|edit_entry|new_entry|new_file|import_file|export_file|paste_code|copy_code|effects)$", "editor", "menu", "", "Каталог"],
   ["^popup:(PageWindow:catalogs|bar)/(Импорт файла\\.\\.\\.|Новый файл\\.\\.\\.|Сбросить|Экспорт файла\\.\\.\\.)$", "editor", "menu", "", "Меню «Ещё ▾» каталога (пакет 79b)"],
   ["^window:PageWindow:catalogs/.*\\.more$", "editor", "menu", "", "Каталог: редкие кнопки под «Ещё ▾»"],
-  ["^window:PageWindow:catalogs/.*class_card$", "editor", "menu", "class_card", "Каталог"],
+  ["^window:PageWindow:feats", "rare", "menu", "", "Дерево черт (задание 60 очереди)"], ["^window:PageWindow:catalogs/.*class_card$", "editor", "menu", "class_card", "Каталог"],
   ["^window:PageWindow:catalogs/.*buy$", "rare", "menu", "spell_buy", "Каталог"],
   ["^window:PageWindow:catalogs", "rare", "menu", "", "Каталог"],
   ["^window:PageWindow:settings/.*sections$", "setup", "menu", "", "Список разделов настроек слева (раздел 11)"],
@@ -355,7 +355,7 @@
   "window:ClassMagicDialog": "Окно «Магия класса»", "window:QuickItemDialog": "Окно «Добавить предмет»", "window:ShortRestDialog": "Окно короткого отдыха",
   "window:LayoutEditor": "Окно «Редактор раскладки»", "window:NotesDialog": "Окно «Заметки «!»»", "window:RecordsDialog": "Окно «Пулы, атаки, приёмы»",
   "window:ThemeEditor": "Окно «Редактор тем»", "window:RulesDialog": "Окно «Константы правил»", "window:CircleDialog": "Окно выбора круга",
-  "window:PageWindow:statuses": "Окно статусов", "window:PageWindow:catalogs": "Окно «Каталог»", "window:PageWindow:settings": "Окно «Настройки»",
+  "window:PageWindow:statuses": "Окно статусов", "window:PageWindow:feats": "Окно «Дерево черт»", "window:PageWindow:catalogs": "Окно «Каталог»", "window:PageWindow:settings": "Окно «Настройки»",
   "window:choice_box:negative_ask": "Вопрос «ХП ниже 0»", "window:choice_box:unsaved": "Вопрос о сохранении", "window:FormDialog:catalog:*": "Форма записи каталога", "window:ChooserDialog": "Окно «Создать»: что именно", "window:PatternDialog": "Окно выбора образца", "window:ViewDialog:catalog:*": "Форма своей вещи по её виду", "window:ManeuverForm": "Окно особой атаки группы или стиля", "window:SpecialDialog": "Окно «Особая атака»", "window:LineForm": "Окно строки уровня стиля", "window:StanceForm": "Окно стойки стиля"
  },
  "absent": [

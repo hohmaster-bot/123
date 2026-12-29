@@ -169,6 +169,9 @@ flat, natural.
   natural armor (the largest of things and effects) inside the layer "natural"; two enhancements do not add up, the larger counts;
   not at the touch. Barkskin = +2, +1 for each 3 caster levels above 3, at most +5 at 12. Test: own 2, level 5 -> +2 = 4 (AC 14);
   level 12 -> +5 = 7 (AC 17); model/test_p96r_size.
+- [Q710, queue task 60] The natural armor a spell gives (target "natural_armor_bonus": Animal Growth 2, Legendary Proportions 6, Frightful
+  Aspect 6) is added to the own natural armor too; two such spells do not add up, the larger counts; not at the touch.
+  Test: own 2 and Animal Growth -> 4 (AC 14); with Legendary Proportions 2 + 6 = 8 (AC 18).
 
 #### Penalties, dodge, flat [OWNER, packages 4-5]
 - No negative layers. Every negative part is a penalty and lowers the base.
@@ -340,8 +343,8 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 - The price of a cast [OWNER 2026-12-28, queue task 40] = its casting time: standard 2, one round 3, swift EXACTLY 1, move 1,
   free 0; immediate = 1 reaction and no action; minutes and hours have no price in a fight, the program only says so. Several
   rounds: the price of this round (3) and a word about the rest. No casting time on the card = standard. The number of the
-  spell itself and the number typed for one cast win. The overload reads the same actions (classes_magic.md); a reaction and
-  minutes count 2 there, as before (Q705). Data: `wp/rules_data/cast_times.json`. Tests: model/test_p96r_time.
+  spell itself and the number typed for one cast win. The overload reads the same actions (classes_magic.md); an immediate
+  spell counts 1 there, minutes and hours 2 (Q705). Data: `wp/rules_data/cast_times.json`. Tests: model/test_p96r_time.
 - [OWNER, package 26 A] Actions are a resource: 3 per turn (data constant), effects "actions_max" add more (spells,
   abilities, items, statuses; typed stacking). They come back on the zero-initiative tick and at the end of combat.
   Attack records, maneuvers, quick buttons and spells show a cost in actions (the costs above are presets).
@@ -1000,7 +1003,7 @@ Mechanism: ARCH/mechanisms.md#rerolls.
 
 #### Stacking flags [OWNER]
 - Temp HP from buffs may or may not stack: per-effect flag. Same for DR, energy resistances, spell resistance.
-  [OWNER 2026-12-28] Without the flag the largest counts (resources.md "HP and temp HP"; DR 3 and 5 -> 5).
+  [OWNER 2026-12-28] Without the flag the largest counts (resources.md "HP and temp HP"; DR 3 and 5 -> 5; spell resistance 12 and 15 -> 15, Q709).
 - Duration is usually given in rounds.
 - Spells, abilities, racial abilities are editable: mark "is buff" in the editor; buff list is searchable for activation
   when the source is not pinned to the panel. No charges left -> cannot activate.
@@ -2612,7 +2615,7 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
 - Item HP below 0: destroyed for good (state "destroyed": cannot be activated, cannot be healed; stays in the list,
   grey, removed only by hand).
 - Commands: damage_item(iid, amount), set_item_hp(iid, value) (manual, edit mode).
-- Repair [OWNER, Q32]: only by hand in edit mode (set_item_hp); there is no repair command.
+- Repair [OWNER, Q32]: by hand in edit mode (set_item_hp), or for money ("The common shop" below, queue task 60).
 - Notches [OWNER, package 9 G]: command hit_item(item, damage) (damage_item stays the raw HP change). 1 notch = 1 item
   HP lost; notches = floor(damage / FINAL hardness) (base + 2N while activated + mastery). A durable item (flag; default
   yes for armor and shields, no for others) loses at most 1 HP per attack (source note: armor and shields cannot take
@@ -2757,7 +2760,11 @@ Mechanism: ARCH/mechanisms.md#containers-and-requirements.
 #### The common shop [OWNER 2026-12-27, package 93]
 An entry with the field `shop` (`rn_common`) has no organisation: it neither gives nor disturbs the bonus of a brand.
 - Price without a check (Appraise, Diplomacy, Knowledge (geography and economics)): 150 %. In the creation 100 %, no check.
-- Selling 20 % of the price, repair 10 % of the price for 1 HP: words only (the program has no way to sell or repair for money).
+- [Q673, queue task 60] The card of an own thing has "Sell" and "Repair" with the sum on the button. Selling gives 20 % of the price back
+  and the thing leaves the sheet; repair costs 10 % of the price and makes the HP of the thing full (before: 10 % for each HP, words
+  only). A pile goes as a whole: its share of the pack the shop sells. A destroyed thing is not repaired. Nobody knows the price = the
+  player types the sum. A thing with charges is sold after a question. Money below 0 = a warning. Commands sell_item, repair_item.
+  Tests: price 15 -> 3 and 1.5; 5 arrows of a pack of 10 for 0.2 -> 0.02; model/test_p98f_shop, ui/test_p98f_shop_ui.
 - Class of access 1-5: 1 = may be bought anywhere, 5 = only from the makers, rare even there.
 - Armor and shields of this shop take at most 1 damage at a time (`durable`). The tower shield: -2 to attacks, proficient or not.
   A penalty to attacks written on ANY shield counts for every attack, also when the shield names no weapon (package 94 C1).
@@ -3851,6 +3858,19 @@ Mechanism: ARCH/mechanisms.md#training-purchases.
 - Con, "twice as many, only for craft, drives and lenses": a counter of its own ("craft OV"), burns with the cycle
   (Q577). Wis: max(1, Wis) + the course of quests from courts per attention; only the attention is spent and a line
   is written into the log (package 87A: the course of the quests).
+#### The tree of the feats [OWNER 2026-12-28, queue task 60]
+- 156 feats of the owner in 13 branches (`feats/core.json`, the tree `feats_tree_catalog.json`, 12 ways `feats_paths_catalog.json`). ALL of
+  them are always seen; those with fewer needs stand higher. A need never forbids.
+- PRICE = 200 + 50 (constant training.feat_need_cost) for each need that is NOT met; the GM changes it by hand (`own_price`).
+  Tests: Power Attack (Str 13, BAB 1): Str 10, BAB 0 -> 300; Str 13 -> 250; both -> 200. A feat out of the tree keeps its price.
+- A need in words: `rules_data/feat_needs.json` says what it means for the sheet («Опытный» = some weapon group of level 4); what the
+  program cannot know is shown with "?" and is not in the price (Q716).
+- Power Attack: a switch of the melee attacks: -1 to hit and to the combat maneuvers; damage +2, both hands +3, a light weapon or the other
+  hand +1; each step at BAB 4, 8, 12, 16, 20 the same again. Tests: BAB 4: -2 / +4 (+6, +2); BAB 20: -6 / +12. Deadly Aim: the
+  same -1 / +2 for ranged and thrown. Combat Expertise is a real stance: AC +1 (dodge), melee and maneuvers -1, the same steps.
+- «Крепкий дух»: the own pain counts 1 less, at least 0; it may be taken again, each time 1 more. Combat Reflexes: +1 reaction.
+- 44 feats have a button as data: a technique (`maneuvers`), a button (`actives`), a switch (`statuses`), a reroll. Tests:
+  model/test_p98f_feats, ui/test_p98f_tree.
 
 ## File: crafting.md
 
@@ -4521,7 +4541,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | weapons.keen_multiplier | 2 |  | keen multiplies the BASE crit range |
 | shop.no_check_percent | 150 | % | the price of a thing of a common shop bought without a check (package 93 5.6) |
 | shop.sell_percent | 20 | % | a common shop buys a thing for this part of its price (package 93 5.6) |
-| shop.repair_percent | 10 | % | a common shop repairs 1 HP for this part of the price (package 93 5.6) |
+| shop.repair_percent | 10 | % | a common shop repairs a thing fully for this part of its price (queue task 60) |
 | load.light_max_l | 59 | balk | light load up to this |
 | load.heavy_max_l | 109 | balk | heavy load up to this |
 | load.l_per_b | 10 | balk | the load thresholds shift by Str mod * this |
@@ -4628,6 +4648,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | attention.ov_min | 2 | OV | 1 attention gives max(this, Con mod) OV |
 | progression.hit_die_min | 1 | HP | a level_up roll below this counts this (package 33) |
 | progression.hit_die_default | 1 | HP | level_up without a roll takes this die value (Q111) |
+| training.feat_need_cost | 50 | training | added to the price of a feat for each need that is not met (queue task 60 A2) |
 | training.feat_default_cost | 200 | training | feat price when the author gives none |
 | new.hit_die | 8 | HP | hit die of a new character (and its level-1 HP) |
 | new.reactions | 1 | reactions | reactions of a new character |
@@ -4779,6 +4800,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | morale_penalty_less | a morale below 0 counts as so many grades higher, 0 at most (package 87C) |
 | morale_scale | count the morale scale X higher (defense.md; the scale stays -10..10) |
 | move: | a movement mode (move:fly, move:swim, move:climb): value in feet, note = the quality text (package 36) |
+| natural_armor_bonus | the natural armor of a spell (Animal Growth): added to the own natural armor; two of them do not add up, the larger counts (Q710) |
 | natural_armor_enhancement | added to the own natural armor; two of them do not add up, the larger counts (queue task 40) |
 | natural_regen_percent | the HP a rest gives changed by this percent (100 = double; package 36, rule switch) |
 | no_dodge | no dodge bonus counts (package 83); the value is not used, write 1 |

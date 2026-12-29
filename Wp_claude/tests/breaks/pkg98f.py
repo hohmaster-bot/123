@@ -1,5 +1,6 @@
 """Queue task 60: the breaks of the answers Q705-Q710, of "Sell" and "Repair", of the tree of the feats."""
 T, Z = ("model/test_p96r_time.py",), ("model/test_p96r_size.py",)
+F, U = ("model/test_p98f_feats.py",), ("ui/test_p98f_tree.py",)
 M, W = ("model/test_p98f_shop.py",), ("ui/test_p98f_shop_ui.py",)
 ENTRIES = [
     dict(id="p98f-immediate", file="wp/rules_data/cast_times.json", old='"reactions": 1, "overload": 1}', new='"reactions": 1, "overload": 2}', suites=T,
@@ -18,4 +19,22 @@ ENTRIES = [
          new="    return price * it.quantity if price else None", suites=M, rule="Q673: a pile is worth its share of the pack"),
     dict(id="p98f-ask", file="wp/ui/tab_gear.py", old="if key == \"sell\" and gd.has_charges(it) and win is not None", new="if False and win is not None", suites=W,
          rule="task 60 B: a thing with charges is sold after a question"),
+    dict(id="p98f-need", file="wp/model/feat_needs.py", old="int(cost) + int(MORE) * missing(ch, fid)", new="int(cost) + int(MORE) * len(needs(ch, fid))", suites=F,
+         rule="[OWNER] 50 only for each need that is NOT met"),
+    dict(id="p98f-unknown", file="wp/model/feat_needs.py", old="if n.met is False)", new="if not n.met)", suites=F + ("model/test_p93_loading.py",),
+         rule="a need the program cannot know is not in the price"),
+    dict(id="p98f-grip", file="wp/model/strike.py", old="flat=by[target.grip])) if target.grip in by else st", new="flat=by[target.grip])) if False else st", suites=F,
+         rule="Power Attack: 3 with both hands, 1 with a light weapon"),
+    dict(id="p98f-off", file="wp/app/attack_rows.py", old="return LIGHT if record.grip == av.OFF or item is not None and item.finesse else \"\"", new="return \"\"", suites=F,
+         rule="Power Attack: a light weapon and the other hand have the smaller number"),
+    dict(id="p98f-own", file="wp/commands/catalog_take_cmds.py", old="if own_price is None or kind != \"feats\" else own_price", new="if True else own_price", suites=F + U,
+         rule="[OWNER] the GM changes the price by hand"),
+    dict(id="p98f-techniques", file="wp/commands/feat_take.py", old="(\"maneuvers\", \"mid\", races._maneuver)", new="(\"none\", \"mid\", races._maneuver)", suites=F,
+         rule="a feat brings its technique"),
+    dict(id="p98f-again", file="wp/commands/feat_take.py", old="    if not entry.get(\"repeatable\"):\n", new="    if False:\n", suites=F, rule="only a feat that adds up is taken twice"),
+    dict(id="p98f-round", file="wp/model/races.py", old="str(d.get(\"recharge\", \"manual\")), wait) if n or wait else None", new="str(d.get(\"recharge\", \"manual\"))) if n else None", suites=F,
+         rule="Rapid Shot, Cleaving Finish: once a round"),
+    dict(id="p98f-tree", file="wp/app/feat_rows.py", old="    missing = [i for i in fn.tree() if i not in out]\n", new="    out = {i: e for i, e in out.items() if i not in fn.tree()}\n    missing = []\n", suites=U,
+         rule="[OWNER] ALL feats are always seen"),
+    dict(id="p98f-order", file="wp/app/feat_rows.py", old="key=lambda i: len(mine[i].needs)", new="key=lambda i: -len(mine[i].needs)", suites=U, rule="[OWNER] those with fewer needs stand higher"),
 ]

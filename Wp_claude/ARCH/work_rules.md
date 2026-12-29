@@ -50,6 +50,8 @@ Every session reads CLAUDE.md, so it holds only what every task needs. Read here
 | A status that counts events uses the formula word `events` (from 0), not `stacks` (from 1); a spell with a choice = `pick` in its rows | 96R |
 | Tests of the new Lite: `WP_LITE=corners`, `tests/ui/_p96_kit.py` | 96 |
 | A frame with a background = `skins.sheet.Sheet`, a button outside the grid = `ns_button.Word` (never a bare QPushButton in a new window); a part of a wheel = `menu.wedge`; after a change of a painter or a skin colour `tools/make_skin_images.py`; look at a new window in one special style too | 97 |
+| The price of a feat = `wp/model/feat_needs.py` (the entry + 50 for each need not met), never the bare `cost`; a feat brings `statuses`, `maneuvers`, `actives` by `commands/feat_take.py`; a new feat of the tree = its entry + a line in `feats_tree_catalog.json` | 98F |
+| What a thing cost = `gear_data.worth`; what the shop does with it now = `gear_data.trade` | 98F |
 | A style is offered through `theme_logic.names / fill`, never a list of its own | 97 |
 | Presses of one control within 1.5 s are one step: `session.join_next(key)` before the command | 94B |
 | A block is placed by `layout_spec.json` and measures itself; `tools/ds_look_shots.py --check`: no text < 12 px, no control < 24, no cut word | 70 |

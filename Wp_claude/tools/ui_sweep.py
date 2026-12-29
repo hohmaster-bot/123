@@ -279,7 +279,8 @@ class Sweep(object):
             fn()
             pump(1)
             self.opened(before, "tab:spells", DEPTH)
-        openers = [lambda: self.win.blocks["experience_strip"].level_up(), lambda: open_rules(self.win),
+        from wp.ui.ns_feats import open_tree
+        openers = [lambda: open_tree(self.win), lambda: self.win.blocks["experience_strip"].level_up(), lambda: open_rules(self.win),
                    lambda: page.act("add")] + [lambda p=x["id"]: open_purchase(self.win, p) for x in pf.items()]
         for fn in openers:                 # every purchase window, also one whose button is off for this character
             before = set(tops())

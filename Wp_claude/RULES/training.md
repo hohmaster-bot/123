@@ -245,3 +245,16 @@ Mechanism: ARCH/mechanisms.md#training-purchases.
 - Con, "twice as many, only for craft, drives and lenses": a counter of its own ("craft OV"), burns with the cycle
   (Q577). Wis: max(1, Wis) + the course of quests from courts per attention; only the attention is spent and a line
   is written into the log (package 87A: the course of the quests).
+## The tree of the feats [OWNER 2026-12-28, queue task 60]
+- 156 feats of the owner in 13 branches (`feats/core.json`, the tree `feats_tree_catalog.json`, 12 ways `feats_paths_catalog.json`). ALL of
+  them are always seen; those with fewer needs stand higher. A need never forbids.
+- PRICE = 200 + 50 (constant training.feat_need_cost) for each need that is NOT met; the GM changes it by hand (`own_price`).
+  Tests: Power Attack (Str 13, BAB 1): Str 10, BAB 0 -> 300; Str 13 -> 250; both -> 200. A feat out of the tree keeps its price.
+- A need in words: `rules_data/feat_needs.json` says what it means for the sheet («Опытный» = some weapon group of level 4); what the
+  program cannot know is shown with "?" and is not in the price (Q716).
+- Power Attack: a switch of the melee attacks: -1 to hit and to the combat maneuvers; damage +2, both hands +3, a light weapon or the other
+  hand +1; each step at BAB 4, 8, 12, 16, 20 the same again. Tests: BAB 4: -2 / +4 (+6, +2); BAB 20: -6 / +12. Deadly Aim: the
+  same -1 / +2 for ranged and thrown. Combat Expertise is a real stance: AC +1 (dodge), melee and maneuvers -1, the same steps.
+- «Крепкий дух»: the own pain counts 1 less, at least 0; it may be taken again, each time 1 more. Combat Reflexes: +1 reaction.
+- 44 feats have a button as data: a technique (`maneuvers`), a button (`actives`), a switch (`statuses`), a reroll. Tests:
+  model/test_p98f_feats, ui/test_p98f_tree.

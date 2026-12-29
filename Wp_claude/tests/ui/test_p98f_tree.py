@@ -54,8 +54,8 @@ def _():
     for i, v in fn.tree().items():
         mine = [x for x in v["parents"] if fn.tree()[x]["branch"] == v["branch"]]
         ok = ok and (not mine or any(ids.index(x) < ids.index(i) for x in mine))
-    roots = [len(r.needs) for r, d in fr.tree(p.table_rows, fn.tree()["cleave"]["branch"]) if d == 0]
-    return ok, roots == sorted(roots)
+    roots = [[len(r.needs) for r, d in fr.tree(p.table_rows, b) if d == 0] for b, _n in fr.branches(p.table_rows)]
+    return ok, all(x == sorted(x) for x in roots)
 
 
 @S.case("buy", "Power Attack for 300: the button says it; bought: 700 left, 'taken', the switch is on the sheet, Cleave is 50 cheaper; one undo",

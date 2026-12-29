@@ -67,12 +67,10 @@ def _():
         return e.reason
 
 
-@S.case("known", "a need the program cannot know adds nothing and is said as unknown", (None, 0))
+@S.case("known", "a need the program cannot know (a priest of an evil god) is said as unknown and is not in the price: 200 + 50 for Iron Will alone", ([None, False], 250))
 def _():
-    ch = hero()
-    got = next(n for n in fn.needs(ch, next(i for i, v in fn.tree().items() if any(q.get("text") in fn.words() and not fn.words()[q["text"]] and q["kind"] == "text"
-                                                                                  for q in v["reqs"]))) if n.kind == "text" and n.met is None)
-    return got.met, sum(1 for x in (got,) if x.met is False)
+    ch, fid = hero(), "welcome_pain"
+    return sorted((n.met for n in fn.needs(ch, fid)), key=str, reverse=True), 100000 - buy(ch, fid).training
 
 
 def armed(ch, grip="one", finesse=False, kind="melee"):
@@ -155,6 +153,19 @@ def _():
     r = dispatch(ch, "use_maneuver", mid="shield_of_swings", record="r").state
     row = next(x for x in ar.rows(Of(ch)) if x["id"] == "shield_of_swings")
     return bool(row.get("halved")) or any(x.get("halved") for x in row["rows"]), stv.cmd(r).total - stv.cmd(ch).total, stg.value(r, "parry")
+
+
+@S.case("once", "Rapid Shot once a round: the second press is refused, after the tick it goes again; every bow shot of that round has -2", ("special_cooldown", True, -2))
+def _():
+    ch = replace(armed(buy(hero(), "rapid_shot"), kind="ranged"), in_combat=True)
+    hit = lambda x: next(r["to_hit"] for r in ar.rows(Of(x)) if r["id"] == "r")      # noqa: E731
+    r = dispatch(ch, "use_maneuver", mid="rapid_shot", record="r").state
+    try:
+        dispatch(r, "use_maneuver", mid="rapid_shot", record="r")
+    except CommandError as e:
+        why = e.reason
+    dispatch(dispatch(r, "tick").state, "use_maneuver", mid="rapid_shot", record="r")
+    return why, True, hit(r) - hit(ch)
 
 
 @S.case("reroll", "Improved Iron Will: one reroll, back with the long rest", [("long_rest", 1)])
