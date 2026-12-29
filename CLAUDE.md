@@ -6,10 +6,10 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Package 96R (queue task 40, rules) is done, version 2026.12.29.4, no installer. Price of a cast: `wp/model/cast_time.py`; temporary HP:
-`wp/core/temp_hp.py`; size and weapon dice: `wp/model/size_view.py`, `core/weapon_dice.py`; statuses of the spells: `statuses/spells_hand*.json`.
-Lite of 96: `wp/ui/lite_corner.py`; wheels `beast_wheel.py`; a grey button `cp.grey`. Not tried in the real Roll20 nor with a real mouse.
-Open Q701-Q710. Next: the queue (`.claude/queue.md`), task 50.
+Package 97 (queue task 50) is done, version 2026.12.29.5, no installer. Six styles in one list; a skin = a theme with `skin` + a painter in
+`wp/ui/skins` (`ARCH/themes.md`, last entry); frames = `skins.sheet.Sheet`, buttons outside the grid = `ns_button.Word`; first setup =
+`wp/ui/setup_window.py`. Rules of the week: `ARCH/work_rules.md` (96R, 97). Not tried in the real Roll20 nor with a real mouse.
+Open Q701-Q714. Next: the queue (`.claude/queue.md`), task 60.
 Older: `Wp_claude/ARCH/history.md` (grep the package). Here at most 5 lines; what is replaced goes there, a rule to work_rules.md.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
