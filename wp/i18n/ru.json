@@ -8283,5 +8283,6 @@
  "journal.cmd.set_mechanic": "Механика набора правил: {target}",
  "settings.screen_things_folded": "Свёрнутые части страницы «Вещи»",
  "settings.screen_things_folded.desc": "Какие части «Вещей» герой держит свёрнутыми",
- "rules.weapons.kind_scale": "Масштаб вида оружия"
+ "rules.weapons.kind_scale": "Масштаб вида оружия",
+ "rules.weapons.kind_scale.desc": "Во сколько раз вид оружия дороже одного именного: у именного 1, у целой группы 3"
 }

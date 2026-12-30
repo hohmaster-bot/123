@@ -8283,5 +8283,6 @@
  "journal.cmd.set_mechanic": "A mechanic of the rule set: {target}",
  "settings.screen_things_folded": "Folded parts of the page \"Things\"",
  "settings.screen_things_folded.desc": "Which parts of \"Things\" the hero keeps folded",
- "rules.weapons.kind_scale": "The scale of a kind of weapon"
+ "rules.weapons.kind_scale": "The scale of a kind of weapon",
+ "rules.weapons.kind_scale.desc": "How many times a kind of weapon costs more than one named weapon: a named one 1, a whole group 3"
 }

@@ -72,8 +72,8 @@ ENTRIES = [
     dict(id="p76-look-offer", file="wp/ui/new_character.py", old="SHIPPED),) + tuple(rows)", new="SHIPPED),)", suites=CU,
          rule="C: the looks of the characters are offered"),
     # ------------------------------------------------------------ D: the natural attacks
-    dict(id="p76-natural-list", file="wp/model/records.py", old="    return tuple(out + copies(ch)) + natural.records(ch)\n",
-         new="    return tuple(out + copies(ch))\n", suites=D + DU, rule="D: the natural attacks stand in the attack list"),
+    dict(id="p76-natural-list", file="wp/model/records.py", old='    return tuple(out + [read(ch, r) for r in copies(ch)]) + natural.records(ch)\n', new='    return tuple(out + [read(ch, r) for r in copies(ch)])\n',
+         suites=D + DU, rule="D: the natural attacks stand in the attack list"),
     dict(id="p76-natural-hands", file="wp/model/records.py", old="iid == UNARMED or natural.is_ref(iid) or", new="iid == UNARMED or",
          suites=D, rule="D: a natural attack needs nothing in the hands and is never primary"),
     dict(id="p76-natural-off", file=NM, old='kind != "status" or is_effective(x)', new="True", suites=D,
