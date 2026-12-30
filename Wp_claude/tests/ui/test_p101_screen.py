@@ -100,13 +100,13 @@ def _():
     return tuple(out) + (not any(x.name == "Limp" for x in s.character.statuses),)
 
 
-@S.case("things", "B3: four big tabs with their counts, always there; one press puts a thing into the unload, the next one to the base",
+@S.case("things", "B3: the four places with their counts, always there (package 102, A13: headings of one page); one press puts a thing into the unload, the next one to the base",
         (["doll", "pouch", "inventory", "base"], True, "pouch", "base"))
 def _():
     s, w = world()
     p = page(w, "inventory")
     tabs = w.blocks["tabs"]
-    names, big = list(tabs.page_buttons), all(b.property("big") is True and any(c.isdigit() for c in b.text()) for b in tabs.page_buttons.values())
+    names, big = list(tabs.things.heads), all(h.isVisibleTo(w) and any(c.isdigit() for c in h.count.text()) for h in tabs.things.heads.values())
     iid = next(iter(p.kept))
     p.kept[iid]["to_pouch"].click()
     nsk.settle(1)

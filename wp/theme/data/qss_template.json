@@ -378,6 +378,8 @@
    {"selector": "QPushButton[ns=\"plain\"][section=\"true\"]:hover", "declarations": [["background-color", "{chip_neutral}"]]},
    {"selector": "QPushButton[ns=\"plain\"][quiet=\"true\"]", "declarations": [["font-size", "{font_caption}px"], ["font-weight", "400"], ["color", "{muted}"]]},
    {"selector": "QPushButton[ns][tight=\"true\"]", "declarations": [["min-height", "{grid_tight_key}px"], ["max-height", "{grid_tight_key}px"]]},
+   {"selector": "QPushButton[ns][place=\"full\"]", "declarations": [["background-color", "{tab_open}"], ["color", "{tab_open_text}"], ["border", "1px solid {accent}"], ["border-radius", "{radius}px"]]},
+   {"selector": "QPushButton[ns][place=\"empty\"]", "declarations": [["background-color", "{background}"], ["color", "{muted}"], ["border", "1px dashed {control_outline}"], ["border-radius", "{radius}px"]]},
    {"selector": "QFrame#ns_line", "declarations": [["background-color", "{border}"], ["border", "none"], ["min-height", "1px"], ["max-height", "1px"]]}
   ]
  }

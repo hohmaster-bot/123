@@ -101,7 +101,7 @@ def _():
 
 
 @S.case("bag-buttons", "part A: only the buttons that fit: an axe goes to the hands, a ring is worn, a potion goes to the unload",
-        (("hands", False), ("equip", False), ("to_pouch", True)))
+        ((["hands", "to_pouch"], False), (["equip", "to_pouch"], False), ("to_pouch", True)))      # package 101, A9: any thing may go to the unload
 def _():
     _s, w = started(AXE, RING, Item("p", "Potion", consumable=True))
     p, out = page(w, "inventory"), []

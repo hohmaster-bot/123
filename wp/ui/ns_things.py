@@ -2,7 +2,7 @@
 (picture, name, one short effect, the number between arrows, ONE main button by the kind of the thing) and the doll as two columns of cells from
 head to foot. The card of a thing has everything else. The former tables stay alive out of sight: their commands and buttons are used."""
 from PySide6.QtCore import QEvent, Qt
-from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QSizePolicy, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLineEdit, QScrollArea, QSizePolicy, QVBoxLayout, QWidget
 
 from wp.app import does
 from wp.app import gear_data as gd
@@ -10,6 +10,7 @@ from wp.app import org_data
 from wp.ui import arms_menu
 from wp.ui import components as cp
 from wp.ui import gear_logic as gl
+from wp.ui import hero_memory as hm
 from wp.ui import icons as ui_icons
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
@@ -24,17 +25,32 @@ from wp.ui.tab_pouch import PouchPage
 
 PURSE = 52                             # px at 100 %: the number of the money, of the food
 NAME, COUNT, MAIN, PICTURE = 124, 24, 96, 18      # px at 100 %
-ROW, CELL, TITLE = 32, 27, 17
-PLACES, ROOMY, MOVE = ("to_pouch", "to_bag", "to_base"), 640, 99      # the places a thing goes to by one button; px at 100 %
+ROW, CELL, GAP = 32, 27, 4
+FOLDED = "screen_things_folded"
+PLACES, ROOMY, MOVE = ("to_pouch", "to_bag", "to_base"), 460, 99      # the places a thing goes to by one button; px at 100 %
+BUTTONS = 2                            # package 102, A13: at most the main one and the usual next place, everything else is in the card
+SLOT, SQUARE = 96, 118                 # px at 100 %: the word of the place before a worn thing; the narrowest cell of the doll (4 in a row at 500)
+DOLL_GRID = "doll_places"              # the folded grid of all places, among the folded sections of the hero
 MAIN_KEYS = ("use", "take", "equip", "hands", "activate")
 BODY = (("head", ("head", "eyes", "modifier", "neck")), ("body", ("shoulders", "back", "armor", "chest", "body")),
         ("hands", ("right_hand", "left_hand", "gloves", "fingers")), ("legs", ("belt", "belt_pouch", "legs", "feet")),
         ("near", ("magic_components", "worship_item", "camp_tools", "craft_tools", "companion", "pet")))
 
 
+def facts(tr, s, it, gear):
+    """The short grey words of a row: what it does, durability, weight."""
+    view = gl_view(s, it.iid)
+    out = does.parts(tr, s.character, it, does.statuses(s))
+    if view.hp_max > 0:
+        out = list(out) + [gl.durability_text(view)]
+    weight = gear["weights"].get(it.iid)
+    return nk.DOT.join(str(x) for x in list(out) + ([tr("ns.things.weight", n=gd.tidy(weight))] if weight else []) if x)
+
+
 class ThingRows(nw.WidePage):
     """The rows in the place of the table; a mixin before one of the former pages."""
     FIND = False
+    one_bar = False                        # the rows stand in the page "Things": they never scroll by themselves
 
     def __init__(self, block):
         super().__init__(block)
@@ -68,6 +84,18 @@ class ThingRows(nw.WidePage):
             b = self.low_buttons[key] = nk.Button("", "b", cp.PRIMARY if main else "")
             b.clicked.connect(lambda _=False, k=key: self.low_press(k))
             self.low.addWidget(b, 1)
+
+    def live_in(self, area):
+        """Package 102, A13: a section of the page "Things": as high as its rows, the page scrolls."""
+        at = self.layout().indexOf(self.area)
+        inner = self.area.takeWidget()
+        self.area.setParent(self.away)
+        self.layout().insertWidget(at, inner)
+        inner.show()
+        self.area, self.one_bar = area, True
+        self.strip.setParent(self.away)            # the brands have one line for the whole page
+        if self.expand_button is not None:
+            self.expand_button.setParent(self.away)
 
     def look_for(self, text):
         self.finding = text.strip().lower()
@@ -134,9 +162,10 @@ class ThingRows(nw.WidePage):
                 self.lines.addWidget(self.row_of(tr, s, it, gear))
         if not shown:
             self.lines.addWidget(nk.label(tr("ns.things.none"), "word"))
-        elif self.expanded():                 # package 101, B8
+        elif self.expanded() and not self.one_bar:                 # package 101, B8
             nw.columns(self.lines, self.width(), scale)
-        self.lines.addStretch(1)
+        if not self.one_bar:
+            self.lines.addStretch(1)
 
     def row_of(self, tr, s, it, gear):
         scale, kept = lk.INK["scale"], self.kept.setdefault(it.iid, {})
@@ -159,7 +188,7 @@ class ThingRows(nw.WidePage):
         name.asked.connect(lambda x=it: self.open_card(x))
         quick_drag.source(self.block.win, name, lambda _pos, i=it.iid: quick_drag.cells(self.block.win, "item", i))
         lay.addWidget(name)
-        lay.addWidget(nk.Elided("; ".join(does.parts(tr, s.character, it, does.statuses(s))), "word"), 1)
+        lay.addWidget(nk.Elided(facts(tr, s, it, gear), "word"), 1)
         fit = gl.applicable(it, gear, gl_view(s, it.iid))
         text = gl.charges_text(gear, it.iid)
         if "minus" in fit or "plus" in fit:
@@ -172,7 +201,7 @@ class ThingRows(nw.WidePage):
         key = self.main_key(it, gear, s)
         moves = [k for k in PLACES if k in fit and not (k == "to_bag" and key == "take")]
         if self.width() >= round(ROOMY * scale):                       # package 101, B3: a press = the thing lies there
-            for k in moves:
+            for k in moves[:BUTTONS - bool(key)]:
                 b = kept[k] = nk.Button(tr("ns.things.do." + k), "b")
                 b.clicked.connect(lambda _=False, k=k, x=it: self.item_act(k, x))
                 b.setFixedWidth(round(MOVE * scale))
@@ -191,7 +220,7 @@ class ThingRows(nw.WidePage):
             b.clicked.connect(lambda _=False, k=key, x=it: self.item_act(k, x))
             b.setFixedWidth(round(MAIN * scale))
             lay.addWidget(b)
-        else:
+        elif len(moves) < BUTTONS or self.width() < round(ROOMY * scale):
             empty = QWidget()
             empty.setFixedWidth(round(MAIN * scale))
             lay.addWidget(empty)
@@ -284,6 +313,10 @@ class NewBag(ThingRows, InventoryPage):
 class NewPouch(ThingRows, PouchPage):
     LOW = (("from_bag", True), ("catalog", False))
 
+    def live_in(self, area):
+        super().live_in(area)
+        self.summary.setParent(self.away)          # the heading of the section says it
+
     def sections(self, items, gear):
         return (("", list(items)),)
 
@@ -303,40 +336,43 @@ class NewBase(ThingRows, BasePage):
 
 
 class NewDoll(DollPage):
-    """All places at once, from head to foot; a filled one is brighter; a press = its card with what can be done."""
+    """The worn things as rows, the place before each; under them the grid of ALL places from head to foot, no figure [OWNER 05:13]: worn = filled,
+    empty = dashed; a press on an empty one lists what fits, on a full one opens its card. The grid folds alone."""
 
     def __init__(self, block):
         super().__init__(block)
-        self.cells, self.titles = {}, {}
+        self.cells, self.titles, self.kept, self.columns_now = {}, {}, {}, 0
         self.body = QWidget()
         self.body.setObjectName("list_inner")
         col = self.col = QVBoxLayout(self.body)
         col.setContentsMargins(0, 0, 0, 0)
-        for part, entries in BODY:
-            t = self.titles[part] = nk.label("", "title")
-            g = nk.Grid(2)
+        self.worn = QVBoxLayout()
+        self.worn.setContentsMargins(0, 0, 0, 0)
+        col.addLayout(self.worn)
+        self.every = nk.Button("", "plain", look=lk.OPEN)
+        nk.paint(self.every, "left", True)
+        self.every.clicked.connect(lambda _=False: self.fold_grid())
+        col.addWidget(self.every)
+        self.places = QWidget()
+        self.places.setObjectName("list_inner")
+        grids = self.grids = QVBoxLayout(self.places)
+        grids.setContentsMargins(0, 0, 0, 0)
+        known = [e for _p, entries in BODY for e in entries]
+        for part, entries in BODY + (("more", tuple(e for e in gd.ENTRY_IDS if e not in known)),):       # a place this drawing does not know stands at the end
+            if not entries:
+                continue
+            t = self.titles[part] = nk.label("", "word")
+            holder = self.titles[part + ":grid"] = QWidget()
+            holder.setObjectName("list_inner")
+            QGridLayout(holder).setContentsMargins(0, 0, 0, 0)
             for e in entries:
                 b = self.cells[e] = nk.Button("", "b", look=lk.OPEN)
                 b.sign = ""
-                nk.paint(b, "left", True)
-                b.tail_strong = True
                 b.clicked.connect(lambda _=False, x=e: self.click(x))
                 b.asked.connect(lambda x=e: self.click(x))
-                g.put(b)
-            col.addWidget(t)
-            col.addWidget(g)
-            self.titles[part + ":grid"] = g
-        rest = [e for e in gd.ENTRY_IDS if e not in self.cells]           # a place this drawing does not know stands at the end
-        self.more = nk.Grid(2)
-        for e in rest:
-            b = self.cells[e] = nk.Button("", "b", look=lk.OPEN)
-            b.sign = ""
-            nk.paint(b, "left", True)
-            b.clicked.connect(lambda _=False, x=e: self.click(x))
-            self.more.put(b)
-        col.addWidget(self.more)
-        self.more.setVisible(bool(rest))
-        col.addStretch(1)
+            grids.addWidget(t)
+            grids.addWidget(holder)
+        col.addWidget(self.places)
         self.area = QScrollArea()
         self.area.setObjectName("list_area")
         self.area.setWidgetResizable(True)
@@ -357,35 +393,107 @@ class NewDoll(DollPage):
         self.layout().addWidget(self.area, 1)
         self.layout().addLayout(low)
 
+    def live_in(self, area):
+        ThingRows.live_in(self, area)
+
+    # ------------------------------------------------------------ the grid
+    def fold_grid(self):
+        hm.turned(self.block.win, FOLDED, DOLL_GRID, self.places.isVisibleTo(self))
+        self.show_data(self._tr, self.session)
+
+    def place_cells(self, scale):
+        """So many equal cells in a row as fit, never fewer than two."""
+        n = max(2, (self.width() + GAP) // (round(SQUARE * scale) + GAP))
+        if n == self.columns_now:
+            return
+        self.columns_now = n
+        for part, entries in BODY + (("more", tuple(e for e in self.cells if e not in [x for _p, es in BODY for x in es])),):
+            holder = self.titles.get(part + ":grid")
+            if holder is None:
+                continue
+            lay = holder.layout()
+            while lay.count():
+                lay.takeAt(0)
+            for i, e in enumerate(entries):
+                lay.addWidget(self.cells[e], i // n, i % n)
+            for i in range(max(n, lay.columnCount())):
+                lay.setColumnStretch(i, 1 if i < n else 0)
+
+    def slot_word(self, tr, e):
+        return tr("ns.slot." + e) if tr("ns.slot." + e) != "ns.slot." + e else tr("slot." + e)
+
     def show_data(self, tr, s):
         super().show_data(tr, s)
+        if not hasattr(self, "unarmed_button"):
+            return
         scale, v = lk.INK["scale"], s.view("items")
         gear, items = v["gear"], {it.iid: it for it in s.character.items}
-        self.col.setSpacing(max(1, round(3 * scale)))
-        for part, _entries in BODY:
-            self.titles[part].setText(tr("ns.doll." + part))
-            self.titles[part].setFixedHeight(round(TITLE * scale))            # package 101: every place is seen without scrolling at 1366x768
-            g = self.titles[part + ":grid"]
-            g.lay.setHorizontalSpacing(nk.px(scale, "between_x"))
-            g.lay.setVerticalSpacing(max(1, round(3 * scale)))
+        self.col.setSpacing(max(1, round(4 * scale)))
+        self.grids.setSpacing(max(1, round(3 * scale)))
+        self.fill_worn(tr, s, gear, items, scale)
+        folded = DOLL_GRID in (hm.get(s, FOLDED, ()) or ())
+        self.every.setText(tr("ns.doll.every", n=len(self.cells)))
+        self.every.sign = lk.RIGHT if folded else lk.UP
+        self.places.setVisible(not folded)
+        self.place_cells(scale)
+        for part, holder in self.titles.items():
+            if part.endswith(":grid"):
+                holder.layout().setSpacing(GAP)
+            else:
+                holder.setText(tr("ns.doll." + part))
         for e, b in self.cells.items():
             it = items.get(self.held.get(e, ""))
-            word = tr("ns.slot." + e) if tr("ns.slot." + e) != "ns.slot." + e else tr("slot." + e)
+            word = self.slot_word(tr, e)
             b.setText(word)
             b.setFixedHeight(round(CELL * scale))
-            b.tail = it.name if it is not None else tr("load.of", values=tuple(gear["pouch"])[:2]) if e == gd.POUCH_SLOT else "\u2014"
-            room = max(1, b.width() - b.fontMetrics().horizontalAdvance(word) - lk.size(PICTURE))
-            b.tail = b.fontMetrics().elidedText(b.tail, Qt.ElideRight, room) if b.width() > MAIN else b.tail
-            nk.paint(b, "filled", it is not None or None)
-            nk.paint(b, "quiet", None if it is not None or e == gd.POUCH_SLOT else True)
+            full = it is not None or e == gd.POUCH_SLOT and bool(gear["pouch"][0])
+            nk.paint(b, "place", "full" if full else "empty")            # worn = filled, empty = dashed
             b.setToolTip(self.hover(s, it, gear) if it is not None else tr("gear.slot_pouch_hint" if e == gd.POUCH_SLOT else "gear.slot_empty_hint"))
-            b.setAccessibleName("%s: %s" % (word, b.tail))
+            b.setAccessibleName("%s: %s" % (word, it.name if it is not None else tr("ns.things.none")))
             b.update()
         self.keep_button.setText(tr("arms.keep"))
         self.keep_button.setToolTip(tr("arms.keep_tip"))
         cp.grey(self.keep_button, any(self.held.get(e) for e in gd.HAND_ENTRIES), "empty_hands")
         self.unarmed_button.setText(tr("ns.doll.unarmed"))
         self.unarmed_button.setVisible(bool(self.ready_tiles))
+
+    def fill_worn(self, tr, s, gear, items, scale):
+        """The place, the thing, its facts, "Take off"."""
+        cp.drop_focus(self.body)
+        nk.clear(self.worn)
+        self.kept, seen = {}, set()
+        self.worn.setSpacing(max(1, nk.px(scale, "between_y") // 2))
+        for e in [x for _p, entries in BODY for x in entries] + [x for x in self.cells if x not in [y for _p, es in BODY for y in es]]:
+            it = items.get(self.held.get(e, ""))
+            if it is None or it.iid in seen:
+                continue
+            seen.add(it.iid)
+            w, kept = QWidget(), self.kept.setdefault(it.iid, {})
+            w.setObjectName("list_inner")
+            w.setFixedHeight(round(ROW * scale))
+            lay = QHBoxLayout(w)
+            lay.setContentsMargins(0, 0, 0, 0)
+            lay.setSpacing(nk.px(scale, "between_x"))
+            slot = nk.Elided(self.slot_word(tr, e), "word")
+            slot.setFixedWidth(round(SLOT * scale))
+            name = kept["name"] = nk.Button(org_data.with_brand(s, tr, it, gl.name_text(it)), "b", look=lk.OPEN)
+            name.sign = ""
+            nk.paint(name, "left", True)
+            name.setToolTip(self.hover(s, it, gear))
+            name.setFixedWidth(round((NAME + PICTURE) * scale))
+            for signal in (name.clicked, name.asked):
+                signal.connect(lambda *_a, x=it: self.open_card(x))
+            quick_drag.source(self.block.win, name, lambda _pos, i=it.iid: quick_drag.cells(self.block.win, "item", i))
+            off = kept["unequip"] = nk.Button(tr("ns.things.do.unequip"), "b")
+            off.clicked.connect(lambda _=False, x=it: self.item_act("unequip", x))
+            off.setFixedWidth(round(MAIN * scale))
+            lay.addWidget(slot)
+            lay.addWidget(name)
+            lay.addWidget(nk.Elided(facts(tr, s, it, gear), "word"), 1)
+            lay.addWidget(off)
+            self.worn.addWidget(w)
+        if not seen:
+            self.worn.addWidget(nk.label(tr("ns.doll.nothing"), "word"))
 
     def resizeEvent(self, event):
         super().resizeEvent(event)

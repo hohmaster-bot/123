@@ -107,6 +107,25 @@ def brand_lines(session, tr, oid):
     return tuple(out)
 
 
+def brand_line(session, tr):
+    """(the words, the hover, does a bonus work) of the line of the brands on top of "Things" (package 102, A13); ("", "", False) = no brand. One brand:
+    its sign, its name, how many things, the bonus of now; two or more: their names and why no bonus works. Everything from strip() and working()."""
+    if not shown(session):
+        return "", "", False
+    pairs = og.marked(session.character)
+    orgs = {o.oid: o for _i, o in pairs}
+    if not orgs:
+        return "", "", False
+    tips = {x.org: x.tip for x in strip(session, tr)}
+    if len(orgs) > 1:
+        names = ", ".join("%s (%d)" % (o.name, sum(1 for _i, x in pairs if x.oid == oid)) for oid, o in orgs.items())
+        return "%s\n%s" % (tr("ns.things.brands", list=names), tr("ns.things.brands_two")), "\n\n".join(tips.values()), False
+    oid, org = next(iter(orgs.items()))
+    now = working(session.character, org, tr)
+    head = "\u25c6 " + tr("org.brand_worn", name=org.name, n=len(pairs))
+    return head + ("\n" + "; ".join(now) if now else ""), tips.get(oid, ""), bool(now)
+
+
 def brand_tip(session, tr, oid):
     """The same as a hover: what works now carries a tick."""
     lines = brand_lines(session, tr, oid)

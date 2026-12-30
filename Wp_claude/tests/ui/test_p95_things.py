@@ -38,12 +38,12 @@ def armor(s):
     return next(i for i in s.character.items if slots[i.iid] == "armor")
 
 
-@S.case("doll", "every place at once, once, in five parts; no scrolling at 1366x768; the bow in both hands", (True, len(gd.ENTRY_IDS), 0, 2))
+@S.case("doll", "every place at once, once, in five parts; one bar for the whole page of the things (package 102, A13); the bow in both hands", (True, len(gd.ENTRY_IDS), True, 2))
 def _():
     s, _w, p, _x = ranger("doll")
     placed = [e for _part, es in nt.BODY for e in es]
     held = [e for e in gd.HAND_ENTRIES if p.held.get(e)]
-    return sorted(placed) == sorted(gd.ENTRY_IDS), len(p.cells), p.area.verticalScrollBar().maximum(), len(held)
+    return sorted(placed) == sorted(gd.ENTRY_IDS), len(p.cells), p.area is _w.blocks["tabs"].things.area, len(held)
 
 
 @S.case("change", "a press on an empty place lists what fits, a choice puts it on; on a filled one: take off", (True, "", True))
@@ -57,7 +57,7 @@ def _():
     p.cells["armor"].click()
     next(do for text, do in p.choices.items() if a.name in text).trigger()
     nsk.settle(1)
-    return on, p.held.get("armor", ""), "\u2014" in p.cells["armor"].tail
+    return on, p.held.get("armor", ""), p.cells["armor"].property("place") == "empty"
 
 
 @S.case("main", "one main button by the kind: a sword goes into the hand, an armor is put on; the ones that can be used stand first", (["\u041d\u0430\u0434\u0435\u0442\u044c", True], True))
@@ -83,7 +83,7 @@ def _():
     n = now()
     p.kept[x.iid]["count"].plus.click()
     nsk.settle(1)
-    return now() - n, "main" in p.kept[x.iid], "/" in w.blocks["tabs"].page_buttons["pouch"].text()
+    return now() - n, "main" in p.kept[x.iid], " " in w.blocks["tabs"].things.heads["pouch"].count.text()
 
 
 @S.case("base", "'+ From the bag' lists what may lie here; a sword put to the base has 'Take', which brings it back", (True, "\u0417\u0430\u0431\u0440\u0430\u0442\u044c", gd.BAG))

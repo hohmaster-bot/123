@@ -2,6 +2,8 @@
 pages of the open group in ONE row when it has several. In a narrow window (layout_spec.json narrow_tabs) the groups are a column at the right edge and a
 press opens the tab as a panel over the middle of the screen, with a cross. The pages are those of work_tabs.py. A tab no group
 knows (a new one) stands at the end. The page of the characteristics stands in no row: each has its card (tab_in_cards)."""
+import importlib
+
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
@@ -43,6 +45,7 @@ class NewTabs(TabsBlock):
                  "injuries": ("wp.ui.ns_life", "NewInjuries"), "drives": ("wp.ui.ns_life", "NewDrives"), "narrative": ("wp.ui.ns_life", "NewNarrative")}
 
     def __init__(self, pid, item, shell):
+        self.things = None                    # the one page of the four places (ns_things_page.py)
         super().__init__(pid, item, shell)
         for w in (self.stack, self.message, self.pin_row):
             self.box.removeWidget(w)
@@ -187,6 +190,8 @@ class NewTabs(TabsBlock):
     def select(self, tab):
         self.shut = False
         got = super().select(tab)
+        if tab in COUNTED and self.things is not None and self.tab == tab:
+            self.things.go_to(tab)
         self._panel()
         self._marks()
         return got
@@ -197,10 +202,40 @@ class NewTabs(TabsBlock):
 
     twin = None                            # the other panel of tabs (ns_second.py)
 
+    def things_page(self):
+        """Package 102, A13: the four places of the things are ONE page with four sections; each keeps its own page object."""
+        if self.things is None:
+            from wp.ui.ns_things_page import ThingsPage
+
+            def make(tab):
+                mod, cls = self.PAGES_OWN[tab]
+                page = self.pages[tab] = getattr(importlib.import_module(mod), cls)(self)
+                return page
+            self.things = ThingsPage(self, make)
+            for tab in COUNTED:
+                self.areas[tab] = self.things.area
+            self.stack.addWidget(self.things.area)
+            for tab in COUNTED:
+                if self._tr is not None:
+                    self.pages[tab].retranslate(self._tr)
+                if self.session is not None:
+                    self.pages[tab].refresh(self.session)
+            self.things.arrange()
+        return self.things
+
     def show_tab(self, tab):
         other, was = self.twin, self.tab
+        if tab in COUNTED:
+            self.things_page()
+            for t in COUNTED:                                # all four are seen together
+                if t in self.missed and t != tab:
+                    self.missed.discard(t)
+                    self.pages[t].refresh(self.session)
         super().show_tab(tab)
-        if other is not None and other.tab == tab and was != tab and not other.isHidden():       # never the same tab in both
+        if tab in COUNTED:
+            self.things.arrange()
+        same = other is not None and (other.tab == tab or tab in COUNTED and other.tab in COUNTED) and was not in ((tab,) + (COUNTED if tab in COUNTED else ()))
+        if same and not other.isHidden():       # never the same tab in both
             other.bar.setCurrentIndex(other.tabs.index(was))
         if hasattr(self, "last"):
             self.last[self.group_of(tab)] = tab
@@ -220,15 +255,14 @@ class NewTabs(TabsBlock):
             if self.narrow:
                 self.groups_row.next_row()
         gid = self.group_of(self.tab)
-        tabs = self.tabs_of(gid)
+        tabs = self.tabs_of(gid) if self.group_of(self.tab) != THINGS else []          # one page: its sections have their own headings
         if tuple(self.page_buttons) != tuple(tabs) or not self.page_buttons:
             self.pages_row.clear()
             self.page_buttons = {}
             for i in range(PAGE_COLUMNS):
                 self.pages_row.lay.setColumnStretch(i, 1 if i < len(tabs) else 0)
             for t in tabs if len(tabs) > 1 else ():
-                b = self.page_buttons[t] = nk.Button("", "b" if gid == THINGS else "small", look=lk.TAB)
-                b.setProperty("big", gid == THINGS or None)               # package 101, B3: the four places of the things, always seen
+                b = self.page_buttons[t] = nk.Button("", "small", look=lk.TAB)
                 b.setCheckable(True)
                 b.clicked.connect(lambda _=False, x=t: self.select(x))
                 self.pages_row.put(b)
@@ -266,6 +300,12 @@ class NewTabs(TabsBlock):
 
     def refresh(self, session):
         super().refresh(session)
+        if self.tab in COUNTED and self.things is not None:
+            for t in COUNTED:
+                if t in self.missed:
+                    self.missed.discard(t)
+                    self.in_place(t, lambda p=self.pages[t]: p.refresh(session))
+            self.things.arrange()
         if self.tab not in self.open_tabs() and self.open_tabs():
             QTimer.singleShot(0, self, lambda: self.bar.setCurrentIndex(self.tabs.index(self.open_tabs()[0])))
         self._groups()
