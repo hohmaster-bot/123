@@ -202,15 +202,24 @@ def end_round_statuses(before, ch):
 
 
 @command
-def add_injury(ch, severity=inj.LIGHT, name=""):
+def add_injury(ch, severity=inj.LIGHT, name="", text=""):
     """Take an injury to remove OT (2 / 5 / 12)."""
     need = inj.SEVERITY.get(severity, (0, None))[0]
     if severity in inj.SEVERITY and ch.trauma < need:    # package 50 (GP68): the reason, not "invalid value"
         raise CommandError("not enough OT", "not_enough_ot", values=(need, ch.trauma))
     trauma, injury = inj.take_injury(ch.trauma, severity, name)
-    injuries, counter = ids.with_injury_ids(ch.injuries + (injury,), ch.injury_counter)
+    injuries, counter = ids.with_injury_ids(ch.injuries + (replace(injury, text=str(text)),), ch.injury_counter)
     new = replace(ch, trauma=trauma, injuries=injuries, injury_counter=counter)
     return commit(new, "add_injury", "%s injury, OT %d -> %d" % (severity, ch.trauma, trauma))
+
+
+@command
+def set_injury_text(ch, injury_id="", text=""):
+    """The description of an injury (package 101, B9): written when it is taken or later, in the play too."""
+    if not any(j.jid == injury_id for j in ch.injuries):
+        raise CommandError("no injury with id %r" % (injury_id,), "no_injury_id", values=(injury_id,))
+    rows = tuple(replace(j, text=str(text or "")) if j.jid == injury_id else j for j in ch.injuries)
+    return commit(replace(ch, injuries=rows), "set_injury_text", "injury %s: %s" % (injury_id, text))
 
 
 @command

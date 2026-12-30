@@ -38,6 +38,7 @@ class Injury:
     rerolls: Tuple[Reroll, ...] = ()   # package 38 (decision 7): reroll charges this carrier grants
     halved: bool = False               # package 87C: a healer took half of its might, only once
     ignored: bool = False              # package 87C: its owner does not feel it until the end of the cycle
+    text: str = ""                     # package 101, B9: what it is, in the words of the player
 
 
 def acting(injury):

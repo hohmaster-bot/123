@@ -198,6 +198,7 @@ def _sync_pools(before, result):
         return result
     from wp.model import asleep
     from wp.model import group_sources as gs
+    from wp.model import links
     from wp.model import pool_sources as ps
     from wp.model import thing_sources as ts
     from wp.rules_data import rules as rd
@@ -206,6 +207,8 @@ def _sync_pools(before, result):
         if hasattr(state, "weapons"):
             state = gs.sync(before, state)               # package 79b: what a weapon group / style brings
             state = ts.sync(state)                       # package 99: the special attacks a thing brings
+        if hasattr(state, "injuries") and hasattr(state, "statuses"):
+            state = links.sync(state)                    # package 101: the statuses of an injury go with it
         state = ps.sync(before, state)
         if hasattr(state, "weapons"):
             state = asleep.follow(before, state)         # package 87C: what a style of another rule set keeps

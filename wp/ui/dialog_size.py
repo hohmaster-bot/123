@@ -3,6 +3,7 @@
 per dialog id), never larger than the screen. The size is remembered when the dialog closes and its size differs
 from the fitted one (window.set_setting: a settings command, D22). Pure numbers: dialog_logic.fit_size."""
 import shiboken6
+from PySide6.QtCore import QSize
 from PySide6.QtGui import QGuiApplication
 
 from wp.ui import auto_scale as asc
@@ -24,6 +25,8 @@ class SizedDialog:
     """Mix into a QDialog: call setup_size(parent, dialog_id) at the end of __init__."""
     LEAST = None                       # package 77: (width, height at the scale 1) of the first opening: a table asks for too little
 
+    SHARE = None                       # package 101, B12: the part of the screen the first opening takes
+
     def setup_size(self, parent, dialog_id):
         self._size_win, self.dialog_id, self.fitted = window_of(parent), dialog_id, None
         self._drop_closed()
@@ -40,6 +43,8 @@ class SizedDialog:
         hint = self.sizeHint()
         screen = self.screen() or QGuiApplication.primaryScreen()
         avail = screen.availableGeometry()
+        if self.SHARE is not None and self.saved_size() is None:
+            hint = QSize(int(avail.width() * self.SHARE), int(avail.height() * self.SHARE))
         w, h = dl.fit_size(self._least((hint.width(), hint.height())), self.saved_size(), (avail.width(), avail.height()))
         self.resize(w, h)
         self.fitted = (self.width(), self.height())

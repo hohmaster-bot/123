@@ -23,9 +23,12 @@ def number(session):
 
 
 def step(width, height, now=None):
-    """The largest step whose window still has the least size; upwards from `now` only with some px to spare."""
+    """The largest step whose window still has the least size; upwards from `now` only with some px to spare. Package 101, B5 (the owner:
+    "too big on my screen"): 1920x1080 = 1.15; a window narrower than `wide` never gets more than `most_below`."""
     r, best = rules(), WHOLE
     for s in r["steps"]:
+        if width < r["wide"] and s > r["most_below"]:
+            continue
         spare = r["spare"] if now is not None and s > now else 0
         if width / s >= r["least"][0] + spare and height / s >= r["least"][1] + spare:
             best = max(best, s)

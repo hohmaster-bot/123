@@ -8,6 +8,7 @@ typed over a derived row becomes a correction beside it (source_correct), "+ Bon
 
 from wp.app import main_facts as mf
 from wp.app import number_tips as nt
+from wp.app import purchases
 from wp.app import quick_cells as qc
 from wp.app import roll_read as rr
 from wp.app import roll_text as rt
@@ -21,6 +22,7 @@ from wp.ui import roll_copy as rc
 from wp.ui.sources_dialog import detail_lines, name_of
 
 EDIT, NEW, PLAY = "edit", "new", "play"
+FREE = "editor"                        # the source of a purchase that is not paid with training
 SKILL, ABILITY = "skill:", "ability:"
 CROSS = "\u2715"
 FIELD = 44                             # px at 100 %: a field of a number
@@ -122,7 +124,12 @@ class NumberCard:
         for i, (text, do) in enumerate(self.quick()):
             card.button("quick:%d" % i, text, do)
         if self.number.startswith(SKILL):              # package 94B: what stood under the table of the skills
-            card.button("rank_up", tr("tabs_page.skills.rank_up"), lambda: self.run("buy_skill_rank", name=self.number[len(SKILL):]), keep=True)
+            name = self.number[len(SKILL):]
+            price = purchases.price_of(self.win.session.character, "buy_skill_rank", {"name": name})         # package 101, B11: the button says its price
+            if price is not None:
+                free = bool(self.win.session.editor_mode)
+                card.button("rank_up", tr("ns.skills.rank_free") if free else tr("ns.skills.rank_price", n=price),
+                            lambda: self.run("buy_skill_rank", name=name, **({"source": FREE} if free else {})), keep=True)
         if self.number.startswith(ABILITY):
             from wp.ui import tab_abilities as tab
             a, owner = self.number[len(ABILITY):], self.win.blocks["tabs"]

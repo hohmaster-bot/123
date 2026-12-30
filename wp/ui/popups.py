@@ -1,16 +1,18 @@
 """ONE place that says how large a small window is and where it stands (package 101, A5): the cards of a number, the menus, the lists of the
 choosers. As wide as its longest line, at least LINES lines high (or as many as there are; more scrolls), wholly on the screen of the
 main window, beside the BUTTON that opened it, never at the mouse."""
-from PySide6.QtCore import QPoint, QRect, QSize
+from PySide6.QtCore import QPoint, QRect, QSize, Qt
 from PySide6.QtGui import QCursor, QGuiApplication
-from PySide6.QtWidgets import QAbstractButton, QApplication, QComboBox
+from PySide6.QtWidgets import QAbstractButton, QApplication, QComboBox, QFrame, QLineEdit, QListWidget, QListWidgetItem, QVBoxLayout
 
 import shiboken6
 
+from wp.ui import components as cp
 from wp.ui import hover_card as hc
 
 LINES = 10                             # so many lines are always seen when there are as many
 SIDES = ("below", "right", "left", "above")
+MANY, SHARE = 24, 0.6                 # a longer list of a chooser has a field to find a line; its most height, a part of the screen
 AIR = 8                                # px round the words of a line in the list of a chooser
 
 
@@ -52,6 +54,57 @@ def menu(m, at, win=None):
     return m
 
 
+class Finder(QFrame):
+    """The list of a chooser with many lines: a field to find one over the list (package 101, B12)."""
+
+    def __init__(self, box, room):
+        super().__init__(box, Qt.Popup | Qt.FramelessWindowHint)
+        self.box = box
+        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.setObjectName("number_card")
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(AIR, AIR, AIR, AIR)
+        self.find, self.list = QLineEdit(), QListWidget()
+        self.find.setProperty("ns", "field")
+        self.find.setPlaceholderText(cp.WORDS["tr"]("ns.find") if cp.WORDS.get("tr") else "")
+        for i in range(box.count()):
+            if box.itemText(i):
+                line = QListWidgetItem(box.itemIcon(i), box.itemText(i))
+                line.setData(Qt.UserRole, i)
+                self.list.addItem(line)
+                if i == box.currentIndex():
+                    self.list.setCurrentItem(line)
+        lay.addWidget(self.find)
+        lay.addWidget(self.list)
+        self.find.textChanged.connect(self.look_for)
+        self.find.returnPressed.connect(lambda: self.pick(self.list.currentItem()))
+        self.list.itemClicked.connect(self.pick)
+        self.list.itemActivated.connect(self.pick)
+        row = max(1, self.list.sizeHintForRow(0))
+        wide = min(room.width(), max(box.width(), box.list_width()) + 2 * AIR)
+        high = min(int(room.height() * SHARE), row * min(MANY, self.list.count()) + self.find.sizeHint().height() + 4 * AIR)
+        self.resize(wide, high)
+        self.move(spot(self.size(), rect_of(box), room))
+        self.show()
+        self.find.setFocus()
+
+    def look_for(self, text):
+        text, first = text.strip().lower(), None
+        for i in range(self.list.count()):
+            line = self.list.item(i)
+            line.setHidden(text not in line.text().lower())
+            first = first or (None if line.isHidden() else line)
+        self.list.setCurrentItem(first)
+
+    def pick(self, line):
+        if line is None or line.isHidden():
+            return
+        box, i = self.box, line.data(Qt.UserRole)
+        self.close()
+        box.setCurrentIndex(i)
+        box.activated.emit(i)
+
+
 class Combo(QComboBox):
     """A chooser whose list is as wide as its longest line."""
 
@@ -64,6 +117,9 @@ class Combo(QComboBox):
 
     def showPopup(self):
         room = screen_of(self.window())
+        if self.count() > MANY and not self.isEditable():
+            self.finder = Finder(self, room)
+            return
         self.setMaxVisibleItems(max(LINES, self.maxVisibleItems()))
         self.view().setMinimumWidth(min(max(self.list_width(), self.width()), room.width()))
         super().showPopup()

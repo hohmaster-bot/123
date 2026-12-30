@@ -6,11 +6,12 @@ open page windows on every Session topic and after a settings change.
 """
 import importlib
 
-from PySide6.QtWidgets import QDialog, QLabel, QVBoxLayout
+from PySide6.QtWidgets import QDialog, QHBoxLayout, QLabel, QVBoxLayout
 
 from wp.i18n import i18n
 from wp.ui import big_tabs
 from wp.ui import components as cp
+from wp.ui import ns_look as lk
 from wp.ui import screen_pick
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.shell_data import SHELL
@@ -50,6 +51,11 @@ class PageWindow(SizedDialog, QDialog):
         self.page = getattr(importlib.import_module(mod), cls)(self)
         if getattr(self.page, "expand_button", None) is not None:
             self.page.expand_button.hide()     # an own window has nothing to expand over
+        self.back = None                       # package 101, B1: the same way back as an unfolded tab, Esc does the same
+        if screen_pick.is_new(win):
+            top = self.top = QHBoxLayout()
+            top.addStretch(1)
+            lay.addLayout(top)
         lay.addWidget(self.page, 1)
         self.message = QLabel()
         self.message.setObjectName("message")
@@ -63,6 +69,13 @@ class PageWindow(SizedDialog, QDialog):
     def retranslate(self, tr):
         self.setWindowTitle(tr(TITLES.get(self.page_id, "menu." + self.page_id)))
         self.page.retranslate(tr)
+        if hasattr(self, "top"):
+            from wp.ui import ns_wide
+            if self.back is not None:
+                self.back.deleteLater()
+            self.back = ns_wide.back_button(tr, self.close, float(lk.INK["scale"]))
+            self.back.setAutoDefault(False)
+            self.top.addWidget(self.back)
 
     def refresh(self, session):
         """Only while somebody can see it (package 77): a closed window catches up when it is opened again."""

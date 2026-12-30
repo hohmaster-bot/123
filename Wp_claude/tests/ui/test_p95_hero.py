@@ -145,7 +145,7 @@ def _():
     w.character_changed()
     nsk.settle(1)
     made = [p.kept["take"][k] for k in ("light", "medium", "heavy")]
-    return [b.text().split("\u2212")[-1] for b in made], [b.isEnabled() for b in made]
+    return [b.text().split("\u2212")[-1].split()[0] for b in made], [b.isEnabled() for b in made]
 
 
 @S.case("sheet", "95.8: the sheet in four columns without scrolling, the attacks with their damage; a narrow window has the former page", (4, 0, True, True, False))

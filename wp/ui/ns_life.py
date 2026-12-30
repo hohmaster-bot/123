@@ -1,12 +1,14 @@
 """Injuries, Drives and Narrative of the new main screen. Injuries (package 95.5): rows with their folded text and only the buttons a row
 has. Drives and Narrative (package 100, the drawing ergo/ux11_drives.html): every type of a drive with the strip 0-5, a press on a digit goes to
 that level; the notes in one list with headings. The rules: RULES/narrative.md; what the rows are: wp/app/story_rows.py."""
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QApplication, QLineEdit, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QSpinBox, QVBoxLayout
 
-from wp.app import injury_words, org_data
+from wp.app import injury_words, org_data, ui_data
 from wp.app import story_rows as sr
+from wp.core.effects import INFINITE
 from wp.i18n import numbers as num
+from wp.model.links import INJURY
 from wp.ui import components as cp
 from wp.ui import hero_memory as hm
 from wp.ui import ns_card as nc
@@ -35,7 +37,7 @@ class NewInjuries(HeroRows, InjuriesPage):
         words = {sv: tr("tabs_page.severity." + sv) for sv in SEVERITIES}
         self.title(tr("tabs_page.injuries.take"))
         have, need = s.character.trauma, {sv: injury_words.price(sv) for sv in SEVERITIES}
-        self.kept["take"] = self.buttons_line([(sv, tr("ns.life.take", name=words[sv].capitalize(), n=need[sv]), lambda sv=sv: self.run("add_injury", severity=sv), {
+        self.kept["take"] = self.buttons_line([(sv, tr("ns.life.take", name=words[sv].capitalize(), n=need[sv]), lambda sv=sv: self.take(sv), {
             "enabled": have >= need[sv], "tip": "" if have >= need[sv] else tr("ns.train.short", have=have, need=need[sv])}) for sv in SEVERITIES])
         self.title(tr("ns.life.injuries", n=len(self.rows)))
         records = {j.jid: j for j in s.character.injuries}
@@ -44,8 +46,12 @@ class NewInjuries(HeroRows, InjuriesPage):
             text = "\n".join(x for x in (getattr(records[jid], "text", ""), tr("tabs_page.injuries.heal_hint_permanent" if permanent else "tabs_page.injuries.heal_hint",
                                                                                  name=words.get(name, name), rl=rating)) if x)
             said = words.get(sev, sev) if words.get(name, name) != words.get(sev, sev) else ""
-            self.row(jid, words.get(name, name), nk.DOT.join(x for x in (said, tr("ns.life.for_ever") if permanent else tr("ns.life.rating", n=rating)) if x), text,
-                     lambda: [self.by_press("heal", tr("tabs_page.injuries.heal")), self.by_press("effects", tr("tabs_page.injuries.effects"))] + self.editor(tr))
+            on = self.row(jid, words.get(name, name), nk.DOT.join(x for x in (said, tr("ns.life.for_ever") if permanent else tr("ns.life.rating", n=rating)) if x), text,
+                     lambda j=jid: [self.by_press("heal", tr("tabs_page.injuries.heal")), self.by_press("effects", tr("tabs_page.injuries.effects")),
+                              ("status", tr("ns.life.status"), lambda: self.pick_status(j), {"tip": tr("ns.life.status_tip")})] + self.editor(tr))
+            on.setToolTip(tr("ns.life.rating_tip"))
+            if jid in self.unfolded:                   # package 101, B9: what it is, written now or later
+                self.kept[jid]["about"] = self.field(records[jid].text, lambda words, j=jid: self.keep_text(j, words), tr("ns.life.about"))
         if not self.rows:
             self.note(tr("tabs_page.injuries.empty"))
         if self.drain_rows:
@@ -54,6 +60,29 @@ class NewInjuries(HeroRows, InjuriesPage):
             for a, n, at, text in self.drain_rows:
                 self.row("drain:" + a, tr("stat." + a), num.plain(-n), nk.DOT.join(x for x in (ah.when_text(at), text) if x),
                          lambda a=a: [("undrain", tr("tabs_page.injuries.drain_remove"), lambda a=a: self.undrain(a), {"tip": tr("tabs_page.injuries.drain_remove_hint")})])
+
+    def take(self, severity):
+        """Taken at once; its row stands open with the field of the description."""
+        r = self.run("add_injury", severity=severity)
+        if r is not None and r.ok:
+            jid = self.session.character.injuries[-1].jid
+            self.unfolded.add(jid)
+            self._show()
+            if jid in self.kept and "about" in self.kept[jid] and not self.block.win.quiet:
+                self.kept[jid]["about"].setFocus()
+        return r
+
+    def keep_text(self, jid, words):
+        old = next((j.text for j in self.session.character.injuries if j.jid == jid), None)
+        return None if old is None or old == words else self.run("set_injury_text", injury_id=jid, text=words)
+
+    def pick_status(self, jid):
+        """A status of the catalog that stays on the hero while the injury is there."""
+        tr = self._tr
+        found = [
+            (name, eid) for eid, name, _layer in sorted(ui_data.catalog_rows(self.session, "statuses"), key=lambda r: r[1].lower())]
+        return nc.actions(self.block.win, self.kept[jid]["status"], tr("ns.life.status"), [
+            (eid, name, lambda e=eid: self.run("apply_status", entry=ui_data.catalog_entry(self.session, "statuses", e), end=INFINITE, held_by=INJURY + jid)) for name, eid in found])
 
     def undrain(self, ability):
         from wp.app import ability_hits as ah
@@ -64,7 +93,6 @@ class NewInjuries(HeroRows, InjuriesPage):
 class NewDrives(HeroRows, DrivesPage):
     LOW = (("own", False),)
     WIDTHS = {"name": 134, "digit": 26}            # px at 100 % (the drawing)
-    AGAIN = 40                                     # ms: is the button of the mouse still down?
 
     def content(self, tr, s):
         v = s.view("notebook")["drive_summary"]
@@ -148,23 +176,6 @@ class NewDrives(HeroRows, DrivesPage):
         return [("take", tr("ns.drive.take"), to(state=sr.TAKEN), {})]
 
     # ------------------------------------------------------------ what is written
-    def field(self, text, keep, hint=""):
-        """A field kept at Enter and when the focus leaves. The page is built anew by every command, so a press of the mouse that takes the
-        focus away is let through first; words of a hero who was closed meanwhile go to nobody."""
-        f, hero = QLineEdit(text), self.session.name
-        f.setProperty("ns", "field")
-        f.setPlaceholderText(hint)
-
-        def store(words):
-            if QApplication.mouseButtons() != Qt.NoButton:
-                QTimer.singleShot(self.AGAIN, self, lambda: store(words))
-            elif self.session.character is not None and self.session.name == hero:
-                keep(words)
-        f.returnPressed.connect(lambda: store(f.text().strip()))
-        f.editingFinished.connect(lambda: QTimer.singleShot(0, self, lambda words=f.text().strip(): store(words)))
-        self.lines.addWidget(f)
-        return f
-
     def row_now(self, key):
         return next((r for r in sr.drives(self.session, self.block.win.lang()) if r.key == key), None)
 

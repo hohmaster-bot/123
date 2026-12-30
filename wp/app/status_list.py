@@ -93,6 +93,22 @@ def _item(e):
     return Item(e.eid, e.name or e.eid, e.source_kind, e.kind, e.active, info, e.charges, e.favorite, e.hidden, e)
 
 
+def holder(session, it):
+    """Who holds this row, or "" when the player may take it off (package 101, B2): a worn thing, an injury, the race, the carrier it hangs on."""
+    ch = session.character
+    if it.what != STATUS:
+        return it.name if it.what in (ITEM, INJURY) else ""
+    if it.kind == sk.RACE:
+        return ch.race_name
+    st = next((x for x in ch.statuses if x.sid == it.key), None)
+    link = session.view("links").get(st.held_by) if st is not None and st.held_by else None
+    return str(link["name"]) if link is not None and link["present"] else ""
+
+
+def may_take_off(session, it):
+    return it.what == STATUS and it.active and not holder(session, it)
+
+
 def items(session):
     ch = session.character
     if ch is None:

@@ -165,7 +165,8 @@ class Page(QWidget):
     def sync_expand(self):
         """The text of the button after the block was expanded or folded (by the player or by itself)."""
         if self.expand_button is not None and self._tr is not None:
-            self.expand_button.setText(self._tr("tabs_page.collapse" if self.expanded() else "tabs_page.expand"))
+            from wp.ui import ns_wide
+            ns_wide.say(self.block, self._tr, self.expand_button)
         if hasattr(self, "short_lines"):
             limit_lines(self)
 

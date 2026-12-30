@@ -11,6 +11,7 @@ from wp.ui import hero_memory as hm
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import ns_wide as wide
 from wp.ui import tab_logic as tl
 from wp.ui.action_table import reason
 from wp.ui.flow_layout import FlowLayout
@@ -22,7 +23,7 @@ from wp.ui.tab_training import TrainingPage
 ARROW = "\u2192"
 FOLDED, ALL, MASTERY = "screen_training_folded", "", "mastery"
 WIDTHS = {"name": 112, "choice": 124, "price": 58, "wide_choice": 260, "choice_most": 200}     # px at 100 %
-ROW, SIDE = 30, 336
+ROW, SIDE, WIDE = 30, 336, 600
 FIRST_FOLDED = (MASTERY,)              # the table of all weapon groups is long: it begins folded
 
 
@@ -35,12 +36,14 @@ class NewTraining(TrainingPage):
         self.mastery.setParent(self.away)
         for w in (self.left, self.right, self.summary, self.table, self.empty, self.expand_button):
             w.setParent(self.away)
-        self.title = nk.label("", "title")
+        self.title, self.points = nk.label("", "framed_word"), nk.framed("")
         self.find = QLineEdit()
         self.find.setProperty("ns", "field")
         self.find.textChanged.connect(self.look_for)
         head = QHBoxLayout()
-        head.addWidget(self.title, 1)
+        head.addWidget(self.title)
+        head.addWidget(self.points)
+        head.addStretch(1)
         head.addWidget(self.find, 1)
         self.chips = QWidget()
         self.chip_row = FlowLayout()
@@ -112,12 +115,12 @@ class NewTraining(TrainingPage):
         if not hasattr(self, "wide_button"):
             return
         scale, whole = lk.INK["scale"], self.expanded()
-        self.title.setText(tr("ns.train.title", n=s.character.training))
+        self.title.setText(tr("ns.train.title"))
+        self.points.setText(str(s.character.training))
         self.find.setPlaceholderText(tr("ns.find"))
         self.locked_button.setText(tr("tabs_page.training.show_locked"))
         self.feats_button.setText(tr("ns.feats.title"))
-        self.wide_button.setText(tr("tabs_page.collapse" if whole else "tabs_page.expand"))
-        self.wide_button.sign = lk.LEFT if whole else lk.RIGHT
+        wide.say(self.block, tr, self.wide_button)
         for lay in (self.low, self.middle):
             lay.setSpacing(nk.px(scale, "between_x"))
         found = tln.lines(s, tr, self.picks, self.words, self.locked_button.isChecked())
@@ -174,10 +177,13 @@ class NewTraining(TrainingPage):
                     self.mastery.show()
         if not self.kept:
             self.lines.addWidget(nk.label(tr("tabs_page.nothing_found"), "word"))
+        elif self.expanded():                 # package 101, B8: two columns beside the card
+            wide.columns(self.lines, self.width() - round(SIDE * scale), scale, WIDE)
         self.lines.addStretch(1)
 
     def _head(self, key, text, count, is_open):
         b = self.kept["group:" + key] = nk.Button(text if is_open or not count else "%s%s%d" % (text, nk.DOT, count), "plain", look=lk.OPEN)      # package 97, C2: a head has no frame
+        b.setProperty("section", True)                                                       # package 101, B6: a filled strip
         b.setFixedHeight(nk.px(lk.INK["scale"], "button"))
         b.sign = lk.UP if is_open else lk.RIGHT
         nk.paint(b, "left", True)

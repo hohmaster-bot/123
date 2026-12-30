@@ -7,13 +7,17 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from wp.i18n import numbers as num
 from wp.ui.skins.sheet import Sheet
+from wp.ui import gear_logic as gl
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import ns_wide as nw
 from wp.ui.layout_spec import SPEC
+from wp.ui.tab_pages import is_expanded
 from wp.ui.work_tabs import TabsBlock
 
 GROUPS = SPEC["screen_new"]["tab_groups"]
-COUNTED = ("inventory", "pouch", "base")
+COUNTED = ("doll", "inventory", "pouch", "base")
+THINGS = "things"
 CROSS = "\u2715"
 COLUMNS, IN_CARDS = SPEC["screen_new"]["tab_columns"], tuple(SPEC["screen_new"]["tab_in_cards"])
 PAGE_COLUMNS = max(len(tabs) for _g, tabs in GROUPS)      # the pages of a group: one row
@@ -67,6 +71,7 @@ class NewTabs(TabsBlock):
         inner.addLayout(self.pages_place)
         inner.addWidget(self.stack, 1)
         inner.addWidget(self.message)
+        self.back = None                      # package 101, B1: the way back while the tab covers the screen
         self.panel = Panel()
         self.box.addWidget(self.groups_row)
         self.box.addWidget(self.body, 1)
@@ -116,7 +121,8 @@ class NewTabs(TabsBlock):
         self._groups()
 
     def arranged(self):
-        """The board placed everything: the panel follows the middle."""
+        """The board placed everything: the way back stands at the corner of an unfolded tab, the panel follows the middle."""
+        self.put_back()
         if not self.narrow or self.parentWidget() is None:
             return
         board = self.parentWidget()
@@ -125,6 +131,25 @@ class NewTabs(TabsBlock):
             x, y = min(r[0] for r in rects), self.y()
             self.panel.setGeometry(x, y, max(1, self.x() - board.done["sizes"]["gap"] - x), self.height())
         self._panel()
+
+    def put_back(self):
+        """"<- To the fight" at the upper right corner; the tabs end before it."""
+        on = self._tr is not None and self.win is not None and is_expanded(self)
+        if self.back is not None:
+            self.back.hide()
+            self.back.deleteLater()
+            self.back = None
+        margin = 0
+        if on:
+            s = self.scaled
+            self.back = nw.back_button(self._tr, self.win.big.escape, s)
+            self.back.setParent(self)
+            self.back.setFixedHeight(nk.px(s, "tab_high"))
+            self.back.move(self.width() - round((nw.BACK + nw.EDGE) * s), self.groups_row.y())
+            self.back.show()
+            self.back.raise_()
+            margin = round((nw.BACK + nw.GAP) * s)
+        self.groups_row.lay.setContentsMargins(0, 0, margin, 0)
 
     def _panel(self):
         self.panel.setVisible(self.narrow and not self.shut and not self.isHidden())
@@ -202,7 +227,8 @@ class NewTabs(TabsBlock):
             for i in range(PAGE_COLUMNS):
                 self.pages_row.lay.setColumnStretch(i, 1 if i < len(tabs) else 0)
             for t in tabs if len(tabs) > 1 else ():
-                b = self.page_buttons[t] = nk.Button("", "small", look=lk.TAB)
+                b = self.page_buttons[t] = nk.Button("", "b" if gid == THINGS else "small", look=lk.TAB)
+                b.setProperty("big", gid == THINGS or None)               # package 101, B3: the four places of the things, always seen
                 b.setCheckable(True)
                 b.clicked.connect(lambda _=False, x=t: self.select(x))
                 self.pages_row.put(b)
@@ -228,6 +254,8 @@ class NewTabs(TabsBlock):
         if tab not in COUNTED or s is None or s.character is None:
             return self._tr("tab." + tab)
         v = s.view("items")
+        if tab == "doll":
+            return self._tr("ns.things.tab.doll", used=len({i for _e, i in gl.doll_rows(v) if i}))
         used, most = {"pouch": v["gear"]["pouch"][:2], "base": v["gear"]["base"][:2]}.get(tab) or (v["load"]["carried_l"], v["load"]["heavy_max_l"])
         return self._tr("ns.things.tab." + tab, used=num.plain(used), most=num.plain(most))
 

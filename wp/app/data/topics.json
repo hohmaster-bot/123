@@ -615,6 +615,9 @@
   "remove_injury": [
    "all"
   ],
+  "set_injury_text": [
+   "all"
+  ],
   "set_morale": [
    "all"
   ],

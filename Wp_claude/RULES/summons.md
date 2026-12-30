@@ -78,6 +78,8 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - A card whose number of HP nobody named (the familiar) shows a dash and is no wounded one (Q614).
 - A creature as a gift of the GM: only in the creation of a character (owner, correction of 2026-12-25).
 - Tests: Wp_claude/tests/model/test_p89a_play.py, Wp_claude/tests/ui/test_p89a_ui.py.
+- [OWNER 30 Dec 2026, package 101] Every companion and called creature that is on stands in the strip above, in «Существа» and in «Лайт» with
+  HP and AC. A companion let go («Отпущен») is grey on its tab only. A machine that keeps its card (Альфа) goes when destroyed too.
 
 ## The AC of a creature [OWNER 2026-12-25 20:18, 20:21, package 91, Q626 closed]
 - The card: AC, touch, flat-footed and the tick "Loses Dexterity" (on by default; an old card has it on).

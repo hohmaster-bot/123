@@ -3,11 +3,14 @@ ability, an item, a quirk, a status or a text holder (a manual kept / lost check
 removed, the ability deleted, the status ended, the quirk gone or burned, the text holder unticked) the dependent gets
 a "not backed" mark and a reminder; nothing is removed or switched off automatically.
 """
+from dataclasses import replace
+
 from wp.core.effects import is_effective
 
 FEAT, ITEM, QUIRK, STATUS, TEXT, TRAINING = "feat:", "item:", "quirk:", "status:", "text:", "training:"
-PREFIXES = (FEAT, ITEM, QUIRK, STATUS, TEXT, TRAINING)
-REF = {"feats": FEAT, "statuses": STATUS, "quirks": QUIRK, "trainings": TRAINING, "items": ITEM}
+INJURY = "injury:"                     # package 101, B9: a status an injury puts on the hero; healed = the status goes (sync)
+PREFIXES = (FEAT, ITEM, QUIRK, STATUS, TEXT, TRAINING, INJURY)
+REF = {"feats": FEAT, "statuses": STATUS, "quirks": QUIRK, "trainings": TRAINING, "items": ITEM, "injuries": INJURY}
 
 
 def holder_present(ch, holder):
@@ -19,9 +22,17 @@ def holder_present(ch, holder):
         return any(q.kid == holder[len(QUIRK):] and not q.burned for q in ch.quirks)
     if holder.startswith(STATUS):
         return any(s.sid == holder[len(STATUS):] and is_effective(s) for s in ch.statuses)
+    if holder.startswith(INJURY):
+        return any(j.jid == holder[len(INJURY):] for j in ch.injuries)
     if holder.startswith(TRAINING):
         return any(t.tid == holder[len(TRAINING):] and t.units > 0 for t in ch.trainings)
     return False
+
+
+def sync(ch):
+    """After every command: the statuses of an injury that is gone go with it."""
+    left = tuple(s for s in ch.statuses if not s.held_by.startswith(INJURY) or holder_present(ch, s.held_by))
+    return ch if len(left) == len(ch.statuses) else replace(ch, statuses=left)
 
 
 def _rows(ch):
@@ -62,6 +73,7 @@ def view(ch):
     carriers += [("quirks", q.kid, q.name, q.held_by, q.held_kept) for q in ch.quirks]
     carriers += [("trainings", t.tid, t.name, t.held_by, t.held_kept) for t in ch.trainings]
     carriers += [("items", it.iid, it.name, "", True) for it in ch.items]
+    carriers += [("injuries", j.jid, j.name, "", True) for j in ch.injuries]
     for coll, oid, name, holder, kept in carriers:
         ref = REF[coll] + oid
         out[ref] = {"name": name, "collection": coll, "held_by": holder,

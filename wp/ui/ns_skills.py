@@ -14,6 +14,7 @@ from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui import ns_parts as np
+from wp.ui import ns_wide as nw
 from wp.ui import quick_drag
 from wp.ui import roll_copy as rc
 from wp.ui import tab_logic as tl
@@ -25,6 +26,7 @@ VIEWS = MINE, KNOWLEDGE, ALL = "mine", "knowledge", "all"
 MEMORY = "screen_skills"
 TIGHT_ROW, TIGHT_GAP = 23, 2           # px at 100 %: more rows than fit
 GAP = 4
+ANY = 16777215                         # px: no limit (Qt)
 
 
 class NewSkills(SkillsPage):
@@ -61,8 +63,15 @@ class NewSkills(SkillsPage):
             self.col.addWidget(w)
         self.col.addWidget(self.area, 1)
         self.col.addLayout(self.low)
-        self.former = [self.summary, self.expand_button, self.table, self.empty] + list(self.buttons.values()) + list(self.rule_buttons)
-        self.layout().addWidget(self.view, 1)
+        if self.expand_button is not None:                 # the way back stands at the corner of the unfolded tab (ns_wide.py)
+            self.expand_button.hide()
+        self.former = [self.summary, self.table, self.empty] + list(self.buttons.values()) + list(self.rule_buttons)
+        self.beside = QHBoxLayout()                # package 101, B8: unfolded = the table with the ranks as wide as its words, the buttons beside it
+        at = self.layout().indexOf(self.table)
+        self.layout().removeWidget(self.table)
+        self.beside.addWidget(self.table, 1)
+        self.beside.addWidget(self.view, 1)
+        self.layout().insertLayout(at, self.beside, 1)
         self.sync_expand()
 
     # ------------------------------------------------------------ which of the two is seen
@@ -77,7 +86,11 @@ class NewSkills(SkillsPage):
         if whole:                                  # package 101, A4: "Edit" and "Remove" only in the editor mode, they did nothing in the play
             tl.editor_buttons(self, (REMOVE, EDIT), EDIT)
         self.empty.setVisible(whole and bool(self.empty.text()) and not self.rows)
-        self.view.setVisible(not whole)
+        self.table.setMaximumWidth(round(nw.MOST * self.scale()))
+        self.view.setMaximumWidth(round(nw.MOST * self.scale()) if whole else ANY)
+        self.beside.setSpacing(2 * nk.px(self.scale(), "col_gap"))
+        self.beside.setAlignment(Qt.AlignLeft if whole else Qt.Alignment())
+        self.wide_button.setVisible(not whole)
 
     def scale(self):
         return lk.INK["scale"]

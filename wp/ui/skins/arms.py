@@ -1,4 +1,4 @@
-"""The signs of the action squares (package 101, A6): a sword = a free action, a shield = a free reaction. Only drawings."""
+"""The signs of package 101: a sword = a free action, a shield = a free reaction (A6), a cross = take it off (B2). Only drawings."""
 from PySide6.QtCore import QPointF, Qt
 from PySide6.QtGui import QPainterPath, QPen, QPolygonF
 
@@ -14,6 +14,12 @@ def sword(p, r, color):
     p.setPen(QPen(color, 1.7 * side, Qt.SolidLine, Qt.FlatCap))
     p.drawLine(at(1.9, 7.4), at(6.6, 12.1))
     p.drawLine(at(3.9, 10.1), at(0.9, 13.1))
+
+
+def cross(p, r, color):
+    p.setPen(QPen(color, max(1.4, r.width() / 5), Qt.SolidLine, Qt.RoundCap))
+    p.drawLine(r.topLeft(), r.bottomRight())
+    p.drawLine(r.topRight(), r.bottomLeft())
 
 
 def shield(p, r, color):

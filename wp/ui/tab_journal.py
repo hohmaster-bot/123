@@ -90,8 +90,8 @@ class JournalPage(QWidget):
 
     def sync_expand(self):
         if self._tr is not None:
-            self.expand_button.setText(self._tr("tabs_page.collapse" if tab_pages.is_expanded(self.block)
-                                                else "tabs_page.expand"))
+            from wp.ui import ns_wide
+            ns_wide.say(self.block, self._tr, self.expand_button)
 
     def refresh(self, session):
         self.session = session

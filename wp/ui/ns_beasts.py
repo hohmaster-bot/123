@@ -65,6 +65,14 @@ def status_card(win, run, cid, sid, at):
     return nc.show(win, fill, at)
 
 
+def crossed(b, run, cid, sid, tr):
+    """The cross of a status of a creature: one press takes it off, undo brings it back (package 101, B2)."""
+    b.sign = lk.CROSS
+    b.setToolTip("\n".join(x for x in (b.toolTip(), tr("status.cross_tip")) if x))
+    b.crossed.connect(lambda: run("creature_drop_status", cid=cid, sid=sid))
+    return b
+
+
 def groups(found):
     """((the name, (block, ...)), ...): the ones called from the same template with the same name stand in one card, companions alone."""
     out = {}
@@ -192,6 +200,7 @@ class NewSummons(SummonsPage):
             for st in b["statuses"]:
                 x = self._button(kept, "status:" + st["id"], status_text(st) if st["active"] else tr("creature.status_off", name=status_text(st)), lambda: None, st["note"], lk.OPEN)
                 x.clicked.connect(lambda _=False, i=st["id"], at=x: status_card(win, run, now, i, at))
+                crossed(x, run, now, st["id"], tr)
                 grid.put(x)
             lay.addWidget(grid)
         for i, name, hit, dmg, tip in cv.attack_buttons(tr, b):

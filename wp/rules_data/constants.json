@@ -248,7 +248,7 @@
    "wp/ui/ns_after.py": {"READ_W": "package 95R, the look and the reading of a throw: px, names in a label, the limit of a field, the bonus of the check line (UI, not a rule)", "MOST_AC": "package 95R, the look and the reading of a throw: px, names in a label, the limit of a field, the bonus of the check line (UI, not a rule)"},
    "wp/ui/read_ui.py": {"TRY_BONUS": "package 95R, the look and the reading of a throw: px, names in a label, the limit of a field, the bonus of the check line (UI, not a rule)"},
    "wp/ui/ns_width.py": {"FIELD": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "GAP": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
-   "wp/ui/ns_skills.py": {"GAP": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
+   "wp/ui/ns_skills.py": {"ANY": "package 101: px, lines and shares of the interface (UI, not a rule)", "GAP": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_look.py": {"FLAT": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "CORNER": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "WASH": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "INK": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_left.py": {"LEAST_LINES": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "MOST_NOW": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "KEPT": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_face.py": {"MIDDLE": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "SHADE": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
@@ -586,7 +586,7 @@
       "GAP": "px between the widgets of a wrapping row (UI, package 60, not a rule)",
       "ROW_AIR": "px above and under a table row text (UI, not a rule; package 67)"
     },
-    "wp/ui/menus.py": {
+    "wp/ui/menus.py": {"SAMPLE": "package 101: px, lines and shares of the interface (UI, not a rule)", 
       "PERCENT": "percent arithmetic of the scale label (UI, not a rule)"
     },
     "wp/ui/resources_block.py": {
@@ -831,7 +831,9 @@
     }
   },
   "inline": {
-   "wp/ui/popups.py": {"2": "package 101: px, lines and shares of the interface (UI, not a rule)"},
+   "wp/ui/ns_wide.py": {"2": "package 101: px, lines and shares of the interface (UI, not a rule)"},
+   "wp/ui/menus.py": {"3": "package 101: px, lines and shares of the interface (UI, not a rule)"},
+   "wp/ui/popups.py": {"4": "package 101: px, lines and shares of the interface (UI, not a rule)", "2": "package 101: px, lines and shares of the interface (UI, not a rule)"},
    "wp/ui/menu_signs.py": {"2": "package 100: px and shares of a drawing (UI, not a rule)"},
    "wp/ui/ns_face.py": {"2": "package 100: px and shares of a drawing (UI, not a rule)"},
    "wp/ui/setup_window.py": {"5": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "10": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "26": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "39": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "25": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "54": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "7": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "0.7": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "2": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "0.5": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "3": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "4": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)"},

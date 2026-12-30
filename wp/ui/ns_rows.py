@@ -1,20 +1,22 @@
 """The pages of the group "Hero" as rows (package 95.5): one row for each ability, its text folded; a press unfolds the text with the buttons
 of that row. A mixin before one of the former pages: its table, buttons and commands stay alive out of sight, the rows work through them."""
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QHBoxLayout, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
 
 from wp.ui import components as cp
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import ns_wide as nw
 from wp.ui.tab_pages import EDIT, REMOVE
 
 INDENT, CATALOG = "    ", "catalog"
 IN_ROW = 3                             # so many buttons of an unfolded row stand side by side
 
 
-class HeroRows:
+class HeroRows(nw.WidePage):
     KEEP = ()                          # the names of widgets of the former page that stand in the rows
     KIND = ""                          # the kind of the catalog "+ From the catalog" opens
+    AGAIN = 40                         # ms: is the button of the mouse still down?
     LOW = ()                           # (key, main): the buttons below, act(key)
 
     def __init__(self, block):
@@ -68,9 +70,10 @@ class HeroRows:
         self.low.setSpacing(nk.px(lk.INK["scale"], "between_x"))
         for key, b in self.low_buttons.items():
             b.setText(self.low_words(tr, key))
-        self.wide_button.setText(tr("tabs_page.collapse" if self.expanded() else "tabs_page.expand"))
-        self.wide_button.sign = lk.LEFT if self.expanded() else lk.RIGHT
+        nw.say(self.block, tr, self.wide_button)
         self.content(tr, s)
+        if self.expanded():                   # package 101, B8: a wide page has columns
+            nw.columns(self.lines, self.width(), lk.INK["scale"])
         self.lines.addStretch(1)
         self.inner.layout().activate()
         self.area.verticalScrollBar().setValue(at)
@@ -102,7 +105,7 @@ class HeroRows:
 
     # ------------------------------------------------------------ the parts
     def title(self, text):
-        w = nk.label(text, "title")
+        w = nk.section(text)
         self.lines.addWidget(w)
         return w
 
@@ -128,6 +131,23 @@ class HeroRows:
         if w is not None:
             self.lines.addWidget(w)
             w.setVisible(self.there.get(name, False))
+
+    def field(self, text, keep, hint=""):
+        """A field kept at Enter and when the focus leaves. The page is built anew by every command, so a press of the mouse that takes the
+        focus away is let through first; words of a hero who was closed meanwhile go to nobody."""
+        f, hero = QLineEdit(text), self.session.name
+        f.setProperty("ns", "field")
+        f.setPlaceholderText(hint)
+
+        def store(words):
+            if QApplication.mouseButtons() != Qt.NoButton:
+                QTimer.singleShot(self.AGAIN, self, lambda: store(words))
+            elif self.session.character is not None and self.session.name == hero:
+                keep(words)
+        f.returnPressed.connect(lambda: store(f.text().strip()))
+        f.editingFinished.connect(lambda: QTimer.singleShot(0, self, lambda words=f.text().strip(): store(words)))
+        self.lines.addWidget(f)
+        return f
 
     def buttons_line(self, made):
         """Buttons side by side, IN_ROW in a line; made = ((key, text, do, {enabled, tip, checked}), ...)."""

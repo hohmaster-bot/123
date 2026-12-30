@@ -104,7 +104,7 @@ def _():
     return wide, two(w), on, t.panel.isVisible()
 
 
-@S.case("auto", "'auto': 1536x800 is 1.1 and 1920x1009 is 1.4, one panel each", ((1.1, False), (1.4, False)))
+@S.case("auto", "'auto': 1536x800 is 1.0 and 1920x1009 is 1.15 (package 101, B5), one panel each", ((1.0, False), (1.15, False)))
 def _():
     out = []
     for size in ((1536, 800), (1920, 1009)):

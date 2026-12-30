@@ -14,6 +14,7 @@ from wp.ui.skins import arms
 
 LOOKS = ACT, PICK, TAB, LAMP, COUNT, OPEN = ("act", "pick", "tab", "lamp", "count", "open")
 DOWN, UP, LEFT, RIGHT, TARGET, CHEVRONS = "down", "up", "left", "right", "target", "chevrons"
+CROSS, CROSS_PART = "cross", 24         # package 101, B2: takes a status off; px at 100 % of its part
 SWORD, SHIELD = "sword", "shield"      # package 101, A6: a free action, a free reaction
 BARS, TURN, BACK = "bars", "turn", "back"          # package 96: the list, the next round, undo
 RADIO, RING, LAMP_LEFT, LAMP_GAP = 11, 2, 5, 5       # px at 100 %: the lamp, its ring, the air before and after it
@@ -81,6 +82,8 @@ def sign(p, rect, kind, color):
         p.setPen(Qt.NoPen)
         p.setBrush(color)
         p.drawPolygon(QPolygonF([QPointF(1.2, -1.6), QPointF(6.6, -0.6), QPointF(5.6, -6.2)]))
+    elif kind == CROSS:
+        arms.cross(p, r, color)
     elif kind in (SWORD, SHIELD):
         (arms.sword if kind == SWORD else arms.shield)(p, r, color)
     elif kind == TARGET:

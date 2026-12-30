@@ -335,7 +335,7 @@ class Statuses(Row):
                 continue
             it = items[key]
             self.chip(b.text(), lambda at, i=it: near(self.win, at, lambda: block.card(i, at)), tip=b.toolTip(),
-                      tone=it.tone if it.tone in (GOOD, BAD) else "")
+                      tone=it.tone if it.tone in (GOOD, BAD) else "", sign=b.sign if b.sign == lk.CROSS else "").crossed.connect(lambda k=key: block.toggle(k))
         self.chip(tr("layout.status.add"), lambda _at: block.open_add(), tip=tr("lite.corner.status_tip"))
 
 
@@ -368,6 +368,7 @@ class Buttons(Row):
         b = out["undo"] = self.chip("", lambda _at: session.undo(), tip=self.undo_tip(tr, session), wide=26, lead=lk.BACK)
         b.setAccessibleName(tr("lite.undo"))
         b.setEnabled(session.can_undo())
+        out["full"] = self.chip(tr("lite.corner.full"), lambda _at: mode.act("full"), tip=mode.tip("full"))             # package 101, B4
         out["more"] = self.chip(DOTS, self.menu_card, tip=tr("lite.menu"), wide=26)
         out["more"].setAccessibleName(tr("lite.menu"))
         if self.roll is None and getattr(self.win, "roll20", None) is not None:

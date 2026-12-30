@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QHBoxLayout
 from wp.app import choice_words
 from wp.app import feat_rows
 from wp.app import gear_data as cc
+from wp.app import source_words
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import tab_logic as tl
@@ -40,7 +41,8 @@ class AbilityRows(HeroRows):
         links = s.view("links")
         said = [f.text] + ([tr("ns.hero.chosen", value=choice_words.said(s, f))] if f.choice else []) + [t for t, _lost in tl.link_lines(links, "feat:" + f.fid, tr)]
         want = f.choice_kind and not f.choice
-        return self.row(self.key_of(f), name, tail or (tr("ns.hero.choose") if want else charges(f)), "\n".join(x for x in said if x),
+        source = tr("ns.hero.source", name=source_words.of(s, tr, f))                       # package 101, B10: the row says it
+        return self.row(self.key_of(f), name, nk.DOT.join(x for x in (tail or (tr("ns.hero.choose") if want else charges(f)), source) if x), "\n".join(x for x in said if x),
                         lambda: self.offers(tr, s, f) + list(more), depth)
 
     @staticmethod
@@ -58,7 +60,7 @@ class AbilityRows(HeroRows):
             out.append(("resource", tr("tabs_page.feats.resource"), lambda: nc.of_menu(win, self.kept[self.key_of(f)]["name"], f.title or f.fid, menu), {}))
         loved = "feat:" + f.fid in s.character.favorites
         out.append(("favorite", tr("tabs_page.feats.favorite"), lambda: self.run("set_favorite", kind="feat", oid=f.fid, on=True), {"enabled": not loved}))
-        out.append(("link", tr("ns.hero.link"), lambda: self.link(tr, s, f), {}))
+        out.append(("link", tr("ns.hero.link"), lambda: self.link(tr, s, f), {"tip": tr("ns.hero.link_tip")}))
         out.append(("effects", tr("tabs_page.feats.effects"), lambda: self.open_effects("feats", f.fid), {}))
         return out + self.editor(tr)
 
@@ -76,8 +78,12 @@ class AbilityRows(HeroRows):
         """What holds this ability: the list of the former chooser."""
         found = sorted((r, x) for r, x in s.view("links").items() if x["present"] and r != "feat:" + f.fid)
         entries = [("none", tr("links.none"), "")] + [(r, "%s (%s)" % (x["name"], tr("links.kind." + x["collection"])), r) for r, x in found]
-        return nc.actions(self.block.win, self.kept[self.key_of(f)]["name"], tr("ns.hero.link"), [
-            (k, text, lambda h=h: self.run("set_held_by", collection="feats", oid=f.fid, holder=h)) for k, text, h in entries])
+
+        def fill(card):
+            card.head(tr("ns.hero.link"))
+            card.note(tr("ns.hero.link_tip"))
+            card.choices([card._button(k, text, lambda h=h: self.run("set_held_by", collection="feats", oid=f.fid, holder=h), checked=h == f.held_by) for k, text, h in entries])
+        return nc.show(self.block.win, fill, self.kept[self.key_of(f)]["name"])
 
     def target(self):
         """Edit and Remove work on the picked ability of any page."""

@@ -28,7 +28,7 @@ KIND = {
                 "edit_pool", "remove_pool", "gauge", "set_pool_rule", "spend_bp", "restore_all_balance", "spend_reaction", "restore_reactions",
                 "spend_reroll", "restore_reroll", "org_press"),
     "rest": ("short_rest", "long_rest", "long_rest_end_combat"),
-    "injury": ("add_injury", "remove_injury"),
+    "injury": ("add_injury", "remove_injury", "set_injury_text"),
     "stance": ("set_active_stance",),
     "combat": ("creature_attack", "creature_throw", "creature_press", "creature_give", "creature_take", "start_combat", "end_combat", "tick", "use_attack", "use_maneuver", "reload_weapon", "after_attack", "free_attack", "set_iterative_count", "throw_damage",
                "move", "set_moves",

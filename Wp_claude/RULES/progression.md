@@ -27,6 +27,8 @@
 - Training gained at level-up = 100 * new level. At creation (level 1) the player gets 1000 training [OWNER]. Spend on almost anything: e.g. raise HP (per level roll up to theoretical hit die max),
   weapon mastery, styles, etc. (list in old editor). Many training options already work.
 - Comfort can be exchanged for training.
+- [OWNER 30 Dec 2026, package 101] The window of a new level has the line «Записать N тренировок (новый уровень × 100)», ticked; level and
+  training are one undo. Unticked = no training (level_up training=False).
 
 ## Weapon mastery
 See weapons.md (full rules). Training cost = (30+5X)*difficulty*scale per grade.

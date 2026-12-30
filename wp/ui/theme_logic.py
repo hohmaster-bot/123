@@ -23,6 +23,12 @@ def color_tokens():
     return every + tuple(t for t in themes.SCHEMA["derived"] if t not in every)
 
 
+def colors(session, tid):
+    """The colours of one style, for its small sample."""
+    entry = themes._current(session.themes, tid)[0]
+    return themes.complete(entry)["colors"]
+
+
 def names(tr, rows):
     """((the words of the group, ((id, name), ...)), ...): the one list of styles (package 97), for every place that offers them."""
     def name(r):

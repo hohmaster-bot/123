@@ -104,6 +104,8 @@ class StepCell(QFrame):
         self.word = nk.CellWord("", "word")
         self.word.setAlignment(Qt.AlignCenter)
         self.stepper = nk.Stepper(lambda n: step(nid, n))
+        if nid == COMFORT:                             # package 101, B6: an important number stands in a frame
+            nk.paint(nk.paint(self.stepper.value, "tight", True), "ns", "framed")
         lay.addStretch(1)
         lay.addWidget(self.word)
         lay.addWidget(self.stepper, 0, Qt.AlignHCenter)
@@ -297,7 +299,14 @@ class NewExperience(hb.ExperienceStrip):
         self.sheet = nk.Button("", "b", look=lk.OPEN)
         self.sheet.sign = ""                   # package 100: the word fills the button, the drawing has no arrow
         self.sheet.clicked.connect(self.open_sheet)
-        self.box.addWidget(self.sheet)
+        self.lite = nk.Button("", "b", look=lk.OPEN)              # package 101, B4
+        self.lite.sign = ""
+        self.lite.clicked.connect(lambda _=False: __import__("wp.ui.lite_mode", fromlist=["x"]).of(self.win).enter())
+        two = self.two = QHBoxLayout()
+        two.setContentsMargins(0, 0, 0, 0)
+        two.addWidget(self.lite)
+        two.addWidget(self.sheet)
+        self.box.addLayout(two)
 
     def _show(self):
         super()._show()
@@ -311,6 +320,8 @@ class NewExperience(hb.ExperienceStrip):
         self.xp_bar.setToolTip(tr("xp.add_tip", total=xp["total"], goal=goal))
         self.sheet.setText(tr("layout.sheet_short"))
         self.sheet.setToolTip(tr("header.sheet_hint"))
+        self.lite.setText(tr("ns.lite"))
+        self.lite.setToolTip(tr("ns.lite_tip"))
 
     def apply_look(self, colors, scale, session):
         self._show()
@@ -339,7 +350,7 @@ class NewHeader(Sheet):
         super().__init__()
         self.setObjectName("strip")
         self.row = QHBoxLayout(self)
-        self.identity = self.xp = None
+        self.identity, self.xp, self.narrowest = None, None, False
         self.state, self.mode, self.scale, self.stacked = hb.HEADER, hb.SIX, 1.0, False
 
     def add(self, block):
@@ -368,7 +379,14 @@ class NewHeader(Sheet):
         if self.identity is not None:
             self.identity.set_scale(scale)
         if self.xp is not None:
-            self.xp.setFixedWidth(nk.px(scale, "sheet"))
+            self.xp.two.setSpacing(nk.px(scale, "between_x"))
+            both = not self.narrowest
+            self.xp.lite.setVisible(both)
+            self.xp.setFixedWidth(nk.px(scale, "sheet") + (nk.px(scale, "lite") + nk.px(scale, "between_x") if both else 0))
+            for b, name in ((self.xp.lite, "lite"), (self.xp.sheet, "sheet")):
+                b.setFixedWidth(nk.px(scale, name))
+            self.xp.lite.setFixedHeight(nk.px(scale, "header_cell"))
+            nk.paint(self.xp.lite, "tall", True)
             self.xp.sheet.setFixedHeight(nk.px(scale, "header_cell"))
             nk.paint(self.xp.sheet, "tall", True)
             self.xp.xp_bar.setFixedHeight(nk.px(scale, "xp"))
@@ -379,6 +397,7 @@ class NewHeader(Sheet):
     def plan(self, width, _modes):
         if self.identity is not None:
             self.identity.tight = width < nk.px(self.scale, "header_tight")
+        self.narrowest = width < nk.px(self.scale, "lite_from")               # no room for "Lite" beside "Sheet": it stays in the menu "View"
         self.set_scale(self.scale)
         return nk.px(self.scale, "header")
 

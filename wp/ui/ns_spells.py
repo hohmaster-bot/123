@@ -86,7 +86,9 @@ class NewSpells(SpellsPage):
         self.col.addWidget(self.tick_rows)
         self.col.addWidget(self.area, 1)
         self.col.addLayout(self.low)
-        self.former = [self.ticks, self.summary, self.expand_button, self.table, self.details, self.mode, self.circle, self.school, self.search] + list(self.buttons.values())
+        if self.expand_button is not None:
+            self.expand_button.hide()
+        self.former = [self.ticks, self.summary, self.table, self.details, self.mode, self.circle, self.school, self.search] + list(self.buttons.values())
         self.layout().addWidget(self.view, 1)
         self.sync_expand()
 

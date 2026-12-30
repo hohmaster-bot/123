@@ -131,9 +131,14 @@ class Title(QLabel):
 
     def paintEvent(self, event):
         super().paintEvent(event)
-        if skins.now() is None or self.wordWrap() or not self.text():
+        if self.wordWrap() or not self.text():
             return
         p = QPainter(self)
+        if skins.now() is None:                   # package 101, B6: a thin line under the heading, over its whole place
+            if self.property("section") is not True:
+                p.fillRect(0, self.height() - 1, self.width(), 1, lk.ink("heading_line"))
+            p.end()
+            return
         skins.now().tail(p, self.fontMetrics().horizontalAdvance(self.text()) + TAIL_GAP, self.width() - 1, self.height() / 2 + 1)
         p.end()
 
@@ -144,6 +149,24 @@ def label(text="", ns="word", align=None):
     w.setTextFormat(Qt.PlainText)
     if align is not None:
         w.setAlignment(align | Qt.AlignVCenter)
+    return w
+
+
+LEFT_ARROW = "\u2190"
+
+
+def section(text):
+    """The heading of a part of a list: bold on a filled strip over the whole width (package 101, B6)."""
+    w = label(text, "title")
+    w.setProperty("section", True)
+    return w
+
+
+def framed(text, tone=""):
+    """An important number that is only read: a sunken frame with equal edges, never the shape of a button (package 101, B6)."""
+    w = label(text, "framed", Qt.AlignCenter)
+    w.setProperty("tone", tone)
+    w.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
     return w
 
 

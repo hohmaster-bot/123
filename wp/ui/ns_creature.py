@@ -20,6 +20,7 @@ from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui import ns_parts as np
+from wp.ui import ns_wide as nw
 from wp.ui import tube
 from wp.ui.ns_res_rows import Press
 from wp.ui.ns_strip import tl_words
@@ -151,7 +152,7 @@ class NewCreature(cc.CreatureCard):
         keeper, c = self.win.creatures, session.view("combat")
         fight = tr("fight.round", n=c["round"]) if c["in_combat"] else tr("creature.no_combat")
         row.addWidget(nk.label(fight, "line"))
-        made = [("back", nk.LEFT + " " + tr("creature.to_hero"), lambda: keeper.show_creature(""), "")]
+        made = []
         if c["in_combat"]:
             made.append(("zero", tr("combat.zero"), lambda: self.run("tick"), cp.PRIMARY))
         made += [("fight", tr("combat.end" if c["in_combat"] else "combat.start"),
@@ -161,6 +162,8 @@ class NewCreature(cc.CreatureCard):
             btn = self._button(key, text, do, kind=kind)
             btn.setFixedWidth(nk.px(s, "technique_button"))
             row.addWidget(btn)
+        self.buttons["back"] = nw.back_button(tr, lambda: keeper.show_creature(""), s)          # package 101, B1: the same place as everywhere
+        row.addWidget(self.buttons["back"])
 
     def _resources(self, b, lay):
         h, tr, s = b["head"], self.tr_, self.scale
@@ -316,6 +319,7 @@ class NewCreature(cc.CreatureCard):
             made = grid.put(self._button("status:" + st["id"], text if st["active"] else tr("creature.status_off", name=text),
                                   lambda x=st: nb.status_card(self.win, self.run, self.cid, x["id"], self.buttons["status:" + x["id"]]), st["note"]).dress(lk.OPEN))
             made.mood = st["tone"] if st["active"] else ""
+            nb.crossed(made, self.run, self.cid, st["id"], tr)
         plus = self._button("status_add", tr("layout.status.add"), self.add_status)
         plus.dress(lk.OPEN)
         grid.put(plus)

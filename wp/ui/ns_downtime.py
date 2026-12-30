@@ -10,21 +10,24 @@ from wp.i18n import numbers as num
 from wp.ui import action_rows as ar
 from wp.ui import components as cp
 from wp.ui import hero_memory as hm
+from wp.ui import ns_amount as na
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import ns_wide as nw
+from wp.ui import ns_parts as np
 from wp.ui.action_table import reason, run_command
 from wp.ui.ns_confirm import Confirm
 from wp.ui.tab_downtime import DowntimePage
 
 FOLDED = "screen_downtime_folded"
 WIDTHS = {"do": 158, "course": 88}     # px at 100 %
-ROW = 34
+ROW, WIDE = 34, 560
 ARROW = " \u2192 "
 CYCLE, MISSION = "end_cycle", "end_mission"
 
 
-class NewDowntime(DowntimePage):
+class NewDowntime(nw.WidePage, DowntimePage):
     def __init__(self, block):
         super().__init__(block)
         self.kept, self.injury = {}, ""
@@ -47,6 +50,8 @@ class NewDowntime(DowntimePage):
         for aid in self.ends:
             self.ends[aid] = Confirm(lambda a=aid: self.press_act(actions.action(a)), lambda on, a=aid: self.alone(a, on))
             self.low.addWidget(self.ends[aid], 1)
+        self.numbers = np.Numbers()
+        self.layout().addLayout(self.numbers)
         self.layout().addWidget(self.area, 1)
         self.layout().addLayout(self.low)
         self.wide_button = nk.Button("", "b", look=lk.OPEN)
@@ -54,6 +59,31 @@ class NewDowntime(DowntimePage):
         if self.expand_button is not None:
             self.expand_button.setParent(self.away)
         self.layout().addWidget(self.wide_button)
+
+    def ov_card(self, at):
+        """Time points: how many and for what (the words stand in the journal)."""
+        tr = self._tr
+
+        def fill(card):
+            have = self.session.character.ov
+            card.head(tr("downtime.top.ov"), str(have))
+
+            def spend():
+                got = na.read(card.fields["n"].text())
+                if got is None or got[1] < 1:
+                    return card.say(tr("card.not_a_number", text=card.fields["n"].text()))
+                r = self.session.dispatch("spend_ov", n=got[1], note=card.fields["what"].text().strip())
+                if r.ok:
+                    card.close()
+                    return None
+                return r
+            card.named(tr("ns.down.ov_n"), card.field("n", "1", lambda: card.answer(spend())))
+            card.named(tr("ns.down.ov_what"), card.field("what", "", lambda: card.answer(spend()), tr("ns.down.ov_hint")))
+            card.button("spend", tr("card.spend"), spend, kind=cp.PRIMARY, keep=True)
+        card = nc.show(self.block.win, fill, at)
+        card.fields["n"].setFocus()
+        card.fields["n"].selectAll()
+        return card
 
     def alone(self, aid, on):
         """The question takes the whole row."""
@@ -71,6 +101,19 @@ class NewDowntime(DowntimePage):
         self.low.setSpacing(nk.px(scale, "between_x"))
         self.kept = {}
         most = s.view("training")["comfort"]["max"]
+        one, some = nk.Button("\u22121", "b"), nk.Button(tr("ns.down.ov_spend"), "b", look=lk.OPEN)              # package 101, B7: the time points are spent here
+        one.clicked.connect(lambda _=False: self.run("spend_ov", n=1))
+        some.clicked.connect(lambda _=False: self.ov_card(some))
+        one.wide = nk.px(scale, "square")
+        for b in (one, some):
+            b.setEnabled(ch.ov > 0)
+            b.setToolTip("" if ch.ov else tr("ns.down.ov_none"))
+        self.numbers.put([("attention", tr("downtime.top.attention"), ch.attention, "", ()),
+                          ("comfort", tr("downtime.top.comfort"), num.of(ch.comfort_current, most), "bad" if ch.comfort_current > most else "", ()),
+                          ("ov", tr("downtime.top.ov"), ch.ov, "", (one, some))]
+                         + [("ov_craft", tr("ns.down.ov_craft"), ch.ov_craft, "", ())] * bool(ch.ov_craft)
+                         + [("training", tr("downtime.top.training"), ch.training, "", ())])
+        self.kept.update(ov_one=one, ov_some=some)
         for group, have in (("attention", str(ch.attention)), ("comfort", num.of(ch.comfort_current, most))):
             is_open = group not in (hm.get(s, FOLDED, ()) or ())
             self._head(tr, group, have, is_open)
@@ -82,9 +125,10 @@ class NewDowntime(DowntimePage):
                 if act["group"] == group and not (act.get("exchange") == "heal" and not ch.injuries):
                     for craft in (False, True) if act.get("craft") else (False,):
                         self.lines.addWidget(self._row(tr, s, act, craft, scale))
+        if self.expanded():
+            nw.columns(self.lines, self.width(), scale, WIDE)
         self.lines.addStretch(1)
-        self.wide_button.setText(tr("tabs_page.collapse" if self.expanded() else "tabs_page.expand"))
-        self.wide_button.sign = lk.LEFT if self.expanded() else lk.RIGHT
+        nw.say(self.block, tr, self.wide_button)
         gain = actions.gain(s, actions.action(CYCLE))
         burn = ch.ov + ch.ov_craft
         self.ends[CYCLE].put(tr("ns.down.end_cycle", n=gain), tr("ns.down.ask_cycle", n=burn) if burn else tr("ns.down.ask"))
@@ -93,7 +137,9 @@ class NewDowntime(DowntimePage):
             b.setToolTip(tr("downtime.why." + aid))
 
     def _head(self, tr, group, have, is_open):
-        b = self.kept["group:" + group] = nk.Button(tr("ns.down.group." + group), "b", look=lk.OPEN)
+        b = self.kept["group:" + group] = nk.Button(tr("ns.down.group." + group), "plain", look=lk.OPEN)
+        b.setProperty("section", True)                        # package 101, B6
+        b.setFixedHeight(nk.px(lk.INK["scale"], "button"))
         b.sign = lk.DOWN if is_open else lk.RIGHT
         b.tail, b.tail_strong = have, True
         nk.paint(b, "left", True)

@@ -94,7 +94,17 @@
   "focus_ring",
   "tier_silver",
   "tier_gold",
-  "icon_shape_default"
+  "icon_shape_default",
+  "heading",
+  "heading_line",
+  "tab",
+  "tab_text",
+  "tab_open",
+  "tab_open_text",
+  "tab_open_line",
+  "number",
+  "number_frame",
+  "number_text"
  ],
  "fonts": {
   "family": "string",
@@ -208,7 +218,14 @@
   ["disabled_text", "disabled_fill", "caption", "disabled"],
   ["title", "surface", "caption", "text"],
   ["text", "field_fill", "caption", "text"],
-  ["overlay_text", "overlay_button", "caption", "overlay"]
+  ["overlay_text", "overlay_button", "caption", "overlay"],
+  ["text", "heading", "caption", "text"],
+  ["tab_text", "tab", "caption", "text"],
+  ["tab_open_text", "tab_open", "caption", "text"],
+  ["tab_open_line", "tab_open", "ui", "strip"],
+  ["number_text", "number", "caption", "text"],
+  ["number_frame", "surface", "ui", "outline"],
+  ["action_square", "surface", "ui", "outline"]
  ],
   "marks": {
     "hp": ["resource.hp", "●"], "balance": ["resource.balance", "▲"], "mana": ["resource.mana", "■"],
@@ -225,7 +242,7 @@
     "status_training": ["status_kind.training", "▲"], "status_template": ["status_kind.template", "◫"], "status_mechanics": ["status_kind.mechanics", "▤"],
     "status_other": ["status_kind.other", "•"], "status_basic": ["status_kind.basic", "○"], "status_own": ["status_kind.own", "◈"]
   },
- "derived": {
+ "derived": {"heading": "button_secondary", "heading_line": "border", "tab": "button_secondary", "tab_text": "button_secondary_text", "tab_open": "on_fill", "tab_open_text": "on_text", "tab_open_line": "on_line", "number": "field_fill", "number_frame": "control_outline", "number_text": "text", 
   "button_secondary": "surface",
   "button_secondary_text": "text",
   "focus_ring": "accent",

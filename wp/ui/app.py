@@ -25,6 +25,7 @@ LOG = "log"
 BUTTON_AIR = 40                        # px: round the word of a button of a question (UI)
 LANG = "ru"                            # before the settings are read
 ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "wipefinder.ico")
+APP_ID = "WipeFinder.CharacterSheet"      # the id of the taskbar; the shortcuts of the installer carry the same (wipefinder.iss)
 EXAMPLE = "E:\\Games\\WipeFinder"       # a place a program can always write to
 
 
@@ -120,10 +121,18 @@ def after_crash(report, folder):
 
 
 def set_icon(app):
-    """The flask of the built program on its windows (tools/build_exe.py puts the file there; none from the source)."""
+    """The icon of the program (package 101, B15) on every window, "Lite" and the tray too; the same file goes into the exe and the installer."""
     from PySide6.QtGui import QIcon
     if os.path.isfile(ICON):
         app.setWindowIcon(QIcon(ICON))
+
+
+def own_taskbar():
+    """Windows shows the icon of the program in the taskbar, not that of Python: the program says its own id before its first window."""
+    if os.name != "nt":
+        return None
+    import ctypes
+    return ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_ID)
 
 
 def hold_mutex():
@@ -184,6 +193,7 @@ def main(argv=None):
         return selftest.run(argv)
     from PySide6.QtWidgets import QApplication
     from wp.ui.window import MainWindow
+    own_taskbar()
     app = QApplication(argv)
     set_icon(app)
     mutex = hold_mutex()                    # held until the process ends

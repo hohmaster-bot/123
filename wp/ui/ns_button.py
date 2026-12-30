@@ -28,6 +28,7 @@ class Button(QPushButton):
     sign = the arrow in its own part at the right (open, or a lamp with a list); lead = a drawn sign before the word; mark = a drawn
     sign at the right end; tail = words at the right edge (a number, a price): they are never cut, the name gives way first."""
     asked = Signal()
+    crossed = Signal()                     # package 101, B2: a press on the cross at the right end (sign = lk.CROSS); the rest of the button is a button
     wide, short, sign, lead, mark, tail, tail_strong, rank = 0, "", "", "", "", "", False, ""
     mood = ""                              # package 100: "good" / "bad" of a status: a green or a red plate with an arrow, in a plain style an edge
 
@@ -109,8 +110,8 @@ class Button(QPushButton):
         if self.property("bare") is True:              # the name of a row: words from the very edge (package 97)
             return 0, 0
         if self.plated():
-            return lk.size(MOOD), lk.size(KEEP_AIR + CORNER)
-        before = after = 0 if self.property("ns") == "plain" else AIR // 2 if not self.left() else lk.size(AIR)
+            return lk.size(MOOD), lk.size(KEEP_AIR + CORNER) + (self.part() if self.sign == lk.CROSS else 0)
+        before = after = lk.size(KEEP_AIR) if self.property("section") is True and skins.now() is None else 0 if self.property("ns") == "plain" else AIR // 2 if not self.left() else lk.size(AIR)
         if skins.now() is not None and not self.left() and not self.sign and self.property("ns") == "b":
             before = after = before + (2 if self.is_look(lk.TAB, lk.PICK) else lk.size(KEEP_AIR) + (2 if self.property("kind") == cp.DANGER else 0))      # the double frame, the slanted ends
         if self.is_look(lk.LAMP):
@@ -118,7 +119,7 @@ class Button(QPushButton):
         if self.lead:
             before += lk.size(lk.BIG_SIGN + AIR)
         if self.sign:
-            after = lk.size(lk.SIGN_PART) if self.text() else 0
+            after = self.part() if self.text() else 0
             if self.text() and self.property("ns") in ("b", "small") and not self.left():
                 before, after = max(before, lk.size(KEEP_AIR) + (lk.size(CORNER) if skins.now() is not None else 0)), after + lk.size(KEEP_AIR)
         if self.mood in MOODS:
@@ -131,6 +132,13 @@ class Button(QPushButton):
             before += lk.size(ENDS)
             after += lk.size(ENDS) if self.tail else 0
         return before, after
+
+    def part(self):
+        """The px of the part of the sign."""
+        return lk.size(lk.CROSS_PART if self.sign == lk.CROSS else lk.SIGN_PART)
+
+    def on_cross(self, pos):
+        return self.sign == lk.CROSS and self.isEnabled() and self.rect().contains(pos) and pos.x() >= self.width() - self.part()
 
     def tail_font(self):
         f = QFont(self.font())
@@ -256,8 +264,8 @@ class Button(QPushButton):
     def _signs(self, p, r, color):
         """What stands at the right end: the arrow in its part, the sign of the mode, the number or the price."""
         right = self.width()
-        if self.sign and not self.plated():
-            part, side = lk.size(lk.SIGN_PART) if self.text() else self.width(), lk.size(lk.SIGN)
+        if self.sign and (not self.plated() or self.sign == lk.CROSS):
+            part, side = self.part() if self.text() else self.width(), lk.size(lk.SIGN)
             kind = lk.UP if self.property("shown") and self.sign == lk.DOWN else self.sign
             lk.sign(p, QRect(right - part + (part - side) // 2, r.y() + (r.height() - side) // 2, side, side), kind, color)
             right -= part
@@ -291,7 +299,23 @@ class Button(QPushButton):
             return ""
         return self.toolTip() or {lk.LEFT: lk.INK["least"], lk.RIGHT: lk.INK["most"]}.get(self.sign, "")
 
+    def mousePressEvent(self, event):
+        self.aimed = event.button() == Qt.LeftButton and self.on_cross(event.position().toPoint())
+        if not self.aimed:
+            super().mousePressEvent(event)
+
+    def keyPressEvent(self, event):
+        if self.sign == lk.CROSS and event.key() == Qt.Key_Delete:
+            self.crossed.emit()
+        else:
+            super().keyPressEvent(event)
+
     def mouseReleaseEvent(self, event):
+        if getattr(self, "aimed", False):
+            self.aimed = False
+            if self.on_cross(event.position().toPoint()):
+                self.crossed.emit()
+            return
         super().mouseReleaseEvent(event)
         if event.button() == Qt.RightButton and self.rect().contains(event.position().toPoint()):
             self.asked.emit()

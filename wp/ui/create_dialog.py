@@ -24,6 +24,7 @@ WORN = "worn"
 CARDS = ("weapons", "armor_shields", "items", "spells", "statuses", "feats")       # the forms with the live card at the right
 WIDE = 0.95                             # at most this part of the screen is the width of a form with its card (UI)
 ENCHANT = ("enchant", "activation_day", "activation_decade")
+ABILITIES, SHARE = ("feats", "class_abilities", "race_abilities"), 0.8
 HIGH = 0.9                              # at most this part of the screen is the height of the form (UI)
 
 
@@ -228,7 +229,11 @@ class ViewDialog(FormDialog):
         others = self.sizeHint().height() - self.scroll.sizeHint().height()
         self.scroll.setMinimumHeight(0)
         size = super().fit()
-        if self.saved_size() is None:
+        if self.saved_size() is None and self.kind in ABILITIES:          # package 101, B12: the window of an ability takes 80 % of the screen
+            area = (self.screen() or QGuiApplication.primaryScreen()).availableGeometry()
+            self.resize(int(area.width() * SHARE), int(area.height() * SHARE))
+            self.fitted = (self.width(), self.height())
+        elif self.saved_size() is None:
             need = others + body.sizeHint().height() + 2 * self.scroll.frameWidth()
             self.resize(size[0], max(size[1], min(room, need)))
             self.fitted = (self.width(), self.height())

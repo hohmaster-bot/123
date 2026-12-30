@@ -220,7 +220,7 @@ class MainWindow(QMainWindow):
         self.rescaling.start()
 
     def keyPressEvent(self, event):
-        if event.key() == Qt.Key_Escape and self.big.escape():       # package 79: Esc folds an expanded tab
+        if event.key() == Qt.Key_Escape and (self.big.escape() or self.creatures.leave()):       # package 79: Esc folds an expanded tab; 101: and leaves a creature
             return
         super().keyPressEvent(event)
 

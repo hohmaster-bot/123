@@ -33,7 +33,7 @@ def companions(session):
 
 def on_field(session):
     """Package 101, A8: every companion and every called creature that is on. The strip, "Creatures" and "Lite" show these."""
-    return tuple(b for b in listed(session) if b["head"]["active"])
+    return tuple(b for b in listed(session) if b["head"]["active"] and not (b["head"]["down"] and b["head"]["keeps"]))       # a destroyed machine is gone
 
 
 def front_ac(tr, block):

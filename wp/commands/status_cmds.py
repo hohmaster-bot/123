@@ -124,9 +124,12 @@ def _put_on(ch, st, ticks, chosen=False):
 
 
 @command
-def apply_status(ch, entry=None, ticks=None, timer=False, source="", end=""):
+def apply_status(ch, entry=None, ticks=None, timer=False, source="", end="", held_by=""):
     """Put a catalog status on the character for ticks rounds typed by hand (owner: "an ally cast something on me") or
-    until the picked end (package 72 D)."""
+    until the picked end (package 72 D). held_by (package 101, B9) = the carrier it hangs on: "injury:<id>"."""
+    from wp.model import links
+    if held_by and not links.holder_present(ch, str(held_by)):
+        raise CommandError("no holder %s" % held_by, "not_found", values=("holders", held_by))
     entry = dict(entry or {})
     if not source and entry.get("id"):
         source = CATALOG + str(entry["id"])
@@ -138,6 +141,8 @@ def apply_status(ch, entry=None, ticks=None, timer=False, source="", end=""):
     if source.startswith(SPELL):           # package 58: the status of a spell (an ally's spell of the catalog)
         st, n = long_rule(st, n if n is not None else (st.full_ticks if st.duration == ef.TICKS else None))
     new, sid = _put_on(ch, st, n, bool(end) or n is not None)
+    if held_by:
+        new = replace(new, statuses=tuple(replace(s, held_by=str(held_by), held_kept=True) if s.sid == sid else s for s in new.statuses))
     return commit(new, "apply_status", "%s on (%s)" % (st.name, "timer" if timer else "status"),
                   dict(changes.info(ch, new, st.one_shot), sid=sid))
 

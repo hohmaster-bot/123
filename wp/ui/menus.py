@@ -8,17 +8,20 @@ theme list (own themes may appear)."""
 import os
 
 from PySide6.QtCore import QUrl
-from PySide6.QtGui import QAction, QActionGroup, QDesktopServices
+from PySide6.QtGui import QAction, QActionGroup, QColor, QDesktopServices, QIcon, QPainter, QPixmap
+from PySide6.QtWidgets import QWidgetAction
 
 from wp.app import key_table, paths
 from wp.app import rule_links as rl
 from wp.ui import auto_scale as asc
+from wp.ui import ns_kit as nk
 from wp.ui import rule_links_ui as rlu
 from wp.ui import screen_pick as sp
 from wp.ui import theme_logic as thl
 from wp.ui.key_edit import to_qt
 from wp.ui.menu_signs import MenuSigns
 
+SAMPLE = 14                            # px: one colour of the sample of a style
 PERCENT = 100                          # the label of a scale: 1.25 -> "125 %"
 LANGS = ("ru", "en")
 # package 82: what the preview of a new character cannot do (files, Lite, the program folder)
@@ -128,6 +131,17 @@ def _rules_menu(win, bar):
     m.menuAction().setVisible(bool(links))
 
 
+def _sample(session, tid):
+    """The colours of a style as a small picture: the ground, the block, the accent."""
+    colors = thl.colors(session, tid)
+    p = QPixmap(SAMPLE * 3, SAMPLE)
+    q = QPainter(p)
+    for i, name in enumerate(("background", "surface", "accent")):
+        q.fillRect(i * SAMPLE, 0, SAMPLE, SAMPLE, QColor(colors.get(name, "#808080")))
+    q.end()
+    return QIcon(p)
+
+
 def _theme_menu(win, tr):
     menu = win.menus["theme"]
     menu.clear()
@@ -136,13 +150,17 @@ def _theme_menu(win, tr):
     follow = bool(win.session.setting("theme_follow_system"))
     for head, found in thl.names(tr, view["themes"]):       # package 97: one list, in groups
         menu.addSeparator()
-        words = menu.addAction(head)
+        words = QWidgetAction(menu)                        # package 101, B14: a heading looks like a heading, not like an entry that does nothing
+        words.setDefaultWidget(nk.section(head))
+        words.setText(head)
         words.setEnabled(False)
+        menu.addAction(words)
         for tid, name in found:
             a = QAction(win)
             a.setCheckable(True)
             a.setText(name)
             a.setChecked(tid == view["active"] and not follow)
+            a.setIcon(_sample(win.session, tid))
             a.triggered.connect(lambda _=False, t=tid: win.choose_theme(t))
             group.addAction(a)
             menu.addAction(a)

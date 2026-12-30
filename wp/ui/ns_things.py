@@ -15,6 +15,7 @@ from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui import ns_parts as np
+from wp.ui import ns_wide as nw
 from wp.ui import quick_drag
 from wp.ui.tab_base import BasePage
 from wp.ui.tab_doll import DollPage
@@ -24,13 +25,14 @@ from wp.ui.tab_pouch import PouchPage
 PURSE = 52                             # px at 100 %: the number of the money, of the food
 NAME, COUNT, MAIN, PICTURE = 124, 24, 96, 18      # px at 100 %
 ROW, CELL = 32, 27
+PLACES, ROOMY, MOVE = ("to_pouch", "to_bag", "to_base"), 640, 99      # the places a thing goes to by one button; px at 100 %
 MAIN_KEYS = ("use", "take", "equip", "hands", "activate")
 BODY = (("head", ("head", "eyes", "modifier", "neck")), ("body", ("shoulders", "back", "armor", "chest", "body")),
         ("hands", ("right_hand", "left_hand", "gloves", "fingers")), ("legs", ("belt", "belt_pouch", "legs", "feet")),
         ("near", ("magic_components", "worship_item", "camp_tools", "craft_tools", "companion", "pet")))
 
 
-class ThingRows:
+class ThingRows(nw.WidePage):
     """The rows in the place of the table; a mixin before one of the former pages."""
     FIND = False
 
@@ -82,6 +84,13 @@ class ThingRows:
             return self.from_bag()
         return self.page_act(key)
 
+    def resizeEvent(self, event):
+        """Wide enough for a button of each place, or not any more: the rows are made anew."""
+        super().resizeEvent(event)
+        line = round(ROOMY * lk.INK["scale"])
+        if (event.oldSize().width() >= line) != (event.size().width() >= line) and self._tr is not None and self.session is not None and self.session.character is not None:
+            self._show()
+
     def place(self):
         return {"pouch": gd.POUCH, "base": gd.BASE}.get(self.TAB, gd.BAG)
 
@@ -120,11 +129,13 @@ class ThingRows:
         shown = [it for it in items if self.finding in it.name.lower()]
         for title, part in self.sections(shown, gear):
             if title:
-                self.lines.addWidget(nk.label(tr(title), "title"))
+                self.lines.addWidget(nk.section(tr(title)))
             for it in part:
                 self.lines.addWidget(self.row_of(tr, s, it, gear))
         if not shown:
             self.lines.addWidget(nk.label(tr("ns.things.none"), "word"))
+        elif self.expanded():                 # package 101, B8
+            nw.columns(self.lines, self.width(), scale)
         self.lines.addStretch(1)
 
     def row_of(self, tr, s, it, gear):
@@ -159,6 +170,21 @@ class ThingRows:
         elif text:
             lay.addWidget(nk.label(text, "line"))
         key = self.main_key(it, gear, s)
+        moves = [k for k in PLACES if k in fit and not (k == "to_bag" and key == "take")]
+        if self.width() >= round(ROOMY * scale):                       # package 101, B3: a press = the thing lies there
+            for k in moves:
+                b = kept[k] = nk.Button(tr("ns.things.do." + k), "b")
+                b.clicked.connect(lambda _=False, k=k, x=it: self.item_act(k, x))
+                b.setFixedWidth(round(MOVE * scale))
+                lay.addWidget(b)
+        elif moves:                                                    # a narrow page: one button with the places
+            b = kept["move"] = nk.Button("", "b", look=lk.OPEN)
+            b.setToolTip(tr("ns.things.move"))
+            b.setAccessibleName(tr("ns.things.move"))
+            b.setFixedWidth(nk.px(scale, "drop"))
+            b.clicked.connect(lambda _=False, at=b, x=it: nc.actions(self.block.win, at, x.name, [
+                (k, tr("ns.things.do." + k), lambda k=k: self.item_act(k, x)) for k in moves]))
+            lay.addWidget(b)
         if key:
             words = ("gear.deactivate" if it.activated else "gear.activate") if key == "activate" else "ns.things.do." + key
             b = kept["main"] = nk.Button(tr(words), "b")
@@ -247,6 +273,7 @@ class NewBag(ThingRows, InventoryPage):
         for c in (self.money, self.food):
             c.set_scale(scale)
             c.value.setFixedWidth(round(PURSE * scale))
+        nk.paint(nk.paint(self.money.value, "tight", True), "ns", "framed")               # package 101, B6
         nk.paint(self.money.value, "tone", "danger" if s.character.coins < 0 else "")
         self.purse.set_scale(scale)
         self.second.setSpacing(nk.px(scale, "between_x"))

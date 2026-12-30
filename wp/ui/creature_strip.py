@@ -273,6 +273,13 @@ class Creatures(QObject):
         self.refresh()
         return self.now
 
+    def leave(self):
+        """Esc on the page of a creature: back to the fight; False = no page was open."""
+        if not self.now:
+            return False
+        self.show_creature("")
+        return True
+
     def next(self, step=1):
         """The key "next companion": the character, the first companion ... and again."""
         ring = [""] + [b["head"]["id"] for b in self.found()]

@@ -92,7 +92,7 @@ class NewStatuses(StatusesBlock):
             b = self.cells[it.key] = nk.Button(short(tr, it), "b", look=lk.OPEN)
             b.setProperty("src", it.kind)
             b.mood = it.tone
-            b.setToolTip(self.tip(it))
+            self.dress_cell(b, it, self.tip(it))
             b.clicked.connect(lambda _=False, i=it: self.card(i))
             b.asked.connect(lambda i=it: self.card(i))
             self.grid.put(b)
@@ -103,6 +103,18 @@ class NewStatuses(StatusesBlock):
             self.grid.put(b)
         self.grid.put(self.plus)
         self.set_scale(self.scale)
+
+    def dress_cell(self, b, it, tip):
+        """The cross takes it off with one press; what somebody holds has none and says who (package 101, B2; Lite asks here too)."""
+        who = sl.holder(self.session, it)
+        if sl.may_take_off(self.session, it):
+            b.sign = lk.CROSS
+            b.crossed.connect(lambda k=it.key: self.toggle(k))
+            tip += "\n" + self._tr("status.cross_tip")
+        elif who:
+            tip += "\n" + self._tr("status.held", name=who)
+        b.setToolTip(tip)
+        return b
 
     # ------------------------------------------------------------ the cards
     def _now(self, key):

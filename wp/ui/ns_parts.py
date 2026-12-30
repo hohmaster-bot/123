@@ -7,7 +7,9 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QSizePolicy, QWidget
 from wp.ui import components as cp
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import ns_width as nw
 from wp.ui import skins
+from wp.ui.flow_layout import FlowLayout
 
 
 class Strip(QFrame):
@@ -119,6 +121,29 @@ class Levels(Strip):
             if key < (self.now or 0):
                 p.fillRect(b.geometry(), color)
         p.end()
+
+
+class Numbers(FlowLayout):
+    """The important numbers of a page side by side: "Attention [3]   Comfort [4 / 10]" (package 101, B6); more = widgets beside a number."""
+
+    def put(self, made):
+        """made = ((key, word, number, tone, (widget, ...)), ...)."""
+        nk.clear(self)
+        self.kept = {}
+        for key, word, number, tone, more in made:
+            w = QWidget()
+            w.setObjectName("list_inner")
+            lay = QHBoxLayout(w)
+            lay.setContentsMargins(0, 0, nk.px(lk.INK["scale"], "col_gap"), 0)
+            lay.setSpacing(nk.px(lk.INK["scale"], "between_x"))
+            lay.addWidget(nk.label(word, "framed_word"))
+            self.kept[key] = nk.framed(str(number), tone)
+            lay.addWidget(self.kept[key])
+            for x in more:
+                x.ensurePolished()
+                x.setFixedWidth(nw.natural(x, 0))
+                lay.addWidget(x)
+            self.addWidget(w)
 
 
 class Thin(QWidget):

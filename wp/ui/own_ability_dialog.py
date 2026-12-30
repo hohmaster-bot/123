@@ -37,6 +37,8 @@ def _choice(tr, key, values, chosen):
 
 
 class OwnAbilityDialog(SizedDialog, QDialog):
+    SHARE = 0.8
+
     def __init__(self, win, tr, params=None):
         super().__init__(win)
         p = dict(params or {})

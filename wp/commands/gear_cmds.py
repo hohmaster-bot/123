@@ -263,12 +263,12 @@ def attention_quests(ch, n=1):
 
 
 @command
-def spend_ov(ch, n=1):
-    """Spend OV (recipes, narrative)."""
+def spend_ov(ch, n=1, note=""):
+    """Spend OV (recipes, narrative); note (package 101, B7) = for what: words of the journal."""
     n = int(n)
     if n < 0 or n > ch.ov:
         raise CommandError("not enough OV: need %d, have %d" % (n, ch.ov), "not_enough_ov_need", values=(n, ch.ov))
-    return commit(replace(ch, ov=ch.ov - n), "spend_ov", "OV -%d" % n)
+    return commit(replace(ch, ov=ch.ov - n), "spend_ov", "OV -%d%s" % (n, " (%s)" % note if note else ""))
 
 
 @command

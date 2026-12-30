@@ -206,6 +206,9 @@ def _sizes(toks, shell, scale, density):
     out["key_px"] = _px(shell["key_edge_px"])
     if "font_body" in toks:
         out["font_value"] = _px(float(toks["font_body"]) * shell["value_px"] / shell["icon_text_px"])
+        out["font_big_tab"] = out["font_value"]
+    if "font_label" in toks:                      # package 101, B6: a heading is one px larger than its block's words
+        out["font_heading"] = _px(float(toks["font_label"]) + scale)
     pad = float(out["space_2"])
     out["pad"], out["pad_focus"] = _px(pad), _px(max(0.0, pad + border - ring))
     target = max(float(shell["min_target"]), shell["min_target"] * scale)

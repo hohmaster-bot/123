@@ -81,8 +81,8 @@ Source: "{#Source}\*"; DestDir: "{app}"; Excludes: "\data"; Flags: recursesubdir
 
 #ifndef Update
 [Icons]
-Name: "{autoprograms}\WipeFinder"; Filename: "{app}\WipeFinder.exe"; WorkingDir: "{app}"
-Name: "{autodesktop}\WipeFinder"; Filename: "{app}\WipeFinder.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autoprograms}\WipeFinder"; Filename: "{app}\WipeFinder.exe"; WorkingDir: "{app}"; AppUserModelID: "WipeFinder.CharacterSheet"
+Name: "{autodesktop}\WipeFinder"; Filename: "{app}\WipeFinder.exe"; WorkingDir: "{app}"; AppUserModelID: "WipeFinder.CharacterSheet"; Tasks: desktopicon
 #endif
 
 [Run]

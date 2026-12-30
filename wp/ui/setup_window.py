@@ -209,7 +209,7 @@ class SetupWindow(QDialog):
         row = QHBoxLayout()
         rows = tuple((e["id"], e) for e in themes.shipped().entries)
         for group, found in themes.groups(rows):
-            col, line, head = QVBoxLayout(), QHBoxLayout(), nk.label("", "title")
+            col, line, head = QVBoxLayout(), QHBoxLayout(), nk.section("")            # package 101, B14: a heading, never the shape of a button
             self.heads.append((group, head))
             col.addWidget(head)
             for tid, theme in found:

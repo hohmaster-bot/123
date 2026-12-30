@@ -53,12 +53,12 @@ def _():
     return tuple(ups), paid, (vulnerable.count(s), ac.actions_current(s.character)), listed
 
 
-@S.case("steps", "ux2 R2: the step of the scale for the size of the window", (1.0, 1.1, 1.4, 1.4, 1.75))
+@S.case("steps", "ux2 R2: the step of the scale for the size of the window", (1.0, 1.0, 1.15, 1.15, 1.5))      # package 101, B5 (the owner: "too big on my screen")
 def _():
     return tuple(asc.step(*x) for x in ((1366, 698), (1536, 800), (1920, 1009), (1920, 1080), (2560, 1400)))
 
 
-@S.case("auto", "ux2 R2: never chosen = auto; a percent switches it off; 'auto' brings it back", (True, 1.4, False, 1.1, 1.4))
+@S.case("auto", "ux2 R2: never chosen = auto; a percent switches it off; 'auto' brings it back", (True, 1.15, False, 1.1, 1.15))
 def _():
     s, w = nsk.window("empty", (1920, 1080))
     s.settings("settings_reset", key="ui_scale")
