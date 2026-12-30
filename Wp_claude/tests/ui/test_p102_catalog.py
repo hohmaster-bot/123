@@ -101,5 +101,82 @@ def _():
     return [i for i in words if i not in have["statuses"]], [i for i in race_words.facts() if i not in have["race_abilities"]]
 
 
+@S.case("groups", "B3: the abilities of the races stand by race with its column and without its name in theirs; those of the classes under 'class > choice' "
+        "with the level they come at", (True, True, True, True))
+def _():
+    _s, w, p = page()
+    p.open_kind("race_abilities")
+    race = p.cols[0] == "race" and p.cols[1] == "name" and any(g for g in p.groups if g)
+    i = next(i for i, r in enumerate(p.rows) if r is not None)
+    label = p.table.item(i, 0).text()
+    clean = label and not p.table.item(i, 1).text().startswith(label + ":")
+    p.open_kind("class_abilities")
+    school = any(g and "\u203a" in g[1] and w.tr("creation.group.volshebnik_school") in g[1] for g in p.groups)
+    return race, bool(clean), "from_level" in p.cols, school
+
+
+@S.case("packs", "B4: for whom, the level, what is inside by name; no '3 records; price 0'", (["name", "who", "at", "inside"], True, True))
+def _():
+    s, w, p = page()
+    p.open_kind(ui_data.PACKS)
+    i = next(i for i, r in enumerate(p.rows) if r is not None and r.id == "volshebnik_1")
+    words = [p.table.item(i, c).text() for c in range(len(p.cols))]
+    first = ui_data.catalog_entry(s, "class_abilities", "volsh_spellcasting")["name"]
+    return list(p.cols), words[1] == ui_data.catalog_entry(s, "classes", "volshebnik")["name"] and words[2] == "1", first in words[3]
+
+
+@S.case("classes", "B6: one template for every class: the same seven lines, what the text does not say = 'no'", (1, True))
+def _():
+    s, w, p = page()
+    p.open_kind("classes")
+    from wp.app import catalog_columns as cc
+    from wp.app import catalog_groups as cg
+    cards = [cg.class_card(cc.Context(s, w.tr), ui_data.catalog_entry(s, "classes", c)) for c in ("koldun", "volshebnik", "otstupnik", "mekhanik", "skaut", "reindzher")]
+    return len({tuple(k for k, _v in c) for c in cards}), all(v for c in cards for _k, v in c)
+
+
+@S.case("names", "B7: no tab of the types of drives; 'Rule sets', 'Brands' and the templates have a grey line on top", (False, True))
+def _():
+    _s, _w, p = page()
+    said = []
+    for kind in ("mechanics", "organizations", "templates"):
+        if kind in p.kind_buttons:
+            p.open_kind(kind)
+            said.append(not p.about_kind.isHidden() and len(p.about_kind.text()) > 20)
+    return "drive_types" in p.kind_buttons, bool(said) and all(said)
+
+
+@S.case("circles", "B8: 'Circle 1 from level 1, circle 2 from level 3 ...' and back give the same table of twenty numbers", (True, (1, 3, 5, 7, 9, 11, 13, 15, 17)))
+def _():
+    from wp.ui.tab_class import circle_table, from_levels
+    table = [min(9, (n + 1) // 2) for n in range(1, 21)]
+    return circle_table(from_levels(table)) == table, from_levels(table)
+
+
+@S.case("rules", "B9: the window of the rule set and the brands: the ticks are the mechanics of the set; one off = the hero has no brands any more, the catalog keeps "
+        "it; +3 base slots is a number; undo brings back; 'Narrative' opens the same window", (True, False, True, 5, True))
+def _():
+    from wp.app import org_data
+    from wp.ui import rules_brands
+    s, w, _p = page()
+    d = rules_brands.open_window(w)
+    d.show()
+    if s.character.mechanics.mid != "ranniag":
+        s.set_editor_mode(True)
+        d.choose("ranniag")
+    on = d.ticks["switch:item_brand"].isChecked() and org_data.shown(s)
+    d.ticks["switch:item_brand"].setChecked(False)
+    off = org_data.shown(s)
+    s.undo()
+    back = org_data.shown(s)
+    d.reload()
+    d.numbers["base_slots"].setValue(5)
+    n = next(e.value for e in s.character.mechanics.effects if e.target == "base_slots")
+    w.blocks["tabs"].select("narrative")
+    nsk.settle(1)
+    again = w.blocks["tabs"].tab_page("narrative").open_brands()
+    return on, off, back, n, isinstance(again, rules_brands.RulesBrands)
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

@@ -123,12 +123,13 @@ def _rules_menu(win, bar):
     The titles are the owner's data; an empty list hides the menu. The buttons of the tabs keep working."""
     m = win.menus["rules"] = bar.addMenu("")
     m.setToolTipsVisible(True)
+    _act(win, m, "rules_brands", lambda: __import__("wp.ui.rules_brands", fromlist=["x"]).open_window(win))          # package 102, B9
+    m.addSeparator()
     links = rl.load()
     for i, link in enumerate(links):
         a = _act(win, m, RULE + str(i), lambda _=False, u=link.url: rlu.open_url(u))
         a.setText(link.title.replace("&", "&&"))
         a.setProperty(rlu.URL, link.url)
-    m.menuAction().setVisible(bool(links))
 
 
 def _sample(session, tid):
@@ -193,7 +194,7 @@ def retranslate(win, tr):
         win.actions["screen." + screen].setChecked(sp.shown(win) == screen)
     for key in ("new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor", "setup",
                 "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices",
-                "statuses", "character_sheet", "next_creature", "second_strip", "designs", "design_load", "lite", "about", "program_folder"):
+                "statuses", "character_sheet", "next_creature", "second_strip", "designs", "design_load", "rules_brands", "lite", "about", "program_folder"):
         win.actions[key].setText(tr("menu." + key))
     lang = win.session.setting("language")
     for lg in LANGS:

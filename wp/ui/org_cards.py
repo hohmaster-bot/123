@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QCheckBox, QFrame, QHBoxLayout, QLabel, QMenu, QP
 from wp.app import org_data
 from wp.app.org_data import COLORS, FORMS
 from wp.app import ui_data
+from wp.model import organisations as og
 from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
@@ -82,11 +83,18 @@ class OrgCards(QScrollArea):
             buttons["shop"].setToolTip(org.link)
             buttons["shop"].clicked.connect(lambda _=False, link=org.link: _open(link))
             head.addWidget(buttons["shop"])
+        eid = org.source[len(org_data.CATALOG):] if str(org.source).startswith(org_data.CATALOG) else ""
+        if eid:                            # package 102, B9: who changes the brand changes its mechanic
+            buttons["change"] = QPushButton(tr("org.change"))
+            buttons["change"].setToolTip(tr("org.change_tip"))
+            buttons["change"].clicked.connect(lambda _=False, e=eid: self.change(e))
+            head.addWidget(buttons["change"])
         buttons["remove"] = cp.by_key(QPushButton(tr("org.remove")), "delete")
         buttons["remove"].clicked.connect(lambda _=False, oid=org.oid: self.page.run("remove_org", oid=oid))
         head.addWidget(buttons["remove"])
         lay.addLayout(head)
         self.heads[org.oid] = state
+        lay.addWidget(_label(tr("org.brand_worn", name=org.name, n=sum(1 for _i, o in og.marked(s.character) if o.oid == org.oid)), "muted"))
         if org.text:
             lay.addWidget(_label("%s: %s" % (tr("org.always"), org.text)))
         works = org_data.works(s, org)
@@ -109,6 +117,15 @@ class OrgCards(QScrollArea):
                 row.addWidget(press)
             lay.addLayout(row)
         return box
+
+    def change(self, eid):
+        from wp.ui.create_dialog import edit_own
+        from wp.app import own_things
+        win, s = self.page.block.win, self.page.block.win.session
+        if not getattr(s, "editor_mode", False) and not own_things.is_own(s, org_data.KIND, eid):
+            win.message(win.tr("org.change_locked"))
+            return None
+        return edit_own(win, org_data.KIND, eid)
 
     def stamp_menu(self, tr, org, toks, side, parent):
         menu = QMenu(parent)

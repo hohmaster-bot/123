@@ -23,8 +23,8 @@ COLUMNS = {
     "armor_shields": ("name", "category", "ac", "max_dex", "skill", "penalty", "does", "weight", "price"),
     "items": ("name", "slot", "does", "weight", "price"),
     "spells": ("name", "circle", "classes", "mana", "time", "price"),
-    "feats": ("name", "price", "text"), "race_abilities": ("name", "price", "text"),
-    "class_abilities": ("name", "price", "mark", "text"), "trainings": ("name", "price", "text"),
+    "feats": ("name", "price", "text"), "race_abilities": ("race", "name", "price", "text"),
+    "class_abilities": ("name", "from_level", "price", "mark", "text"), "trainings": ("name", "price", "text"),
     "weapon_groups": ("name", "scale", "difficulty", "does"),
     "": ("name", "type", "price"),
 }
@@ -127,10 +127,15 @@ def cell(ctx, row, col):
     e, tr = row.entry, ctx.tr
     if col == "name":
         race = e.get("race") if row.kind == "race_abilities" else None
-        if race:
-            label = ui_data.race_labels(ctx.s).get(race, race)
-            return cell_of(tr("tabs_page.catalogs.of_race", name=race_words.short(row.name, label), race=label))
+        if race:                       # the race stands in its own column (package 102, B3)
+            return cell_of(race_words.short(row.name, ui_data.race_labels(ctx.s).get(race, race)))
         return cell_of(row.name)
+    if col == "race":
+        from wp.app import catalog_groups as cg
+        return cell_of(cg.race_of(ctx, e))
+    if col == "from_level":
+        from wp.app import catalog_groups as cg
+        return number(cg.level_of(e))
     if col == "type":
         return cell_of(tr("tabs_page.catalog_kind." + row.kind))
     if col == "price":
@@ -187,7 +192,7 @@ def cell(ctx, row, col):
     if col == "mark":                  # package 87A2: what the program does with a class ability
         return cell_of(tr("does." + e["does"]) if e.get("does") else "")
     if col == "text":
-        return short(e.get("desc") or e.get("text") or e.get("description") or "")
+        return short(e.get("desc") or race_words.text_of(e))
     if col == "scale":
         return number(e.get("scale"))
     if col == "difficulty":
@@ -242,13 +247,27 @@ def grouped(ctx, rows):
     return [(g, names.get(g, g) if g != NO_GROUP else ctx.tr("catalog_col.no_group"), out[g]) for g in order]
 
 
+BY_CHOICE = ("race_abilities", "class_abilities")
+
+
+def by_choice(ctx, rows):
+    """[(group id, "Wizard > School of magic", rows)] (package 102, B3): by race / by class and choice, the common ones of a class first; inside
+    by the level they come at."""
+    from wp.app import catalog_groups as cg
+    out = {}
+    for r in rows:
+        gid, name = cg.group_of(ctx, r)
+        out.setdefault((name.partition(" \u203a ")[0].casefold(), name.endswith(ctx.tr("ns.cat.common_group")) is False, name.casefold(), gid, name), []).append(r)
+    return [(k[-2], k[-1], sorted(out[k], key=lambda r: cg.level_of(r.entry) or 0) if rows[0].kind == "class_abilities" else out[k]) for k in sorted(out)]
+
+
 def arranged(ctx, kind, rows, cells, cols, sort, folded=()):
     """[(row, None) or (None, (group id, group name, size, folded))] - what the table shows, top to bottom."""
     rows = ordered(kind, rows, cells, cols, sort)
-    if kind != "weapons":
+    if kind not in ("weapons",) + BY_CHOICE:
         return [(r, None) for r in rows]
     out = []
-    for gid, name, members in grouped(ctx, rows):
+    for gid, name, members in grouped(ctx, rows) if kind == "weapons" else by_choice(ctx, rows):
         shut = gid in folded
         out.append((None, (gid, name, len(members), shut)))
         if not shut:

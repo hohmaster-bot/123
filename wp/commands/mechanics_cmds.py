@@ -51,6 +51,23 @@ def warned(before, after):
 
 
 @command
+def set_mechanic(ch, target="", on=None, value=None, entry=None):
+    """Package 102, B9 [OWNER]: one mechanic of the rule set of the hero switched off or on, or its number ("+3 base slots"). entry = the catalog
+    entry of the rule set: what can be switched is what it carries; the hero's own copy changes, no other hero and no catalog."""
+    known = {e.target: e for e in (convert.effect(x) for x in dict(entry or {}).get("effects", ()))}
+    now = next((e for e in ch.mechanics.effects if e.target == target), None)
+    if target not in known and now is None:
+        raise CommandError("the rule set has no %r" % (target,), "not_found", values=("mechanics", target))
+    rest = tuple(e for e in ch.mechanics.effects if e.target != target)
+    mine = now or known[target]
+    if value is not None:
+        mine = replace(mine, value=int(value))
+    keep = now is not None if on is None else bool(on)
+    new = replace(ch, mechanics=replace(ch.mechanics, effects=rest + ((mine,) if keep or value is not None else ())))
+    return commit(new, "set_mechanic", "%s %s" % (target, "on" if keep else "off"), {"target": target, "on": keep, "value": value})
+
+
+@command
 def set_slots(ch, circle=0, value=0):
     if rs.slots_forbidden(ch):
         raise CommandError("the rule set %s forbids slots" % ch.mechanics.mid, "slots_forbidden",

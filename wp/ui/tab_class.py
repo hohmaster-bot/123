@@ -85,6 +85,17 @@ def max_circle_line(tr, magic):
     return tr("class_tab.number", label=tr("class_tab.n.max_circle"), value=magic["max_circle"], source=source)
 
 
+def from_levels(table):
+    """The level each circle 1..9 comes at (0 = never) of a table "the highest circle of every level"."""
+    table = tuple(int(x) for x in table)
+    return tuple(next((i for i, top in enumerate(table, 1) if top >= n), 0) for n in range(1, TOP_CIRCLE + 1))
+
+
+def circle_table(levels):
+    """The way back: the highest circle of the levels 1..20."""
+    return [max([n for n, at in enumerate(levels, 1) if at and at <= level], default=0) for level in range(1, LEVELS + 1)]
+
+
 class ClassMagicDialog(SizedDialog, QDialog):
     """Package 54 (owner: "bez kataloga nastroit' sebe togo zhe otstupnika (stavit', naprimer, manu vruchnuyu i vybrat'
     progressiyu krugov)"): the circle progression (the class tables / own: a level -> circle table the player fills)
@@ -120,15 +131,16 @@ class ClassMagicDialog(SizedDialog, QDialog):
         form.addRow(tr("class_tab.magic.mana"), self.mana)
         lay.addLayout(form)
         lay.addWidget(QLabel(tr("class_tab.magic.table")))
-        grid = QGridLayout()
+        grid = QGridLayout()               # package 102, B8: a row for each circle, "Circle 2 from level [3]", instead of twenty numbers
+        grid.setColumnStretch(2, 1)
         self.levels = []
-        table = tuple(magic["table"])
-        for lvl in range(1, LEVELS + 1):
+        for n, level in enumerate(from_levels(magic["table"]), 1):
             box = QSpinBox()
-            box.setRange(0, TOP_CIRCLE)
-            box.setPrefix(tr("class_tab.magic.level", n=lvl))
-            box.setValue(int(table[min(lvl, len(table)) - 1]) if table else 0)
-            grid.addWidget(box, (lvl - 1) // TABLE_COLS, (lvl - 1) % TABLE_COLS)
+            box.setRange(0, LEVELS)
+            box.setSpecialValueText(tr("class_tab.magic.never"))
+            box.setValue(level)
+            grid.addWidget(QLabel(tr("class_tab.magic.circle_from", n=n)), n - 1, 0)
+            grid.addWidget(box, n - 1, 1)
             self.levels.append(box)
         lay.addLayout(grid)
         self.progression.currentIndexChanged.connect(lambda _i: self._enable())
@@ -150,7 +162,7 @@ class ClassMagicDialog(SizedDialog, QDialog):
     def params(self):
         p = {"progression": self.progression.currentData(), "mana_mode": self.mana_mode.currentData()}
         if p["progression"] == self.magic["own"]:
-            p["circle_table"] = [b.value() for b in self.levels]
+            p["circle_table"] = circle_table([b.value() for b in self.levels])
         if p["mana_mode"] == self.magic["manual_mode"]:
             p["mana"] = self.mana.value()
         if p["mana_mode"] == self.magic["progression_mode"]:

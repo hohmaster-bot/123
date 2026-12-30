@@ -23,15 +23,17 @@ from wp.ui.ns_catalog_card import EntryCard
 from wp.ui.tab_catalogs import CatalogsPage
 
 ORDER = ("", "weapons", "armor_shields", "items", "spells", "feats", "skills", "weapon_groups", "trainings", "statuses", "summon_templates",
-         ui_data.PACKS, "race_abilities", "class_abilities", "classes", "drive_types", "mechanics", "organizations", "damage_types", "doll_slots", "templates")
+         ui_data.PACKS, "race_abilities", "class_abilities", "classes", "mechanics", "organizations", "damage_types", "doll_slots", "templates")
 LEFT_W, CARD_W, LEAST_H = 222, 336, 520      # px at 100 %
 STRIP_MOST = 12                        # a filter of more values is a button with a list
 GRID3, NINE = 3, 9
+NOT_SHOWN = ("drive_types",)           # package 102, B7: the data stay, the tab goes
+ABOUT = ("mechanics", "organizations", "templates")          # one grey line on top: what it is and when it is needed
 SPELLS, STATUSES = "spells", "statuses"
 FIRST_VIEW = {"items": "thing", "armor_shields": "armor", "feats": "feat", "statuses": "buff", "weapon_groups": "group"}   # the others stand in the form
-WIDTHS = {"circle": 56, "dist": 72, "price": 76, "type": 130, "weight": 56, "hands": 48, "crit": 84, "damage": 96, "level": 124, "ac": 48, "max_dex": 72,
+WIDTHS = {"race": 140, "from_level": 84, "who": 150, "at": 120, "circle": 56, "dist": 72, "price": 76, "type": 130, "weight": 56, "hands": 48, "crit": 84, "damage": 96, "level": 124, "ac": 48, "max_dex": 72,
           "skill": 72, "penalty": 90, "category": 84, "slot": 110, "mark": 96, "scale": 72, "difficulty": 84, "mana": 56, "time": 110}
-RIGHT = ("circle", "dist", "price", "weight", "hands", "ac", "max_dex", "skill", "scale", "difficulty", "mana")
+RIGHT = ("from_level", "circle", "dist", "price", "weight", "hands", "ac", "max_dex", "skill", "scale", "difficulty", "mana")
 
 
 class Choice(QWidget):
@@ -124,6 +126,9 @@ class NewCatalog(CatalogsPage):
         out.addWidget(self.nothing_text, 1)
         out.addWidget(self.reset_button)
         self.nothing.hide()
+        self.about_kind = nk.label("", "word")
+        self.about_kind.setWordWrap(True)
+        middle.addWidget(self.about_kind)
         middle.addWidget(self.nothing)
         middle.addWidget(self.table, 1)
         body.addLayout(middle, 1)
@@ -175,7 +180,7 @@ class NewCatalog(CatalogsPage):
         return ui_data.PACKS if self.packs_tab() else self.kind.currentData() or ""
 
     def _kinds(self, tr, s):
-        every = [""] + [k for k in ui_data.catalog_kinds() if ui_data.kind_shown(s, k)]
+        every = [""] + [k for k in ui_data.catalog_kinds() if ui_data.kind_shown(s, k) and k not in NOT_SHOWN]
         wanted = [k for k in ORDER if k in every] + [k for k in every if k not in ORDER]
         if list(self.kind_buttons) != wanted:
             nk.clear(self.kinds_row)
@@ -383,6 +388,8 @@ class NewCatalog(CatalogsPage):
         self._kinds(tr, s)
         self._left(tr, s)
         at = self.table.verticalScrollBar().value()
+        self.about_kind.setVisible(self.kind_now() in ABOUT)
+        self.about_kind.setText(tr("ns.cat.about." + self.kind_now()) if self.kind_now() in ABOUT else "")
         self._list(tr, s)
         self._none_words(tr)
         self._reselect()

@@ -259,7 +259,7 @@ class NewNarrative(HeroRows, NarrativePage):
             things = [q for q in self.quests if not q.done] if kind == "quest" else getattr(ch, COLLECTION[kind])
             if self.head(tr, s, kind, tr("tabs_page.narrative.kind." + kind), len(things), tr("ns.story.add." + kind), lambda k=kind: self.add(k)):
                 getattr(self, "show_" + kind)(tr, things)
-        if org_data.shown(s) and self.head(tr, s, ORGS, tr("ns.life.brands"), len(ch.organisations), tr("ns.story.open"), lambda: self.brands(True)):
+        if org_data.shown(s) and self.head(tr, s, ORGS, tr("ns.life.brands"), len(ch.organisations), tr("ns.story.open"), self.open_brands):
             for o in ch.organisations:
                 self.pair(o.name, org_data.state_text(s, tr, o))
 
@@ -420,6 +420,11 @@ class NewNarrative(HeroRows, NarrativePage):
         card = nc.show(self.block.win, fill, self.kept["head:" + kind]["add"])
         card.fields["name"].setFocus(Qt.OtherFocusReason)
         return card
+
+    def open_brands(self):
+        """Package 102, B9: the same window as "Rule set and brands" of the menu "Rules"."""
+        from wp.ui.rules_brands import open_window
+        return open_window(self.block.win)
 
     def brands(self, on):
         """The page of the organisations in the place of the list, and back."""

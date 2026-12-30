@@ -4,6 +4,7 @@ import re
 from typing import Any, NamedTuple, Tuple
 
 from wp.app import catalog_columns as cc
+from wp.app import catalog_groups as cg
 from wp.app import catalog_spells as cs
 from wp.app import does
 from wp.app import spell_data as sd
@@ -112,6 +113,8 @@ def gives(ctx, row):
 
 def original(row):
     e = row.entry
+    if row.kind == "classes":
+        return cg.class_text(e)
     if row.kind == "statuses" and status_names.spell(e) and status_names.what(e):
         return ""                      # "a status of the spell Bless" says nothing (package 102, B5)
     return str(e.get("description") or e.get("desc") or e.get("text") or "").strip()
@@ -176,14 +179,15 @@ def plain(ctx, kind, rows, seeking, folded, sort):
 
 
 def packs(ctx, rows):
-    tr, cols, out, last = ctx.tr, ("name", "entries"), [], None
+    """For whom, the level, what is inside by name (package 102, B4), under the kinds of the sets."""
+    tr, cols, out, last = ctx.tr, ("name", "who", "at", "inside"), [], None
     for r in sorted(rows, key=lambda r: (str(r.entry.get("pack_kind", "")), r.name, r.id)):
         kind = str(r.entry.get("pack_kind", ""))
         if kind != last:
             out.append(_head("pack:" + kind, tr("tabs_page.catalogs.pack_kind." + kind), False, len(cols)))
             last = kind
-        n, cost = ui_data.pack_info(ctx.s, r.id)
-        out.append(Line(r, (Said(r.name), Said(tr("tabs_page.catalogs.pack_entries", n=n, price=cost)))))
+        who, level, inside = cg.pack(ctx, r.entry)
+        out.append(Line(r, (Said(r.name), Said(who), Said(level), Said(inside, "", inside))))
     return cols, out
 
 
@@ -217,6 +221,8 @@ def numbers(ctx, row):
         out = [(tr("ns.cat.dist"), sdi.shown(tr, ctx.s, e)), (tr("ns.cat.duration"), lasts(tr, ctx.ch, e.get("duration"))), (tr("ns.cat.time"), cast_time(tr, e.get("casting_time"))),
                (tr("ns.cat.save"), tr("ns.cat.no_save") if save is None else save or str(e.get("save") or ""))]
         return tuple(x for x in out if x[1])
+    if row.kind == "classes":              # package 102, B6: the same template for every class
+        return cg.class_card(ctx, row.entry)
     if row.kind in COMPARED:
         return tuple((w, v) for _c, w, v in compared(ctx, row) if v)
     out = [(tr("catalog_col." + c), cc.cell(ctx, row, c).text) for c in cc.COLUMNS.get(row.kind, ()) if c not in ("name", "price", "does", "text", "classes")]

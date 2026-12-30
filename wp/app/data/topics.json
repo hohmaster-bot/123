@@ -208,6 +208,9 @@
    "trainings",
    "log"
   ],
+  "set_mechanic": [
+   "all"
+  ],
   "add_race_language": [
    "resources",
    "maneuvers",

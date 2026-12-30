@@ -1,0 +1,1102 @@
+{
+"koldun_spellcasting": [
+"",
+1
+],
+"koldun_discard_materials": [
+"",
+1
+],
+"koldun_mana_regen": [
+"",
+1
+],
+"koldun_direct_contact": [
+"",
+2
+],
+"koldun_eastern_blood": [
+"Восточный колдун",
+1
+],
+"koldun_eastern_dispel": [
+"Восточный колдун",
+1
+],
+"koldun_eastern_regen": [
+"Восточный колдун",
+1
+],
+"koldun_eastern_no_contact": [
+"Восточный колдун",
+1
+],
+"koldun_eastern_storm": [
+"Восточный колдун",
+4
+],
+"koldun_tauma_shield": [
+"Подход",
+1
+],
+"koldun_tauma_barrier": [
+"Подход",
+1
+],
+"koldun_exo_charge": [
+"Подход",
+1
+],
+"koldun_exo_echo": [
+"Подход",
+1
+],
+"koldun_cerano_front": [
+"Подход",
+1
+],
+"koldun_cerano_cloud": [
+"Подход",
+1
+],
+"koldun_pyro_spark": [
+"Подход",
+1
+],
+"koldun_pyro_passion": [
+"Подход",
+1
+],
+"koldun_geo_armor": [
+"Подход",
+1
+],
+"koldun_geo_sand": [
+"Подход",
+1
+],
+"koldun_hydro_waves": [
+"Подход",
+1
+],
+"koldun_hydro_fountain": [
+"Подход",
+1
+],
+"koldun_thanato_harvest": [
+"Подход",
+1
+],
+"koldun_thanato_idol": [
+"Подход",
+1
+],
+"koldun_sacro_tears": [
+"Подход",
+1
+],
+"koldun_sacro_sacrifice": [
+"Подход",
+1
+],
+"koldun_eldri_hate": [
+"Подход",
+1
+],
+"koldun_eldri_beast": [
+"Подход",
+1
+],
+"volsh_language": [
+"",
+1
+],
+"volsh_spellcasting": [
+"",
+1
+],
+"volsh_bond_weapon": [
+"Связь с предметом",
+1
+],
+"volsh_bond_weapon_1": [
+"Связь с предметом",
+1
+],
+"volsh_bond_weapon_2": [
+"Связь с предметом",
+1
+],
+"volsh_bond_weapon_3": [
+"Связь с предметом",
+1
+],
+"volsh_bond_book": [
+"Связь с предметом",
+1
+],
+"volsh_bond_book_1": [
+"Связь с предметом",
+1
+],
+"volsh_bond_book_2": [
+"Связь с предметом",
+1
+],
+"volsh_bond_book_3": [
+"Связь с предметом",
+1
+],
+"volsh_bond_jewelry": [
+"Связь с предметом",
+1
+],
+"volsh_bond_jewelry_1": [
+"Связь с предметом",
+1
+],
+"volsh_bond_jewelry_2": [
+"Связь с предметом",
+1
+],
+"volsh_bond_jewelry_3": [
+"Связь с предметом",
+1
+],
+"volsh_bond_staff": [
+"Связь с предметом",
+1
+],
+"volsh_bond_staff_1": [
+"Связь с предметом",
+1
+],
+"volsh_bond_staff_2": [
+"Связь с предметом",
+1
+],
+"volsh_bond_staff_3": [
+"Связь с предметом",
+1
+],
+"volsh_bond_armor": [
+"Связь с предметом",
+1
+],
+"volsh_bond_armor_1": [
+"Связь с предметом",
+1
+],
+"volsh_bond_armor_2": [
+"Связь с предметом",
+1
+],
+"volsh_bond_armor_3": [
+"Связь с предметом",
+1
+],
+"volsh_familiar": [
+"Связь с существом",
+1
+],
+"volsh_familiar_1": [
+"Связь с существом",
+1
+],
+"volsh_familiar_2": [
+"Связь с существом",
+1
+],
+"volsh_familiar_3": [
+"Связь с существом",
+1
+],
+"volsh_muse": [
+"Связь с существом",
+1
+],
+"volsh_muse_1": [
+"Связь с существом",
+1
+],
+"volsh_muse_2": [
+"Связь с существом",
+1
+],
+"volsh_muse_3": [
+"Связь с существом",
+1
+],
+"volsh_avatar": [
+"Связь с существом",
+1
+],
+"volsh_avatar_1": [
+"Связь с существом",
+1
+],
+"volsh_avatar_2": [
+"Связь с существом",
+1
+],
+"volsh_avatar_3": [
+"Связь с существом",
+1
+],
+"volsh_school_abjuration": [
+"Магическая школа",
+1
+],
+"volsh_school_abjuration_1": [
+"Магическая школа",
+1
+],
+"volsh_school_abjuration_2": [
+"Магическая школа",
+1
+],
+"volsh_school_conjuration": [
+"Магическая школа",
+1
+],
+"volsh_school_conjuration_1": [
+"Магическая школа",
+1
+],
+"volsh_school_conjuration_2": [
+"Магическая школа",
+1
+],
+"volsh_school_conjuration_3": [
+"Магическая школа",
+1
+],
+"volsh_school_divination": [
+"Магическая школа",
+1
+],
+"volsh_school_divination_1": [
+"Магическая школа",
+1
+],
+"volsh_school_divination_2": [
+"Магическая школа",
+1
+],
+"volsh_school_enchantment": [
+"Магическая школа",
+1
+],
+"volsh_school_enchantment_1": [
+"Магическая школа",
+1
+],
+"volsh_school_enchantment_2": [
+"Магическая школа",
+1
+],
+"volsh_school_evocation": [
+"Магическая школа",
+1
+],
+"volsh_school_evocation_1": [
+"Магическая школа",
+1
+],
+"volsh_school_evocation_2": [
+"Магическая школа",
+1
+],
+"volsh_school_illusion": [
+"Магическая школа",
+1
+],
+"volsh_school_illusion_1": [
+"Магическая школа",
+1
+],
+"volsh_school_illusion_2": [
+"Магическая школа",
+1
+],
+"volsh_school_necromancy": [
+"Магическая школа",
+1
+],
+"volsh_school_necromancy_1": [
+"Магическая школа",
+1
+],
+"volsh_school_necromancy_2": [
+"Магическая школа",
+1
+],
+"volsh_school_necromancy_3": [
+"Магическая школа",
+1
+],
+"volsh_school_transmutation": [
+"Магическая школа",
+1
+],
+"volsh_school_transmutation_1": [
+"Магическая школа",
+1
+],
+"volsh_school_transmutation_2": [
+"Магическая школа",
+1
+],
+"volsh_prof_spells": [
+"",
+null
+],
+"volsh_prof_science": [
+"",
+null
+],
+"volsh_prof_field_control": [
+"",
+null
+],
+"volsh_tower": [
+"",
+null
+],
+"otst_spellcasting": [
+"",
+1
+],
+"otst_unstable": [
+"",
+1
+],
+"otst_destab": [
+"Магические секреты",
+1
+],
+"otst_assault": [
+"Магические секреты",
+1
+],
+"otst_simplify": [
+"Магические секреты",
+1
+],
+"otst_precision": [
+"Магические секреты",
+1
+],
+"otst_contact": [
+"Магические секреты",
+1
+],
+"otst_concentration": [
+"Магические секреты",
+1
+],
+"otst_familiar": [
+"Магические секреты",
+1
+],
+"otst_unstable_strike": [
+"Магические секреты",
+1
+],
+"otst_bile": [
+"Магические секреты",
+1
+],
+"otst_silent": [
+"Магические секреты",
+1
+],
+"otst_learn_magic": [
+"Магические секреты",
+1
+],
+"otst_shield": [
+"Магические секреты",
+1
+],
+"otst_barrier": [
+"Магические секреты",
+1
+],
+"otst_calm": [
+"Магические секреты",
+1
+],
+"otst_negation": [
+"Магические секреты",
+1
+],
+"otst_torn_nerves": [
+"Магические секреты",
+1
+],
+"otst_zone": [
+"Магические секреты",
+1
+],
+"otst_chaotic": [
+"Магические секреты",
+1
+],
+"otst_crushing": [
+"Магические секреты",
+1
+],
+"otst_veil": [
+"Магические секреты",
+1
+],
+"otst_collision": [
+"Магические секреты",
+1
+],
+"otst_intercept": [
+"Магические секреты",
+1
+],
+"otst_steal": [
+"Магические секреты",
+1
+],
+"otst_school_ward": [
+"Магические секреты",
+1
+],
+"otst_filter": [
+"Магические секреты",
+1
+],
+"otst_improvisation": [
+"Магические секреты",
+6
+],
+"otst_hybrid_shield": [
+"Магические секреты",
+1
+],
+"otst_fake": [
+"Магические секреты",
+1
+],
+"otst_sonic": [
+"Магические секреты",
+1
+],
+"otst_ignite": [
+"Магические секреты",
+1
+],
+"otst_force": [
+"Магические секреты",
+1
+],
+"otst_acid_line": [
+"Магические секреты",
+1
+],
+"otst_ice_cone": [
+"Магические секреты",
+1
+],
+"otst_arc": [
+"Магические секреты",
+1
+],
+"otst_purity": [
+"Магические секреты",
+1
+],
+"otst_charm": [
+"Магические секреты",
+1
+],
+"otst_discord": [
+"Магические секреты",
+1
+],
+"otst_first_aid": [
+"Магические секреты",
+1
+],
+"otst_learn_magic_adv": [
+"Магические секреты",
+6
+],
+"otst_entangle_attack": [
+"Магические секреты",
+6
+],
+"otst_simplify_adv": [
+"Магические секреты",
+6
+],
+"mekh_fuel": [
+"",
+1
+],
+"mekh_exo": [
+"Экзоскелет",
+1
+],
+"mekh_exo_engine": [
+"Экзоскелет",
+1
+],
+"mekh_exo_water": [
+"Экзоскелет",
+1
+],
+"mekh_exo_aqualung": [
+"Экзоскелет",
+1
+],
+"mekh_exo_armor": [
+"Экзоскелет",
+1
+],
+"mekh_exo_shield": [
+"Экзоскелет",
+1
+],
+"mekh_exo_element": [
+"Экзоскелет",
+1
+],
+"mekh_exo_spikes": [
+"Экзоскелет",
+1
+],
+"mekh_exo_dark": [
+"Экзоскелет",
+1
+],
+"mekh_exo_melee": [
+"Экзоскелет",
+1
+],
+"mekh_exo_precise": [
+"Экзоскелет",
+1
+],
+"mekh_exo_weapon": [
+"Экзоскелет",
+1
+],
+"mekh_exo_pull": [
+"Экзоскелет",
+1
+],
+"mekh_exo_push": [
+"Экзоскелет",
+1
+],
+"mekh_exo_economy": [
+"Экзоскелет",
+1
+],
+"mekh_exo_platform": [
+"Экзоскелет",
+1
+],
+"mekh_exo_rockets": [
+"Экзоскелет",
+1
+],
+"mekh_exo_physical": [
+"Экзоскелет",
+1
+],
+"mekh_exo_fort": [
+"Экзоскелет",
+1
+],
+"mekh_exo_balance": [
+"Экзоскелет",
+1
+],
+"mekh_exo_solid": [
+"Экзоскелет",
+1
+],
+"mekh_exo_chameleon": [
+"Экзоскелет",
+1
+],
+"mekh_exo_climb": [
+"Экзоскелет",
+1
+],
+"mekh_exo_bolt": [
+"Экзоскелет",
+1
+],
+"mekh_exo_charge": [
+"Экзоскелет",
+1
+],
+"mekh_exo_overheat": [
+"Экзоскелет",
+1
+],
+"mekh_exo_evasion": [
+"Экзоскелет",
+1
+],
+"mekh_exo_stalwart": [
+"Экзоскелет",
+1
+],
+"mekh_exo_science": [
+"Экзоскелет",
+1
+],
+"mekh_exo_barrier": [
+"Экзоскелет",
+1
+],
+"mekh_exo_drill": [
+"Экзоскелет",
+1
+],
+"mekh_exo_radar": [
+"Экзоскелет",
+1
+],
+"mekh_exo_tough": [
+"Экзоскелет",
+1
+],
+"mekh_exo_antigrav": [
+"Экзоскелет",
+1
+],
+"mekh_exo_hyper": [
+"Экзоскелет",
+1
+],
+"mekh_exo_reach": [
+"Экзоскелет",
+1
+],
+"mekh_exo_immune": [
+"Экзоскелет",
+1
+],
+"mekh_exo_evasion2": [
+"Экзоскелет",
+1
+],
+"mekh_exo_huge": [
+"Экзоскелет",
+1
+],
+"mekh_arms": [
+"Дополнительные руки",
+1
+],
+"mekh_arms_ranged": [
+"Дополнительные руки",
+1
+],
+"mekh_arms_melee": [
+"Дополнительные руки",
+1
+],
+"mekh_arms_throw": [
+"Дополнительные руки",
+1
+],
+"mekh_arms_guard": [
+"Дополнительные руки",
+1
+],
+"mekh_arms_steady": [
+"Дополнительные руки",
+1
+],
+"mekh_personal": [
+"Персональные дроны",
+1
+],
+"mekh_personal_medic": [
+"Персональные дроны",
+1
+],
+"mekh_personal_intercept": [
+"Персональные дроны",
+1
+],
+"mekh_personal_steam": [
+"Персональные дроны",
+1
+],
+"mekh_personal_analytic": [
+"Персональные дроны",
+1
+],
+"mekh_personal_stim": [
+"Персональные дроны",
+1
+],
+"mekh_personal_repair": [
+"Персональные дроны",
+1
+],
+"mekh_alpha": [
+"Альфа",
+1
+],
+"mekh_alpha_skilled": [
+"Альфа",
+1
+],
+"mekh_alpha_smart": [
+"Альфа",
+1
+],
+"mekh_alpha_combat": [
+"Альфа",
+1
+],
+"mekh_alpha_fast": [
+"Альфа",
+1
+],
+"mekh_alpha_stealth": [
+"Альфа",
+1
+],
+"mekh_alpha_repair": [
+"Альфа",
+1
+],
+"mekh_alpha_made": [
+"Альфа",
+1
+],
+"mekh_alpha_tuned": [
+"Альфа",
+1
+],
+"mekh_alpha_auto": [
+"Альфа",
+1
+],
+"mekh_mine": [
+"Кукла сдерживания",
+1
+],
+"mekh_mine_loaded": [
+"Кукла сдерживания",
+1
+],
+"mekh_mine_custom": [
+"Кукла сдерживания",
+1
+],
+"mekh_mine_strong": [
+"Кукла сдерживания",
+1
+],
+"mekh_mine_mobile": [
+"Кукла сдерживания",
+1
+],
+"mekh_mine_sticky": [
+"Кукла сдерживания",
+1
+],
+"mekh_mine_tough": [
+"Кукла сдерживания",
+1
+],
+"mekh_scout": [
+"Дроны разведки",
+1
+],
+"mekh_scout_mind": [
+"Дроны разведки",
+1
+],
+"mekh_scout_fast": [
+"Дроны разведки",
+1
+],
+"mekh_scout_fly": [
+"Дроны разведки",
+1
+],
+"mekh_scout_swim": [
+"Дроны разведки",
+1
+],
+"mekh_scout_mask": [
+"Дроны разведки",
+1
+],
+"mekh_scout_drill": [
+"Дроны разведки",
+1
+],
+"mekh_scout_scan": [
+"Дроны разведки",
+1
+],
+"mekh_art": [
+"Артиллерийские дроны",
+1
+],
+"mekh_art_fire": [
+"Артиллерийские дроны",
+1
+],
+"mekh_art_lightning": [
+"Артиллерийские дроны",
+1
+],
+"mekh_art_sound": [
+"Артиллерийские дроны",
+1
+],
+"mekh_art_cold": [
+"Артиллерийские дроны",
+1
+],
+"mekh_art_acid": [
+"Артиллерийские дроны",
+1
+],
+"mekh_art_precise": [
+"Артиллерийские дроны",
+1
+],
+"mekh_art_strong": [
+"Артиллерийские дроны",
+1
+],
+"mekh_art_heavy": [
+"Артиллерийские дроны",
+1
+],
+"mekh_art_far": [
+"Артиллерийские дроны",
+1
+],
+"mekh_doll": [
+"Боевая кукла",
+1
+],
+"mekh_doll_haste": [
+"Боевая кукла",
+1
+],
+"mekh_doll_strong": [
+"Боевая кукла",
+1
+],
+"mekh_doll_control": [
+"Боевая кукла",
+1
+],
+"mekh_doll_big": [
+"Боевая кукла",
+1
+],
+"mekh_swarm": [
+"Рой",
+1
+],
+"mekh_swarm_better": [
+"Рой",
+1
+],
+"mekh_swarm_nasty": [
+"Рой",
+1
+],
+"mekh_swarm_flash": [
+"Рой",
+1
+],
+"mekh_swarm_big": [
+"Рой",
+1
+],
+"mekh_fpv": [
+"FPV-дрон",
+1
+],
+"mekh_fpv_fast": [
+"FPV-дрон",
+1
+],
+"mekh_fpv_weak": [
+"FPV-дрон",
+1
+],
+"mekh_fpv_loaded": [
+"FPV-дрон",
+1
+],
+"mekh_fpv_guard": [
+"FPV-дрон",
+1
+],
+"mekh_master": [
+"Мастерство механика",
+1
+],
+"mekh_master_fix": [
+"Мастерство механика",
+1
+],
+"mekh_master_field": [
+"Мастерство механика",
+1
+],
+"mekh_master_expert": [
+"Мастерство механика",
+1
+],
+"mekh_master_craft": [
+"Мастерство механика",
+1
+],
+"mekh_master_hack": [
+"Мастерство механика",
+1
+],
+"mekh_factory": [
+"",
+null
+],
+"mekh_storage": [
+"",
+null
+],
+"reind_prof1": [
+"",
+null
+],
+"reind_prof2": [
+"",
+null
+],
+"reind_prof3": [
+"",
+null
+],
+"reind_prof4": [
+"",
+null
+],
+"reind_prof5": [
+"",
+null
+],
+"reind_prof6": [
+"",
+null
+],
+"reind_focus": [
+"",
+null
+],
+"reind_foe": [
+"",
+1
+],
+"reind_tracks": [
+"",
+1
+],
+"reind_bond": [
+"",
+1
+],
+"reind_empathy": [
+"",
+1
+],
+"reind_style_feat": [
+"Боевой стиль",
+2
+],
+"reind_style_mastery": [
+"Боевой стиль",
+2
+],
+"reind_style_friend": [
+"Боевой стиль",
+2
+],
+"reind_tireless": [
+"",
+3
+],
+"reind_land": [
+"",
+3
+],
+"reind_spells": [
+"",
+4
+],
+"reind_paths": [
+"",
+4
+],
+"reind_second_foe": [
+"",
+5
+],
+"skaut_pace": [
+"",
+1
+],
+"skaut_pressing": [
+"",
+1
+],
+"skaut_blood": [
+"",
+2
+],
+"skaut_inst_traps": [
+"Инстинкты",
+2
+],
+"skaut_inst_reflexes": [
+"Инстинкты",
+2
+],
+"skaut_inst_evasion": [
+"Инстинкты",
+2
+],
+"skaut_inst_sprint": [
+"Инстинкты",
+2
+],
+"skaut_inst_raid": [
+"Инстинкты",
+2
+],
+"skaut_inst_hunt": [
+"Инстинкты",
+2
+],
+"skaut_inst_tireless": [
+"Инстинкты",
+2
+],
+"skaut_haste": [
+"",
+3
+]
+}

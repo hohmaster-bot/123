@@ -37,7 +37,8 @@ def window(kind="spells", hero=None):
     pw.show()
     pw.resize(1366, 720)
     p = pw.page
-    p.chosen, p.compare, p.circle_now, p.school_now, p.class_set = {}, None, None, "", False
+    p.chosen, p.compare, p.circle_now, p.school_now, p.class_set = {k: {"module": mv.ALL} for k in p.kind_buttons}, None, None, "", False      # package 102, B1: of each kind
+    p.sought, p.sources_of, p.status_way = {}, {}, ""
     p.find.clear()
     mv.put(mv.mid_of(s), mv.ALL)
     p.open_kind(kind)
