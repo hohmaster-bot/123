@@ -150,6 +150,22 @@ how he uses it by editing the item («Не думаю что нужна стре
 - Automatic = the way with the highest level, a tie = the first one (assumption of the architect).
 - Bonuses come from the chosen way only; every group of the weapon keeps opening its maneuvers.
 
+## A weapon is learned inside one group [OWNER 30 Dec 2026, package 102]
+Owner words (05:08, 05:11): «Кулаки есть в стиле Mē liquescit. Значит я могу выучить ТЕ кулаки, драться ими по правилам стиля и не уметь по
+оружейной группе "Контактное". Так и посохом: был бы он в стиле, я учился бы драться в стиле, а не по оружейной группе».
+This is newer than "parents = the groups of the item" above (package 78) for everything bought from now on.
+- Three things can be learned, each inside ONE group or style, its only parent: my weapon by its name (scale 1: a grade 30, the basics 50), the bare
+  hand (scale 1), a KIND of weapon (scale 2: 60, 100; every thing made from that record or counted as it); or the whole group (scale 3: 90, 150).
+- It opens the level, the stances, the techniques, the counter and the lines of THAT group with THAT weapon and gives nothing in another group; both
+  can be learned, each is paid. Nodes: `named:<item>@<group>`, `named:fist@<group>`, `named:kind:<card>@<group>`.
+- The groups offered for a weapon: every group or style that contains it (its groups, «Считается как», the lists of the styles; for the fists every
+  record with `unarmed` and Contact). One group only: no question.
+- Inside one way the level = the best of its nodes (named, kind, group); the basics never add up. The attack goes by ONE way: «Использовать как»
+  names the ways with their levels, «Автоматически» = the way with the highest level. The -4 counts only for the way in use.
+- An older hero: a node `named:<item>` (all groups of the thing) and the old node of unarmed combat stay as they are, with their levels.
+- Tests (model/test_p102_ways, ui/test_p102_creation "clementine"): 150 training: fists in Mē liquescit, basics 50 -> level 4 there, Contact 0; staves
+  as a kind, basics 100 -> level 4, 0 left; the whole group later for 150 does not make 8.
+
 ## Choosing the bonuses [OWNER, package 78]
 - A free slot is chosen by the player in play (the grade was paid); a chosen one is changed or cleared only in the
   editor mode. Test: level 7, picks attack +1, crit +1, parry +1 -> attack +1, crit range one wider, parry +1; an expert

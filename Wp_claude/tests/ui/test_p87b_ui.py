@@ -91,11 +91,11 @@ def _():
     return have, not small
 
 
-@S.case("beside", "every button with a price has a gift in the same line", [])
+@S.case("beside", "every button with a price has a gift in the same line; in the training it stands in the card of the row (package 102, A8)", [])
 def _():
     _w, c = window("beside")
     bad = []
-    for sid in ("training", "things"):
+    for sid in ("things",):
         step(c, sid)
         for b in c.pages[c.step].findChildren(QPushButton):
             focus = str(b.property(cw.FOCUS) or "")
@@ -113,10 +113,13 @@ def _():
 
     def seen():
         page, ch = c.pages[c.step], c.session.character
-        return (ch.ability("str").base, ch.training, any(x.property("gift_mark") for x in page.findChildren(QLabel)),
+        return (ch.ability("str").base, ch.training, any(x.shown and x.head is not None for x in page.findChildren(gb.GiftList) if not x.isHidden()),
                 len(gifts.of_draft(c.session)))
-    click(c, next(b.property(cw.FOCUS) for b in gift_buttons(c.pages[c.step]) if b.parentWidget().findChildren(QLabel)[0].text()
-                  .startswith(_w.tr("stat.str"))))
+    lst = c.pages[c.step].list
+    lst.open_card("buy_ability").buttons["gift"].click()
+    kit.settle()
+    lst.choose_part("bought")
+    kit.settle()
     first = seen()
     click(c, "gifts")
     b = next(x for x in c.pages[c.step].findChildren(QPushButton) if str(x.property(cw.FOCUS)).startswith("gift_remove_"))

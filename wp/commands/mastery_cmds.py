@@ -19,6 +19,7 @@ from wp.model.character import AttackRecord, WeaponEntry
 EDITOR_ONLY = ("set_mastery", "remove_mastery")
 REMIND_PICK = "mastery.remind_pick"
 AUTO = ""
+KIND_SCALE = 2                         # a variety: twice the price of one named weapon (weapons.md)
 
 
 def needs_editor(ch, command_name, params):
@@ -54,6 +55,8 @@ def ensure_node(ch, wid, entry=None, parents=()):
     """The character with the node on the sheet (level 0 when it is new)."""
     if mst.node(ch, wid) is not None:
         return _add_parents(ch, parents)
+    if mst.way_group(wid):
+        return _way_node(ch, wid, entry, parents)
     if mst.is_named(wid):
         it = next((x for x in ch.items if x.iid == mst.named_iid(wid)), None)
         if it is None or not mst.can_be_named(it):
@@ -72,6 +75,28 @@ def ensure_node(ch, wid, entry=None, parents=()):
             _refuse(wid)
         if mst.node(ch, wid) is not None:
             return ch
+    return replace(ch, weapons=ch.weapons + (node,))
+
+
+def _way_node(ch, wid, entry, parents):
+    """Package 102, A12 (RULES/weapons.md "A weapon is learned inside one group"): a weapon by its name (scale 1), the bare hand (scale 1) or a
+    kind (scale 2) in ONE group, its only parent; the group comes to the sheet at level 0."""
+    key, gid = mst.way_key(wid), mst.way_group(wid)
+    ch = _add_parents(ch, parents)
+    base = mst.node(ch, gid)
+    if base is None or base.weapon.basic:
+        _refuse(wid)
+    title, scale = str((entry or {}).get("name", "")), 1
+    if key.startswith(mst.KIND):
+        scale = KIND_SCALE
+    elif key != mst.FIST:
+        it = next((x for x in ch.items if x.iid == mst.named_iid(wid)), None)
+        if it is None or itm.unarmed(it) or gid not in mst.groups(ch, it):
+            _refuse(wid)
+        title = it.name
+    elif gid not in mst.fist_groups(ch):
+        _refuse(wid)
+    node = WeaponEntry(wpn.Weapon(name=wid, scale=scale, difficulty=base.weapon.difficulty, parents=(gid,)), title=title)
     return replace(ch, weapons=ch.weapons + (node,))
 
 
@@ -211,11 +236,25 @@ def _plain_record(r, it):
     return r == AttackRecord(rid=r.rid, item=r.item, group=r.group, grip=grip)
 
 
+def _fist_use(ch, it, way):
+    """The way of the bare hand: kept in its record; "" = the best one."""
+    if way and way not in mst.ways(ch, it):
+        raise CommandError("%s cannot be used so" % it.name, "not_way", values=(it.name,))
+    kept, group = [r for r in ch.attacks if r.item == it.iid], way or mst.UNARMED_NODE
+    if kept:
+        new = replace(ch, attacks=tuple(replace(r, group=group) if r.item == it.iid else r for r in ch.attacks))
+    else:
+        new = replace(ch, attacks=ch.attacks + (AttackRecord(rid=it.iid, item=it.iid, group=group),))
+    return commit(new, "set_weapon_use", "%s used as %s" % (it.iid, way or "automatic"), {"name": it.name})
+
+
 @command
 def set_weapon_use(ch, iid="", way=AUTO):
     """way "" = automatic. Kept in the main attack record of the item (no new field of Item)."""
     it = ch.item(iid)
-    if itm.unarmed(it) or not it.groups:
+    if itm.unarmed(it):
+        return _fist_use(ch, it, way)
+    if not it.groups:
         raise CommandError("%s is not a weapon" % it.name, "not_weapon", values=(it.name,))
     if way and way not in mst.ways(ch, it):
         raise CommandError("%s cannot be used so" % it.name, "not_way", values=(it.name,))

@@ -124,8 +124,9 @@ def _numbers(ch, m, item_id, record, it=None):
         have = mst.level_with(ch, it, m.required_group)
         want = needed(ch, m, it)
         need = want if have < want else 0
-        if record.group != m.required_group and not mst.is_named(record.group):
-            record = replace(record, group=m.required_group)      # the way of THIS group, never of another one
+        way = mst.way_group(record.group)
+        if (way or record.group) != m.required_group and (way or not mst.is_named(record.group)):
+            record = replace(record, group=mst.in_way(ch, it, m.required_group))      # the way of THIS group, never of another one
     a = spc.view(ch, m, record, _extra(ch, m))
     return ManeuverWeapon(item=item_id, record=record.rid, to_hit=a.to_hit, damage=a.damage, cmb=a.cmb, view=a,
                           need=need)
@@ -134,7 +135,7 @@ def _numbers(ch, m, item_id, record, it=None):
 def _the_way(ch, it, r, want):
     """The record used the way a technique needs (melee / ranged / thrown): as it is now, else by another group of the same thing
     (package 94 C7: a short spear of Spears and Throwing is one thing); None = the thing has no such way."""
-    for group in (r.group,) + tuple(g for g in mst.ways(ch, it) if g != r.group):
+    for group in (r.group,) + tuple(mst.in_way(ch, it, g) for g in mst.ways(ch, it) if g != (mst.way_group(r.group) or r.group)):
         if not want or akd.kind(r, wpr.card(ch, it, group)) == want:
             return r if group == r.group else replace(r, group=group)
     return None

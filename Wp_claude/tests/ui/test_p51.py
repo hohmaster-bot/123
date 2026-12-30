@@ -103,7 +103,7 @@ def _class_card():
     w.actions["class_card"].trigger()
     dlg = w.form_dialog
     keys = [f.key for f in dlg.fields]
-    for k, v in (("bab", "0"), ("fort", "0"), ("ref", "0"), ("will", "2"), ("mana", "2")):
+    for k, v in (("mana", "2"),):              # package 102, A3: BAB and saves follow the table of the class
         dlg.set_text(k, v)
     dlg.set_text("caster", "mana")
     saved = dlg.save()
@@ -114,9 +114,9 @@ def _class_card():
     return on, keys, saved, (ci.will, ci.mana, ci.caster), rows, w.form_dialog is not dlg
 
 
-S.case("class-card", "Q380: the class card types the numbers into the class; Sources of Will name 'Volshebnik'; "
+S.case("class-card", "Q380: the class card types the mana into the class (BAB and saves are its table, package 102); Sources of Will name 'Volshebnik'; "
        "the catalog button opens it too",
-       (True, ["bab", "fort", "ref", "will", "caster", "mana"], True, (2, 2, "mana"),
+       (True, ["caster", "mana"], True, (0, 2, "mana"),
         ["\u0412\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a"], True))(_class_card)
 
 

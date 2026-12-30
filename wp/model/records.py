@@ -64,11 +64,17 @@ def read(ch, r):
     """The record in force (package 84): a way the weapon no longer has counts as the automatic one. The stored record
     is not changed, so the old group back on the thing brings the old choice back."""
     it = next((x for x in ch.items if x.iid == r.item), None)
-    if it is None or r.item == UNARMED or itm.unarmed(it) or natural.is_ref(r.item):
+    if r.item == UNARMED or it is not None and itm.unarmed(it):          # package 102, A12: the bare hand by the way chosen or its best one
+        way = mst.fist_way(ch, r.group)
+        return r if way == r.group else replace(r, group=way)
+    if it is None or natural.is_ref(r.item):
         return r
-    allowed = tuple(mst.ways(ch, it)) + attack_groups(it, ch)
-    if not allowed or r.group in allowed:
+    allowed, plain = tuple(mst.ways(ch, it)) + attack_groups(it, ch), mst.way_group(r.group) or r.group
+    if not allowed:
         return r
+    if plain in allowed:
+        way = mst.in_way(ch, it, plain)
+        return r if way == r.group else replace(r, group=way)
     return replace(r, group=mst.auto_way(ch, it) or allowed[0])
 
 
@@ -146,8 +152,8 @@ def visible(ch):
     out = [r for r in records(ch) if r.item in held]
     out += [r for r in (default_record(ch, it) for it in ch.items if it.iid in held) if r is not None]
     unarmed = [r for r in ch.attacks if r.item == UNARMED]
-    out += unarmed or [default_unarmed()]
-    return tuple(out + copies(ch)) + natural.records(ch)
+    out += [read(ch, r) for r in unarmed or [default_unarmed()]]
+    return tuple(out + [read(ch, r) for r in copies(ch)]) + natural.records(ch)
 
 
 def primary(ch):
@@ -213,7 +219,7 @@ def passive_groups(ch):
     """Groups whose passive bonuses apply: primary records' groups + Unarmed combat (always).
     Each group counts once."""
     seen = []
-    for gid in [r.group for r in primary(ch)] + [UNARMED_COMBAT]:
+    for gid in [r.group for r in primary(ch)] + [mst.fist_way(ch)]:
         if gid not in seen:
             seen.append(gid)
     return tuple(seen)
@@ -224,7 +230,7 @@ def passive_bonuses(ch, key):
     out, seen = [], set()
     no_parry = {r.group for r in primary(ch) if _no_parry(ch, r)}
     for gid in passive_groups(ch):
-        if key == "parry" and gid in no_parry and gid != UNARMED_COMBAT:
+        if key == "parry" and gid in no_parry and gid != UNARMED_COMBAT and mst.way_key(gid) != mst.FIST:
             continue            # a weapon that cannot parry gives no parry from its group (empty hand instead)
         picks = []
         for p, base in mst.picks_of(ch, gid):    # a pick taken from a group that counts here too is one pick

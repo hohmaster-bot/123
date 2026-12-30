@@ -14,12 +14,13 @@ from wp.app import purchases as pu
 from wp.app import ui_data
 from wp.model import grades
 
-CATALOG, QUALIFY = "catalog", "qualify"
+CATALOG, QUALIFY, RACE = "catalog", "qualify", "race"
 GROUPS = (("stats", ("buy_ability", "buy_hp", "buy_reaction")),
           ("skills", ("buy_skill_rank", "promote_skill", "buy_language", "make_language_native")),
           ("gear", ("buy_armor_grade", "buy_shield_grade", "buy_weapon_grade", "buy_combat_basics", QUALIFY)),
           ("magic", ("learn_spell", "buy_spell_upgrade", "buy_maneuver")),
           ("class", ("buy_professionalism",)),
+          (RACE, (RACE,)),                               # package 102, A8: what the race opens stands with the race
           ("other", ("buy_base_slot", "buy_attention_course", "buy_seed", "sprout_seed", CATALOG)))
 STRUCTURED = tuple(x["id"] for x in pf.items())          # their inputs: a window
 WORDS = {"stats": "stat.", "exchanges": "exchange.", "skills": "skill."}
@@ -134,6 +135,13 @@ def _purchase(session, tr, pid, values, said, reason):
         return None
     options = tuple((v, shown_choice(tr, src, v, t)) for v, t in found or ())
     value = values.get(pid, "")
+    if src == WEAPONS:                                   # package 102, A12: asked by three short questions; at first the best trained one
+        from wp.app import weapon_pick
+        value = value or best_weapon(session)
+        if value and value not in [v for v, _t in options]:
+            options += ((value, weapon_pick.name_of(session, value)),)
+        if not value:
+            return Line(pid, name, kind, options, "", why=tr("weapon.choose"), rule=said, command=pid)
     if kind == LIST and value not in [v for v, _t in options]:
         value = first_possible(session, pid, options) if src != "weapons" else options[0][0]
     if src and not value:
@@ -143,6 +151,30 @@ def _purchase(session, tr, pid, values, said, reason):
     price = None if new is None else pu.PLENTY - new.training
     return Line(pid, name, kind, options, value, change_of(tr, session.character, new, pid, value), price,
                 reason(refusal) or short(tr, session, price), said, facts_of(tr, session, new, pid, value, price), pid, params, refusal=refusal)
+
+
+WEAPONS = "weapons"
+
+
+def best_weapon(session):
+    """The trained node the row "Weapon" begins with: the highest one that can still grow, "" while nothing is learned."""
+    from wp.core import weapons as wpn
+    from wp.model import mastery as mst
+    ch = session.character
+    found = [e.gid for e in ch.weapons if not e.weapon.basic and 0 < mst.level(ch, e.gid) < wpn.MAX_LEVEL]
+    return max(found, key=lambda w: mst.level(ch, w)) if found else ""
+
+
+def race_of(session):
+    """The name of the race of the hero, "" without one."""
+    rid = next((str(f.source)[len("race:"):] for f in session.character.feats if str(f.source).startswith("race:")), "")
+    return ui_data.race_labels(session).get(rid, "") if rid else ""
+
+
+def of_race(ch, entry):
+    """A training whose need is an ability of the race of this hero."""
+    fid = str((entry or {}).get("unlock", "")).removeprefix("feat:")
+    return bool(fid) and any(f.fid == fid and str(f.source).startswith("race:") for f in ch.feats)
 
 
 def first_possible(session, pid, options):
@@ -191,11 +223,11 @@ def _qualify(session, tr, reason):
     return out
 
 
-def _catalog(session, tr, every, texts):
+def _catalog(session, tr, every, texts, race=False):
     out = []
     for tid, name, module, price, units, limit, ok, why in session.view("trainings"):
         entry = ui_data.catalog_entry(session, "trainings", tid)
-        if (entry or {}).get("purchase") or not (ok or every or units):
+        if (entry or {}).get("purchase") or not (ok or every or units) or of_race(session.character, entry) != race:
             continue
         facts = [(tr("ns.train.limit"), str(limit))] if limit is not None else []
         if (entry or {}).get("module") not in module_view.COMMON:
@@ -221,6 +253,8 @@ def lines(session, tr, values, reason, every=False):
         for pid in ids:
             if pid == CATALOG:
                 here += _catalog(session, tr, every, texts)
+            elif pid == RACE:
+                here += _catalog(session, tr, every, texts, True)
             elif pid == QUALIFY:
                 here += _qualify(session, tr, reason)
             else:

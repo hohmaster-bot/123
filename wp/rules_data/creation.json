@@ -26,10 +26,11 @@
   "ulstanger_fugitive": [{"key": "copy", "kind": "copy", "holder": "universality_ulstanger_fugitive", "take": ["feats"]}],
   "white_maiden": [{"key": "copy", "kind": "copy", "holder": "copying", "take": ["feats", "race_abilities"]}]
  },
+ "race_languages": {"azana": 2, "white_maiden": 2, "moon_elf": 2, "mordon": 2, "reflected": 2, "rahim": 2, "silver_elf": 2, "skerde": 2, "ragmal": 2},
  "tiles": [
   {"id": "weapons", "commands": ["buy_weapon_grade", "buy_combat_basics", "buy_shield_grade", "buy_armor_grade", "set_mastery_pick"], "add": ["weapons"]},
   {"id": "skills", "commands": ["buy_skill_rank", "promote_skill"], "kinds": ["skills"], "add": ["skills"]},
-  {"id": "languages", "commands": ["buy_language", "make_language_native"], "entries": ["feats:gramotnost"], "add": ["language"]},
+  {"id": "languages", "commands": ["buy_language", "make_language_native", "add_race_language"], "entries": ["feats:gramotnost"], "add": ["language"]},
   {"id": "feats", "commands": ["buy_maneuver", "add_maneuver"], "kinds": ["feats"], "add": ["feats"]},
   {"id": "abilities", "commands": ["buy_professionalism", "add_own_ability"], "kinds": ["race_abilities", "class_abilities", "packs"], "add": ["race_abilities", "class_abilities"]},
   {"id": "magic", "commands": ["learn_spell", "buy_spell_upgrade"], "kinds": ["spells"], "add": ["spells"]},

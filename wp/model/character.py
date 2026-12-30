@@ -493,6 +493,13 @@ class Character:
             wid = NAMED + it.iid
             if wid in out and out[wid].parents != tuple(it.groups):
                 out[wid] = replace(out[wid], parents=tuple(it.groups))
+        for wid in [w for w in out if w.startswith(NAMED) and "@" in w]:      # package 102, A12: the kind stands between the weapon and its one group
+            key, _s, gid = wid[len(NAMED):].partition("@")
+            it = next((x for x in self.items if x.iid == key), None)
+            own = (it.wkind, it.source.removeprefix("catalog:")) if it is not None else ()
+            kinds = tuple(dict.fromkeys(k for k in ("%skind:%s@%s" % (NAMED, x, gid) for x in own if x) if k in out))
+            if out[wid].parents != kinds + (gid,):
+                out[wid] = replace(out[wid], parents=kinds + (gid,))
         for wid in out if self.templates else ():            # package 87C G5: the steps a template gives count like trained ones
             more = group_steps(self, wid)
             if more:

@@ -156,6 +156,18 @@ def buy_language(ch, lid="", title="", native=False, projects=1, source=tr.TRAIN
 
 
 @command
+def add_race_language(ch, title=""):
+    """A language of the region the race names ("choose two languages of the region"): free, written in by hand (package 102, A8)."""
+    title = str(title or "").strip()
+    if not title:
+        raise CommandError("language needs a name", "language_needs_name")
+    if any(lang.name.casefold() == title.casefold() for lang in ch.languages):
+        raise CommandError("language already known: %r" % (title,), "language_already_known", values=(title,))
+    lid = ids.make_id(title, (lang.lid for lang in ch.languages))
+    return commit(replace(ch, languages=ch.languages + (Language(lid, title, False),)), "add_race_language", "language %s of the race" % title, {"name": title})
+
+
+@command
 def buy_combat_basics(ch, wid="", source=tr.TRAINING, entry=None, parents=()):
     """Combat basics (weapons.md): 50 / 100 / 150 for scale 1 / 2 / 3, once per weapon node; raises it by
     5 - difficulty grades (the effect is the existing basics bump; never stacks over ancestors)."""

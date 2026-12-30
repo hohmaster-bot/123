@@ -1,7 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
- "app": "2026.12.27.1",
+ "app": "2026.12.30.3",
  "character": {
   "_t": "Character",
   "level": 1,
@@ -167,6 +167,7 @@
     "ignores_iterative": false,
     "attacks": 0,
     "attacks_used": 0,
+    "one_roll": false,
     "attack_group": "",
     "concentration": 0,
     "this_round": false,
@@ -214,7 +215,8 @@
     "duration_text": "",
     "nominal_rounds": 0,
     "keep_on_long_rest": false,
-    "source_kind": ""
+    "source_kind": "",
+    "tone": ""
    },
    {
     "_t": "Status",
@@ -256,6 +258,7 @@
     "ignores_iterative": false,
     "attacks": 0,
     "attacks_used": 0,
+    "one_roll": false,
     "attack_group": "",
     "concentration": 0,
     "this_round": false,
@@ -303,7 +306,8 @@
     "duration_text": "",
     "nominal_rounds": 0,
     "keep_on_long_rest": false,
-    "source_kind": ""
+    "source_kind": "",
+    "tone": ""
    },
    {
     "_t": "Status",
@@ -321,6 +325,7 @@
     "ignores_iterative": false,
     "attacks": 0,
     "attacks_used": 0,
+    "one_roll": false,
     "attack_group": "",
     "concentration": 0,
     "this_round": false,
@@ -370,7 +375,8 @@
     "duration_text": "",
     "nominal_rounds": 0,
     "keep_on_long_rest": false,
-    "source_kind": ""
+    "source_kind": "",
+    "tone": ""
    },
    {
     "_t": "Status",
@@ -405,7 +411,7 @@
       "target": "damage",
       "value": "overload",
       "btype": "flat",
-      "weapon": null,
+      "weapon": "natural",
       "value_source": null,
       "dice": "",
       "note": "\u041d\u0435\u0447\u0435\u043b\u043e\u0432\u0435\u0447\u0435\u0441\u043a\u0430\u044f \u043c\u043e\u0449\u044c",
@@ -420,7 +426,7 @@
       "stacks": false,
       "cells": [],
       "condition": "",
-      "situational": "\u043d\u0430\u0442\u0443\u0440\u0430\u043b\u044c\u043d\u044b\u0435 \u0430\u0442\u0430\u043a\u0438: + \u0437\u0430\u0440\u044f\u0434 \u043f\u043e\u043b\u044f \u043a \u0443\u0440\u043e\u043d\u0443",
+      "situational": "",
       "scope": ""
      }
     ],
@@ -435,6 +441,7 @@
     "ignores_iterative": false,
     "attacks": 0,
     "attacks_used": 0,
+    "one_roll": false,
     "attack_group": "",
     "concentration": 0,
     "this_round": false,
@@ -484,7 +491,8 @@
     "duration_text": "",
     "nominal_rounds": 0,
     "keep_on_long_rest": false,
-    "source_kind": ""
+    "source_kind": "",
+    "tone": ""
    },
    {
     "_t": "Status",
@@ -687,6 +695,7 @@
     "ignores_iterative": false,
     "attacks": 0,
     "attacks_used": 0,
+    "one_roll": false,
     "attack_group": "",
     "concentration": 0,
     "this_round": false,
@@ -734,7 +743,8 @@
     "duration_text": "",
     "nominal_rounds": 0,
     "keep_on_long_rest": false,
-    "source_kind": ""
+    "source_kind": "",
+    "tone": ""
    }
   ],
   "injuries": [],
@@ -749,6 +759,7 @@
   "in_combat": false,
   "morale_scale": 0,
   "combat_ot_start": null,
+  "combat_ot_gained": 0,
   "fight_morale": null,
   "fight_ot": null,
   "combat_morale_peak": 0,
@@ -856,7 +867,10 @@
     "weak_str": false,
     "masterwork_crit": 0,
     "parry_hardness": 0,
-    "twf_trained": false
+    "twf_trained": false,
+    "hidden_techniques": [],
+    "maneuvers": [],
+    "maneuvers_on": false
    },
    {
     "_t": "Item",
@@ -961,7 +975,10 @@
     "weak_str": false,
     "masterwork_crit": 0,
     "parry_hardness": 0,
-    "twf_trained": false
+    "twf_trained": false,
+    "hidden_techniques": [],
+    "maneuvers": [],
+    "maneuvers_on": false
    },
    {
     "_t": "Item",
@@ -1064,7 +1081,10 @@
     "weak_str": false,
     "masterwork_crit": 0,
     "parry_hardness": 0,
-    "twf_trained": false
+    "twf_trained": false,
+    "hidden_techniques": [],
+    "maneuvers": [],
+    "maneuvers_on": false
    },
    {
     "_t": "Item",
@@ -1167,7 +1187,10 @@
     "weak_str": false,
     "masterwork_crit": 0,
     "parry_hardness": 0,
-    "twf_trained": false
+    "twf_trained": false,
+    "hidden_techniques": [],
+    "maneuvers": [],
+    "maneuvers_on": false
    }
   ],
   "weapons": [
@@ -1274,6 +1297,7 @@
        "heals": false,
        "count_damage": [],
        "dice_times": 1,
+       "base_dice": 0,
        "if_dice_times": 0,
        "if_formula": "",
        "damage_double": false,
@@ -1373,6 +1397,7 @@
        "heals": false,
        "count_damage": [],
        "dice_times": 1,
+       "base_dice": 0,
        "if_dice_times": 0,
        "if_formula": "",
        "damage_double": false,
@@ -1472,6 +1497,7 @@
        "heals": false,
        "count_damage": [],
        "dice_times": 1,
+       "base_dice": 0,
        "if_dice_times": 0,
        "if_formula": "",
        "damage_double": false,
@@ -1571,6 +1597,7 @@
        "heals": false,
        "count_damage": [],
        "dice_times": 1,
+       "base_dice": 0,
        "if_dice_times": 0,
        "if_formula": "",
        "damage_double": false,
@@ -3457,6 +3484,7 @@
       "template": "",
       "module": "",
       "hp_max": "0",
+      "hit_dice": "",
       "hp_current": 0,
       "ac": "",
       "ac_cells": {
@@ -3517,7 +3545,12 @@
       "loses_dex": true,
       "cr": "",
       "bond": "",
-      "changed": []
+      "changed": [],
+      "morale_on": false,
+      "pain_on": false,
+      "pain": 0,
+      "temp_hp": 0,
+      "temp_hp_spent": 0
      }
     ],
     "choice_was": -1,
@@ -4466,6 +4499,9 @@
   "reactions": 1,
   "reactions_current": null,
   "actions_current": null,
+  "casting": {
+   "_dict": []
+  },
   "seeds": [],
   "spells": [
    {
@@ -5799,7 +5835,7 @@
           ],
           [
            "entry",
-           16
+           18
           ]
          ]
         },
@@ -8003,7 +8039,7 @@
    "cid": "volshebnik",
    "name": "\u0412\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a",
    "hit_die": 4,
-   "bab_growth": "medium",
+   "bab_growth": "poor",
    "saves": {
     "_dict": [
      [
@@ -8016,7 +8052,7 @@
      ],
      [
       "will",
-      "poor"
+      "good"
      ]
     ]
    },
@@ -8239,6 +8275,7 @@
    "places": {
     "_dict": []
    }
-  }
+  },
+  "hidden_techniques": []
  }
 }

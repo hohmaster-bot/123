@@ -12,8 +12,67 @@ BASIC_GROUP = "basic_simple"           # wp/catalog/weapons_catalog.py BASIC
 UNARMED_NODE = "unarmed_combat"        # the branch of the fist (wp/catalog/weapons_catalog.py)
 
 
+# Package 102, A12 [OWNER 30 Dec 05:11]: a weapon is learned INSIDE ONE group or style. A way node = a weapon + its only parent:
+WAY = "@"
+KIND = NAMED + "kind:"                 # named:kind:<card id>@<group>: scale 2, every thing of that kind
+FIST = NAMED + "fist"                  # named:fist@<group>: scale 1, the bare hand
+CONTACT = "contact"
+
+
 def named_id(iid):
     return NAMED + iid
+
+
+def way_id(key, gid):
+    """key = NAMED + iid / KIND + card id / FIST."""
+    return key + WAY + gid
+
+
+def way_group(wid):
+    """The only group of a way node, "" for every other node."""
+    return str(wid).partition(WAY)[2] if is_named(wid) else ""
+
+
+def way_key(wid):
+    return str(wid).partition(WAY)[0]
+
+
+def kinds_of(it):
+    """The kinds a thing is: what it counts as, and the very record of the catalog it was made from."""
+    own = it.source[len("catalog:"):] if str(it.source).startswith("catalog:") else ""
+    return tuple(dict.fromkeys(k for k in (it.wkind, own) if k))
+
+
+def way_nodes(ch, it, gid):
+    """The nodes of the sheet for this weapon in this one group: its own name first, then its kind (it None: the bare hand)."""
+    if it is None or itm.unarmed(it):
+        keys = (FIST,)
+    else:
+        keys = (named_id(it.iid),) + tuple(KIND + k for k in kinds_of(it))
+    return tuple(w for w in (way_id(k, gid) for k in keys) if node(ch, w) is not None)
+
+
+def in_way(ch, it, way):
+    """THE node that counts for a weapon used by this group: the best of its own name, its kind and the group (nothing is added up).
+    way = a group, or a way node (then its group is meant); the old node of a named weapon stays what it is."""
+    gid = way_group(way) or way
+    if is_named(gid):
+        return gid
+    found = way_nodes(ch, it, gid)
+    return max(found, key=lambda w: level(ch, w)) if found else gid
+
+
+def fist_groups(ch):
+    """The groups and styles of the sheet the bare hand can be used in."""
+    return (CONTACT,) + tuple(e.gid for e in ch.weapons if e.unarmed and e.gid != CONTACT and e.works_in(ch))
+
+
+def fist_way(ch, way=""):
+    """The node of the bare hand: a chosen group, else the best trained way; the old node of unarmed combat while nothing is better."""
+    if way and way != UNARMED_NODE and (way_group(way) or way) in fist_groups(ch):
+        return in_way(ch, None, way)
+    best = max((in_way(ch, None, g) for g in fist_groups(ch)), key=lambda w: level(ch, w) if is_named(w) else 0)
+    return best if is_named(best) and level(ch, best) > own_level(ch, UNARMED_NODE) else UNARMED_NODE
 
 
 def is_named(wid):
@@ -21,7 +80,7 @@ def is_named(wid):
 
 
 def named_iid(wid):
-    return str(wid)[len(NAMED):]
+    return way_key(wid)[len(NAMED):]
 
 
 def node(ch, wid):
@@ -33,7 +92,7 @@ def own_level(ch, wid):
     if node(ch, wid) is None:
         return 0
     got = wpn.level(ch.weapon_catalog(), wid)
-    return given(ch, wid, got) if is_named(wid) else got
+    return given(ch, wid, got) if is_named(wid) and not way_group(wid) else got
 
 
 def given(ch, wid, own=0):
@@ -48,7 +107,7 @@ def level(ch, wid):
     of the group it continues (the prices of training are counted on its own: wp/core/weapons.py)."""
     got = own_level(ch, wid)
     base = continued_of(ch, wid) if node(ch, wid) is not None else ""
-    return max(got, own_level(ch, base)) if base else got
+    return max(got, level(ch, base)) if base else got
 
 
 def groups(ch, it):
@@ -74,6 +133,8 @@ def _shipped_use(ch, gid):
 def needed(ch, gid, it):
     """The level this thing needs in this group (below it: -4): from the list of the style, else from the card; a basic group
     needs none, a named weapon what the group it continues needs."""
+    if way_group(gid):
+        gid = way_group(gid)
     if is_named(gid):
         got = groups(ch, it)
         if any(_basic(ch, g) for g in got):
@@ -98,7 +159,7 @@ def unskilled(ch, gid, it):
 
 def trained(ch, it):
     """The fitting groups the character has a level in: two or more = the player chooses with which one."""
-    return tuple(g for g in groups(ch, it) if own_level(ch, g) > 0)
+    return tuple(g for g in groups(ch, it) if max(own_level(ch, g), level(ch, in_way(ch, it, g))) > 0)
 
 
 def continued(ch, it):
@@ -111,12 +172,17 @@ def continued(ch, it):
 
     def rank(gid):
         n = node(ch, gid)
-        return (n is not None and not n.weapon.basic, n is not None and n.style, own_level(ch, gid))
+        return (n is not None and not n.weapon.basic, n is not None and n.style, max(own_level(ch, gid), level(ch, in_way(ch, it, gid))))
     return max(groups(ch, it), key=rank)
 
 
 def continued_of(ch, wid):
     """continued() of a named node, "" for every other node and when the group is not on the sheet."""
+    if way_group(wid):                                   # a weapon by its name stands on its kind in the same way, a kind on the group
+        it, gid = item_of(ch, wid), way_group(wid)
+        kinds = [way_id(KIND + k, gid) for k in kinds_of(it)] if it is not None else []
+        base = next((k for k in kinds if node(ch, k) is not None), gid)
+        return base if node(ch, base) is not None else ""
     base = continued(ch, item_of(ch, wid)) if is_named(wid) else ""
     return base if base and node(ch, base) is not None else ""
 
@@ -129,7 +195,7 @@ def taken_picks(ch, wid, own=None):
         return ()
     have = list(n.picks if own is None else own)
     top, out = level(ch, wid), []
-    for p in sorted(node(ch, base).picks, key=lambda q: q.slot):
+    for p in sorted((q for q, _from in picks_of(ch, base)), key=lambda q: q.slot):
         used = {q.slot for q in have}
         if p.slot in used or p.slot > top or not wpn.repeats_ok(have + [p]):
             continue
@@ -160,6 +226,7 @@ def level_with(ch, it, gid):
     wids, catalog = [gid], ch.weapon_catalog()
     if it is None or itm.unarmed(it):
         wids.append(UNARMED_NODE)
+    wids += list(way_nodes(ch, it, gid))                 # package 102, A12: only the nodes of THIS group
     if it is not None:
         wids += [g for g in groups(ch, it) if g != gid and g in catalog and gid in wpn.ancestors(catalog, g)]
         wids.append(named_id(it.iid))
@@ -190,6 +257,8 @@ def can_be_named(it):
 
 
 def ways(ch, it):
+    if itm.unarmed(it):
+        return fist_groups(ch)
     out = groups(ch, it)
     if can_be_named(it) and node(ch, named_id(it.iid)) is not None:
         out += (named_id(it.iid),)
@@ -203,11 +272,14 @@ def auto_way(ch, it):
     out = ways(ch, it)
     if not out:
         return ""
-    best = it.continues if it.continues in out else max(out, key=lambda w: (not unskilled(ch, w, it), level(ch, w)))
+    if itm.unarmed(it):
+        return fist_way(ch)
+    of = {w: in_way(ch, it, w) for w in out}             # package 102, A12: the best node of every way
+    best = it.continues if it.continues in out else max(out, key=lambda w: (not unskilled(ch, of[w], it), level(ch, of[w])))
     named = named_id(it.iid)
-    if named in out and best == continued(ch, it) and level(ch, named) >= level(ch, best):
+    if named in out and best == continued(ch, it) and level(ch, named) >= level(ch, of[best]):
         return named
-    return best
+    return of[best]
 
 
 def stored_title(ch, wid):

@@ -75,6 +75,7 @@ class NowColumn(Sheet):
         self.grid.setColumnStretch(0, 1)
         self.left = cw.label("", "block_title")
         self.area, inner = cw.tall()
+        inner.setContentsMargins(0, 0, self.area.verticalScrollBar().sizeHint().width(), 0)       # the bar never covers a number
         self.list = QVBoxLayout()
         self.lay.addWidget(self.title)
         inner.addLayout(self.grid)

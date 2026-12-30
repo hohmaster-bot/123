@@ -208,6 +208,13 @@
    "trainings",
    "log"
   ],
+  "add_race_language": [
+   "resources",
+   "maneuvers",
+   "training",
+   "trainings",
+   "log"
+  ],
   "buy_language": [
    "resources",
    "maneuvers",

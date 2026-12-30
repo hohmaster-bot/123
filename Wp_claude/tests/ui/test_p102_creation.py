@@ -149,5 +149,84 @@ def _():
     return '<a href="http://x.y/z">the rule</a>' in lab.text(), ">http://a.b/c</a>." in lab.text(), "<a" in nk.label("no link").text(), got.split('"')[1]
 
 
+def card(d, key):
+    return d.pages[3].list.open_card(key)
+
+
+def line(d, key):
+    return d.pages[3].list.shown_lines.get(key)
+
+
+@S.case("training", "A8: the step is the page of the program: no HP, every weapon group as a row (a grade 90), the mana of the race (200) with the race, "
+        "letters 100, the professionalism of the class 0 -> 1 for 300; nobody has a level of it at the start (A9)",
+        (False, 90, 200, 100, ("0 \u2192 1", 300), 0))
+def _():
+    d = window()
+    d.go(3)
+    nsk.settle(2)
+    p = line(d, "professionalism")
+    return (line(d, "buy_hp") is not None, line(d, "buy_weapon_grade:rn_staves").price, line(d, "ragmal_mana").price, line(d, "literacy").price,
+            (p.change, p.price), d.session.character.professionalism)
+
+
+@S.case("clementine", "A12 by the buttons: 150 training: 'My weapon' > Fists > the style, basics 50; 'A kind' > Staff, basics 100: 0 left; the third is grey; "
+        "'Take a step back' gives 50 back", (100, 0, True, 50))
+def _():
+    d = window()
+    d.session.change(training=150)
+    d.go(3)
+    nsk.settle(2)
+    lst = d.pages[3].list
+
+    def learn(scale, name, way=""):
+        c = lst.ask_choice("buy_combat_basics")
+        c.buttons[scale].click()
+        next(b for b in c.many if b.text() == name).click()
+        if way:
+            next(b for k, b in c.buttons.items() if k.endswith("@" + way)).click()
+        nsk.settle(2)
+        lst.buy_line("buy_combat_basics")
+        nsk.settle(2)
+        return d.session.character.training
+    first = learn("named", d.tr("mastery.fists"), "me_liquescit")
+    second = learn("kind", next(n for _k, n, g in __import__("wp.app.weapon_pick", fromlist=["x"]).things(d.session, "kind") if "rn_staves" in g), "rn_staves")
+    grey = not lst.kept["buy_shield_grade"]["buy"].isEnabled()
+    lst.picks.update({p: "named:fist@me_liquescit" for p in ("buy_weapon_grade", "buy_combat_basics")})
+    lst._show()
+    card(d, "buy_weapon_grade").buttons["back"].click()
+    nsk.settle(2)
+    return first, second, grey, d.session.character.training
+
+
+@S.case("region", "A8: two languages of the region are free and written in by hand; then the row is gone; a race with its own languages has no such row",
+        (2, 1000, True, True))
+def _():
+    d = window()
+    d.go(3)
+    nsk.settle(2)
+    lst, was = d.pages[3].list, len(d.session.character.languages)
+    for name in ("Alpha", "Beta"):
+        lst.picks["race_language"] = name
+        lst._show()
+        lst.buy_line("race_language")
+        nsk.settle(1)
+    out = len(d.session.character.languages) - was, d.session.character.training, line(d, "race_language") is None
+    d.session.set_race("ankalian_survivor")
+    nsk.settle(1)
+    return out + (line(d, "race_language") is None,)
+
+
+@S.case("gift", "A8: the card gives a purchase as a gift of the GM: nothing is paid, it stands in the list of what was bought", (1000, 11, 1))
+def _():
+    from wp.app import creation_gifts as gifts
+    d = window()
+    d.go(3)
+    nsk.settle(2)
+    card(d, "buy_ability").buttons["gift"].click()
+    nsk.settle(2)
+    ch = d.session.character
+    return ch.training, ch.ability("str").base, len(gifts.of_draft(d.session))
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

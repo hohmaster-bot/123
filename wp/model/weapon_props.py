@@ -65,7 +65,7 @@ def lines(ch, item, gid):
     if item is None or not _any(ch, item):
         return ()
     if mst.is_named(gid):
-        gid = mst.continued(ch, item)
+        gid = mst.way_group(gid) or mst.continued(ch, item)
     e = mst.node(ch, gid) or uses().get(gid)
     if e is None or not e.works_in(ch):
         return ()

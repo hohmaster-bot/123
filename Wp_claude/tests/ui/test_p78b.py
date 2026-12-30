@@ -182,7 +182,7 @@ def _():
     s.dispatch("edit_entry", collection="items", oid=iid, groups=("contact",))
     dlg = rd.open_records(w)
     dlg.kind.setCurrentIndex(dlg.kind.findData("weapons"))
-    wid = mst.named_id(iid)
+    wid = mst.way_id(mst.named_id(iid), "contact")           # package 102, A12: learned inside one group
     dlg.weapon.setCurrentIndex(dlg.weapon.findData(wid))
     dlg.act("add")
     added = mst.node(s.character, wid) is not None

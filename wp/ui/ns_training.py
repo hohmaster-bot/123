@@ -13,6 +13,7 @@ from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui import ns_wide as wide
 from wp.ui import tab_logic as tl
+from wp.ui import weapon_card
 from wp.ui.action_table import reason
 from wp.ui.flow_layout import FlowLayout
 from wp.ui import ns_width as nw
@@ -28,6 +29,8 @@ FIRST_FOLDED = (MASTERY,)              # the table of all weapon groups is long:
 
 
 class NewTraining(TrainingPage):
+    MASTERY_PART = True                # the table of all weapon groups under the part "Weapons and armour"
+
     def __init__(self, block):
         super().__init__(block)
         self.picks, self.kept, self.shown_lines, self.part, self.picked, self.finding = {}, {}, {}, ALL, "", ""
@@ -95,6 +98,13 @@ class NewTraining(TrainingPage):
         self._show()
 
     # ------------------------------------------------------------ show
+    def whole(self):
+        """The arrangement of the whole window: the parts as buttons above, the card at the right."""
+        return self.expanded()
+
+    def found_lines(self, tr, s):
+        return tln.lines(s, tr, self.picks, self.words, self.locked_button.isChecked())
+
     def is_open(self, group):
         """The hero remembers the groups that were turned: a common one is folded then, the long table unfolded."""
         return (group in (hm.get(self.session, FOLDED, ()) or ())) == (group in FIRST_FOLDED)
@@ -114,7 +124,7 @@ class NewTraining(TrainingPage):
     def show_data(self, tr, s):
         if not hasattr(self, "wide_button"):
             return
-        scale, whole = lk.INK["scale"], self.expanded()
+        scale, whole = lk.INK["scale"], self.whole()
         self.title.setText(tr("ns.train.title"))
         self.points.setText(str(s.character.training))
         self.find.setPlaceholderText(tr("ns.find"))
@@ -123,7 +133,7 @@ class NewTraining(TrainingPage):
         wide.say(self.block, tr, self.wide_button)
         for lay in (self.low, self.middle):
             lay.setSpacing(nk.px(scale, "between_x"))
-        found = tln.lines(s, tr, self.picks, self.words, self.locked_button.isChecked())
+        found = self.found_lines(tr, s)
         if not whole:
             self.part = ALL
         self._chips(tr, [g for g, _l in found], whole)
@@ -165,11 +175,11 @@ class NewTraining(TrainingPage):
             if not here or self.part not in (ALL, group):
                 continue
             is_open = bool(self.finding or self.part) or self.is_open(group)
-            self._head(group, tr("training.group." + group), len(here), is_open)
+            self._head(group, self.group_title(tr, group), len(here), is_open)
             for line in here if is_open else ():
                 self.shown_lines[line.key] = line
                 self.lines.addWidget(self._row(tr, line, scale))
-            if group == "gear" and is_open and not self.finding:
+            if group == "gear" and is_open and not self.finding and self.MASTERY_PART:
                 self._head(MASTERY, tr("ns.train.mastery"), 0, self.is_open(MASTERY))
                 if self.is_open(MASTERY):
                     self.lines.addWidget(self.mastery)
@@ -177,9 +187,13 @@ class NewTraining(TrainingPage):
                     self.mastery.show()
         if not self.kept:
             self.lines.addWidget(nk.label(tr("tabs_page.nothing_found"), "word"))
-        elif self.expanded():                 # package 101, B8: two columns beside the card
+        elif self.whole():                    # package 101, B8: two columns beside the card
             wide.columns(self.lines, self.width() - round(SIDE * scale), scale, WIDE)
         self.lines.addStretch(1)
+
+    def group_title(self, tr, group):
+        name = tln.race_of(self.session) if group == tln.RACE else ""
+        return tr("training.group." + group) + (": " + name if name else "")
 
     def _head(self, key, text, count, is_open):
         b = self.kept["group:" + key] = nk.Button(text if is_open or not count else "%s%s%d" % (text, nk.DOT, count), "plain", look=lk.OPEN)      # package 97, C2: a head has no frame
@@ -209,11 +223,11 @@ class NewTraining(TrainingPage):
             nk.paint(choice, "left", True)
             choice.clicked.connect(lambda _=False, k=line.key: self.ask_choice(k))
         if choice is not None or line.change:
-            name.setFixedWidth(max(round(WIDTHS["name"] * scale), 0 if self.expanded() else nw.natural(name, 0)) if choice is None else round(WIDTHS["name"] * scale))
+            name.setFixedWidth(max(round(WIDTHS["name"] * scale), 0 if self.whole() else nw.natural(name, 0)) if choice is None else round(WIDTHS["name"] * scale))
         lay.addWidget(name, 0 if choice is not None or line.change else 1)
         if choice is not None:
             choice.ensurePolished()
-            least = round(WIDTHS["wide_choice" if self.expanded() else "choice"] * scale)
+            least = round(WIDTHS["wide_choice" if self.whole() else "choice"] * scale)
             choice.setFixedWidth(max(least, min(nw.natural(choice, 0), round(WIDTHS["choice_most"] * scale))))      # C1: as wide as its word
             lay.addWidget(choice)
         if choice is not None or line.change:
@@ -248,6 +262,12 @@ class NewTraining(TrainingPage):
         def choose(value):
             self.picks[key] = value
             self._show()
+        if line.command in weapon_card.PIDS:
+
+            def learn(wid):                       # the grade and the basics speak of one weapon
+                self.picks.update({p: wid for p in weapon_card.PIDS})
+                self._show()
+            return weapon_card.ask(win, at, self.session, learn)
         if line.kind == tln.LIST:
             return nc.actions(win, at, line.name, [(str(v), t, lambda v=v: choose(v)) for v, t in line.choices])
 
@@ -273,7 +293,7 @@ class NewTraining(TrainingPage):
 
     def open_card(self, key):
         self.picked = key
-        if self.expanded():
+        if self.whole():
             self._show()
             return self.side
         return nc.show(self.block.win, lambda card: self.fill_card(card, key), self.kept[key]["name"])
