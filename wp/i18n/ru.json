@@ -8091,7 +8091,7 @@
  "ns.story.from.court": "двор: {name}",
  "ns.story.from.drive": "драйв: {name}",
  "ns.story.from.lens": "линза: {name}",
- "journal.cmd.drive_to_level": "Драйв: {did} = {level}",
+ "journal.cmd.drive_to_level": "Уровень драйва[ {did}][ {name}]: {level}",
  "settings.screen_narrative_folded": "Нарратив: свёрнутые части",
  "settings.screen_narrative_folded.desc": "Какие заголовки вкладки «Нарратив» свёрнуты у этого героя",
  "form.field.tone": "Хороший или плохой",

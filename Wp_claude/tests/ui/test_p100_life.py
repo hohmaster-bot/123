@@ -68,11 +68,12 @@ def _():
     return parts[1].isEnabled(), parts[2].isEnabled(), tip, s.character.comfort_current, len(s.character.drives)
 
 
-@S.case("same", "a press on the level the hero has does nothing and it stays marked", ((2, 9), True))
+@S.case("same", "a press on the level the hero has does nothing (no line of the log) and it stays marked", ((2, 9), True, 0))
 def _():
     s, _w, p = page("drives", 9, make=[("add_drive", {"dtype": "growth", "level": 2})])
+    was = s.character.log_seq
     p.kept[GROWTH]["levels"].parts[2].click()
-    return state(s), p.kept[GROWTH]["levels"].parts[2].isChecked()
+    return state(s), p.kept[GROWTH]["levels"].parts[2].isChecked(), s.character.log_seq - was
 
 
 @S.case("editor", "the editor mode costs nothing", (5, 0))

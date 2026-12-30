@@ -112,7 +112,7 @@ class Button(QPushButton):
             return lk.size(MOOD), lk.size(KEEP_AIR + CORNER)
         before = after = 0 if self.property("ns") == "plain" else AIR // 2 if not self.left() else lk.size(AIR)
         if skins.now() is not None and not self.left() and not self.sign and self.property("ns") == "b":
-            before = after = before + (lk.size(KEEP_AIR) + 2 if self.property("kind") == cp.DANGER else 2)      # the double frame, the slanted ends
+            before = after = before + (2 if self.is_look(lk.TAB, lk.PICK) else lk.size(KEEP_AIR) + (2 if self.property("kind") == cp.DANGER else 0))      # the double frame, the slanted ends
         if self.is_look(lk.LAMP):
             before = lk.size(lk.LAMP_LEFT + lk.RADIO + lk.LAMP_GAP)
         if self.lead:
@@ -221,6 +221,8 @@ class Button(QPushButton):
         ns, look = self.property("ns"), self.property("look")
         st = skins.state(self, on=self.isChecked(), down=self.isDown(), main=self.property("kind") == cp.PRIMARY, danger=self.property("kind") == cp.DANGER,
                          armed=self.property("armed") in (True, "true"), dash=ns == "dash")
+        if ns == "digit":                               # a strip of digits: what cannot be paid is only paler
+            st = st._replace(off=False)
         if self.plated() and self.isEnabled():
             return skins.now().status(p, self.rect(), MOODS[self.mood], st)
         if self.objectName() in SQUARES:

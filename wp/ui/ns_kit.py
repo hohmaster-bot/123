@@ -90,8 +90,22 @@ class Elided(QLabel):
 class CellWord(Elided):
     """The words of a cell (package 100): they keep off its edge and its cut corners: one size smaller, then closer; only then up to the edge."""
 
-    def face(self):
-        f, words = QFont(self.font()), QLabel.text(self)
+    def _fit(self):
+        """What is cut is measured in the smaller letters."""
+        got, room = "", max(1, self.contentsRect().width())
+        for words in (self.full, self.short) if self.short else (self.full,):
+            meter = QFontMetrics(self.face(words))
+            if meter.horizontalAdvance(words) <= room:
+                got = words
+                break
+        got = got or meter.elidedText(words, self.mode, room)
+        if got != QLabel.text(self):
+            QLabel.setText(self, got)
+        if self.property(PROP) is None:
+            self.setToolTip(self.full if got != self.full else "")
+
+    def face(self, words=None):
+        f, words = QFont(self.font()), QLabel.text(self) if words is None else words
         room = self.width() - 2 * lk.size(KEEP_AIR + (CORNER if skins.now() is not None else 0))
         wide = QFontMetrics(f).horizontalAdvance(words)
         if wide > room and words:

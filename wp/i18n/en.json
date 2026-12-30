@@ -8091,7 +8091,7 @@
  "ns.story.from.court": "court: {name}",
  "ns.story.from.drive": "drive: {name}",
  "ns.story.from.lens": "lens: {name}",
- "journal.cmd.drive_to_level": "Drive: {did} = {level}",
+ "journal.cmd.drive_to_level": "Drive level[ {did}][ {name}]: {level}",
  "settings.screen_narrative_folded": "Narrative: folded parts",
  "settings.screen_narrative_folded.desc": "Which headings of the Narrative tab are folded for this hero",
  "form.field.tone": "Good or bad",
