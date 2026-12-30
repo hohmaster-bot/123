@@ -75,8 +75,8 @@ def points(c, what, n, note=""):
     kit.settle()
 
 
-@S.case("where", "the four steps with prices have the button with the gift, the other two have none",
-        (["race", "class", "training", "things"], True))
+@S.case("where", "the steps with prices have the button with the gift, the others none; a free choice of the class has none (package 102, A5)",
+        (["race", "training", "things"], True))
 def _():
     _w, c = window("where")
     c.session.set_race("mordon")

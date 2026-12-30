@@ -32,6 +32,7 @@ NOTES_KIND = "story"
 THINGS = "things"
 OTHER_RACE, OTHER_CLASS = "creation_other_race", "creation_other_class"
 NOT_IN_CATALOG, NEEDS_STEP = "creation_not_in_catalog", "creation_needs_step"
+TYPED = ("bab", "fort", "ref", "will")      # typed only where the class has no growth of its own
 CLASS_NUMBERS = ("bab", "fort", "ref", "will", "caster", "mana")
 MADE = (("items", "iid"), ("spells", "spid"), ("maneuvers", "mid"), ("seeds", "sid"), ("languages", "lid"),
         ("feats", "fid"), ("statuses", "sid"))
@@ -294,9 +295,10 @@ def _class(run, draft, session):
     cid = choice.get("id", "")
     if cid == "own_class":
         own = choice.get("own", {})
-        if run.do("set_own_class", name=own.get("name", "")) is None:
+        grown = {k: own[k] for k in ("bab_growth", "saves") if own.get(k)}       # package 102, A3: chosen; an older draft has typed numbers
+        if run.do("set_own_class", name=own.get("name", ""), **grown) is None:
             return
-        _class_numbers(run, own)
+        _class_numbers(run, {k: v for k, v in own.items() if not grown or k not in TYPED})
         if own.get("hit_die"):
             run.do("edit_sheet", hit_die=int(own["hit_die"]))
             die = klass.hit_die(run.ch)
@@ -307,7 +309,7 @@ def _class(run, draft, session):
             run.failed.append(("set_class", NOT_IN_CATALOG, {"values": (cid,)}))
         else:
             run.do("set_class", class_id=cid, catalog={cid: entry})
-            _class_numbers(run, choice.get("own", {}))
+            _class_numbers(run, {k: v for k, v in choice.get("own", {}).items() if entry.get("typed_numbers") or k not in TYPED})
 
 
 def _class_numbers(run, own):

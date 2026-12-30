@@ -55,8 +55,8 @@ def _jewelry():
 
 # owner Bizhuterija "Magicheskoe sderzhivanie": a luck bonus to AC and CMD equal to the overload, not above the level:
 # level 2: overload 0 -> 10; 1 -> 11; 3 -> 12 (capped 2); level 5, overload 3 -> 13
-S.case("jewelry", "luck AC / CMD = min(overload, level): (2, 0) 10, (2, 1) 11, (2, 3) 12, (5, 3) 13",
-       [(10, 10), (11, 11), (12, 12), (13, 13)])(_jewelry)
+S.case("jewelry", "luck AC / CMD = min(overload, level): (2, 0) 10, (2, 1) 11, (2, 3) 12, (5, 3) 13; CMD + the BAB of the class: 1 at level 2, 2 at level 5",
+       [(10, 11), (11, 12), (12, 13), (13, 15)])(_jewelry)
 
 
 def _staff():
@@ -67,7 +67,7 @@ def _staff():
 
 # owner Posokh "Pole iskazhenij": a bonus to saves equal to the overload (2 -> +2 each, 0 -> 0); Rezervuar magii max
 # = level (3)
-S.case("staff", "saves + overload 2 -> 2, 2, 2 (overload 0 -> 0); reservoir max level 3", ([2, 2, 2], 0, 3))(_staff)
+S.case("staff", "level 3: the class saves 1, 1, 3 + overload 2 -> 3, 3, 5 (overload 0 -> Will 3); reservoir max level 3", ([3, 3, 5], 3, 3))(_staff)
 
 
 def _familiar():
@@ -151,7 +151,7 @@ def _tower_status():
 
 # owner: Laboratorija "+1 to linguistics, magic devices and the art of magic"; Serebrjanaja magija "+1 to saves":
 # package 49 (owner "bashnya daet dop. sloty bazy"): base buffs lying at the base; Linguistics (Int, no ranks) = Int mod 3 -> 4
-S.case("tower-status", "tower statuses: Laboratory linguistics 3 -> 4; Silver magic Will 0 -> 1", (3, 4, 0, 1))(
+S.case("tower-status", "tower statuses: Laboratory linguistics 3 -> 4; Silver magic Will 3 (the class at level 3) -> 4", (3, 4, 3, 4))(
     _tower_status)
 
 

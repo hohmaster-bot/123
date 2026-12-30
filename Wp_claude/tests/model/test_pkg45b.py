@@ -48,7 +48,7 @@ def _base_pack():
 
 
 S.case("base-pack", "classes.md: 'Koldun, level 1 (base)' = the class entry + the fixed level 1 abilities, free by Add",
-       (("koldun", "koldun_spellcasting", "koldun_discard_materials", "koldun_mana_regen"), "koldun", 4, True,
+       (("koldun", "koldun_spellcasting", "koldun_discard_materials", "koldun_mana_regen"), "koldun", 4, False,
         ["class:koldun"], 2000))(_base_pack)
 
 
@@ -70,9 +70,9 @@ def _typed():
     return klass.bab(ch), klass.save_base(ch, "will"), klass.save_base(ch, "fort")
 
 
-# owner D-C1: "NOT needed: BAB / saves ... tables per level. The player types those himself"
-S.case("typed-numbers", "D-C1: BAB and saves are the typed values (level 4: typed BAB 2, Will 4, Fort 0)",
-       (2, 4, 0))(_typed)
+# package 102, A3 [OWNER 30 Dec]: the numbers of the class table, not of the sheet: the Koldun at level 4: +2, Will +4, Fort +1
+S.case("typed-numbers", "package 102: BAB and saves of the table of the class (level 4: BAB 2, Will 4, Fort 1)",
+       (2, 4, 1))(_typed)
 
 
 def _over_left():

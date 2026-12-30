@@ -11,6 +11,12 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   with a minimum level above 6 are out for now.
   [Package 54, owner decision 1, below] the max spell circle and the class mana are level tables again: each caster
   class has its own (the class text columns); BAB / saves stay typed.
+  [Package 102, OWNER 30 Dec 2026, replaces "BAB / saves stay typed"] the numbers of BAB and the saves are NOT typed: they follow the level by
+  the tables of the class texts (`classes_src`, columns ББА, Стойкость, Рефлекс, Воля). All six tables equal the growth at all 20 levels: BAB
+  high = level, medium = level x 3/4, low = level / 2, rounded down; a good save 2 + level / 2, a poor one level / 3. Колдун and Волшебник: low,
+  good Will. Отступник: medium, good Will. Механик and Скаут: medium, good Reflex. Рейнджер: high, good Fortitude and Reflex. An own class
+  chooses words: ББА low 1/2 / medium 3/4 / high 1, each save good (+2 at level 1) or poor (+0). An older hero with typed numbers keeps them,
+  also when he takes the class again. Test: model/test_p102_class.
 - D-C2: Колдун "Сила наследия" in the level table IS "Подход" (one ability, named twice). The player picks ONE of the
   9 approaches at level 1.
 - Choice groups (approach, school, bond item, bond creature, secrets): each option is a single entry with a group tag

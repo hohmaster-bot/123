@@ -60,6 +60,12 @@ def race_abilities(session, rid):
     return free, paid
 
 
+def race_trainings(session, rid):
+    """The trainings this race opens (package 102, A7): their need is an ability of the race; bought in the step of the training."""
+    mine = {"feat:" + e["id"] for e in entries(session, "race_abilities") if e.get("race") == rid} if rid else set()
+    return [e for e in entries(session, "trainings") if e.get("unlock") in mine]
+
+
 def class_abilities(session, cid):
     """The abilities of a class that are not options of a choice group and not professionalism, by level."""
     found = [e for e in entries(session, "class_abilities")
@@ -120,7 +126,7 @@ def ability_choices(session, head):
             values = ([(a, "stat." + a) for a in ABILITIES] if f.choice_kind == "stat"
                       else [(x, list_word(x)) for x, _w in ach.options(ch, "list", f)] if f.choice_kind == "list"
                       else list(ach.options(session.character, f.choice_kind)) if f.choice_kind in ("weapon", "held")
-                      else [(s.name, s.name) for s in ch.skills])
+                      else list(ach.options(ch, "skill")))
             out.append((f.fid, f.title or f.fid, f.choice_kind, f.choice, tuple(values)))
     return tuple(out)
 

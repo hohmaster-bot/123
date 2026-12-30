@@ -80,7 +80,8 @@ class CreationWindow(SizedDialog, QDialog):
     def _editor(self):
         from wp.ui.creation_basics import BasicsPage
         from wp.ui.creation_history import HistoryPage
-        from wp.ui.creation_pick import ClassPage, RacePage
+        from wp.ui.creation_class import ClassPage
+        from wp.ui.creation_pick import RacePage
         from wp.ui.creation_things import ThingsPage
         from wp.ui.creation_training import TrainingPage
         root = QWidget()
@@ -200,6 +201,11 @@ class CreationWindow(SizedDialog, QDialog):
         self.back_button.setText("\u25c0 " + name(max(0, self.step - 1)))
         self.next_button.setText(name(min(len(cv.STEPS) - 1, self.step + 1)) + " \u25b6")
         cp.kind(self.create_button, cp.PRIMARY if last else "")          # only the next thing to do is bright
+        self.light_foot()
+
+    def light_foot(self):
+        """The way to the next step is bright only when nothing is left to choose in this one (package 102, A4)."""
+        cp.kind(self.next_button, "" if getattr(self.pages[self.step], "left_open", False) else cp.PRIMARY)
 
     def extra(self, sid):
         ch = self.session.character
@@ -216,6 +222,7 @@ class CreationWindow(SizedDialog, QDialog):
     def update_column(self):
         self.undo_button.setEnabled(bool(self.session.past))
         self.fill_modules()
+        self.light_foot()
         signs = {cv.DONE: cp.KINDS["signs"]["success"], cv.QUESTION: cp.KINDS["signs"]["warning"], cv.EMPTY: ""}
         for i, (sid, mark, words) in enumerate(cv.marks(self.tr, self.session)):
             b = self.buttons[i]

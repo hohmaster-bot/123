@@ -39,13 +39,19 @@ def effects(f):
     return tuple(out)
 
 
+def _every_skill():
+    """The skills of the catalog that need no word of their own (package 102, A5: "a skill chosen by the wizard" = any skill)."""
+    from wp.catalog import store
+    return tuple(e["id"] for e in store.load_shipped("skills").entries if not e.get("param"))
+
+
 def options(ch, kind, feat=None):
-    """((value, label), ...) the player may pick for a choice kind: the character's skills / the six stats."""
+    """((value, label), ...) the player may pick for a choice kind: his skills and those of the catalog / the six stats."""
     if kind == STAT:
         from wp.model.character import ABILITIES
         return tuple((a, a) for a in ABILITIES)
     if kind == SKILL:
-        return tuple((s.name, s.name) for s in ch.skills)
+        return tuple((x, x) for x in dict.fromkeys([s.name for s in ch.skills] + list(_every_skill())))
     if kind == LIST and feat is not None:
         own = (feat.choice,) if feat.choice and feat.choice not in feat.choice_options else ()
         return tuple((x, x) for x in tuple(feat.choice_options) + own)

@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QSizePol
 from wp.i18n import abbreviations as ab
 from wp.theme import qss
 from wp.ui import components as cp
+from wp.ui import link_text
 from wp.ui import ns_look as lk
 from wp.ui import skins
 from wp.ui.hover_card import PROP
@@ -149,7 +150,7 @@ def label(text="", ns="word", align=None):
     w.setTextFormat(Qt.PlainText)
     if align is not None:
         w.setAlignment(align | Qt.AlignVCenter)
-    return w
+    return link_text.dress(w)              # package 102, A6: an address in a description can be pressed
 
 
 LEFT_ARROW = "\u2190"

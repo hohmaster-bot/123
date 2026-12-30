@@ -101,7 +101,7 @@ def _():
     return tuple(out)
 
 
-@S.case("scroll", "1100 x 700: the first three steps without a scroll bar, no step with a sideways one", ([0, 0, 0], [0] * 6))
+@S.case("scroll", "1100 x 700: the first step without a scroll bar, no step with a sideways one (package 102, A1: only up and down)", ([0], [0] * 6))
 def _():
     d, down, side = window(), [], []
     d.session.set_race("ragmal")
@@ -110,7 +110,7 @@ def _():
         nsk.settle(3)
         down.append(d.pages[i].scroll.verticalScrollBar().maximum())
         side.append(d.pages[i].scroll.horizontalScrollBar().maximum())
-    return down[:3], side
+    return down[:1], side
 
 
 @S.case("fold", "the text of an ability is folded, a press unfolds it, it stays so after a change", (False, True, True))

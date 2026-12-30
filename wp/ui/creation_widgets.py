@@ -8,6 +8,7 @@ from wp.i18n import i18n
 from wp.theme import qss
 from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
+from wp.ui import link_text
 from wp.ui.ns_button import Word
 from wp.ui.flow_layout import FlowLayout
 
@@ -21,7 +22,7 @@ def label(text="", name="", wrap=True):
         w.setObjectName(name)
     w.setWordWrap(wrap)
     w.setTextFormat(Qt.PlainText)
-    return w
+    return link_text.dress(w) if wrap else w
 
 
 def button(text, on=None, key="", kind="", small=True, tip="", enabled=True, focus=""):

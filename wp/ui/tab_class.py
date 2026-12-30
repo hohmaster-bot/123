@@ -267,11 +267,9 @@ class ClassPage(Page):
         if key == "own_class":
             if win is None:
                 return None
-            from PySide6.QtWidgets import QInputDialog
-            dlg = self.own_class_dialog = QInputDialog(win)
-            dlg.setWindowTitle(self._tr("class_tab.own_class_title"))
-            dlg.setLabelText(self._tr("class_tab.own_class_name"))
-            dlg.accepted.connect(lambda: self.run("set_own_class", name=dlg.textValue()))
+            from wp.ui.growth_rows import OwnClassDialog
+            dlg = self.own_class_dialog = OwnClassDialog(win, self._tr)
+            dlg.accepted.connect(lambda: self.run("set_own_class", **dlg.params()))
             if not win.quiet:
                 dlg.open()
             return dlg

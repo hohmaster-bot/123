@@ -55,6 +55,7 @@ def class_info(entry):
 CLASS_NUMBERS = ("bab", "fort", "ref", "will", "caster", "mana", "cantrip_charge", "caster_less")   # package 51 (Q380)
 TEXT_NUMBERS = ("caster", "cantrip_charge")
 TYPED = ("bab", "fort", "ref", "will", "caster", "mana")       # typed by the player (set_class_numbers)
+NUMBERS = ("bab", "fort", "ref", "will")
 MAGIC = ("progression", "progression_name", "progression_table", "progression_mana", "mana_mode",   # package 54
          "mana_progression", "mana_progression_name")                                                 # package 55
 CASTERS = ("", "mana", "slots")             # "" / magic.MAGE / magic.SLOTS
@@ -82,12 +83,15 @@ def set_class(ch, class_id="", catalog=None):
     ci = class_info(entries[class_id])
     if ch.class_info is not None and ch.class_info.cid == class_id:      # package 51: the typed numbers are kept
         ci = replace(ci, **{k: getattr(ch.class_info, k) for k in TYPED + MAGIC})
+        if ch.class_info.typed_numbers and any(getattr(ci, k) for k in NUMBERS):       # package 102, A3: a hero with typed numbers keeps them
+            ci = replace(ci, typed_numbers=True)
     return commit(first_die(ch, replace(ch, class_id=class_id, class_info=ci)), "set_class", "class %s" % class_id)
 
 
 @command
 def set_class_numbers(ch, bab=None, fort=None, ref=None, will=None, caster=None, mana=None):
-    """Package 51 (owner Q380): the class numbers the player types into the class record (Sources name the class)."""
+    """Package 51 (owner Q380): the class numbers the player types into the class record (Sources name the class). Package 102, A3: the
+    numbers follow the level by themselves; a BAB or a save typed all the same makes them typed ones."""
     if not ch.class_id or ch.class_info is None:
         raise CommandError("no class: take a class first", "no_class")
     new = {}
@@ -100,6 +104,8 @@ def set_class_numbers(ch, bab=None, fort=None, ref=None, will=None, caster=None,
         if str(caster) not in CASTERS:
             raise CommandError("caster must be one of %s" % (CASTERS,), "invalid_value", values=(caster,))
         new["caster"] = str(caster)
+    if any(k in new for k in NUMBERS):
+        new["typed_numbers"] = True
     ci = replace(ch.class_info, **new)
     return commit(replace(ch, class_info=ci), "set_class_numbers",
                   "class %s: " % ch.class_id + ", ".join("%s %s" % (k, v) for k, v in sorted(new.items())))
@@ -109,13 +115,19 @@ OWN_CLASS = "own_class"                    # package 54: the class id of a class
 
 
 @command
-def set_own_class(ch, name=""):
+def set_own_class(ch, name="", bab_growth="", saves=None):
     """Package 54 (owner: "v klasse nuzhno imet' vozmozhnost' bez kataloga nastroit' sebe togo zhe otstupnika"): a
-    class record made by hand (typed numbers, no tables); its magic is set with set_class_magic."""
+    class record made by hand (typed numbers, no tables); its magic is set with set_class_magic. Package 102, A3 [OWNER]: the BAB and the
+    saves are chosen, not typed: bab_growth good / medium / poor, saves {fort, ref, will: good / poor}; they follow the level."""
     name = str(name or "").strip()
     if not name:
         raise CommandError("the class needs a name", "empty_name")
     ci = ClassInfo(cid=OWN_CLASS, name=name, typed_numbers=True)
+    if bab_growth or saves:
+        rows = {k: dict(saves or {}).get(k, POOR) for k in SAVES}
+        if (bab_growth or MEDIUM) not in GROWTHS or any(v not in PROGRESSIONS for v in rows.values()):
+            raise CommandError("bad class progression", "bad_class_progression", values=(name,))
+        ci = replace(ci, typed_numbers=False, bab_growth=bab_growth or MEDIUM, saves=rows)
     return commit(replace(ch, class_id=OWN_CLASS, class_info=ci), "set_own_class", "own class %s" % name)
 
 
@@ -239,8 +251,9 @@ def set_ability_choice(ch, fid="", value=""):
     if not feat.choice_kind:
         raise CommandError("the ability %r asks no choice" % (fid,), "no_choice", values=(fid,))
     value = str(value or "")
-    if value and feat.choice_kind == "skill" and not any(s.name == value for s in ch.skills):
-        raise CommandError("no skill %r" % (value,), "not_found", values=("skills", value))
+    if value and feat.choice_kind == "skill":              # package 102, A5: any skill; one he does not have comes to the sheet
+        from wp.commands.template_cmds import _with_skill
+        ch = _with_skill(ch, value)
     from wp.model.character import ABILITIES
     if value and feat.choice_kind == "stat" and value not in ABILITIES:      # package 51 (G3)
         raise CommandError("no stat %r" % (value,), "not_found", values=("stats", value))
