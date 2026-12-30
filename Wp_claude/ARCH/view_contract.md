@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `after_attack`, `apply_status`, `arm`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `call_beast`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `change_options`, `change_state`, `choose_beast`, `choose_template`, `close_start_strip`, `copy_unarmed`, `creature_give`, `creature_press`, `creature_take`, `deactivate_item`, `drop_template`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `factory_choice`, `follow_entry`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_injury_text`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_correct`, `source_edit`, `source_remove`, `source_reset`, `source_toggle`, `spell_status`, `start_card`, `start_combat`, `step_status`, `swap_slots`, `switch_one`, `take_hands`, `take_hit`, `take_org`, `take_template`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
+Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `after_attack`, `apply_status`, `arm`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `call_beast`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `change_options`, `change_state`, `choose_beast`, `choose_template`, `close_start_strip`, `copy_unarmed`, `creature_give`, `creature_press`, `creature_take`, `deactivate_item`, `drop_template`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `factory_choice`, `follow_entry`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_injury_text`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_mechanic`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_correct`, `source_edit`, `source_remove`, `source_reset`, `source_toggle`, `spell_status`, `start_card`, `start_combat`, `step_status`, `swap_slots`, `switch_one`, `take_hands`, `take_hit`, `take_org`, `take_template`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
 
 ## attacks
 
@@ -390,7 +390,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: yes
 - refreshes on its topic `items` and on the commands that refresh every panel
 - returns: map
-- window: app/icons.py, app/org_data.py, app/quick_cells.py, ui/arms_menu.py, ui/item_dialogs.py, ui/layout_facts.py, ui/ns_resources.py, ui/ns_tabs.py, ui/ns_things.py, ui/run_action.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
+- window: app/icons.py, app/org_data.py, app/quick_cells.py, ui/arms_menu.py, ui/item_dialogs.py, ui/layout_facts.py, ui/ns_resources.py, ui/ns_tabs.py, ui/ns_things.py, ui/ns_things_page.py, ui/run_action.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
 - `base`: tuple[bool|int]
 - `doll`: map
   - `armor`: str
@@ -514,6 +514,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `add_maneuver(name='', **fields)`
   - `add_note(kind='', name='', **fields)` reasons: note_needs_name
   - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
+  - `add_race_language(title='')` reasons: language_already_known, language_needs_name
   - `add_skill(catalog=None, tid='', sub='')` reasons: no_skill_catalog_given, skill_already_sheet
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
@@ -710,6 +711,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `add_counter(name='', value=0, max=None)`
   - `add_maneuver(name='', **fields)`
   - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
+  - `add_race_language(title='')` reasons: language_already_known, language_needs_name
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
   - `attention_to_base_points(n=1)`
@@ -814,7 +816,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `notebook` and on the commands that refresh every panel
 - returns: map
-- window: app/story_rows.py, ui/layout_facts.py, ui/ns_life.py, ui/sheet_page.py, ui/tab_pages.py
+- window: app/story_rows.py, ui/creation_history.py, ui/layout_facts.py, ui/ns_life.py, ui/sheet_page.py, ui/tab_pages.py
 - `courts`: tuple[]
 - `drive_summary`: map
   - `distributed`: int
@@ -860,7 +862,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
-- window: app/class_row.py, app/creation_rows.py, app/creation_session.py, app/status_list.py, app/training_lines.py, ui/cast_ui.py, ui/creation_pick.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/ns_head.py, ui/ns_resources.py, ui/pool_rows.py, ui/resources_block.py, ui/rest_dialog.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
+- window: app/class_row.py, app/creation_rows.py, app/creation_session.py, app/status_list.py, app/training_lines.py, ui/cast_ui.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/ns_head.py, ui/ns_resources.py, ui/pool_rows.py, ui/resources_block.py, ui/rest_dialog.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
 - `account`: map
   - `attention`: int
   - `training`: int
@@ -921,6 +923,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - commands:
   - `add_counter(name='', value=0, max=None)`
   - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
+  - `add_race_language(title='')` reasons: language_already_known, language_needs_name
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
   - `attention_quests(n=1)` reasons: not_enough_attention_have
@@ -1067,7 +1070,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: no
 - refreshes on its topic `sheet` and on the commands that refresh every panel
 - returns: map
-- window: app/creation_rows.py, app/creation_session.py, ui/creation_basics.py, ui/creation_pick.py, ui/header_block.py, ui/layout_facts.py, ui/lite_blocks.py, ui/rest_dialog.py, ui/screen_blocks.py, ui/sheet_page.py, ui/sheet_pdf.py, ui/sheet_window.py, ui/tab_abilities.py, ui/tab_pages2.py
+- window: app/creation_rows.py, app/creation_session.py, ui/creation_basics.py, ui/header_block.py, ui/layout_facts.py, ui/lite_blocks.py, ui/rest_dialog.py, ui/screen_blocks.py, ui/sheet_page.py, ui/sheet_pdf.py, ui/sheet_window.py, ui/tab_abilities.py, ui/tab_pages2.py
 - fields no window reads: `bab_override`, `save_override`
 - `abilities`: map
   - `cha`: tuple[int]
@@ -1384,6 +1387,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - `weapons`: tuple[tuple[bool|int|str]]
 - commands:
   - `add_experience(amount=0, note='', at='')`
+  - `add_race_language(title='')` reasons: language_already_known, language_needs_name
   - `adjust_value(resource='', delta=0)`
   - `attention_quests(n=1)` reasons: not_enough_attention_have
   - `attention_to_base_points(n=1)`

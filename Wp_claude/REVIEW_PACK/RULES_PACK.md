@@ -1623,6 +1623,12 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   with a minimum level above 6 are out for now.
   [Package 54, owner decision 1, below] the max spell circle and the class mana are level tables again: each caster
   class has its own (the class text columns); BAB / saves stay typed.
+  [Package 102, OWNER 30 Dec 2026, replaces "BAB / saves stay typed"] the numbers of BAB and the saves are NOT typed: they follow the level by
+  the tables of the class texts (`classes_src`, columns ББА, Стойкость, Рефлекс, Воля). All six tables equal the growth at all 20 levels: BAB
+  high = level, medium = level x 3/4, low = level / 2, rounded down; a good save 2 + level / 2, a poor one level / 3. Колдун and Волшебник: low,
+  good Will. Отступник: medium, good Will. Механик and Скаут: medium, good Reflex. Рейнджер: high, good Fortitude and Reflex. An own class
+  chooses words: ББА low 1/2 / medium 3/4 / high 1, each save good (+2 at level 1) or poor (+0). An older hero with typed numbers keeps them,
+  also when he takes the class again. Test: model/test_p102_class.
 - D-C2: Колдун "Сила наследия" in the level table IS "Подход" (one ability, named twice). The player picks ONE of the
   9 approaches at level 1.
 - Choice groups (approach, school, bond item, bond creature, secrets): each option is a single entry with a group tag
@@ -3052,6 +3058,22 @@ how he uses it by editing the item («Не думаю что нужна стре
   ways. Kept in the attack record of the item. No arrow or combination on the attack row, no question on equip.
 - Automatic = the way with the highest level, a tie = the first one (assumption of the architect).
 - Bonuses come from the chosen way only; every group of the weapon keeps opening its maneuvers.
+
+#### A weapon is learned inside one group [OWNER 30 Dec 2026, package 102]
+Owner words (05:08, 05:11): «Кулаки есть в стиле Mē liquescit. Значит я могу выучить ТЕ кулаки, драться ими по правилам стиля и не уметь по
+оружейной группе "Контактное". Так и посохом: был бы он в стиле, я учился бы драться в стиле, а не по оружейной группе».
+This is newer than "parents = the groups of the item" above (package 78) for everything bought from now on.
+- Three things can be learned, each inside ONE group or style, its only parent: my weapon by its name (scale 1: a grade 30, the basics 50), the bare
+  hand (scale 1), a KIND of weapon (scale 2: 60, 100; every thing made from that record or counted as it); or the whole group (scale 3: 90, 150).
+- It opens the level, the stances, the techniques, the counter and the lines of THAT group with THAT weapon and gives nothing in another group; both
+  can be learned, each is paid. Nodes: `named:<item>@<group>`, `named:fist@<group>`, `named:kind:<card>@<group>`.
+- The groups offered for a weapon: every group or style that contains it (its groups, «Считается как», the lists of the styles; for the fists every
+  record with `unarmed` and Contact). One group only: no question.
+- Inside one way the level = the best of its nodes (named, kind, group); the basics never add up. The attack goes by ONE way: «Использовать как»
+  names the ways with their levels, «Автоматически» = the way with the highest level. The -4 counts only for the way in use.
+- An older hero: a node `named:<item>` (all groups of the thing) and the old node of unarmed combat stay as they are, with their levels.
+- Tests (model/test_p102_ways, ui/test_p102_creation "clementine"): 150 training: fists in Mē liquescit, basics 50 -> level 4 there, Contact 0; staves
+  as a kind, basics 100 -> level 4, 0 left; the whole group later for 150 does not make 8.
 
 #### Choosing the bonuses [OWNER, package 78]
 - A free slot is chosen by the player in play (the grade was paid); a chosen one is changed or cleared only in the
@@ -4734,10 +4756,10 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | ac_zones.dex_loss_chance_pct | 0 | percent | chance that the Dex loss is cancelled in a Dex-loss cell; effects add (package 24 B1) |
 | class.bonus_slot_step | 4 | points | PF bonus spells: circle c gets (mod - c) div this + 1 |
 | class.spell_stat_base | 10 | points | OWNER (class text): a spell needs the stat of this + circle |
-| class.bab_factor | {"good": 1.0, "medium": 0.75, "poor": 0.5} | factor | ASSUMPTION (PF-like, Q167): BAB = level * factor, rounded down |
-| class.save_good_base | 2 | points | ASSUMPTION (ROADMAP): good save = base + level / divisor, rounded down |
-| class.save_good_divisor | 2 | levels | ASSUMPTION (ROADMAP): good save divisor |
-| class.save_poor_divisor | 3 | levels | ASSUMPTION (ROADMAP): poor save = level / divisor, rounded down |
+| class.bab_factor | {"good": 1.0, "medium": 0.75, "poor": 0.5} | factor | OWNER (the tables of the six classes, package 102): BAB = level * factor, rounded down |
+| class.save_good_base | 2 | points | OWNER (the tables of the six classes, package 102): good save = base + level / divisor, rounded down |
+| class.save_good_divisor | 2 | levels | OWNER (the tables of the six classes, package 102): good save divisor |
+| class.save_poor_divisor | 3 | levels | OWNER (the tables of the six classes, package 102): poor save = level / divisor, rounded down |
 | class.rebuild_ov | 2 | points | OWNER (package 89B, Mekhanik): time points of a rebuild of the exoskeleton |
 | class.over_limit_spell_factor | 2 | factor | OWNER (package 45, Koldun): over the limit of known spells a new spell costs this many times the training |
 | narrative.principle_min_level | 2 | level | a drive at this level or higher expects a principle (reminder only) |

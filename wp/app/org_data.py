@@ -107,6 +107,11 @@ def brand_lines(session, tr, oid):
     return tuple(out)
 
 
+def worn(session, org):
+    """How many of the things that count are of this brand."""
+    return sum(1 for _i, o in og.marked(session.character) if o.oid == org.oid)
+
+
 def brand_line(session, tr):
     """(the words, the hover, does a bonus work) of the line of the brands on top of "Things" (package 102, A13); ("", "", False) = no brand. One brand:
     its sign, its name, how many things, the bonus of now; two or more: their names and why no bonus works. Everything from strip() and working()."""

@@ -6,9 +6,9 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Package 101 (queue task 82) is done, version 2026.12.30.3, no installer. Every amount `wp/ui/ns_amount.py`; every small window, menu, chooser
-`popups.py` (never QMenu.popup, never QComboBox()); the way back and columns `ns_wide.py`; colours of the plain styles themes.json, DESIGN_SYSTEM.md.
-Not tried in the real Roll20 nor with a real mouse. Open Q701-Q704, Q711, Q713-Q718, Q720-Q740. Next: the queue (`.claude/queue.md`).
+Package 102 (queue task 84) is done, version 2026.12.30.4, no installer. The size of EVERY window = `wp/ui/dialog_size.py` (test_p102_sizes walks over all of them);
+the creation = `creation_*.py` over the page "Training"; a weapon is learned inside one group (`model/mastery.py` way nodes); "Things" = `ns_things_page.py`.
+Not tried in the real Roll20 nor with a real mouse. Open Q701-Q704, Q737-Q746. Next: the queue (`.claude/queue.md`).
 Older: `Wp_claude/ARCH/history.md` (grep the package). Here at most 5 lines; what is replaced goes there, a rule to work_rules.md.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)

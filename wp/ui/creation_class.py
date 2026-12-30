@@ -75,17 +75,7 @@ class ClassPage(PickPage):
         return any(a["id"] == fid for _g, _n, options in groups for o in options for a in o[3])
 
     def numbers(self, entry):
-        """What the class gives in numbers: the table of its text, nothing is typed (package 102, A3)."""
-        from wp.model import classes as klass
-        tr, ch = self.tr, self.session.character
-        out = [(tr("creation.num." + k), "%+d" % v) for k, v in [("bab", klass.bab(ch))] + [(k, klass.save_base(ch, k)) for k in ("fort", "ref", "will")]]
-        out.append((tr("creation.die"), "d%d" % (ch.class_info.hit_die or ch.hit_die)))
-        if klass.mana(ch):
-            out.append((tr("creation.num.mana"), str(klass.mana(ch))))
-        table = entry.get("circle_table") or ()
-        if table:
-            out.append((tr("creation.circle_of"), str(table[min(ch.level, len(table)) - 1])))
-        return out
+        return cf.class_numbers(self.tr, self.session, entry)
 
     def set_own(self, key, value):
         choice = self.win.draft["class"]

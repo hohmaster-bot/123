@@ -3,6 +3,8 @@ ways a weapon can be used, the named weapon ("named:<iid>") and the free bonus s
 
 A node = WeaponEntry. A way of a weapon = one of its groups, or its named node when that is on the sheet.
 """
+from dataclasses import replace
+
 from wp.core import weapons as wpn
 from wp.model import group_sources as gs
 from wp.model import items as itm
@@ -60,6 +62,22 @@ def in_way(ch, it, way):
         return gid
     found = way_nodes(ch, it, gid)
     return max(found, key=lambda w: level(ch, w)) if found else gid
+
+
+def with_parents(ch, catalog):
+    """The core weapons with the parents a named weapon has NOW: the old node all groups of its thing (package 85); a way node (package 102, A12)
+    its kind and its one group."""
+    out, items = dict(catalog), {it.iid: it for it in ch.items}
+    for it in ch.items:
+        wid = named_id(it.iid)
+        if wid in out and out[wid].parents != tuple(it.groups):
+            out[wid] = replace(out[wid], parents=tuple(it.groups))
+    for wid in [w for w in out if way_group(w)]:
+        it, gid = items.get(named_iid(wid)), way_group(wid)
+        kinds = tuple(k for k in (way_id(KIND + x, gid) for x in kinds_of(it)) if k in out) if it is not None else ()
+        if out[wid].parents != kinds + (gid,):
+            out[wid] = replace(out[wid], parents=kinds + (gid,))
+    return out
 
 
 def fist_groups(ch):

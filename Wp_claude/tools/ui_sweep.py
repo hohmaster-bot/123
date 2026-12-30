@@ -506,6 +506,8 @@ class Sweep(object):
         win.keep()
         self.read_window(creation_gift.ask_points(win, win.tr, "training", win.session.dispatch), DEPTH)
         self.read_window(creation_start.ask_dialog(self.win), DEPTH)
+        from wp.ui.creation_finish import LookDialog          # package 102: the question after "Create"
+        self.read_window(LookDialog(win, ["scan"]), DEPTH)
         win.close()
         for name, _draft, _when in dr.drafts(self.session):
             dr.delete(self.session, name)

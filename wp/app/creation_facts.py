@@ -49,6 +49,24 @@ def chosen(tr, session, sid, left):
     return left(sid)
 
 
+def class_numbers(tr, session, entry):
+    """((the word, the value), ...): what the class gives in numbers now: the table of its text, nothing is typed (package 102, A3)."""
+    from wp.model import classes as klass
+    ch = session.character
+    out = [(tr("creation.num." + k), "%+d" % v) for k, v in [("bab", klass.bab(ch))] + [(k, klass.save_base(ch, k)) for k in ("fort", "ref", "will")]]
+    out.append((tr("creation.die"), "d%d" % (ch.class_info.hit_die or ch.hit_die)))
+    if klass.mana(ch):
+        out.append((tr("creation.num.mana"), str(klass.mana(ch))))
+    table = entry.get("circle_table") or ()
+    if table:
+        out.append((tr("creation.circle_of"), str(table[min(ch.level, len(table)) - 1])))
+    return tuple(out)
+
+
+BABS, GROWN, MIDDLE = ("poor", "medium", "good"), ("good", "poor"), "medium"       # the words an own class is chosen by
+SAVES = ("fort", "ref", "will")
+
+
 def changes(before, now):
     """((key, before, now, +1 / 0 / -1), ...) of the numbers of the column "The hero now"."""
     out = []

@@ -15,11 +15,12 @@ from wp.model import items as itm
 from wp.model import mastery as mst
 from wp.model import records as rec
 from wp.model.character import AttackRecord, WeaponEntry
+from wp.rules_data import rules as rd
 
 EDITOR_ONLY = ("set_mastery", "remove_mastery")
 REMIND_PICK = "mastery.remind_pick"
 AUTO = ""
-KIND_SCALE = 2                         # a variety: twice the price of one named weapon (weapons.md)
+KIND_SCALE = rd.ref("weapons.kind_scale")             # a variety: twice the price of one named weapon (weapons.md)
 
 
 def needs_editor(ch, command_name, params):
@@ -88,7 +89,7 @@ def _way_node(ch, wid, entry, parents):
         _refuse(wid)
     title, scale = str((entry or {}).get("name", "")), 1
     if key.startswith(mst.KIND):
-        scale = KIND_SCALE
+        scale = int(KIND_SCALE)
     elif key != mst.FIST:
         it = next((x for x in ch.items if x.iid == mst.named_iid(wid)), None)
         if it is None or itm.unarmed(it) or gid not in mst.groups(ch, it):

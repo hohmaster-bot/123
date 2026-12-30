@@ -85,9 +85,9 @@ def _take():
     p.source.setCurrentIndex(p.source.findData("ranniag"))
     p.kind.setCurrentIndex(p.kind.findData("race_abilities"))
     QAPP.processEvents()
-    n = p.table.rowCount()
+    n = sum(1 for r in p.rows if r is not None)          # package 102, B3: they stand under their races
     pick(p, "goddess_of_humanity")
-    name = p.table.item(p.table.currentRow(), 0).text()
+    name = "%s (race: %s)" % tuple(p.table.item(p.table.currentRow(), list(p.cols).index(c)).text() for c in ("name", "race"))
     greyed = (p.buttons["buy"].isEnabled(), p.buttons["buy"].toolTip(), p.buttons["add"].isEnabled())
     r1 = p.act("add")
     pick(p, "goddess_of_humanity_buyout")

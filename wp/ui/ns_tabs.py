@@ -39,7 +39,7 @@ class Panel(Sheet):
 class NewTabs(TabsBlock):
     PAGES_OWN = {"skills": ("wp.ui.ns_skills", "NewSkills"), "spells": ("wp.ui.ns_spells", "NewSpells"),
                  "summons": ("wp.ui.ns_beasts", "NewSummons"), "inventory": ("wp.ui.ns_things", "NewBag"),
-                 "pouch": ("wp.ui.ns_things", "NewPouch"), "base": ("wp.ui.ns_things", "NewBase"), "doll": ("wp.ui.ns_things", "NewDoll"),
+                 "pouch": ("wp.ui.ns_things", "NewPouch"), "base": ("wp.ui.ns_things", "NewBase"), "doll": ("wp.ui.ns_doll", "NewDoll"),
                  "training": ("wp.ui.ns_training", "NewTraining"), "downtime": ("wp.ui.ns_downtime", "NewDowntime"),
                  "class": ("wp.ui.ns_hero", "NewClass"), "race": ("wp.ui.ns_hero", "NewRace"), "feats": ("wp.ui.ns_hero", "NewFeats"),
                  "injuries": ("wp.ui.ns_life", "NewInjuries"), "drives": ("wp.ui.ns_life", "NewDrives"), "narrative": ("wp.ui.ns_life", "NewNarrative")}

@@ -285,6 +285,7 @@
   ["^form/", "editor", "editor", "", "Полная форма записи"],
   ["^question/wp/ui/(blocks|header_block|state_line|files_ui|note_marks)", "rare", "header", "", "Вопрос программы"],
   ["^question/wp/ui/(quick_|run_action)", "rare", "quick", "", "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"],
+  ["^(popup:RulesBrands|popup:rules|window:RulesBrands|window:OwnClassDialog|window:LookDialog)", "rare", "menu", "", "Задание 84"],
   ["^question/wp/ui/(combat_pressure|rest_dialog)", "combat", "actions", "", "Вопрос программы"],
   ["^question/wp/app/session", "combat", "actions", "", "Вопрос программы"],
   ["^question/wp/ui/status", "rare", "statuses", "", "Вопрос программы"],
@@ -338,6 +339,7 @@
   ["^(add_drive|edit_drive|remove_drive|drive_buy_|drive_to_|set_drive_)", "rare", "more", "Драйвы"],
   ["^(add_injury|remove_injury|set_injury_text)$", "rare", "more", "Травмы"],
   ["^(add_note|burn_quirk)$", "rare", "more", "Нарратив"],
+  ["^(set_mechanic|add_race_language)$", "rare", "menu", "Задание 84"],
   ["^mark_created$", "setup", "menu", "Кнопка «Создать» окна создания персонажа"],
   ["(creature|summon_from_template)", "rare", "tabs", "Кнопка «Призвать...» вкладки существ (пакет 89А)"]
  ],

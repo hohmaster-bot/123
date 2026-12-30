@@ -9,7 +9,6 @@ from PySide6.QtWidgets import (QCheckBox, QFrame, QHBoxLayout, QLabel, QMenu, QP
 from wp.app import org_data
 from wp.app.org_data import COLORS, FORMS
 from wp.app import ui_data
-from wp.model import organisations as og
 from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
@@ -94,7 +93,7 @@ class OrgCards(QScrollArea):
         head.addWidget(buttons["remove"])
         lay.addLayout(head)
         self.heads[org.oid] = state
-        lay.addWidget(_label(tr("org.brand_worn", name=org.name, n=sum(1 for _i, o in og.marked(s.character) if o.oid == org.oid)), "muted"))
+        lay.addWidget(_label(tr("org.brand_worn", name=org.name, n=org_data.worn(s, org)), "muted"))
         if org.text:
             lay.addWidget(_label("%s: %s" % (tr("org.always"), org.text)))
         works = org_data.works(s, org)

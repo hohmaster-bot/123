@@ -84,7 +84,7 @@ def _ui():
 # shows the balance max as the energy; switching later: editor mode only, with the warning
 S.case("mechanics-tab", "tab Mechanics with 3 entries; Add Ranniag -> Energy + its button + End of mission; Classic "
        "later: refused outside the editor, asked and switched in it",
-       ("Mechanics", ["classic", "godbound", "ranniag"], True, True, ("Energy", True, True),
+       ("Rule sets", ["classic", "godbound", "ranniag"], True, True, ("Energy", True, True),
         (False, "editor_mode_needed"), True, True, "classic"))(_ui)
 
 

@@ -194,7 +194,7 @@
    {"selector": "QCheckBox::indicator:disabled", "declarations": [["border-color", "{border}"]]},
    {"selector": "QRadioButton::indicator", "declarations": [["width", "14px"], ["height", "14px"], ["background-color", "{background}"], ["border", "1px solid {control_outline}"], ["border-radius", "8px"]]},
    {"selector": "QRadioButton::indicator:hover", "declarations": [["border-color", "{text}"]]},
-   {"selector": "QRadioButton::indicator:checked", "declarations": [["width", "6px"], ["height", "6px"], ["background-color", "{accent_text}"], ["border", "5px solid {accent}"], ["border-radius", "8px"]]},
+   {"selector": "QRadioButton::indicator:checked", "declarations": [["width", "6px"], ["height", "6px"], ["background-color", "{background}"], ["border", "5px solid {accent}"], ["border-radius", "8px"]]},
    {"selector": "QSlider", "declarations": [["min-height", "{target}px"], ["background-color", "transparent"]]},
    {"selector": "QSlider:horizontal:focus", "declarations": [["border", "{focus_px}px solid {focus_ring}"], ["border-radius", "{radius}px"]]},
    {"selector": "QSlider::groove:horizontal", "declarations": [["height", "4px"], ["background-color", "{control_outline}"], ["border-radius", "2px"]]},

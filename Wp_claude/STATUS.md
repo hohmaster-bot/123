@@ -1,7 +1,8 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: release. The owner named it «1.0 Демо» (package 81); the inner version stays the date.
-Now: 101, done (queue task 82: the faults found by hand, the main screen after the owner tried it; version 2026.12.30.3, no installer; report `Wp_claude/tests/PACKAGE101_REPORT.md`; open Q737-Q740). Next: the queue.
+Now: 102, done (queue task 84: the creation of a hero and the catalog after the owner tried them, a weapon learned inside one group, "Things" as one page; version 2026.12.30.4, no installer; report `Wp_claude/tests/PACKAGE102_REPORT.md`; open Q741-Q746). Next: the queue.
+Before it: 101, done (queue task 82: the faults found by hand, the main screen after the owner tried it; version 2026.12.30.3, no installer; report `Wp_claude/tests/PACKAGE101_REPORT.md`; open Q737-Q740). Next: the queue.
 Before it: 100, done (queue task 80: Drives and Narrative as drawn, the second look at the painted styles, good and bad statuses; version 2026.12.30.2, no installer; report `Wp_claude/tests/PACKAGE98_REPORT.md`; open Q733-Q736). Next: the queue.
 Before it: 99, done (queue task 70: a cast of one round and the overload of a cast; the builder of own things: the traps of the forms, the page "Mine", copies that follow, the live card; version 2026.12.30.1, no installer; report `Wp_claude/tests/PACKAGE99_REPORT.md`; open Q725-Q732).
 Before it: 98G, done (queue task 65: the feats that were text count; version 2026.12.29.7, no installer; report `Wp_claude/tests/PACKAGE98G_REPORT.md`; open Q720-Q724).

@@ -52,6 +52,11 @@ Every session reads CLAUDE.md, so it holds only what every task needs. Read here
 | A frame with a background = `skins.sheet.Sheet`, a button outside the grid = `ns_button.Word` (never a bare QPushButton in a new window); a part of a wheel = `menu.wedge`; after a change of a painter or a skin colour `tools/make_skin_images.py`; look at a new window in one special style too | 97 |
 | The price of a feat = `wp/model/feat_needs.py` (the entry + 50 for each need not met), never the bare `cost`; a feat brings `statuses`, `maneuvers`, `actives` by `commands/feat_take.py`; a new feat of the tree = its entry + a line in `feats_tree_catalog.json` | 98F |
 | What a feat gives beyond a plain bonus = a flag or a target read in `wp/model/feat_marks.py`, never the id of the feat; a feat that asks something = `choice` in its entry; the strikes of the other hand = `attack_rows.offs(rows, i)`, never "the next row" | 98G |
+| Every window is a `SizedDialog` and calls `setup_size` last; no size of the screen anywhere else (`dialog_size.room`); a content that is too wide wraps, it never scrolls sideways (test_p102_sizes) | 102 |
+| A way node `named:<item / fist / kind:id>@<group>` = a weapon in ONE group: ask `mastery.in_way` / `way_group`, never cut the id by hand | 102 |
+| A page of the creation is not made anew while a field has the cursor (`cw.Page.typing`); a field that makes other fields has the property `cw.STRUCTURE` | 102 |
+| The name of a race ability is shown without the race where the race is said (`race_words.short`); a status of a spell by `status_names.shown` | 102 |
+| An address in a text can be pressed: `nk.label` / `cw.label` do it (`link_text.py`) | 102 |
 | A new field of an entry that becomes a record: is it STATE of the hero? Then its name goes into `entry_follow.STATE`, else an edit of the entry wipes it (test_p99_follow "state") | 99 |
 | An edit of an own entry = ONE `catalog_edit_entry` through `Session.catalog_command`: the copy follows there, one undo step | 99 |
 | The card of a form = `own_card.card` (a copy of the hero, the commands, the views); a new check = a row of `own_card.check` + its words `own.check.<id>` | 99 |

@@ -2,19 +2,18 @@
 each save good (+2 at level 1) or poor (+0). In the creation and on the tab "Class"."""
 from PySide6.QtWidgets import QComboBox, QDialog, QGridLayout, QLineEdit, QVBoxLayout, QWidget
 
-from wp.model.class_types import GOOD, MEDIUM, POOR, SAVES
+from wp.app.creation_facts import BABS, GROWN, MIDDLE, SAVES
 from wp.ui import creation_widgets as cw
 from wp.ui import ok_box
 from wp.ui import popups
 from wp.ui.dialog_size import SizedDialog
 
-BABS = (POOR, MEDIUM, GOOD)
-KINDS = (GOOD, POOR)
+KINDS = GROWN
 
 
 def start():
     """The saves of a new own class: nothing chosen is poor."""
-    return {k: POOR for k in SAVES}
+    return {k: KINDS[-1] for k in SAVES}
 
 
 class GrowthRows(QWidget):
@@ -30,7 +29,7 @@ class GrowthRows(QWidget):
             box = self.boxes[key] = popups.Combo()
             for v in BABS if key == "bab" else KINDS:
                 box.addItem(tr("growth.%s.%s" % ("bab" if key == "bab" else "save", v)), v)
-            box.setCurrentIndex(max(0, box.findData((bab or MEDIUM) if key == "bab" else now[key])))
+            box.setCurrentIndex(max(0, box.findData((bab or MIDDLE) if key == "bab" else now[key])))
             box.setSizeAdjustPolicy(QComboBox.AdjustToContents)
             box.setProperty(cw.FOCUS, "grow_" + key)
             if on_change is not None:

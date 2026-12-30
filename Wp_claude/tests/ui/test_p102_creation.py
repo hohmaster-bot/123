@@ -165,6 +165,8 @@ def _():
     d.go(3)
     nsk.settle(2)
     p = line(d, "professionalism")
+    d.session.change(level=2, hp_rolls=[1])                # a die that could be raised: still no HP here
+    nsk.settle(2)
     return (line(d, "buy_hp") is not None, line(d, "buy_weapon_grade:rn_staves").price, line(d, "ragmal_mana").price, line(d, "literacy").price,
             (p.change, p.price), d.session.character.professionalism)
 

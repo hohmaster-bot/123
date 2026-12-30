@@ -489,18 +489,8 @@ class Character:
     def weapon_catalog(self):
         """{stable id: core Weapon} for wp.core.weapons functions. Package 85: the parents of a named weapon are the
         groups the thing has NOW (computed here and nowhere else); the stored ones count when the thing is gone."""
-        out = {e.weapon.name: e.weapon for e in self.weapons}
-        for it in self.items:
-            wid = NAMED + it.iid
-            if wid in out and out[wid].parents != tuple(it.groups):
-                out[wid] = replace(out[wid], parents=tuple(it.groups))
-        for wid in [w for w in out if w.startswith(NAMED) and "@" in w]:      # package 102, A12: the kind stands between the weapon and its one group
-            key, _s, gid = wid[len(NAMED):].partition("@")
-            it = next((x for x in self.items if x.iid == key), None)
-            own = (it.wkind, it.source.removeprefix("catalog:")) if it is not None else ()
-            kinds = tuple(dict.fromkeys(k for k in ("%skind:%s@%s" % (NAMED, x, gid) for x in own if x) if k in out))
-            if out[wid].parents != kinds + (gid,):
-                out[wid] = replace(out[wid], parents=kinds + (gid,))
+        from wp.model.mastery import with_parents        # it imports this module
+        out = with_parents(self, {e.weapon.name: e.weapon for e in self.weapons})
         for wid in out if self.templates else ():            # package 87C G5: the steps a template gives count like trained ones
             more = group_steps(self, wid)
             if more:

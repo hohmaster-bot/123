@@ -3949,6 +3949,18 @@
    "note": "Список документов из wp/app/data/rule_links.json"
   },
   {
+   "id": "menu:rules/rules_brands",
+   "area": "menu:rules",
+   "label": "Набор правил и бренды…",
+   "kind": "menu",
+   "owner": "menus",
+   "file": "wp/ui/menus.py",
+   "frequency": "rare",
+   "target": "menu.rules",
+   "duplicate": "rules",
+   "note": "Список документов из wp/app/data/rule_links.json"
+  },
+  {
    "id": "menu:scale/scale",
    "area": "menu:scale",
    "label": "N %",
@@ -4259,6 +4271,18 @@
    "target": "menu",
    "duplicate": "",
    "note": "Меню «Ещё ▾» каталога (пакет 79b)"
+  },
+  {
+   "id": "popup:RulesBrands/*",
+   "area": "popup:RulesBrands",
+   "label": "Архивариусы Мордо",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
   },
   {
    "id": "popup:ViewDialog:catalog:*/*",
@@ -4607,6 +4631,18 @@
    "target": "resources",
    "duplicate": "",
    "note": "Меню своего счётчика, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "popup:rules/*",
+   "area": "popup:rules",
+   "label": "Архивариусы Мордо",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
   },
   {
    "id": "popup:spells/*",
@@ -5125,6 +5161,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/creation_class.py:fill_card:ask",
+   "area": "question",
+   "label": "",
+   "kind": "ask",
+   "owner": "fill_card",
+   "file": "wp/ui/creation_class.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/creation_drafts_view.py:delete:ask",
    "area": "question",
    "label": "Удалить черновик «{name}»?",
@@ -5143,6 +5191,42 @@
    "kind": "ask_choice",
    "owner": "confirmed",
    "file": "wp/ui/creation_finish.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/creation_pick.py:bonuses:ask",
+   "area": "question",
+   "label": "",
+   "kind": "ask",
+   "owner": "bonuses",
+   "file": "wp/ui/creation_pick.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/creation_pick.py:fill_card:ask",
+   "area": "question",
+   "label": "",
+   "kind": "ask",
+   "owner": "fill_card",
+   "file": "wp/ui/creation_pick.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/creation_pick.py:told:ask",
+   "area": "question",
+   "label": "",
+   "kind": "ask",
+   "owner": "told",
+   "file": "wp/ui/creation_pick.py",
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
@@ -5406,6 +5490,18 @@
    "label": "",
    "kind": "ask_choice",
    "owner": "_row",
+   "file": "wp/ui/ns_training.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/ns_training.py:ask_choice:ask",
+   "area": "question",
+   "label": "",
+   "kind": "ask",
+   "owner": "ask_choice",
    "file": "wp/ui/ns_training.py",
    "frequency": "rare",
    "target": "tabs",
@@ -10441,6 +10537,42 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/CreationList.buttons.edit_record",
+   "area": "window:CreationWindow",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "CreationList",
+   "file": "wp/ui/creation_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CreationList.buttons.qualify",
+   "area": "window:CreationWindow",
+   "label": "Купить квалификацию предмета",
+   "kind": "button",
+   "owner": "CreationList",
+   "file": "wp/ui/creation_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CreationList.buttons.remove_taken",
+   "area": "window:CreationWindow",
+   "label": "Удалить",
+   "kind": "button",
+   "owner": "CreationList",
+   "file": "wp/ui/creation_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/CreationWindow.buttons.*",
    "area": "window:CreationWindow",
    "label": "N. Основа ",
@@ -14425,6 +14557,42 @@
    "note": ""
   },
   {
+   "id": "window:LookDialog/LookDialog.button[Отмена]",
+   "area": "window:LookDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "LookDialog",
+   "file": "wp/ui/creation_finish.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:LookDialog/LookDialog.button[Создать]",
+   "area": "window:LookDialog",
+   "label": "Создать",
+   "kind": "button",
+   "owner": "LookDialog",
+   "file": "wp/ui/creation_finish.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:LookDialog/LookDialog.list",
+   "area": "window:LookDialog",
+   "label": "",
+   "kind": "table",
+   "owner": "LookDialog",
+   "file": "wp/ui/creation_finish.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
    "id": "window:ManeuverForm/ManeuverForm.button[*]",
    "area": "window:ManeuverForm",
    "label": "Виды: все",
@@ -15959,6 +16127,90 @@
    "target": "tabs",
    "duplicate": "",
    "note": "Вкладка «Класс»"
+  },
+  {
+   "id": "window:OwnClassDialog/GrowthRows.boxes.bab",
+   "area": "window:OwnClassDialog",
+   "label": "Низкий ½ / Средний ¾ / Высокий N",
+   "kind": "list",
+   "owner": "GrowthRows",
+   "file": "wp/ui/growth_rows.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:OwnClassDialog/GrowthRows.boxes.fort",
+   "area": "window:OwnClassDialog",
+   "label": "Хороший (N на N уровне) / Плохой (N)",
+   "kind": "list",
+   "owner": "GrowthRows",
+   "file": "wp/ui/growth_rows.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:OwnClassDialog/GrowthRows.boxes.ref",
+   "area": "window:OwnClassDialog",
+   "label": "Хороший (N на N уровне) / Плохой (N)",
+   "kind": "list",
+   "owner": "GrowthRows",
+   "file": "wp/ui/growth_rows.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:OwnClassDialog/GrowthRows.boxes.will",
+   "area": "window:OwnClassDialog",
+   "label": "Хороший (N на N уровне) / Плохой (N)",
+   "kind": "list",
+   "owner": "GrowthRows",
+   "file": "wp/ui/growth_rows.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:OwnClassDialog/OwnClassDialog.button[Отмена]",
+   "area": "window:OwnClassDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "OwnClassDialog",
+   "file": "wp/ui/growth_rows.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:OwnClassDialog/OwnClassDialog.button[Сохранить]",
+   "area": "window:OwnClassDialog",
+   "label": "Сохранить",
+   "kind": "button",
+   "owner": "OwnClassDialog",
+   "file": "wp/ui/growth_rows.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:OwnClassDialog/OwnClassDialog.name",
+   "area": "window:OwnClassDialog",
+   "label": "Название класса (без каталога)",
+   "kind": "text",
+   "owner": "OwnClassDialog",
+   "file": "wp/ui/growth_rows.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
   },
   {
    "id": "window:PageWindow:catalogs/CatalogsPage.buttons.add",
@@ -18781,6 +19033,78 @@
    "note": "Открывается от полоски опыта"
   },
   {
+   "id": "window:RulesBrands/OrgCards.add_button",
+   "area": "window:RulesBrands",
+   "label": "+ Бренд",
+   "kind": "button",
+   "owner": "OrgCards",
+   "file": "wp/ui/org_cards.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:RulesBrands/RulesBrands.box",
+   "area": "window:RulesBrands",
+   "label": "Классик / Годбаунд / Ранниаг",
+   "kind": "list",
+   "owner": "RulesBrands",
+   "file": "wp/ui/rules_brands.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:RulesBrands/RulesBrands.numbers.base_slots",
+   "area": "window:RulesBrands",
+   "label": "",
+   "kind": "number",
+   "owner": "RulesBrands",
+   "file": "wp/ui/rules_brands.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:RulesBrands/RulesBrands.ticks.switch:balance_energy",
+   "area": "window:RulesBrands",
+   "label": "Истощение: максимум энергии теряется",
+   "kind": "check",
+   "owner": "RulesBrands",
+   "file": "wp/ui/rules_brands.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:RulesBrands/RulesBrands.ticks.switch:gear_wear",
+   "area": "window:RulesBrands",
+   "label": "Износ вещей в конце миссии",
+   "kind": "check",
+   "owner": "RulesBrands",
+   "file": "wp/ui/rules_brands.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
+   "id": "window:RulesBrands/RulesBrands.ticks.switch:item_brand",
+   "area": "window:RulesBrands",
+   "label": "Бренды: своя строка у вещи и бонусы",
+   "kind": "check",
+   "owner": "RulesBrands",
+   "file": "wp/ui/rules_brands.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Задание 84"
+  },
+  {
    "id": "window:RulesDialog/RulesDialog.reset_button",
    "area": "window:RulesDialog",
    "label": "По умолчанию",
@@ -21012,7 +21336,6 @@
   {
    "id": "add_drive",
    "files": [
-    "wp/ui/creation_history.py",
     "wp/ui/ns_life.py",
     "wp/ui/tab_pages.py",
     "wp/app/creation.py"
@@ -21121,6 +21444,16 @@
    "frequency": "editor",
    "target": "editor",
    "note": "Записи листа"
+  },
+  {
+   "id": "add_race_language",
+   "files": [
+    "wp/ui/creation_list.py",
+    "wp/app/creation_lines.py"
+   ],
+   "frequency": "rare",
+   "target": "menu",
+   "note": "Задание 84"
   },
   {
    "id": "add_skill",
@@ -21317,6 +21650,7 @@
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/training_lines.py",
+    "wp/app/weapon_pick.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -21328,6 +21662,7 @@
    "files": [
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
+    "wp/app/creation_lines.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/training_lines.py",
@@ -21467,6 +21802,7 @@
    "files": [
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
+    "wp/app/creation_lines.py",
     "wp/app/training_lines.py"
    ],
    "frequency": "rare",
@@ -21478,10 +21814,12 @@
    "files": [
     "wp/ui/tab_training.py",
     "wp/app/creation_gifts.py",
+    "wp/app/creation_lines.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/mastery_data.py",
     "wp/app/training_lines.py",
+    "wp/app/weapon_pick.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -21515,6 +21853,7 @@
    "files": [
     "wp/ui/creation_pick.py",
     "wp/ui/ns_catalog.py",
+    "wp/ui/rules_brands.py",
     "wp/ui/share_ui.py",
     "wp/app/creation.py",
     "wp/app/creation_gifts.py",
@@ -21537,6 +21876,7 @@
     "wp/ui/ns_feats.py",
     "wp/app/creation.py",
     "wp/app/creation_gifts.py",
+    "wp/app/creation_lines.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/creation_session.py"
@@ -22261,6 +22601,7 @@
     "wp/ui/creation_add.py",
     "wp/ui/prof_card.py",
     "wp/ui/tab_training.py",
+    "wp/app/creation_lines.py",
     "wp/app/creation_offers.py",
     "wp/app/training_lines.py",
     "wp/app/data/purchases.json"
@@ -22406,6 +22747,7 @@
    "files": [
     "wp/app/creation.py",
     "wp/app/creation_gifts.py",
+    "wp/app/creation_lines.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py"
    ],
@@ -23221,6 +23563,15 @@
    "note": ""
   },
   {
+   "id": "set_mechanic",
+   "files": [
+    "wp/ui/rules_brands.py"
+   ],
+   "frequency": "rare",
+   "target": "menu",
+   "note": "Задание 84"
+  },
+  {
    "id": "set_money",
    "files": [
     "wp/ui/item_dialogs.py",
@@ -23948,7 +24299,8 @@
   {
    "id": "use_consumable",
    "files": [
-    "wp/ui/run_action.py"
+    "wp/ui/run_action.py",
+    "wp/ui/tab_gear.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -24010,6 +24362,7 @@
   "window:LayoutEditor",
   "window:LineForm",
   "window:LongCodeDialog",
+  "window:LookDialog",
   "window:ManeuverForm",
   "window:MasteryEdit",
   "window:MissionWindow",
@@ -24019,6 +24372,7 @@
   "window:OptionsDialog",
   "window:OrgLineForm",
   "window:OwnAbilityDialog",
+  "window:OwnClassDialog",
   "window:PageWindow:catalogs",
   "window:PageWindow:feats",
   "window:PageWindow:own",
@@ -24042,11 +24396,11 @@
   "window:PurchaseDialog:purchase:remove_ot_attention",
   "window:PurchaseDialog:purchase:remove_ot_comfort",
   "window:QFileDialog",
-  "window:QInputDialog",
   "window:QuickChooser",
   "window:QuickItemDialog",
   "window:RecordsDialog",
   "window:RollDialog",
+  "window:RulesBrands",
   "window:RulesDialog",
   "window:SetupWindow",
   "window:ShortRestDialog",

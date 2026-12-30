@@ -13,7 +13,7 @@ from _runner import Suite  # noqa: E402
 
 S = Suite("test_p102_sizes")
 SCALES = ("1.0", "1.15", "1.4")
-SYSTEM = ["QInputDialog"]              # a question of Qt itself
+BARE = []                              # not one window with a size of its own
 FOUND = {}
 
 
@@ -35,7 +35,7 @@ for scale in SCALES:
         return faults, errors
 
 
-@S.case("one-base", "every window uses the one base of the sizes; the walk really met them (at least 80)", (SYSTEM, True))
+@S.case("one-base", "every window uses the one base of the sizes; the walk really met them (at least 80)", (BARE, True))
 def _():
     _faults, bare, n, _errors = walks()["1.0"]
     return bare, n >= 80

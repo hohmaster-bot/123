@@ -49,12 +49,13 @@ def _():
 
 
 @S.case("rules-menu", "package 66 D (Q465): the top menu Rules stands right after Settings and holds every link of "
-        "rule_links.json in the file order", (RULES, True, [x["title"] for x in DATA]))
+        "rule_links.json in the file order", (RULES, True, True, [x["title"] for x in DATA]))
 def _():
     bar = WIN.menuBar().actions()
     at = bar.index(WIN.menus["rules"].menuAction())
     return (bar[at].text(), bar[at - 1] is WIN.actions["top.settings"],
-            [a.text().replace("&&", "&") for a in WIN.menus["rules"].actions()])
+            WIN.menus["rules"].actions()[0] is WIN.actions["rules_brands"],             # package 102, B9: before the links
+            [a.text().replace("&&", "&") for a in WIN.menus["rules"].actions()[2:]])
 
 
 @S.case("rules-open", "package 66 D (Q465): an item opens its own document in the browser", [x["url"] for x in DATA])
@@ -62,7 +63,7 @@ def _():
     got, was = [], rlu.open_url
     rlu.open_url = got.append
     try:
-        for a in WIN.menus["rules"].actions():
+        for a in WIN.menus["rules"].actions()[2:]:
             a.trigger()
     finally:
         rlu.open_url = was

@@ -41,18 +41,26 @@ def squeeze_table(view):
     if over <= 0:
         return
     head.setMinimumSectionSize(COLUMN_LEAST)
-    while over > 0:
-        widest = max(sizes, key=sizes.get)
-        others = [w for i, w in sizes.items() if w < sizes[widest]]
-        step = min(over, max(1, sizes[widest] - max(others, default=0)))
-        step = min(step, sizes[widest] - COLUMN_LEAST)
-        if step <= 0:
-            break
-        sizes[widest], over = sizes[widest] - step, over - step
+    words = {i: max(COLUMN_LEAST, head.sectionSizeHint(i)) for i in sizes}
+    over = _taken(sizes, over, words)                    # first down to the words of the heads, only then through them
+    _taken(sizes, over, dict.fromkeys(sizes, COLUMN_LEAST))
     for i, w in sizes.items():
         head.resizeSection(i, w)
     if view.wordWrap():
         view.resizeRowsToContents()
+
+
+def _taken(sizes, over, least):
+    """Takes `over` px off the widest columns, none below its least; returns what is still too much."""
+    while over > 0:
+        free = [i for i in sizes if sizes[i] > least[i]]
+        if not free:
+            break
+        widest = max(free, key=sizes.get)
+        others = [sizes[i] for i in free if sizes[i] < sizes[widest]]
+        step = min(over, max(1, sizes[widest] - max(others, default=0)), sizes[widest] - least[widest])
+        sizes[widest], over = sizes[widest] - step, over - step
+    return over
 
 
 def missing(dialog):
