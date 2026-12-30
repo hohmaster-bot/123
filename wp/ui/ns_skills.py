@@ -18,6 +18,7 @@ from wp.ui import quick_drag
 from wp.ui import roll_copy as rc
 from wp.ui import tab_logic as tl
 from wp.ui.sources_dialog import open_sources
+from wp.ui.tab_pages import EDIT, REMOVE
 from wp.ui.tab_pages2 import SkillsPage
 
 VIEWS = MINE, KNOWLEDGE, ALL = "mine", "knowledge", "all"
@@ -73,6 +74,8 @@ class NewSkills(SkillsPage):
         for w in self.former:
             if w is not None and w is not self.empty:
                 w.setVisible(whole and w.property("away") is not True)
+        if whole:                                  # package 101, A4: "Edit" and "Remove" only in the editor mode, they did nothing in the play
+            tl.editor_buttons(self, (REMOVE, EDIT), EDIT)
         self.empty.setVisible(whole and bool(self.empty.text()) and not self.rows)
         self.view.setVisible(not whole)
 

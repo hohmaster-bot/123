@@ -10,6 +10,7 @@ from wp.app import creation_view as cv
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
+from wp.ui import popups
 from wp.ui import template_block
 from wp.ui.new_character import looks
 
@@ -173,7 +174,7 @@ class BasicsPage(cw.Page):
         name.setPlaceholderText(tr("shell.new_name"))
         name.editingFinished.connect(lambda: self.later(name=name.text()))
         self.name_field = name
-        rules = QComboBox()
+        rules = popups.Combo()
         for e in cv.entries(self.session, "mechanics"):
             rules.addItem(str(e.get("name") or e["id"]), e["id"])
         rules.setCurrentIndex(max(0, rules.findData(draft["rules"])))
@@ -186,7 +187,7 @@ class BasicsPage(cw.Page):
         grid.addWidget(narrow(rules), 1, 1)
         rows = looks(self.win)
         if len(rows) > 1:
-            look = QComboBox()
+            look = popups.Combo()
             for text, did in rows:
                 look.addItem(text, did)
             look.setCurrentIndex(max(0, look.findData(self.win.look)))

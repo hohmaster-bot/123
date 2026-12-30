@@ -260,7 +260,7 @@ class NewCombat(CombatBlock):
     def arms_card(self):
         from wp.ui import arms_menu
         at = self._at("arms")
-        return arms_menu.open_menu(self.win, self.run, at.mapToGlobal(at.rect().bottomLeft()))
+        return arms_menu.open_menu(self.win, self.run, at)
 
     def negative_card(self):
         d = self.defense_row

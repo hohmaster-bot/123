@@ -11,12 +11,13 @@ HpRollsDialog, ChoicesDialog (package 51): the hit-die HP of the levels (G2); th
 Package 35: every dialog takes the size of its content or the size the owner dragged it to, never larger than the
 screen (dialog_size.SizedDialog; ids edit / amount / level_up).
 """
-from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QComboBox, QDialog, QFormLayout, QLabel,
+from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QDialog, QFormLayout, QLabel, QPushButton,
                                QLineEdit, QSpinBox, QVBoxLayout)
 
 from wp.app.creation_view import list_word
 from wp.ui.dialog_size import SizedDialog
 from wp.ui import ok_box
+from wp.ui import popups
 
 
 class _Base(SizedDialog, QDialog):
@@ -84,7 +85,7 @@ class AmountDialog(_Base):
         self.form.addRow(tr("resources.amount"), self.amount)
         self.kind = None
         if types:
-            self.kind = QComboBox()
+            self.kind = popups.Combo()
             for t in types:
                 tid, label = t if isinstance(t, (tuple, list)) else (t, tr("damage." + t))
                 self.kind.addItem(label, tid)
@@ -111,16 +112,32 @@ class AmountDialog(_Base):
 
 
 class RollDialog(_Base):
-    def __init__(self, parent, tr, maximum):
+    """A new level: the die of the HP (typed, or thrown like every other throw: throw(self)), and the training of the level, ticked."""
+
+    def __init__(self, parent, tr, maximum, gain=0, throw=None):
         super().__init__(parent, tr("levelup.title"), tr)
         self.roll = QSpinBox()
         self.roll.setRange(1, int(maximum))
         self.roll.setValue(1)
-        self.form.addRow(tr("levelup.roll"), self.roll)
+        self.form.addRow(tr("levelup.roll_of", die=int(maximum)), self.roll)
+        self.throw = QPushButton(tr("levelup.throw", die=int(maximum)))
+        self.throw.setAutoDefault(False)
+        self.throw.setToolTip(tr("levelup.throw_tip"))
+        self.throw.clicked.connect(lambda _=False: throw(self))
+        self.throw.setVisible(throw is not None)
+        self.form.addRow("", self.throw)
+        self.train = QCheckBox(tr("levelup.train", n=gain))
+        self.train.setChecked(True)
+        self.train.setVisible(bool(gain))
+        self.form.addRow(self.train)
         self.setup_size(parent, "level_up")
 
     def value(self):
         return int(self.roll.value())
+
+    def came(self, total):
+        """The result of the throw, read in the chat, writes itself."""
+        self.roll.setValue(int(total))
 
 
 class HpRollsDialog(_Base):
@@ -186,7 +203,7 @@ class ChoicesDialog(_Base):
         if not self.rows:
             self.form.addRow(QLabel(tr("choices.none")))
         for fid, title, kind, choice, options in self.rows:
-            c = QComboBox()
+            c = popups.Combo()
             c.addItem(tr("choices.not_chosen"), "")
             for value, label in options:
                 c.addItem(tr("stat." + label) if kind == "stat" else tr(list_word(label)) if kind == "list" else label if kind in ("weapon", "held", "group") else _skill_label(tr, label), value)   # p62: no ids

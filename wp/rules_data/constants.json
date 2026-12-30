@@ -221,6 +221,7 @@
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed. folders: only drawings (px, shares, degrees).",
   "folders": {"wp/ui/skins/": "package 97: the painters of the skins, px and shares of the drawings (UI, not a rule)"},
   "named": {
+   "wp/ui/popups.py": {"AIR": "package 101: px, lines and shares of the interface (UI, not a rule)", "LINES": "package 101: px, lines and shares of the interface (UI, not a rule)"},
    "wp/ui/press_status_box.py": {"MANY": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)"},
    "wp/ui/create_dialog.py": {"WIDE": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)", "HIGH": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)"},
    "wp/app/own_card.py": {"ATTACKS": "package 99, the forms of own things: px, a share of the screen, ms or lines of the interface (UI, not a rule)"},
@@ -258,7 +259,7 @@
    "wp/app/steps.py": {"JOIN_S": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
    "wp/app/class_row.py": {"WIDE": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "COLUMNS": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)"},
    "wp/ui/ns_attacks.py": {"DRAWN": "package 94B, the new screen: px, columns, shares, places in a row of a view, a time or a limit of the interface (UI, not a rule)", "LEAST_ROWS": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "MOST_EXTRAS": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
-   "wp/ui/ns_card.py": {"SHARE": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "SCROLL_AIR": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
+   "wp/ui/ns_card.py": {"LEAST_LIST": "package 101: px, lines and shares of the interface (UI, not a rule)", "SHARE": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "SCROLL_AIR": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
    "wp/ui/ns_cells.py": {"COLUMNS": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
    "wp/ui/ns_combat.py": {"SQUARES_AT": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "MOST": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "STEP": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)", "LAST": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
    "wp/ui/ns_creature.py": {"SAVES": "package 94, the new screen: px, columns, shares, places in a row of a view (UI)"},
@@ -830,6 +831,7 @@
     }
   },
   "inline": {
+   "wp/ui/popups.py": {"2": "package 101: px, lines and shares of the interface (UI, not a rule)"},
    "wp/ui/menu_signs.py": {"2": "package 100: px and shares of a drawing (UI, not a rule)"},
    "wp/ui/ns_face.py": {"2": "package 100: px and shares of a drawing (UI, not a rule)"},
    "wp/ui/setup_window.py": {"5": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "10": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "26": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "39": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "25": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "54": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "7": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "0.7": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "2": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "0.5": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "3": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)", "4": "package 97: px, percent, alpha and shares of the interface (UI, not a rule)"},

@@ -5,7 +5,7 @@ have, limit, "Buy"; a row that cannot be bought now is grey with the reason in i
 purchase has a row are that row; the others (modules, own ones) are rows of the same table, the closed ones behind
 "show locked". "Mastery of weapons" stays below or beside. Every change is a Session command (D25).
 """
-from PySide6.QtWidgets import (QBoxLayout, QCheckBox, QComboBox, QLineEdit, QPushButton, QSpinBox, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QBoxLayout, QCheckBox, QLineEdit, QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import actions
 from wp.app import grade_words as gw
@@ -14,6 +14,7 @@ from wp.app import purchase_forms as pf
 from wp.app import purchases as pu
 from wp.app import ui_data
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui import tab_logic as tl
 from wp.ui.action_rows import ActionRows
 from wp.ui.action_table import ActionTable, Row, muted_color, reason
@@ -233,11 +234,11 @@ class TrainingPage(Page):
             return edit, mine.get("value", "")
         if not pu.item(pid).get("choices"):
             return None, ""
-        box = QComboBox()
+        box = popups.Combo()
         stats = pu.item(pid).get("choices") in ("stats", "exchanges")
         for value, text in found:
-            word = tr({"stats": "stat.", "exchanges": "exchange."}.get(pu.item(pid)["choices"], "skill.") + str(value))
-            box.addItem(word if stats or pid in SKILLS and word != "skill." + str(value) else text, value)
+            word = tr({"stats": "stat.", "exchanges": "exchange."}[pu.item(pid)["choices"]] + str(value)) if stats else tl.skill_name(tr, str(value)) if pid in SKILLS else text
+            box.addItem(word, value)
         box.setCurrentIndex(max(0, box.findData(mine.get("value"))))
         mine["value"] = box.currentData() or ""
         box.activated.connect(lambda _=0, b=box: self._chosen(pid, b.currentData()))

@@ -1,7 +1,7 @@
 """The button of the new main screen (package 94B): the frame comes from the style sheet, the words, the lamp, the arrows and the numbers
 at the right edge are drawn here, so nothing is cut and no word moves when the state changes."""
-from PySide6.QtCore import QEvent, QRect, QSize, Qt, Signal
-from PySide6.QtGui import QFont, QFontMetrics, QIcon, QPalette
+from PySide6.QtCore import QEvent, QRect, QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QFont, QFontMetrics, QIcon, QPainter, QPalette, QPen
 from PySide6.QtWidgets import QPushButton, QSizePolicy, QStyle, QStyleOptionButton, QStylePainter, QToolTip
 
 from wp.i18n import abbreviations as ab
@@ -174,8 +174,25 @@ class Button(QPushButton):
             return lk.ink("thumb_text")
         return self.palette().color(QPalette.Active, QPalette.ButtonText)
 
+    def _square(self, p):
+        """An action or a reaction in a plain style (package 101, A6): there = filled with its sign, spent = hollow. No key edge."""
+        free, reaction = SQUARES[self.objectName()]
+        frame, r = lk.ink("reaction_square" if reaction else "action_square"), QRectF(self.rect())
+        if not self.isEnabled():
+            frame = lk.ink("disabled_text")
+        p.setRenderHint(QPainter.Antialiasing)
+        line = max(1, lk.size(2))
+        p.setPen(QPen(lk.ink("text") if self.hasFocus() or self.underMouse() else frame, line))
+        p.setBrush(frame if free else lk.ink("number"))
+        p.drawRoundedRect(r.adjusted(line / 2, line / 2, -line / 2, -line / 2), lk.size(3), lk.size(3))
+        if free:
+            side = lk.size(lk.BIG_SIGN)
+            lk.sign(p, QRect((self.width() - side) // 2, (self.height() - side) // 2, side, side), lk.SHIELD if reaction else lk.SWORD, lk.ink("accent_text"))
+
     def paintEvent(self, _event):
         p, o = QStylePainter(self), QStyleOptionButton()
+        if skins.now() is None and self.objectName() in SQUARES:
+            return self._square(p)
         if skins.now() is None:
             self.initStyleOption(o)
             o.text, o.icon = "", QIcon()

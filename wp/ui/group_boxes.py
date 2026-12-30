@@ -2,7 +2,7 @@
 STYLE can give"): the list of maneuvers with a small form for one maneuver, the list of stances. Resources are the
 ordinary table "pools". Every box gives value() -> {catalog entry field: rows}."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel,
+from PySide6.QtWidgets import (QCheckBox, QDialog, QFormLayout, QHBoxLayout, QLabel,
                                QLineEdit, QListWidget, QListWidgetItem, QMenu, QPlainTextEdit, QPushButton, QScrollArea, QSpinBox,
                                QVBoxLayout, QWidget)
 
@@ -17,6 +17,7 @@ from wp.ui.dialog_size import SizedDialog
 from wp.ui.dialogs import _Base
 from wp.ui.special_fields import SpecialFields
 from wp.ui import ok_box
+from wp.ui import popups
 
 TEXT_ROWS = 4                           # the height of a text field in lines (UI, not a rule)
 LIST_ROWS = 6                           # how many rows a list shows before it scrolls (UI, not a rule)
@@ -90,7 +91,7 @@ class StanceForm(_Base):
 
 def _until_box(tr, row):
     """Package 85: from this level the row is offered no more (an improved one replaced it)."""
-    box = QComboBox()
+    box = popups.Combo()
     box.addItem(tr("create.row.until_never"), 0)
     for n in range(1, cr.GROUP_LEVELS + 1):
         box.addItem(tr("mastery.level.%d" % n), n)
@@ -125,7 +126,7 @@ class ManeuverForm(SizedDialog, QDialog):
         lay.addLayout(form)
         self.name = QLineEdit(str(self.row.get("name", "")))
         form.addRow(tr("create.row.name"), self.name)
-        self.level = QComboBox()
+        self.level = popups.Combo()
         self.level.addItem(tr("create.maneuver.at_once"), 0)
         for n in range(1, cr.GROUP_LEVELS + 1):
             self.level.addItem(tr("mastery.level.%d" % n), n)
@@ -177,7 +178,7 @@ class LineForm(SizedDialog, QDialog):
         outer.addLayout(form)
         self.name = QLineEdit(str(self.row.get("name", "")))
         form.addRow(tr("create.row.name"), self.name)
-        self.level = QComboBox()
+        self.level = popups.Combo()
         self.level.addItem(tr("create.maneuver.at_once"), 0)
         for n in range(1, cr.GROUP_LEVELS + 1):
             self.level.addItem(tr("mastery.level.%d" % n), n)
@@ -209,7 +210,7 @@ class LineForm(SizedDialog, QDialog):
         self.effects = cb.EffectsBox(win, "effects", self.row.get("effects", ()), tr("create.row.effects"))
         form.addRow(tr("create.row.effects"), self.effects)
         first = (tuple(self.row.get("triggers") or ()) or ({},))[0]
-        self.event = QComboBox()
+        self.event = popups.Combo()
         self.event.addItem(tr("create.line.no_event"), "")
         for event in pd.trigger_events():
             self.event.addItem(tr("choice.event." + event), event)
@@ -397,7 +398,7 @@ class ManeuversBox(RowsBox):
                 menu.addAction(self.win.tr("create.maneuver.for_one", name=name)).triggered.connect(
                     lambda _=False, k=key: self.add(k))
             if not self.win.quiet:
-                menu.popup(self.add_button.mapToGlobal(self.add_button.rect().bottomLeft()))
+                popups.menu(menu, self.add_button)
             return menu
         row = {"special": {"only_kinds": [kind]}} if kind else {}
         return self._open(row, self._append)

@@ -45,13 +45,13 @@ def class_left(ch):
 
 
 @command
-def level_up(ch, hp_roll=None, note="", at=""):
+def level_up(ch, hp_roll=None, note="", at="", training=True):
     """Level +1 (progression.md "Level up", package 33): needs exp.level_cost experience and SPENDS it (a log entry of
     kind "level_up"; the rest stays), +100 * NEW level training, and the player's hit-die roll for the new level
     (at least progression.hit_die_min, at most the die; edit later with set_hp_roll or edit mode). No level cap
     (owner, Q103). Without a roll the die counts 1 and the result carries the warning "hit_die_default_used"
     (package 17, Q111); a roll below the minimum counts the minimum (warning "hit_die_min_used"). Max HP grows; the
-    current HP is not healed (Q111). Reminders: distribute the drive points, "you got X training"."""
+    current HP is not healed (Q111). training=False (package 101, A7: the line of the window is unticked) = no training. Reminders: distribute the drive points, "you got X training"."""
     from wp.commands import xp_cmds                    # the level history and the cost (packages 26 C, 33)
     from wp.model import experience as xp
     if not xp.can_level_up(ch):
@@ -67,7 +67,7 @@ def level_up(ch, hp_roll=None, note="", at=""):
     if roll > die:
         raise CommandError("hit-die roll must be 1..%d" % die, "hit_die_roll_must", values=(die,))
     level = ch.level + 1
-    gain = tr.level_up_training(level)
+    gain = tr.level_up_training(level) if training else 0
     new = replace(ch, level=level, hp_rolls=ch.hp_rolls + (roll,), training=ch.training + gain)
     new = xp_cmds.add_history(new, level, roll, note, at)      # the XP at that moment, before the cost
     new = xp_cmds.spend_for_level(new, note, at)
@@ -75,7 +75,7 @@ def level_up(ch, hp_roll=None, note="", at=""):
     told = ((REMIND_CLASS, (more,)),) if more > class_left(ch) else ()
     return commit(new, "level_up", "level %d, training +%d" % (level, gain),
                   {"level": level, "training": gain, "roll": roll, "warnings": warnings,
-                   "reminders": ((REMIND_DRIVES, ()), (REMIND_TRAINING, (gain,))) + told})
+                   "reminders": ((REMIND_DRIVES, ()),) + (((REMIND_TRAINING, (gain,)),) if gain else ()) + told})
 
 
 @command

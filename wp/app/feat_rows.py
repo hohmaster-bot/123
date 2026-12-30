@@ -5,6 +5,8 @@ from typing import NamedTuple, Tuple
 
 from wp.app import ui_data
 from wp.model import feat_needs as fn
+from wp.model.formula_vars import PROFESSIONALISM
+from wp.model.group_sources import SOURCE as GROUP
 from wp.rules_data import rules as rd
 
 ALL, OTHER = "", "other"
@@ -31,7 +33,18 @@ def entries(session):
     if missing:
         every = {e["id"]: e for e in ui_data.catalog_all(session, KIND)}
         out.update({i: every[i] for i in missing if i in every})
-    return out
+    groups = group_ids(session)
+    return {i: e for i, e in out.items() if i not in groups}
+
+
+def group_ids(session):
+    """The ids of every weapon group of the catalog: a feat of the same id is the stance of that group, not a feat (package 101, A11)."""
+    return {e["id"] for e in ui_data.catalog_all(session, "weapon_groups")}
+
+
+def is_training(session, f):
+    """Does this record of the hero belong to "Training": a weapon group, its stance, a course."""
+    return f.source.startswith(GROUP) or f.source == PROFESSIONALISM or f.fid.partition(".")[0] in group_ids(session)
 
 
 def words(session, tr, found, need):

@@ -15,6 +15,7 @@ from wp.ui import creature_dots as dots
 from wp.ui import creature_play as play
 from wp.ui import hover_card as hc
 from wp.ui import layout_spec as ls
+from wp.ui import ns_amount as na
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
@@ -39,6 +40,17 @@ def frame(name, scale):
     lay.setSpacing(nk.px(scale, "between_y"))
     f.part = name
     return f
+
+
+def put_hp(card, run, cid, want=na.SET, now=0, stay=False):
+    """The amount of the HP of a creature: its page and the card in "Lite"."""
+    def do(how, n):
+        if how == na.SET:
+            return run("set_creature_hp", cid=cid, value=n)
+        return run("creature_damage" if how == na.LESS else "creature_heal", cid=cid, amount=n) if n else None
+    tr = card.win.tr
+    return na.put(card, {na.LESS: tr("card.damage"), na.MORE: tr("card.heal"), na.SET: tr("card.set")}, do, want, str(now),
+                  {na.LESS: "damage", na.MORE: "heal"}, stay)
 
 
 class NewCreature(cc.CreatureCard):
@@ -173,12 +185,12 @@ class NewCreature(cc.CreatureCard):
         self.bar.setMinimumWidth(1)
         self.bar.setMaximumWidth(16777215)
         self.bar.setToolTip(tr("creature.bar_tip"))
-        self.bar.clicked.connect(lambda _r="": play.set_hp(self.win, self.run, self.cid))
+        self.bar.clicked.connect(lambda _r="": self.hp_card(self.bar))
         lay.addWidget(self.bar)
         two = nk.Grid(2)
         two.set_scale(s)
-        two.put(self._button("hp_damage", tr("resources.button.take_damage"), lambda: self.hp_card(self.buttons["hp_damage"], "creature_damage")))
-        two.put(self._button("hp_heal", tr("creature.heal"), lambda: self.hp_card(self.buttons["hp_heal"], "creature_heal")))
+        two.put(self._button("hp_damage", tr("resources.button.take_damage"), lambda: self.hp_card(self.buttons["hp_damage"], na.LESS)))
+        two.put(self._button("hp_heal", tr("creature.heal"), lambda: self.hp_card(self.buttons["hp_heal"], na.MORE)))
         lay.addWidget(two)
         if h["balance_max"]:
             self._pair(lay, tr("resource.balance"), num.of(h["balance"], h["balance_max"]))
@@ -211,30 +223,15 @@ class NewCreature(cc.CreatureCard):
     def _step(self, n):
         return self.run("creature_heal" if n > 0 else "creature_damage", cid=self.cid, amount=1)
 
-    def hp_card(self, at, only=""):
-        """How much: a number and what is done with it (Enter = the first one)."""
+    def hp_card(self, at, want=na.SET):
+        """How much: a number and what is done with it (Enter = want)."""
         tr = self.tr_
 
         def fill(card):
             h = self.data()["head"]
             card.head(tr("resource.hp"), tl_words((h["hp"], h["hp_max"])))
-            ways = [c for c in (("creature_damage", tr("card.damage")), ("creature_heal", tr("card.heal"))) if only in ("", c[0])]
-            card.outer.addWidget(card.field("amount", "", lambda: self._amount(card, ways[0][0]), "0"))
-            card.line(*[(c, text, lambda c=c: self._amount(card, c), {"keep": True, "kind": cp.PRIMARY if i == 0 else ""})
-                        for i, (c, text) in enumerate(ways)])
-            if not only:
-                card.button("set", tr("card.set"), lambda: play.set_hp(self.win, self.run, self.cid))
-            if not self.win.quiet:
-                card.fields["amount"].setFocus()
+            put_hp(card, self.run, self.cid, want, h["hp"])
         return nc.show(self.win, fill, at)
-
-    def _amount(self, card, command):
-        text = card.fields["amount"].text().strip()
-        if not text.isdigit():
-            card.say(self.tr_("card.not_a_number", text=text))
-            return None
-        card.close()
-        return self.run(command, cid=self.cid, amount=int(text)) if int(text) else None
 
     def _title(self, lay, *words):
         row = QHBoxLayout()

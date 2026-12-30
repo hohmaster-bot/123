@@ -1,8 +1,9 @@
 """The thickness of the resource bars in the editor mode (package 75 B2): a line at the top of the resources block: the
 group and its thickness in px. The same setting as Settings > Advanced (wp/app/bar_sizes.py), kept in the design profile."""
-from PySide6.QtWidgets import QComboBox, QLabel, QSpinBox, QWidget
+from PySide6.QtWidgets import QLabel, QSpinBox, QWidget
 
 from wp.app import bar_sizes as bs
+from wp.ui import popups
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.shell_data import SHELL
 
@@ -13,7 +14,7 @@ class BarTools(QWidget):
         self.block, self._busy = block, False
         lay = FlowLayout()
         self.setLayout(lay)
-        self.label, self.group, self.size = QLabel(), QComboBox(), QSpinBox()
+        self.label, self.group, self.size = QLabel(), popups.Combo(), QSpinBox()
         for g in bs.GROUPS:
             self.group.addItem(g, g)
         self.size.setRange(*SHELL["flask_height"])

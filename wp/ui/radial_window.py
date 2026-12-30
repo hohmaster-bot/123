@@ -22,6 +22,7 @@ from wp.app import radial_data as rm
 from wp.app import quick_more as qm
 from wp.app import radial_ways as rw
 from wp.ui import auto_scale as asc
+from wp.ui import popups
 from wp.ui import radial_ring as ring_ui
 from wp.ui import run_action
 from wp.ui.radial_paint import PAD, SIDE_MIN, Shown
@@ -347,7 +348,7 @@ class RadialMenu(Shown, QWidget):
                 acts[key].triggered.connect(lambda _=False, run=do: run())
         win.radial_ways, win.radial_menu_shown = acts, menu
         if not win.quiet:
-            menu.popup(QCursor.pos())
+            popups.menu(menu, popups.pressed(win), win)
         return acts
 
     def ways(self, i):
@@ -366,7 +367,7 @@ class RadialMenu(Shown, QWidget):
             acts[key].triggered.connect(lambda _=False, run=do: run())
         win.radial_ways, win.radial_menu_shown = acts, menu
         if not win.quiet:
-            menu.popup(QCursor.pos())
+            popups.menu(menu, popups.pressed(win), win)
         return acts
 
     def point(self, pos):

@@ -1,10 +1,11 @@
 """The actions and the reactions of a creature as dots (packages 89A, 93): on its card, its small card and a reference card. A press
-on a dot of an action = so many are left; a free dot of a reaction asks like the square of the character: spend it, or a free
+on a full dot takes one action, on an empty one gives one back; a free dot of a reaction asks like the square of the character: spend it, or a free
 attack; a spent one is given back. card = a widget with .run, ._button, .buttons."""
 from PySide6.QtWidgets import QLabel, QMenu
 
 from wp.app import creature_view as cv
 from wp.ui import creature_play as play
+from wp.ui import popups
 
 FULL, EMPTY = "\u25cf", "\u25cb"
 
@@ -15,7 +16,7 @@ def fill(card, tr, row, block):
     if h["actions_max"]:
         row.addWidget(QLabel(tr("creature.actions_word")))
         for i in range(h["actions_max"]):
-            left = i if i < h["actions"] and i == h["actions"] - 1 else i + 1
+            left = h["actions"] + (-1 if i < h["actions"] else 1)               # package 101, A6: any full one takes ONE, any empty one gives ONE back
             row.addWidget(card._button("dot:%d" % i, FULL if i < h["actions"] else EMPTY,
                                        lambda n=left: card.run("set_creature_actions", cid=card.cid, left=n), tr("creature.dot_tip")))
     else:
@@ -29,7 +30,7 @@ def fill(card, tr, row, block):
         if i < h["reactions"]:
             do = lambda k=key: ask(card, tr, k)
         else:
-            do = lambda n=i + 1: card.run("set_creature_reactions", cid=card.cid, left=n)
+            do = lambda n=h["reactions"] + 1: card.run("set_creature_reactions", cid=card.cid, left=n)
         row.addWidget(card._button(key, FULL if i < h["reactions"] else EMPTY, do, tr("creature.react_tip")))
 
 
@@ -47,4 +48,4 @@ def ask(card, tr, key):
             a.triggered.connect(lambda _=False, n=i: play.free_attack(card.win, card.host.run, card.cid, n))
     if getattr(card.win, "quiet", False):
         return
-    menu.popup(at.mapToGlobal(at.rect().bottomLeft()))
+    popups.menu(menu, at)

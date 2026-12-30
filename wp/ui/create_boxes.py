@@ -2,13 +2,14 @@
 editor on a list not saved yet), the uses and their recharge, the cost of an ability. Each box gives value() ->
 {entry field: value}; an empty value removes the field (wp/app/create.compose)."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QSpinBox,
+from PySide6.QtWidgets import (QFormLayout, QHBoxLayout, QLabel, QLineEdit, QSpinBox,
                                QToolButton, QVBoxLayout, QWidget)
 
 from wp.app import create as cr
 from wp.app import effect_editor as ee
 from wp.app import effect_text as et
 from wp.app import gear_data as gd
+from wp.ui import popups
 from wp.ui.ns_button import Word
 from wp.ui.flow_layout import FlowLayout
 
@@ -94,7 +95,7 @@ class EffectsBox(QWidget):
 
 def recharge_box(tr, chosen, first=""):
     """The recharges, the chosen one selected (first: offered on top and chosen for a new entry)."""
-    box = QComboBox()
+    box = popups.Combo()
     order = sorted(gd.RECHARGES, key=lambda r: r != first) if first else gd.RECHARGES
     for r in order:
         box.addItem(tr("choice.usage.recharge." + r), r)
@@ -136,7 +137,7 @@ class CostBox(QWidget):
         self.entry = entry
         lay = QFormLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
-        self.kind = QComboBox()
+        self.kind = popups.Combo()
         for k in (NONE,) + (() if spell else RESOURCES) + (CHARGES,):     # package 80: a spell costs mana by default
             self.kind.addItem(tr("create.cost." + (k or ("mana_default" if spell else "none"))), (k, ""))
         ch = win.session.character

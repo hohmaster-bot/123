@@ -1,13 +1,14 @@
 """The card "Professionalism" of the class tab (package 86 W, the owner's correction of 2026-12-24): shown from the
 first professionalism of a class that has its own; made of parts that are data (wp/app/data/prof_card.json), each
 from a level; what the next level brings stands below in grey. The wizard's tower is a section of this card."""
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout,
+from PySide6.QtWidgets import (QCheckBox, QDialog, QFormLayout, QHBoxLayout,
                                QInputDialog, QLabel, QPushButton, QVBoxLayout, QWidget)
 
 from wp.app import prof_view as pv
 from wp.ui import account_block as ab
 from wp.ui.flow_layout import FlowLayout
 from wp.ui import ok_box
+from wp.ui import popups
 
 parts_of, bonus_entries = pv.parts_of, pv.bonus_entries
 
@@ -272,7 +273,7 @@ class ProfCard(QWidget):
         lay = QVBoxLayout(dlg)
         boxes = []
         for i in range(count):
-            box = QComboBox()
+            box = popups.Combo()
             for sid, name in skills:
                 box.addItem(name, sid)
             box.setCurrentIndex(box.findData(have[i]) if i < len(have) else i)

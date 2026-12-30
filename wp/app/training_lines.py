@@ -9,6 +9,7 @@ from wp.app import actions
 from wp.app import grade_words as gw
 from wp.app import module_view
 from wp.app import purchase_forms as pf
+from wp.app import skill_rows
 from wp.app import purchases as pu
 from wp.app import ui_data
 from wp.model import grades
@@ -68,8 +69,9 @@ def after(ch, command, params):
 
 
 def shown_choice(tr, src, value, text):
-    word = tr(WORDS.get(src, "") + str(value)) if src in WORDS else text
-    return text if src == "skills" and word == "skill." + str(value) else word
+    if src == "skills":
+        return skill_rows.named(tr, value)
+    return tr(WORDS.get(src, "") + str(value)) if src in WORDS else text
 
 
 def number_of(tr, ch, pid, value):

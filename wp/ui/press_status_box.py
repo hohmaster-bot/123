@@ -1,7 +1,8 @@
 """The fields "the button puts a status on" (package 99, stage 4 point 1; wp/model/press_status.py): on whom, the name, the rounds, the
 effects, the text. No name = no status."""
-from PySide6.QtWidgets import QComboBox, QFormLayout, QLineEdit, QSpinBox, QWidget
+from PySide6.QtWidgets import QFormLayout, QLineEdit, QSpinBox, QWidget
 
+from wp.ui import popups
 from wp.ui.create_boxes import EffectsBox
 
 MANY = 1000                            # the spin box range (UI, not a rule)
@@ -19,7 +20,7 @@ class PressStatusBox(QWidget):
         form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.name = QLineEdit(str(self.old.get("name") or ""))
         self.name.setPlaceholderText(tr("press_status.none"))
-        self.whom = QComboBox()
+        self.whom = popups.Combo()
         for w in WHOM:
             self.whom.addItem(tr("press_status.whom." + (w or "self")), w)
         self.whom.setCurrentIndex(max(0, self.whom.findData(self.old.get("whom") or "")))

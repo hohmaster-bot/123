@@ -5,6 +5,7 @@ from PySide6.QtGui import QRegion
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from wp.app import class_row as cr
+from wp.app import creature_view as cv
 from wp.app import key_table as kt
 from wp.app import main_rows as mr
 from wp.app import radial_data as rm
@@ -247,14 +248,14 @@ class Beast(Press):
     def __init__(self, part, block, name):
         self.cid = block["head"]["id"]
         super().__init__(lambda: part.open(self))
-        h, s = block["head"], part.scale
+        h, s, ac = block["head"], part.scale, cv.front_ac(part.win.tr, block)
         self.setAttribute(Qt.WA_StyledBackground)
         self.setObjectName("lite_beast")
         lay = QVBoxLayout(self)
         lay.setContentsMargins(round(7 * s), round(2 * s), round(7 * s), round(4 * s))
         lay.setSpacing(1)
         row = QHBoxLayout()
-        self.name, self.number = nk.Elided(name, "lite"), small(num.of(h["hp"], h["hp_max"]))
+        self.name, self.number = nk.Elided(name, "lite"), small(num.of(h["hp"], h["hp_max"]) + (nk.DOT + ac if ac else ""))
         self.name.setProperty("strong", True)
         nk.paint(self.number, "tone", "danger" if h["down"] else "")
         row.addWidget(self.name, 1)

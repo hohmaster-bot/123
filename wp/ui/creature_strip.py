@@ -198,7 +198,7 @@ class Creatures(QObject):
     def found(self):
         """Who stands in the strip: the companions; on the new main screen and in the new Lite every creature that is on (packages 94 B.1, 96)."""
         if self.win.lite_mode.lite.look != "panels" if self.lite_on() else sp.is_new(self.win):
-            return tuple(b for b in cv.listed(self.win.session) if b["head"]["active"] or b["head"]["tier"] == cv.COMPANION)
+            return cv.on_field(self.win.session)
         return cv.companions(self.win.session)
 
     # ------------------------------------------------------------ what is shown

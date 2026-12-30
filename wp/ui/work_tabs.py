@@ -17,6 +17,7 @@ from wp.ui import combat_logic as cl
 from wp.ui import components as cp
 from wp.ui import dialog_logic as dl
 from wp.ui import layout_need as need
+from wp.ui import popups
 from wp.ui.blocks import Block
 from wp.ui.layout_spec import SPEC
 
@@ -292,7 +293,7 @@ class TabsBlock(Block):
             acts[page] = menu.addAction(tr(key))
             acts[page].triggered.connect(lambda _=False, p=page: self.open_window(p))
         if self.win is not None and not self.win.quiet:
-            menu.popup(self.bar.more.mapToGlobal(self.bar.more.rect().bottomLeft()))
+            popups.menu(menu, self.bar.more)
         self.menu = menu
         return acts
 

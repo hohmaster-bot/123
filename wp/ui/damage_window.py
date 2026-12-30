@@ -16,6 +16,7 @@ from wp.app import hit_data as hd
 from wp.app import hit_where as hw
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout, flow_policy
 
@@ -37,7 +38,7 @@ def number_field(maximum, hint):
     return f
 
 
-class TagBox(QComboBox):
+class TagBox(popups.Combo):
     """One tag of a row: typed (the list narrows) or picked."""
 
     def __init__(self, tr):

@@ -18,6 +18,7 @@ from wp.app import rule_links as rl
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import item_dialogs
+from wp.ui import popups
 from wp.ui import roll_copy as rc
 from wp.ui import arms_menu
 from wp.ui import combat_gauge as cg
@@ -327,7 +328,7 @@ class CombatBlock(Block):
             return self.open_rare()
         if key == "arms":                      # package 87B B-1.12
             at = self.buttons[key]
-            return arms_menu.open_menu(self.win, self.run, at.mapToGlobal(at.rect().bottomLeft()))
+            return arms_menu.open_menu(self.win, self.run, at)
         if key == "ways":
             return self.open_moves()
         if key == FOLD:
@@ -345,7 +346,7 @@ class CombatBlock(Block):
     def _popup(self, menu, button):
         self.menu = menu
         if self.win is not None and not self.win.quiet:
-            menu.popup(button.mapToGlobal(button.rect().bottomLeft()))
+            popups.menu(menu, button)
 
     def _menu(self):
         menu = QMenu(self)

@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QBoxLayout, QGridLayout, QLabel, QLineEdit, QScrol
 from wp.ui import ns_kit as nk
 
 EDGE, LEAST = 18, 154
-LIST, NUMBERS, WORDS, WORDS_LEAST = 360, 472, 320, 260     # px at 100 %: a list, rows with numbers, running text, more than two lines
+LIST, NUMBERS, WORDS, WORDS_LEAST = 700, 700, 320, 260     # px at 100 %: a list, rows with numbers (package 101, A5: as wide as the longest line; no line is longer), running text, more than two lines
 FIELD = 72                             # px at 100 %: a field to type in
 GAP = 24                               # px at 100 %: at most so much between a name and its number
 ONE, TWO = 12, 24                      # so many buttons in one column; in two; more = with a field to find

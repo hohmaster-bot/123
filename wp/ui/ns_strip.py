@@ -22,7 +22,7 @@ MOST = SPEC["px"]["creatures_most"]
 class Portrait(QFrame):
     """One cell of the strip, 132 x 26: the name, the HP, under them a thin bar; the open one is marked."""
 
-    def __init__(self, strip, cid, name, hp, tone=""):
+    def __init__(self, strip, cid, name, hp, tone="", ac=""):
         super().__init__()
         self.cid, self.hp, self.strip = cid, hp, strip
         self.setProperty("ns", "cell")
@@ -32,7 +32,7 @@ class Portrait(QFrame):
         self.bar = strip.px(SPEC["px"]["creature_bar"])
         lay = QHBoxLayout(self)
         lay.setContentsMargins(strip.px(6), 0, strip.px(6), self.bar + strip.px(1))
-        self.name, self.number = nk.Elided(name, "line"), nk.label(tl_words(hp), "word", Qt.AlignRight)
+        self.name, self.number = nk.Elided(name, "line"), nk.label(tl_words(hp) + (nk.DOT + ac if ac else ""), "word", Qt.AlignRight)
         nk.paint(self.number, "tone", tone)
         lay.addWidget(self.name, 1)
         lay.addWidget(self.number)
@@ -99,7 +99,7 @@ def fill_strip(strip, found, hero, now):
         else:
             h = block["head"]
             name = names[at - 1] + (" \u00d7%d" % h["count"] if h["count"] > 1 else "")
-            p = Portrait(strip, h["id"], name, (h["hp"], h["hp_max"]), "danger" if h["down"] else "")
+            p = Portrait(strip, h["id"], name, (h["hp"], h["hp_max"]), "danger" if h["down"] else "", cv.front_ac(tr, block))
             p.setToolTip(cv.line(tr, block) + "\n" + tr("creature.strip_tip"))
         cells.append(p)
     most = strip.fitted = room(strip)

@@ -19,6 +19,7 @@ from wp.app import pool_texts as pt
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import dialogs
+from wp.ui import popups
 from wp.ui import tube_logic as tl
 
 MANUAL = "manual"
@@ -72,7 +73,7 @@ def rules_menu(owner, tr, win, pid, rows, at=None):
     menu.setAttribute(Qt.WA_DeleteOnClose)
     acts = rule_actions(menu, owner, tr, pid, rows)
     if not win.quiet and at is not None:
-        menu.popup(at.mapToGlobal(at.rect().bottomLeft()))
+        popups.menu(menu, at)
     owner.menu = menu
     return acts
 
@@ -242,7 +243,7 @@ class AccountBox(QWidget):
             acts[key].triggered.connect(lambda _=False, f=on: f())
         if not self.block.win.quiet:
             more = self.counters[cid]["more"]
-            menu.popup(more.mapToGlobal(more.rect().bottomLeft()))
+            popups.menu(menu, more)
         self.menu = menu
         return acts
 

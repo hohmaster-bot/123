@@ -139,7 +139,7 @@ class ItemCard(SizedDialog, QDialog):
         win, tr = page.block.win, page._tr
         super().__init__(win)
         self.page, self.iid = page, it.iid
-        self.setWindowTitle(tr("gear.card.title", name=it.name))
+        self.setWindowTitle(tr("gear.card.title", name=org_data.with_brand(page.session, tr, it, it.name)))
         lay = QVBoxLayout(self)
         top = QHBoxLayout()
         self.picture = QLabel()

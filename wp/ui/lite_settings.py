@@ -3,7 +3,7 @@ pages with their keys, "Page editor...", "Put the panels back"; package 96: whic
 
 The opacity, the scale, the pages and the places are the active lite layout profile (wp/settings/lite.py), the keys are the ones
 of the program (wp/settings/keys.py); the whole table of keys: the section "Keys" (keys_box.py)."""
-from PySide6.QtWidgets import QComboBox, QFormLayout, QGridLayout, QLabel, QPushButton, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFormLayout, QGridLayout, QLabel, QPushButton, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import key_table as kt
 from wp.app import lite_data as ld
@@ -16,6 +16,7 @@ from wp.ui.key_edit import KeyRow
 from wp.ui.layout_spec import SPEC
 from wp.ui.keys_box import fill
 from wp.ui import components as cp
+from wp.ui import popups
 
 PERCENT = " %"
 KEYS = "keys"
@@ -34,7 +35,7 @@ class LiteBox(QWidget):
         form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         lay.addLayout(form)
         self.names, self.opacity, self.scale = {}, self._spin("opacity"), self._spin("scale")
-        self.look = QComboBox()                # package 96
+        self.look = popups.Combo()                # package 96
         for value in lite_pick.LOOKS:
             self.look.addItem("", value)
         self.look.activated.connect(lambda _i: self.set_look(self.look.currentData()))

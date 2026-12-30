@@ -2,7 +2,7 @@
 chosen one on the right. One click takes it, another click on another one changes it; the choices it asks stand on the
 card."""
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QRadioButton, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QRadioButton, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import creation as cr
 from wp.app import creation_facts as cf
@@ -18,6 +18,7 @@ from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
+from wp.ui import popups
 from wp.ui.dialogs import chosen_word
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.options_dialog import OptionRows
@@ -97,7 +98,7 @@ class PickPage(cw.Page):
         tr = self.tr
         of = "%s:%s" % (head, self.win.draft[head].get("id", ""))
         for fid, title, kind, value, values in cv.ability_choices(self.session, head):
-            combo = QComboBox()
+            combo = popups.Combo()
             combo.addItem(tr("creation.choose"), "")
             for v, key in values:
                 combo.addItem(tr(key) if kind in ("stat", "list") else key if kind in ("weapon", "held") else rows.skill_name(tr, v), v)
@@ -261,7 +262,7 @@ class RacePage(PickPage):
                                                 focus="copy_back_%d" % key)))
             if found:
                 continue
-            combo = QComboBox()
+            combo = popups.Combo()
             for entry in sorted(cv.listed(self.session, kind), key=lambda e: str(e.get("name", ""))):
                 if kind == "race_abilities" and (entry.get("race") == of.split(":")[1] or entry.get("choice")):
                     continue
@@ -362,7 +363,7 @@ class ClassPage(PickPage):
         field.setProperty(cw.FOCUS, "own_class_name")
         field.editingFinished.connect(lambda: QTimer.singleShot(
             0, lambda: self.set_own("name", field.text() or tr("creation.own_class"))))
-        die = QComboBox()
+        die = popups.Combo()
         for n in DIE_SIZES:
             die.addItem("d%d" % n, n)
         die.setCurrentIndex(max(0, die.findData(own.get("hit_die"))))

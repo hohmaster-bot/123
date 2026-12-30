@@ -8,6 +8,7 @@ from wp.app import spell_throws as spt
 from wp.app import strikes as st
 from wp.ui import components as cp
 from wp.ui import hover_card as hc
+from wp.ui import popups
 from wp.ui import roll_copy as rc
 
 MORE = "\u25be"
@@ -57,7 +58,7 @@ def open_menu(win, run, spid, at):
         acts[case].triggered.connect(lambda _=False, c=case: throw(win, run, spid, c))
     win.spell_damage_acts, win.spell_damage_menu = acts, menu
     if not win.quiet:
-        menu.popup(at.mapToGlobal(at.rect().bottomLeft()))
+        popups.menu(menu, at)
     return acts
 
 

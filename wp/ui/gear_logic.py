@@ -69,7 +69,7 @@ def applicable(it, gear, view):
     out = {"card", "effects", "drop", "copy_code"}       # package 78: every item can be shared
     if not fixed and slot not in ("", gd.POUCH_SLOT) and place in (gd.BAG, gd.POUCH, gd.BASE):
         out.add("hands" if slot == gd.HANDS_SLOT else "equip")
-    if not fixed and it.iid in gear["expendable"] and place in (gd.BAG, gd.BASE):
+    if not fixed and place in (gd.BAG, gd.BASE):          # package 101, A9: any thing (RULES/gear.md: a warning, never a block)
         out.add("to_pouch")
     if not fixed:
         out |= {"to_base"} if place in (gd.BAG, gd.POUCH) else set()

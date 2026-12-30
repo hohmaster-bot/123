@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QComboBox, QLabel, QPushButton, QVBoxLayout, QWidg
 
 from wp.app import actions, injury_words
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui.action_table import reason, run_command
 from wp.ui.flow_layout import FlowLayout, flow_policy
 
@@ -97,7 +98,7 @@ class ActionRows(QWidget):
         if left:
             holder, line = self._line()
             label = QLabel(tr("downtime.free_courses", n=left))
-            self.to = QComboBox()
+            self.to = popups.Combo()
             self.to.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
             self.to.setMinimumContentsLength(SEEN_LETTERS)
             for x in self.exchanges():
@@ -124,7 +125,7 @@ class ActionRows(QWidget):
         return holder, line
 
     def _injuries(self, tr, s):
-        box = QComboBox()
+        box = popups.Combo()
         box.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         box.setMinimumContentsLength(SEEN_LETTERS)
         for j in s.character.injuries:

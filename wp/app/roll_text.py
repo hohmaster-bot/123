@@ -195,6 +195,11 @@ def _roll(formula, name, what, fmt=ROLLS):
     return "/r %s \\ %s" % (formula, "%s: %s" % (name, what) if what else name)
 
 
+def die_roll(die, name, what, fmt=ROLLS):
+    """One die without a number: the HP of a new level."""
+    return _roll("1d%d" % int(die), name, what, fmt)
+
+
 def d20(name, total, parts=(), what="", fmt=ROLLS):
     """THE throw of a d20 with a number that is no attack: a check, a maneuver, a creature; parts = ((short name, value), ...)."""
     if fmt == LINES:

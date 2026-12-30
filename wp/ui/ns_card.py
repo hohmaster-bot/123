@@ -4,8 +4,7 @@ belongs to, as large as its content (ns_width.py), never remembered; one at a ti
 Card = the frame with its parts: head(name, total), row(name, value), rule(), note(text), button(text, do), pair(...), field(...).
 A button that DOES something closes the card first (keep=True: it stays and is filled again). at(widget) shows it.
 A card is filled by a function fill(card), so it can be filled again after a command (reload)."""
-from PySide6.QtCore import QEvent, QPoint, QRect, Qt, QTimer
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtCore import QEvent, Qt, QTimer
 from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
 
 import shiboken6
@@ -14,13 +13,13 @@ from wp.i18n import i18n
 from wp.ui.skins.sheet import Sheet
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
-from wp.ui import hover_card as hc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui import ns_width as nw
+from wp.ui import popups
 
 SHARE = 0.6                            # at most this part of the window is the height of the list (the drawing: 60 %)
-SIDES = ("below", "right", "left", "above")
+LEAST_LIST = 60                        # px: the least of the list when the card is as high as the screen
 SCROLL_AIR = 4                         # px between the rows and the scroll bar
 
 
@@ -211,7 +210,8 @@ class Card(Sheet):
         self.setFixedWidth(self.wide)
         if self.inner is not None:
             self.list.activate()
-            most = int(self.win.height() * SHARE)
+            row = nk.px(self.scale, "button") + max(1, round(4 * self.scale))
+            most = max(int(self.win.height() * SHARE), popups.LINES * row)          # package 101, A5: ten lines at least
             room = self.wide - 2 * nk.px(self.scale, "pad_x")
             need = max(self.list.totalSizeHint().height(),
                        self.list.totalHeightForWidth(room) if self.list.hasHeightForWidth() else 0)
@@ -219,10 +219,17 @@ class Card(Sheet):
             over = need > most
             self.area.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOn if over else Qt.ScrollBarAlwaysOff)
             self.list.setContentsMargins(0, 0, SCROLL_AIR if over else 0, 0)
+        high, room = self._high(), popups.screen_of(self.win).height()
+        if high > room and self.area is not None:                                   # never higher than the screen: the list gives way
+            self.area.setFixedHeight(max(LEAST_LIST, self.area.height() - (high - room)))
+            self.area.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOn)
+            high = self._high()
+        self.setFixedHeight(min(high, room))
+
+    def _high(self):
         self.outer.invalidate()
         self.outer.activate()
-        self.setFixedHeight(self.outer.totalSizeHint().height() if not self.outer.hasHeightForWidth()
-                            else self.outer.totalHeightForWidth(self.wide))
+        return self.outer.totalSizeHint().height() if not self.outer.hasHeightForWidth() else self.outer.totalHeightForWidth(self.wide)
 
     def place(self, widget):
         self.anchor = widget
@@ -232,8 +239,7 @@ class Card(Sheet):
             nk.paint(widget, "shown", True)
         if widget is None or not shiboken6.isValid(widget):
             return
-        screen = (widget.screen() or QGuiApplication.primaryScreen()).availableGeometry()
-        self.move(hc.place(self.size(), QRect(widget.mapToGlobal(QPoint(0, 0)), widget.size()), screen, SIDES))
+        self.move(popups.spot(self.size(), popups.rect_of(widget), popups.screen_of(self.win)))
 
     def closeEvent(self, event):
         self.closed = True
@@ -302,15 +308,20 @@ def of_menu(win, widget, title, menu, before=None):
             card.head(title)
         if before is not None and now is menu:
             before(card)
+        put, many = card.button, []
+        if len([a for a in now.actions() if not a.isSeparator() and a.isVisible()]) > nw.ONE:       # package 101, A5: a long menu scrolls and has a field to find
+            put = lambda *a, **more: many.append(card._button(*a, **more)) or many[-1]               # noqa: E731
         for i, a in enumerate(now.actions()):
             if a.isSeparator() or isinstance(a, QWidgetAction) or not a.isVisible():
                 continue
             text = a.text().replace("&&", "&")
             if a.menu() is not None:
-                card.button("menu:%d" % i, text, lambda m=a.menu(): state.update(menu=m), keep=True).dress(lk.OPEN, lk.RIGHT)
+                put("menu:%d" % i, text, lambda m=a.menu(): state.update(menu=m), keep=True).dress(lk.OPEN, lk.RIGHT)
             else:
-                card.button("act:%d" % i, text, lambda a=a: a.trigger(), enabled=a.isEnabled(), tip="" if a.toolTip() == a.text() else a.toolTip(),
+                put("act:%d" % i, text, lambda a=a: a.trigger(), enabled=a.isEnabled(), tip="" if a.toolTip() == a.text() else a.toolTip(),
                             checked=a.isChecked() if a.isCheckable() else None)
+        if many:
+            card.choices(many)
         if now is not menu:
             card.button("back", win.tr("card.back"), lambda: state.update(menu=menu), keep=True).dress(lk.OPEN, lk.LEFT)
     card = show(win, fill, widget)
@@ -324,7 +335,7 @@ def popup(win, widget, title, menu, pos):
     button = the card) the same entries stand in a card; a row that is a number (widget.number_of) shows the card of the number."""
     from wp.ui import screen_pick
     if not screen_pick.is_new(win):
-        menu.popup(widget.mapToGlobal(pos))
+        popups.menu(menu, widget.mapToGlobal(pos), win)
         return None
     near = getattr(widget, "near", None)
     if near is None:

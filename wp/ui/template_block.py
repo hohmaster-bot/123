@@ -8,11 +8,13 @@ from wp.app import template_data as td
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
+from wp.ui import popups
+from wp.ui import tab_logic as tl
 
 
 def combo(rows, value, on, focus, empty=None):
     """A list of ((id, words), ...); on(id) runs on the next event: it may rebuild the page."""
-    box = QComboBox()
+    box = popups.Combo()
     if empty is not None:
         box.addItem(empty, "")
     for key, words in rows:
@@ -31,7 +33,7 @@ def facts(tr, entry, tier, played=False):
     if got["scores"]:
         out.append(tr("template.scores", list=", ".join("%s %d" % (tr("stat." + k), n) for k, n in got["scores"].items())))
     if got["skills"]:
-        out.append(tr("template.skills", list=", ".join("%s (%s)" % (tr("skill." + k), tr("tier." + t).lower()) for k, t in got["skills"])))
+        out.append(tr("template.skills", list=", ".join("%s (%s)" % (tl.skill_name(tr, k), tr("tier." + t).lower()) for k, t in got["skills"])))
     for key in ("counts", "buttons", "texts"):
         if got[key]:
             out.append(tr("template." + key, list=", ".join(got[key])))

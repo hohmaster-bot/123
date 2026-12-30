@@ -18,6 +18,7 @@ from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui.creation_frame import NowColumn, StepButton
+from wp.ui import popups
 from wp.ui import undo_keys
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.window import MainWindow
@@ -95,7 +96,7 @@ class CreationWindow(SizedDialog, QDialog):
             self.buttons.append(b)
         left.addStretch(1)
         self.module_label = cw.label("", "muted")         # package 86 F4: whose things are offered
-        self.module_box = QComboBox()
+        self.module_box = popups.Combo()
         self.module_box.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         self.module_box.activated.connect(lambda _=0: self.choose_module(self.module_box.currentData()))
         left.addWidget(self.module_label)

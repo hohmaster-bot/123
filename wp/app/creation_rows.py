@@ -82,8 +82,8 @@ def label(tr, key, fallback):
 
 
 def skill_name(tr, name):
-    family, _, sub = name.partition(":")
-    return label(tr, "skill." + family, family) + ": " + sub if sub else label(tr, "skill." + name, name)
+    from wp.app import skill_rows
+    return skill_rows.named(tr, name)
 
 
 def entry_name(session, kind, eid):

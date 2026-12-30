@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QCheckBox, QFrame, QHBoxLayout, QLabel, QMenu, QPu
 from wp.app import status_list as sl
 from wp.ui import components as cp
 from wp.ui import ns_card
+from wp.ui import popups
 from wp.ui import quick_drag
 from wp.ui import run_action as act
 from wp.ui import tab_logic as tlg
@@ -296,7 +297,7 @@ class StatusesBlock(_Scroll):
     def open_filters(self):
         m = self.filter_menu()
         if self.win is not None and not self.win.quiet:
-            m.popup(self.pick.mapToGlobal(self.pick.rect().bottomLeft()))
+            popups.menu(m, self.pick)
         return m
 
     def set_fold(self, fold, one_row):

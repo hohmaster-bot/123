@@ -1,9 +1,10 @@
 """Package 80: the widgets of the chosen fields of a weapon (wp/app/form_picks.py): damage types as ticks with words, a
 number from a list."""
-from PySide6.QtWidgets import QCheckBox, QComboBox, QGridLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QGridLayout, QWidget
 
 from wp.app import change_text
 from wp.app import form_picks as fp
+from wp.ui import popups
 
 COLUMNS = 3
 
@@ -40,7 +41,7 @@ class TypeTicks(QWidget):
 
 def number_box(rows, value, empty):
     """A list of the numbers; a value outside the list stays as it is."""
-    box = QComboBox()
+    box = popups.Combo()
     if empty and value in (None, ""):
         box.addItem("-", "")
     for v, shown in rows:

@@ -8,7 +8,7 @@ buff (its own status: switched on the statuses panel; the effects of that status
 use_active, with the charges and the live number on hover). Every change is a command (add_own_ability, the short
 form feats_own, the effect editor): journal, undo, saved with the character.
 """
-from PySide6.QtWidgets import (QComboBox, QDialog, QFormLayout, QGridLayout, QLabel, QLineEdit,
+from PySide6.QtWidgets import (QDialog, QFormLayout, QGridLayout, QLabel, QLineEdit,
                                QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import gear_data as cc
@@ -25,6 +25,7 @@ from wp.ui.bond_block import BondCard
 from wp.ui.template_block import TemplateCard
 from wp.ui import ok_box
 from wp.ui import components as cp
+from wp.ui import popups
 
 MANA_MAX = 100000                      # the spin box range of the typed class mana (an input limit, not a rule)
 LEVELS = 20                            # the rows of the own circle table (levels 1..20, the class tables' length)
@@ -94,7 +95,7 @@ class ClassMagicDialog(QDialog):
         self.setWindowTitle(tr("class_tab.magic_title"))
         lay = QVBoxLayout(self)
         form = QFormLayout()
-        self.progression = QComboBox()
+        self.progression = popups.Combo()
         self.progression.addItem(tr("class_tab.prog.class"), "")
         for cid, name in magic["progressions"]:
             self.progression.addItem(name, cid)
@@ -102,12 +103,12 @@ class ClassMagicDialog(QDialog):
         i = self.progression.findData(magic["progression"])
         self.progression.setCurrentIndex(max(0, i))
         form.addRow(tr("class_tab.magic.progression"), self.progression)
-        self.mana_mode = QComboBox()           # package 55 (Q393): only the modes this class may choose
+        self.mana_mode = popups.Combo()           # package 55 (Q393): only the modes this class may choose
         for mode in magic["mana_modes"]:
             self.mana_mode.addItem(tr("class_tab.mana." + mode), mode)
         self.mana_mode.setCurrentIndex(max(0, self.mana_mode.findData(magic["mana_mode"])))
         form.addRow(tr("class_tab.magic.mana_mode"), self.mana_mode)
-        self.mana_class = QComboBox()          # package 55: the class whose MANA table is used (separate from circles)
+        self.mana_class = popups.Combo()          # package 55: the class whose MANA table is used (separate from circles)
         for cid, name in magic["mana_progressions"]:
             self.mana_class.addItem(name, cid)
         self.mana_class.setCurrentIndex(max(0, self.mana_class.findData(magic["mana_progression"])))

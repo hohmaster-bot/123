@@ -27,8 +27,19 @@ def card(session, cid):
 
 
 def companions(session):
-    """The strip on top: the companions, never a short-lived thing."""
-    return tuple(b for b in cards(session) if b["head"]["tier"] == COMPANION and b["head"]["card"] != REFERENCE)
+    """The strip on top: the companions that are on the field, never a short-lived thing."""
+    return tuple(b for b in on_field(session) if b["head"]["tier"] == COMPANION)
+
+
+def on_field(session):
+    """Package 101, A8: every companion and every called creature that is on. The strip, "Creatures" and "Lite" show these."""
+    return tuple(b for b in listed(session) if b["head"]["active"])
+
+
+def front_ac(tr, block):
+    """"AC 16" of the front, short, for a small cell; "" = not known."""
+    n = block["defence"]["ac_cells"]["2"]
+    return "" if n is None else tr("creature.ac", n=n)
 
 
 def listed(session):
@@ -98,10 +109,11 @@ def side_tip(tr, block, cell):
 
 
 def life_words(tr, h):
-    """The rounds left, or that it is off."""
+    """The rounds left, or that it is off; a companion: on the field or let go (package 101, A8)."""
+    mate = h["tier"] == COMPANION
     if not h["active"]:
-        return tr("creature.off")
-    return tr("creature.rounds", n=h["rounds_left"], most=h["rounds"]) if h["rounds"] else ""
+        return tr("creature.let_go" if mate else "creature.off")
+    return tr("creature.rounds", n=h["rounds_left"], most=h["rounds"]) if h["rounds"] else tr("creature.on_field") if mate else ""
 
 
 def line(tr, block):

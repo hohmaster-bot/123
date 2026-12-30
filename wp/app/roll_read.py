@@ -16,6 +16,7 @@ from wp.roll20 import page
 SETTING = "roll_read"
 ATTACK, CONFIRM, MISS, GIVES, PLAIN = "attack", "confirm", "miss", "gives", "plain"
 HIT, MISSED = "hit", "miss"
+HP_DIE = ("hp_die",)                   # the key of the die of a new level: its number goes into the window of the level
 DOT = " \u00b7 "
 
 

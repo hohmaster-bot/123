@@ -9,11 +9,12 @@ from PySide6.QtWidgets import QComboBox, QDialog, QHBoxLayout, QLabel, QVBoxLayo
 
 from wp.app import status_end as se
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 
 
-class EndField(QComboBox):
+class EndField(popups.Combo):
     def __init__(self, tr, duration=se.BY_HAND, full_ticks=0):
         super().__init__()
         self.setEditable(True)

@@ -5,12 +5,13 @@ Opened from Settings > Lite, from the bar and the menu of Lite. Everything chang
 themselves (owner, package 75): outside it the window shows the pages and offers to switch the mode on. Every change is a settings
 command of wp/settings/lite.py (the design profile) or wp/settings/keys.py (the key). It is refreshed like the other own windows
 (win.page_windows)."""
-from PySide6.QtWidgets import (QComboBox, QDialog, QGridLayout, QHBoxLayout, QLabel, QListWidget, QPushButton, QSpinBox, QVBoxLayout,
+from PySide6.QtWidgets import (QDialog, QGridLayout, QHBoxLayout, QLabel, QListWidget, QPushButton, QSpinBox, QVBoxLayout,
                                QWidget)
 
 from wp.app import key_table as kt
 from wp.app import lite_data as ld
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.key_edit import KeyRow
@@ -59,7 +60,7 @@ class PagesDialog(SizedDialog, QDialog):
         self.keys = QGridLayout()
         left.addLayout(self.keys)
         row = QHBoxLayout()
-        self.kinds, self.put = QComboBox(), QPushButton()
+        self.kinds, self.put = popups.Combo(), QPushButton()
         self.put.setObjectName("small")
         self.put.clicked.connect(lambda _=False: self.add_panel(self.kinds.currentData()))
         row.addWidget(self.kinds, 1)

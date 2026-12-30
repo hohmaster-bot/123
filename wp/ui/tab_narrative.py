@@ -4,11 +4,12 @@ the actions through existing commands: Add (add_note), Edit text (edit_entry), C
 done), Burn / restore a quirk (burn_quirk), Remove (remove_entry). Read-only otherwise (D25).
 """
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QComboBox, QLineEdit, QSpinBox
+from PySide6.QtWidgets import QLineEdit, QSpinBox
 
 from wp.app import org_data
 from wp.ui import components as cp
 from wp.ui.org_cards import OrgCards
+from wp.ui import popups
 from wp.ui import tab_logic as tl
 from wp.ui.shell_data import SHELL
 from wp.ui.shell_data import SHELL
@@ -43,7 +44,7 @@ class NarrativePage(Page):
     def __init__(self, block):
         super().__init__(block)
         self.table.text_column, self.table.text_signs = 2, SHELL["big_tabs"]["line_chars"]     # package 79
-        self.kind = QComboBox()
+        self.kind = popups.Combo()
         for k in KINDS:
             self.kind.addItem(k, k)
         self.kind.currentIndexChanged.connect(lambda _=0: self._show())

@@ -3,7 +3,7 @@ shipped ones again), the key of the chosen one (the row of the key table), where
 list (the chooser of the quick panel; order; remove) and a picture of its circle. Settings commands only
 (wp/settings/radial_menus.py); nothing here touches the character."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QListWidget,
+from PySide6.QtWidgets import (QCheckBox, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QListWidget,
                                QListWidgetItem, QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import key_table as kt
@@ -12,6 +12,7 @@ from wp.app import radial_data as rm
 from wp.app import radial_ways as rw
 from wp.ui import auto_scale as asc
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui import radial_window
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.key_edit import COLUMNS, KeyRow
@@ -45,7 +46,7 @@ class RadialBox(QWidget):
         form = QFormLayout()
         form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         lay.addLayout(form)
-        self.source_name, self.source = QLabel(), QComboBox()
+        self.source_name, self.source = QLabel(), popups.Combo()
         for s in rm.SOURCES:
             self.source.addItem(s, s)
         self.source.activated.connect(lambda i: self.run("menu_source", mid=self.mid, source=self.source.itemData(i)))

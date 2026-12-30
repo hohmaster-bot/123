@@ -3,7 +3,6 @@ every button with a price, the mark at a row that was given, the line "Gifts: N"
 training and money. One press = the same purchase for nothing; no question. Only here: a ready character has no gifts
 (the editor mode changes it for nothing)."""
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QCursor
 from PySide6.QtWidgets import (QDialog, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QMenu,
                                QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
@@ -11,6 +10,7 @@ from wp.app import creation_gifts as gifts
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
+from wp.ui import popups
 from wp.ui import slot_icons as si
 from wp.ui.ns_button import Word
 from wp.ui.flow_layout import FlowLayout, flow_policy
@@ -217,7 +217,7 @@ def give_creature(win, tr, session, run):
             acts[e["id"]].triggered.connect(lambda _=False, x=e: run("gift", do="summon_from_template", params={"entry": x}))
     win.gift_menu, win.gift_acts = menu, acts
     if not win.quiet:
-        menu.popup(QCursor.pos())
+        popups.menu(menu, popups.pressed(win), win)
     return acts
 
 

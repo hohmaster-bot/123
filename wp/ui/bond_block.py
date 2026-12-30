@@ -4,6 +4,7 @@ from PySide6.QtWidgets import QMenu, QVBoxLayout, QWidget
 
 from wp.app import creature_view as cv
 from wp.ui import creation_widgets as cw
+from wp.ui import popups
 
 
 class BondCard(QWidget):
@@ -54,7 +55,7 @@ class BondCard(QWidget):
         acts["own"].triggered.connect(lambda _=False: self.own(fid))
         self.acts = acts
         if not win.quiet:
-            menu.popup(self.buttons["make"].mapToGlobal(self.buttons["make"].rect().bottomLeft()))
+            popups.menu(menu, self.buttons["make"])
         return acts
 
     def own(self, fid):

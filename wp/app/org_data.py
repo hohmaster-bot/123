@@ -46,6 +46,22 @@ def title(session, tr, it):
     return "" if org is None else org.name
 
 
+def with_brand(session, tr, it, name):
+    """"Panacea - Kashit": the brand stands behind the name (package 101, A9)."""
+    word = title(session, tr, it)
+    return "%s \u00b7 %s" % (name, word) if word else name
+
+
+def item_tip(session, tr, it):
+    """What the stamp of a thing says: the brand, its bonuses, how many of its things are worn."""
+    org = og.of(session.character, it) if shown(session) else None
+    if org is None:
+        return ""
+    known = org.source[len(CATALOG):] if org.source.startswith(CATALOG) else org.oid
+    return brand_tip(session, tr, known) or "\n".join([tr("org.brand_worn", name=org.name, n=sum(1 for _i, o in og.marked(session.character) if o.oid == org.oid))]
+                                                      + working(session.character, org, tr))
+
+
 def working(ch, org, tr):
     """The texts of what works now: the base bonus and the ticked lines."""
     out = [org.text] if org.text else []

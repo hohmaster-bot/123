@@ -7,6 +7,7 @@ from wp.app import main_rows as mr
 from wp.app import press_data as pd
 from wp.app import ui_data
 from wp.ui import hero_memory as hm
+from wp.ui import ns_amount as na
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
@@ -165,13 +166,10 @@ def count_card(block, c, at):
         now = int(block.session.character.overload)
         card.head(c.name, now)
 
-        def put():
-            text = card.fields["amount"].text().strip()
-            if not text.isdigit():
-                return card.say(tr("card.not_a_number", text=text))
-            return block.run(c.step[0], **dict(c.step[1], delta=int(text) - now)) if int(text) != now else None
-        card.outer.addWidget(card.field("amount", "", lambda: card.answer(put()), str(now)))
-        card.button("set", tr("card.set"), put, keep=True)
+        def put(how, n):
+            delta = {na.LESS: -n, na.MORE: n}.get(how, n - now)
+            return block.run(c.step[0], **dict(c.step[1], delta=delta)) if delta else None
+        na.put(card, dict(zip(na.HOWS, (tr("card." + w) for w in ("spend", "put_back", "set")))), put, hint=str(now))
         if now:
             card.note(tr("tip.overload", n=now))
         card.rule()

@@ -23,6 +23,7 @@ from wp.i18n import abbreviations as abb
 from wp.ui import auto_scale as asc
 from wp.ui import big_tabs
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui import theme_logic as thl
 from wp.ui.background_box import BackgroundBox
 from wp.ui.keys_box import KeysBox
@@ -161,7 +162,7 @@ class SettingsPage(QWidget):
 
     # ------------------------------------------------------------ widgets
     def _combo(self, values, fn):
-        c = QComboBox()
+        c = popups.Combo()
         c.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         c.setMinimumContentsLength(COMBO_CHARS)
         for v in values:

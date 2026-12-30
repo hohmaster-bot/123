@@ -8,10 +8,11 @@ window hides the other blocks for a while and NEVER rewrites the saved profile (
 Race and Class stay placeholders (game-module neutrality: no class, race or weapon-group content now).
 """
 from PySide6.QtCore import QEvent, QObject, Qt
-from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
+from PySide6.QtWidgets import (QHBoxLayout, QLabel, QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui import quick_drag
 from wp.ui import rule_links_ui as rlu
 from wp.ui import tab_logic as tl
@@ -285,7 +286,7 @@ class InjuriesPage(Page):
             self.ot_row.addWidget(w)
         self.ot_row.addStretch(1)
         self.layout().insertLayout(1, self.ot_row)
-        self.severity = QComboBox()
+        self.severity = popups.Combo()
         for sv in SEVERITIES:
             self.severity.addItem(sv, sv)
         self.extra.addWidget(self.severity)

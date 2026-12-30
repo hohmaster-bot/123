@@ -16,6 +16,7 @@ from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui import ns_parts as np
 from wp.ui.lite_parts import Bar, px
+from wp.ui.ns_creature import put_hp
 
 HIT_W, NAME_W, HURT_W = 44, 118, 92
 
@@ -106,15 +107,7 @@ class BeastCard:
         bar.setFixedHeight(px(s, "bar"))
         bar.put(h["hp"], h["hp_max"], self.lite.colors)
         card.outer.addWidget(bar)
-        field = card.field("amount", "", lambda: self._amount(card, "creature_damage"), "0")
-        card.line(field, ("damage", tr("card.damage"), lambda: self._amount(card, "creature_damage"), {"keep": True, "kind": "danger"}),
-                  ("heal", tr("card.heal"), lambda: self._amount(card, "creature_heal"), {"keep": True}))
-
-    def _amount(self, card, command):
-        text = card.fields["amount"].text().strip()
-        if not text.isdigit():
-            return card.say(self.win.tr("card.not_a_number", text=text))
-        return self.host.run(command, cid=self.cid, amount=int(text)) if int(text) else None
+        put_hp(card, self.host.run, self.cid, now=h["hp"], stay=True)
 
     def _mind(self, card, b):
         """Its actions and reactions; its pain; the morale of the hero where it counts for it."""

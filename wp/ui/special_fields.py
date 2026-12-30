@@ -3,12 +3,13 @@
 with, damage, price, text; the rest under "More". An empty field is "as the weapon". value() gives only the parts of a
 record; what the player did not touch is not given back (a form never changes what it did not touch)."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QFormLayout, QLineEdit, QMenu, QPlainTextEdit, QSpinBox,
+from PySide6.QtWidgets import (QCheckBox, QFormLayout, QLineEdit, QMenu, QPlainTextEdit, QSpinBox,
                                QToolButton, QWidget)
 
 from wp.app import icons as ic
 from wp.app import special_form as sf
 from wp.ui import icons as ui_icons
+from wp.ui import popups
 from wp.ui.create_boxes import EffectsBox, Section
 from wp.ui.flow_layout import FlowLayout
 
@@ -27,7 +28,7 @@ def _spin(value=0, low=0, high=MANY, special=""):
 
 
 def _combo(pairs, chosen):
-    box = QComboBox()
+    box = popups.Combo()
     for value, text in pairs:
         box.addItem(text, value)
     box.setCurrentIndex(max(0, box.findData(chosen)))
@@ -151,7 +152,7 @@ class SpecialFields:
         own = status if kind == sf.OWN_STATUS else {}
         self.own_status = dict(own)
         self.status_name = QLineEdit(str(own.get("name", "")))
-        self.status_whom = QComboBox()                     # package 99: somebody else = the text and the timer
+        self.status_whom = popups.Combo()                     # package 99: somebody else = the text and the timer
         for w in ("", "others"):
             self.status_whom.addItem(tr("press_status.whom." + (w or "self")), w)
         self.status_whom.setCurrentIndex(max(0, self.status_whom.findData(own.get("whom") or "")))

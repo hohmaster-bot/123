@@ -9,13 +9,14 @@ the section "Look" (wp/ui/background_box.py). The three shipped themes are never
 Every change is a Session theme command or a settings command; nothing touches the character (D25).
 """
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import (QColorDialog, QComboBox, QDialog, QHBoxLayout, QLabel, QPushButton, QTableWidget,
+from PySide6.QtWidgets import (QColorDialog, QDialog, QHBoxLayout, QLabel, QPushButton, QTableWidget,
                                QTableWidgetItem, QVBoxLayout)
 from PySide6.QtCore import Qt
 
 from wp.i18n import i18n
 from wp.theme import themes
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui import theme_logic as tl
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import fit_columns
@@ -31,7 +32,7 @@ class ThemeEditor(SizedDialog, QDialog):
         self.win, self.session = win, win.session
         lay = QVBoxLayout(self)
         top = QHBoxLayout()
-        self.theme = QComboBox()
+        self.theme = popups.Combo()
         self.theme.activated.connect(lambda i: self.choose(self.theme.itemData(i)))
         self.copy_button, self.reset_button, self.remove_button = QPushButton(), QPushButton(), QPushButton()
         self.copy_button.clicked.connect(self.copy)

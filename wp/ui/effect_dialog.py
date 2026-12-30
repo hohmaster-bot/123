@@ -8,7 +8,7 @@ add or replace, the condition, the scope, the situational note, the bonus type; 
 Character carriers change only through commands (journal, undo); a catalog entry is saved to its user file with its
 module tag. Invalid input is never saved: the refusal text shows instead.
 """
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QVBoxLayout)
+from PySide6.QtWidgets import (QCheckBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget, QVBoxLayout)
 
 from wp.app import condition_words as cw
 from wp.app import effect_editor as ee
@@ -17,6 +17,7 @@ from wp.app import effect_text as et
 from wp.app import form_words
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui.condition_box import ConditionBox
 from wp.ui.grow_box import GrowBox
 from wp.ui.ns_button import Word
@@ -35,9 +36,9 @@ class EffectDialog(SizedDialog, QDialog):
         self.win, self.session, self.catalog = win, win.session, catalog       # catalog = (kind, eid) or None
         lay = QVBoxLayout(self)
         top = QHBoxLayout()
-        self.carrier = QComboBox()
+        self.carrier = popups.Combo()
         self.carrier.currentIndexChanged.connect(lambda _=0: self.reload())
-        self.field = QComboBox()
+        self.field = popups.Combo()
         self.field.currentIndexChanged.connect(lambda _=0: self._list())     # noqa: E731
         top.addWidget(self.carrier, 1)
         top.addWidget(self.field)
@@ -49,7 +50,7 @@ class EffectDialog(SizedDialog, QDialog):
         self.labels = {}
         self.search = QLineEdit()
         self.search.textChanged.connect(self._filter)
-        self.target = QComboBox()
+        self.target = popups.Combo()
         self.target.setEditable(True)
         self.value, self.condition, self.situational = GrowBox(win), ConditionBox(win.tr, win.session), QLineEdit()
         self.hits = QListWidget()              # package 99: several fit = they are shown, none is taken silently
@@ -59,7 +60,7 @@ class EffectDialog(SizedDialog, QDialog):
         self.hits.hide()
         self.numbers = QCheckBox()             # the numbers of the rules (const:<id>) only on request
         self.numbers.toggled.connect(lambda _on: self._filter(self.search.text()))
-        self.mode, self.scope, self.btype = QComboBox(), QComboBox(), QComboBox()
+        self.mode, self.scope, self.btype = popups.Combo(), popups.Combo(), popups.Combo()
         for box, items in ((self.mode, MODES), (self.scope, SCOPES), (self.btype, ee.BTYPES)):
             for x in items:
                 box.addItem(x, x)              # their words: retranslate

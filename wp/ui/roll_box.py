@@ -6,6 +6,7 @@ from wp.app import roll_read as rr
 from wp.app import roll_text as rt
 from wp.app import strikes as st
 from wp.app import throw_way as tw
+from wp.ui import popups
 from wp.ui import roll20_ui as r20
 from wp.ui.flow_layout import FlowLayout
 from wp.ui import components as cp
@@ -30,7 +31,7 @@ class RollBox(QWidget):
         form = QFormLayout()
         form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         lay.addLayout(form)
-        self.target_name, self.target = QLabel(), QComboBox()
+        self.target_name, self.target = QLabel(), popups.Combo()
         for t in tw.WAYS:
             self.target.addItem(t, t)
         self.target.activated.connect(lambda i: self.set_way(self.target.itemData(i)))
@@ -39,12 +40,12 @@ class RollBox(QWidget):
         more = QFormLayout()
         more.setRowWrapPolicy(QFormLayout.WrapLongRows)
         lay.addLayout(more)
-        self.format_name, self.format = QLabel(), QComboBox()
+        self.format_name, self.format = QLabel(), popups.Combo()
         for f in rt.FORMATS:
             self.format.addItem(f, f)
         self.format.activated.connect(lambda i: self.set("roll_format", self.format.itemData(i)))
         more.addRow(self.format_name, self.format)
-        self.way_name, self.way = QLabel(), QComboBox()          # package 87A M6a
+        self.way_name, self.way = QLabel(), popups.Combo()          # package 87A M6a
         for w in (st.APART, st.TOGETHER):
             self.way.addItem(w, w)
         self.way.activated.connect(lambda i: self.set(st.SETTING, self.way.itemData(i)))
@@ -63,7 +64,7 @@ class RollBox(QWidget):
         form = QFormLayout()
         form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         box.addLayout(form)
-        self.browser_name, self.browser = QLabel(), QComboBox()
+        self.browser_name, self.browser = QLabel(), popups.Combo()
         self.browser.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
         self.browser.setMinimumContentsLength(LEAST_LETTERS)          # the long words show whole in the open list
         self.browser.activated.connect(lambda i: self.set(r20.BROWSER, self.browser.itemData(i)))

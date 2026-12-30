@@ -9,6 +9,7 @@ Ids (xid / lid) come from Character.xp_counter and are never reused. `at` = the 
 from dataclasses import dataclass
 from typing import Optional
 
+from wp.core import training as tr
 from wp.rules_data import rules as rd
 
 PCT = 100                              # a percent
@@ -63,7 +64,8 @@ def view(ch):
     return {"total": total(ch), "next_level_at": int(LEVEL_COST), "progress_pct": progress_pct(ch),
             "can_level_up": can_level_up(ch), "max_banked": int(MAX_BANKED),
             "log": tuple(reversed(ch.xp_log)), "level_history": ch.level_history,
-            "hp_rolls": tuple(ch.hp_rolls), "hit_die": _hit_die(ch), "level": int(ch.level)}   # package 51 (G2)
+            "hp_rolls": tuple(ch.hp_rolls), "hit_die": _hit_die(ch), "level": int(ch.level),   # package 51 (G2)
+            "next_level_training": tr.level_up_training(int(ch.level) + 1)}
 
 
 def _hit_die(ch):

@@ -10,9 +10,11 @@ from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath, QPen,
 
 from wp.ui import components as cp
 from wp.ui import skins
+from wp.ui.skins import arms
 
 LOOKS = ACT, PICK, TAB, LAMP, COUNT, OPEN = ("act", "pick", "tab", "lamp", "count", "open")
 DOWN, UP, LEFT, RIGHT, TARGET, CHEVRONS = "down", "up", "left", "right", "target", "chevrons"
+SWORD, SHIELD = "sword", "shield"      # package 101, A6: a free action, a free reaction
 BARS, TURN, BACK = "bars", "turn", "back"          # package 96: the list, the next round, undo
 RADIO, RING, LAMP_LEFT, LAMP_GAP = 11, 2, 5, 5       # px at 100 %: the lamp, its ring, the air before and after it
 SIGN, SIGN_PART, BIG_SIGN, BIG_AIR = 7, 18, 14, 7    # the arrow of "open", its part with the line, the signs of the modes
@@ -79,6 +81,8 @@ def sign(p, rect, kind, color):
         p.setPen(Qt.NoPen)
         p.setBrush(color)
         p.drawPolygon(QPolygonF([QPointF(1.2, -1.6), QPointF(6.6, -0.6), QPointF(5.6, -6.2)]))
+    elif kind in (SWORD, SHIELD):
+        (arms.sword if kind == SWORD else arms.shield)(p, r, color)
     elif kind == TARGET:
         p.setPen(QPen(color, max(1.4, r.width() / 9)))
         side, c = r.width(), r.center()

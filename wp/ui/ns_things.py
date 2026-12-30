@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QSizePolicy, 
 
 from wp.app import does
 from wp.app import gear_data as gd
+from wp.app import org_data
 from wp.ui import arms_menu
 from wp.ui import components as cp
 from wp.ui import gear_logic as gl
@@ -134,7 +135,7 @@ class ThingRows:
         lay = QHBoxLayout(w)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(nk.px(scale, "between_x"))
-        name = kept["name"] = nk.Button(gl.name_text(it), "b", look=lk.OPEN)
+        name = kept["name"] = nk.Button(org_data.with_brand(s, tr, it, gl.name_text(it)), "b", look=lk.OPEN)
         name.sign = ""
         nk.paint(name, "left", True)
         colors, toks = self.colors(s), ui_icons.tokens(self.block.win, s)[0]

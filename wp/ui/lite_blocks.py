@@ -21,6 +21,7 @@ from wp.ui.start_strip import StartStrip
 from wp.ui.state_line import ScoreLine
 from wp.ui import header_block as hb
 from wp.ui import page_window
+from wp.ui import popups
 from wp.ui import work_tabs
 from wp.ui import xp_window
 from wp.ui.blocks import Block
@@ -334,7 +335,7 @@ class BarBlock(OnPlate, Block):
         menu = self.lite.mode.tray.menu
         menu.setStyleSheet(self.lite.styleSheet())        # package 90: the menu of the tray has no window whose look it takes
         if self.win is not None and not self.win.quiet:
-            menu.popup(self.more.mapToGlobal(self.more.rect().bottomLeft()))
+            popups.menu(menu, self.more)
         return menu
 
     def open_kinds(self):
@@ -346,7 +347,7 @@ class BarBlock(OnPlate, Block):
                 acts[kind] = self.menu.addAction(ld.kind_name(self.win.tr, kind))
                 acts[kind].triggered.connect(lambda _=False, k=kind: self.lite.set_panels(list(page["panels"]) + [k]))
         if self.win is not None and not self.win.quiet:
-            self.menu.popup(self.add.mapToGlobal(self.add.rect().bottomLeft()))
+            popups.menu(self.menu, self.add)
         return acts
 
 

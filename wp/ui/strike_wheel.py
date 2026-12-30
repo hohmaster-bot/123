@@ -6,7 +6,6 @@ small menu of the attack. Drawing: strike_paint.py."""
 import math
 
 from PySide6.QtCore import QPointF, Qt
-from PySide6.QtGui import QCursor
 from PySide6.QtWidgets import QApplication, QMenu
 
 from wp.app import number_cards as nc
@@ -19,6 +18,7 @@ from wp.app import small_card as sc
 from wp.app import strike_wheel as sw
 from wp.app import strikes as st
 from wp.app import throw_way as tw
+from wp.ui import popups
 from wp.ui import roll_copy as rc
 from wp.ui import strike_paint
 from wp.ui import wheel_row
@@ -261,7 +261,7 @@ class StrikeWheel(RadialMenu):
             acts[key].triggered.connect(lambda _=False, run=do: run())
         win.radial_ways, win.radial_menu_shown = acts, menu
         if not win.quiet:
-            menu.popup(QCursor.pos())
+            popups.menu(menu, popups.pressed(win), win)
         return acts
 
     # ------------------------------------------------------------ what is shown

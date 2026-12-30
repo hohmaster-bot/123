@@ -14,7 +14,7 @@ Upgrades opens the spell upgrade purchase (buy_spell_upgrade) with the price and
 No spell rule is computed here (D25).
 """
 from PySide6.QtCore import QEvent, QPoint, Qt
-from PySide6.QtWidgets import (QComboBox, QDialog, QHBoxLayout, QLabel, QLineEdit, QMenu,
+from PySide6.QtWidgets import (QDialog, QHBoxLayout, QLabel, QLineEdit, QMenu,
                                QPushButton, QVBoxLayout, QWidget)
 
 from wp.app import spell_data as sd
@@ -24,6 +24,7 @@ from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import ns_card
+from wp.ui import popups
 from wp.ui import quick_drag
 from wp.ui import icons as ui_icons
 from wp.ui import run_action as act
@@ -55,9 +56,9 @@ class SpellsPage(Page):
 
     def __init__(self, block):
         super().__init__(block)
-        self.mode = QComboBox()
-        self.circle = QComboBox()
-        self.school = QComboBox()
+        self.mode = popups.Combo()
+        self.circle = popups.Combo()
+        self.school = popups.Combo()
         self.search = QLineEdit()
         for w in (self.mode, self.circle, self.school):
             w.currentIndexChanged.connect(lambda _i: self._show())
@@ -415,8 +416,7 @@ class SpellsPage(Page):
             a.setToolTip(self.metamagic_tip(spid, fid, up))
             a.triggered.connect(lambda _=False, f=fid, u=up: self.cast(spid, metamagic=f, up=u))
         if not win.quiet:
-            from PySide6.QtGui import QCursor
-            menu.popup(QCursor.pos())
+            popups.menu(menu, popups.pressed(win), win)
         return menu
 
     def cast(self, spid="", circle=0, metamagic="", up=None, actions=None):
@@ -447,7 +447,7 @@ class CircleDialog(QDialog):
         levels = str(entry.get("levels", "") or "")
         if levels:
             lay.addWidget(QLabel(tr("spell_card.levels", v=levels)))
-        self.box = QComboBox()
+        self.box = popups.Combo()
         for c in sd.CIRCLES:
             self.box.addItem(tr("tabs_page.spells.circle", n=c), c)
         self.box.setCurrentIndex(max(0, self.box.findData(int(entry.get("circle", 0) or 0))))

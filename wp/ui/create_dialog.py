@@ -3,7 +3,7 @@ forms.json "views"): the main section is open, the others folded, every field th
 A new entry may start from a pattern of the catalog; it is saved to the player's own catalog and, with the tick, taken
 at once. The same form edits an existing entry. Works in play and in the editor mode."""
 from PySide6.QtGui import QGuiApplication
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget,
+from PySide6.QtWidgets import (QCheckBox, QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QVBoxLayout, QWidget)
 
 from wp.app import create as cr
@@ -13,6 +13,7 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import create_boxes as cb
 from wp.ui import ns_look as lk
+from wp.ui import popups
 from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout
@@ -337,7 +338,7 @@ class ChooserDialog(SizedDialog, QDialog):
         self.buttons, self.titles = {}, {}
         here = cr.group_of(kind) if kind else ""
         self.group = here
-        self.slot = QComboBox()
+        self.slot = popups.Combo()
         for sid in gd.slot_ids(win.session):
             if sid:
                 self.slot.addItem(tr("slot." + sid), sid)

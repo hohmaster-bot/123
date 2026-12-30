@@ -18,6 +18,7 @@ from wp.ui.ns_button import Word
 from wp.ui.brand_field import BrandField
 from wp.ui import icons as ui_icons
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.end_field import EndField
@@ -186,7 +187,7 @@ class FormDialog(SizedDialog, QDialog):
             w = QCheckBox()
             w.setChecked(bool(f.value))
         elif f.kind in (forms.ENUM, forms.REF, forms.BOOL3):
-            w = QComboBox()
+            w = popups.Combo()
             for c in f.choices or ():
                 shown = self.texts.get(f.key, {}).get(c) or self.word(self.form, f.key, c)
                 w.addItem(shown or "-", c)       # package 50 (GP61): a choice by its locale text when it has one
@@ -306,6 +307,8 @@ def open_form(win, form, oid="", title="", path=""):
         pass                                   # package 99: the player's own entry, in the play too
     elif not getattr(win.session, "editor_mode", False) or win.session.character is None and not form.startswith(
             forms.CATALOG):
+        if win.session.character is not None:       # package 101, A4: a button is never silent
+            win.message(win.tr("form.editor_only"))
         return None
     if form.startswith(forms.CATALOG) and oid:
         from wp.ui.create_dialog import edit_dialog

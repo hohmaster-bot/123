@@ -23,6 +23,7 @@ from wp.app import status_end as se
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui import run_action as act
 from wp.ui import slot_icons as si
 from wp.ui import tab_logic as tl
@@ -79,7 +80,7 @@ class EffectRow(QWidget):
         self.offers = etg.offers(win.session, tr)      # package 77: every ability, skill, damage type ... by its name
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 0, 0, 0)
-        self.target, self.value, self.btype = QComboBox(), QLineEdit(), QComboBox()
+        self.target, self.value, self.btype = popups.Combo(), QLineEdit(), popups.Combo()
         self.target.setEditable(True)
         self.target.setInsertPolicy(QComboBox.NoInsert)
         for t, words in self.offers:
@@ -270,7 +271,7 @@ class StatusAddDialog(SizedDialog, QDialog):
         self.effect_lines.setContentsMargins(0, 0, 0, 0)
         self.effect_list.hide()
         self.basic = QCheckBox(tr("status_add.basic"))
-        self.after = QComboBox()
+        self.after = popups.Combo()
         self.after.addItem("-", "")
         for sid, name in sa.aftermaths(self.session):
             self.after.addItem(name, sid)

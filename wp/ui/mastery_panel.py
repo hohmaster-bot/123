@@ -4,7 +4,7 @@ bonus of each open slot. Every change is a command of the session (journal, undo
 """
 from PySide6.QtCore import QRect, Qt, QTimer
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QLabel, QPushButton, QTableWidget, QTableWidgetItem,
+from PySide6.QtWidgets import (QAbstractItemView, QLabel, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
 from wp.app import icons as ic
@@ -12,6 +12,7 @@ from wp.app import create as cr
 from wp.app import mastery_data as md
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
+from wp.ui import popups
 from wp.ui.dialogs import _Base
 from wp.ui.flow_layout import ROW_AIR, fill_width, fit_columns
 from wp.ui.group_boxes import ManeuverForm
@@ -128,7 +129,7 @@ class MasteryPanel(QWidget):
 
     def level_list(self, tr, session, wid):
         """"Level" (only in the editor mode): the bought grades become what gives this level."""
-        combo = self.levels[wid] = QComboBox()
+        combo = self.levels[wid] = popups.Combo()
         combo.setToolTip(tr("mastery.col.level"))
         for n, name in md.levels(tr):
             combo.addItem(name, n)
@@ -211,7 +212,7 @@ class BonusDialog(_Base):
         editor = bool(self.session.editor_mode)
         taken = md.taken_texts(self.session, self.wid)
         for slot, chosen, allowed in md.pick_rows(self.session, self.wid):
-            box = QComboBox()
+            box = popups.Combo()
             box.addItem(taken.get(slot, tr("mastery.none")), "")      # package 85: an empty slot shows what it takes
             for bonus in allowed:
                 box.addItem(md.bonus_text(bonus, lang), bonus)

@@ -218,16 +218,27 @@ class ExperienceStrip(Block):
         win, tr = self.win, self._tr
         if win is None or self.session is None or not win.ask(tr("levelup.ask")):
             return None
-        dlg = dialogs.RollDialog(win, tr, SHELL_ROLL_MAX)
-        dlg.accepted.connect(lambda: self.apply_level_up(dlg.value()))
+        xp = self.session.view("training")["experience"]
+        dlg = dialogs.RollDialog(win, tr, min(SHELL_ROLL_MAX, xp["hit_die"] or SHELL_ROLL_MAX), xp["next_level_training"], lambda d: self.throw_hp(d, xp["hit_die"]))
+        dlg.accepted.connect(lambda: self.apply_level_up(dlg.value(), dlg.train.isChecked()))
         self.dialog = dlg
         if not win.quiet:
             dlg.open()
         return dlg
 
-    def apply_level_up(self, roll):
+    def throw_hp(self, dlg, die):
+        """Package 101, A7: the die of the HP goes the way of every other throw; reading on = its result writes itself."""
+        from wp.app import roll_read as rr
+        from wp.app import roll_text as rt
+        from wp.ui import roll_copy as rc
         win, tr = self.win, self._tr
-        r = self.session.dispatch("level_up", hp_roll=int(roll))
+        word = tr("levelup.roll")
+        win.roll_waits = {rr.HP_DIE: dlg.came}
+        rc.put(win, rt.die_roll(die, tr("levelup.title"), word, rc.fmt(self.session)), word, rr.Press(key=rr.HP_DIE, name=word))
+
+    def apply_level_up(self, roll, training=True):
+        win, tr = self.win, self._tr
+        r = self.session.dispatch("level_up", hp_roll=int(roll), training=bool(training))
         if not r.ok:
             win.refusal(r)
             return r

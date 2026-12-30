@@ -9,6 +9,7 @@ from wp.i18n import numbers as num
 from wp.ui import skins
 from wp.ui.skins.sheet import Sheet
 from wp.ui import header_block as hb
+from wp.ui import ns_amount as na
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
@@ -236,8 +237,9 @@ class NewIdentity(hb.IdentityBlock):
         self.steps[VULNERABLE].word.short = tr("state.vulnerability.tight")
         self.steps[VULNERABLE].put(tr("state.vulnerability"), n, "bad" if n else "", True, tr("state.vulnerability_tip"), n >= vulnerable.most(s))
         self.steps[VULNERABLE].stepper.minus.setEnabled(n > 0)
-        self.steps[COMFORT].put(tr("resource.comfort"), int(comfort["current"]), "", True,
-                                tr("state.comfort_tip", now=int(comfort["current"]), max=int(comfort["max"])), comfort["current"] >= comfort["max"])
+        over = int(comfort["current"]) > int(comfort["max"])               # package 101, A2: above the maximum is allowed, red and said
+        self.steps[COMFORT].put(tr("resource.comfort"), int(comfort["current"]), "bad" if over else "", True,
+                                tr("state.comfort_over" if over else "state.comfort_tip", now=int(comfort["current"]), max=int(comfort["max"])))
         self.steps[COMFORT].stepper.minus.setEnabled(comfort["current"] > 0)
         for nid in STEPS[:3]:
             cell = self.steps[nid]
@@ -317,32 +319,18 @@ class NewExperience(hb.ExperienceStrip):
         """A small field: plus, minus, set; the level, and everything received (the window of before)."""
         win, tr = self.win, self.win.tr
 
-        def amount(card, sign):
-            text = card.fields["amount"].text().strip().lstrip("+")
-            if not text.lstrip("-").isdigit():
-                card.say(tr("card.not_a_number", text=text))
-                return None
-            n = min(MAX_XP, int(text))
-            total = win.session.view("training")["experience"]["total"]
-            n = n * sign if sign else n - total
-            r = win.session.dispatch("add_experience", amount=n) if n else None
-            if r is not None and r.ok:
-                card.close()
-                return None
-            return r
+        def amount(how, n):
+            n = min(MAX_XP, n)
+            n = {na.LESS: -n, na.MORE: n}.get(how, n - win.session.view("training")["experience"]["total"])
+            return win.session.dispatch("add_experience", amount=n) if n else None
 
         def fill(card):
             xp = win.session.view("training")["experience"]
             card.head(tr("card.experience"), num.of(xp["total"], xp["next_level_at"]) if xp["next_level_at"] else xp["total"])
-            card.outer.addWidget(card.field("amount", "", lambda: card.answer(amount(card, 1)), "+100"))
-            card.line(("minus", "\u2212", lambda: amount(card, -1), {"keep": True}),
-                      ("plus", "+", lambda: amount(card, 1), {"keep": True, "kind": "primary"}),
-                      ("set", tr("card.set"), lambda: amount(card, 0), {"keep": True}))
+            na.put(card, {na.LESS: "\u2212", na.MORE: "+", na.SET: tr("card.set")}, amount, na.MORE, "+100", {na.LESS: "minus", na.MORE: "plus"})
             if xp.get("can_level_up"):
                 card.button("level", tr("levelup.button"), self.level_up, kind="primary")
             card.button("list", tr("xp.received"), lambda: xp_window.open_window(win))
-            if not win.quiet:
-                card.fields["amount"].setFocus()
         return nc.show(win, fill, self.xp_bar)
 
 

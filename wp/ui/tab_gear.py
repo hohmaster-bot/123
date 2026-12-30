@@ -120,8 +120,9 @@ class GearPage(Page):
         view = gl_view(s, it.iid)
         q = tl.qualification_lines(view.qualification, view.qualification_level, self._tr)
         word = ic.word(self._tr, ic.weight(it))                  # package 79b: the square of armor in words
+        brand = [(t, "") for t in org_data.item_tip(s, self._tr, it).split("\n") if t]             # package 101, A9: the stamp speaks
         return gl.html(gl.hover_lines(it, gear, self._tr, theme["warning"], gd.qualification_offer(s, it.iid),
-                                      s.character, view.brand, does.statuses(s)) + [(t, "" if on else theme["muted"]) for t, on in q]
+                                      s.character, "" if brand else view.brand, does.statuses(s)) + [(t, "" if on else theme["muted"]) for t, on in q] + brand
                        + ([(word, "")] if word else []))
 
     def hover(self, s, it, gear):

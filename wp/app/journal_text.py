@@ -16,6 +16,7 @@ for the names of old lines); command_name(cmd, lang).
 """
 import re
 
+from wp.app import skill_rows
 from wp.i18n import i18n
 
 CMD = "journal.cmd."
@@ -70,7 +71,7 @@ def shown(key, v, names, lang, ns=""):
         return "%g" % v
     if isinstance(v, str) and ":" in v and _lookup(v.split(":", 1)[0], VALUE_PREFIXES, lang):
         head, tail = v.split(":", 1)   # "craft_3:kulinariya": a skill family and its sub-skill
-        return "%s: %s" % (_lookup(head, VALUE_PREFIXES, lang), tail)
+        return "%s: %s" % (skill_rows.family_word(_lookup(head, VALUE_PREFIXES, lang)), tail)
     if isinstance(v, str):
         return _lookup(v, VALUE_PREFIXES, lang) or v
     if isinstance(v, (tuple, list)):                    # (option, params) pairs by their option

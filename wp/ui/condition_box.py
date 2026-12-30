@@ -1,9 +1,10 @@
 """The condition of an effect, chosen in words (package 99, stage 1): a row = what must be true, with its number, choice or own words; "And
 also" adds a row. It speaks like a line of text: text() / setText() are the stored condition ("moved_ge:2"); untouched = given back exactly."""
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import condition_words as cw
+from wp.ui import popups
 from wp.ui.ns_button import Word
 
 NONE = "@none"                         # "always"
@@ -17,13 +18,13 @@ class Row(QWidget):
         tr = box.tr_
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
-        self.kind = QComboBox()
+        self.kind = popups.Combo()
         self.kind.addItem(tr("condition.always"), NONE)
         for k in cw.KINDS:
             self.kind.addItem(cw.pick_words(tr, k), k)
         if kind == cw.AS_IS:
             self.kind.addItem(tr("condition.as_is", text=arg), cw.AS_IS)
-        self.choice, self.number, self.line = QComboBox(), QSpinBox(), QLineEdit()
+        self.choice, self.number, self.line = popups.Combo(), QSpinBox(), QLineEdit()
         self.number.setRange(-RANGE, RANGE)
         lay.addWidget(self.kind, 1)
         for w in (self.choice, self.number, self.line):

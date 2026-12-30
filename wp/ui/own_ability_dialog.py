@@ -2,7 +2,7 @@
 an own resource, the price of the button, "show when a fight starts", a price in training). The same form on the tab
 "Class" and in the creation window; its params go to the command add_own_ability."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QLineEdit, QPlainTextEdit,
+from PySide6.QtWidgets import (QCheckBox, QDialog, QFormLayout, QLineEdit, QPlainTextEdit,
                                QScrollArea, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import gear_data as cc
@@ -11,6 +11,7 @@ from wp.ui.dialog_size import SizedDialog
 from wp.ui.press_status_box import PressStatusBox
 from wp.ui.strike_box import StrikeBox
 from wp.ui import ok_box
+from wp.ui import popups
 
 CHARGES_MAX = 1000                     # the spin box range (an input limit, not a rule)
 LEVELS = 20                            # the levels of a class (the class tables' length)
@@ -28,7 +29,7 @@ def _spin(value=0, low=0, high=CHARGES_MAX):
 
 
 def _choice(tr, key, values, chosen):
-    box = QComboBox()
+    box = popups.Combo()
     for v in values:
         box.addItem(tr(key + (v or "none")), v)
     box.setCurrentIndex(max(0, box.findData(chosen)))

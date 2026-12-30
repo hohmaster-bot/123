@@ -1,9 +1,10 @@
 """The value of an effect with "It grows" beside it (package 99, stage 4 point 6): a line of text as before; the button opens a small
 window: "from level N so much" or "+1 for every N", and writes the formula. An unknown formula stays the text it is."""
-from PySide6.QtWidgets import QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import grow_words as gw
 from wp.ui import ok_box
+from wp.ui import popups
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.ns_button import Word
 
@@ -24,7 +25,7 @@ class GrowDialog(SizedDialog, QDialog):
         self.setWindowTitle(tr("grow.title"))
         found = gw.read(text) or (gw.STEPS, ())
         lay = QVBoxLayout(self)
-        self.kind = QComboBox()
+        self.kind = popups.Combo()
         for k in (gw.STEPS, gw.EACH):
             self.kind.addItem(tr("grow.kind." + k), k)
         lay.addWidget(self.kind)
@@ -42,7 +43,7 @@ class GrowDialog(SizedDialog, QDialog):
             self.rows.append((level, value))
         form = QFormLayout(self.each)
         _k, base, variable, n = found if found[0] == gw.EACH else (gw.EACH, 0, "bab", 1)
-        self.base, self.n, self.variable = _spin(base, -MANY, MANY), _spin(n, 1, MANY), QComboBox()
+        self.base, self.n, self.variable = _spin(base, -MANY, MANY), _spin(n, 1, MANY), popups.Combo()
         for v in gw.VARIABLES:
             self.variable.addItem(tr("grow.var." + v), v)
         self.variable.setCurrentIndex(self.variable.findData(variable))

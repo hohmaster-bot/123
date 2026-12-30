@@ -1,12 +1,13 @@
 """The form of a creature (package 89A A2): a new one and "Edit". Every number is a text: a number or a formula of the owner
 ("level + 3", "int_mod"), said in the hover. The lists (attacks, skills, ways of moving, abilities ...) are rows with a "+"
 and a cross. What the player did not touch is not sent, so a card of an ability follows it further."""
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
+from PySide6.QtWidgets import (QCheckBox, QDialog, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
                                QPlainTextEdit, QScrollArea, QVBoxLayout, QWidget)
 
 from wp.app import creature_view as cv
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui.ns_button import Word
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout, flow_policy
@@ -58,7 +59,7 @@ class Row(QWidget):
                 w = QCheckBox()
                 w.setChecked(bool(value))
             elif sort == CHOICE:
-                w = QComboBox()
+                w = popups.Combo()
                 for c in CHOICES[key]:
                     w.addItem(tr(WORDS[key] + c) if c else "-", c)
                 w.setCurrentIndex(max(0, w.findData(value)))

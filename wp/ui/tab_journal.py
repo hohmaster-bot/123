@@ -9,11 +9,12 @@ its values by name, never the command id); the text filter searches that line to
 Read-only otherwise: nothing else changes the character (D25).
 """
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLineEdit, QListWidget, QListWidgetItem, QPushButton,
+from PySide6.QtWidgets import (QHBoxLayout, QLineEdit, QListWidget, QListWidgetItem, QPushButton,
                                QVBoxLayout, QWidget)
 
 from wp.app import ui_data
 from wp.i18n import i18n
+from wp.ui import popups
 from wp.ui import strip_logic as sl
 from wp.ui import tab_pages
 from wp.ui import components as cp
@@ -28,11 +29,11 @@ class JournalPage(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         top = QHBoxLayout()
-        self.kind = QComboBox()
+        self.kind = popups.Combo()
         self.kind.currentIndexChanged.connect(lambda _=0: self._show())
         self.text = QLineEdit()
         self.text.textChanged.connect(lambda _="": self._show())
-        self.mode = QComboBox()
+        self.mode = popups.Combo()
         self.mode.activated.connect(self.set_mode)
         top.addWidget(self.kind)
         top.addWidget(self.text, 1)

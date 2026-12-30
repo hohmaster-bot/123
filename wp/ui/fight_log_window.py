@@ -2,7 +2,7 @@
 a row opens under it what will come back and the button "Cancel" (a cancelled row: "Put back"); the right button (or
 the Menu key) offers "Roll everything back to here". Non-blocking, keeps its place and size, Esc closes. Keyboard: the
 arrows walk the rows, Enter opens one. The words are wp/app/fight_text.py, the doing is the Session."""
-from PySide6.QtCore import QPoint, Qt
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QLabel, QMenu, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from wp.app import fight_text as ft
@@ -12,6 +12,7 @@ from wp.i18n import i18n
 from wp.ui.skins.sheet import Sheet
 from wp.ui import components as cp
 from wp.ui import hover_card as hc
+from wp.ui import popups
 from wp.ui import roll_copy as rc
 from wp.ui.dialog_size import SizedDialog
 
@@ -100,7 +101,7 @@ class Row(Sheet):
         act.triggered.connect(lambda _=False: self.log.rollback(self.lid))
         self.log.menu, self.log.rollback_act = menu, act
         if not self.log.win.quiet:
-            menu.popup(self.mapToGlobal(pos or QPoint(0, self.height())))
+            popups.menu(menu, self if pos is None else self.mapToGlobal(pos))
         return menu
 
 

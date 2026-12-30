@@ -8,10 +8,11 @@ choice = set_active_stance, RULES/combat.md "Stances"). Every part is hidden whe
 the records that give the number (D-SRC: wp/app/number_tips.record_name). Nothing is computed here.
 """
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QWidget
 
 from wp.app import number_tips as nt
 from wp.app import status_window as sw
+from wp.ui import popups
 from wp.ui import stance_pick
 from wp.ui import tab_logic as tl
 
@@ -49,13 +50,13 @@ class DefenseRow(QWidget):
         lay.addWidget(self.state)
         self.negative_label = QLabel()      # package 63 (owner Q426): the player sets the state below 0 HP
         lay.addWidget(self.negative_label)
-        self.negative = QComboBox()
+        self.negative = popups.Combo()
         self.negative.activated.connect(self._negative_chosen)
         lay.addWidget(self.negative)
         self.stance_label = QLabel()
         self.stance_label.setObjectName("muted")
         lay.addWidget(self.stance_label)
-        self.stance = QComboBox()
+        self.stance = popups.Combo()
         self.stance.activated.connect(self._stance_chosen)
         lay.addWidget(self.stance)
         lay.addStretch(1)

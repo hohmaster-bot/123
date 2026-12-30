@@ -93,7 +93,8 @@ class NewSummons(SummonsPage):
         self.rows_.setSpacing(nk.px(lk.INK["scale"], "between_y"))
         self.row_buttons, self.cards = {}, {}
         found = cv.listed(s)
-        there = [b for b in found if b["head"]["active"] and not b["head"]["down"]]
+        there = [b for b in found if not b["head"]["down"] and (b["head"]["active"] or b["head"]["tier"] == cv.COMPANION)]            # package 101, A8: a companion that was let go stays, grey
+        there.sort(key=lambda b: not b["head"]["active"])
         away = [b for b in found if b not in there]
         for g in groups(there):
             self.rows_.addWidget(self._card(tr, s, g))
@@ -168,10 +169,20 @@ class NewSummons(SummonsPage):
         top.addLayout(words, 1)
         side = cv.ac_words(tr, b)
         top.addWidget(nk.label(side[0] if side else "", "line"))
+        on = self._button(kept, "switch", tr(("creature.let_go_do" if h["tier"] == cv.COMPANION else "creature.switch_off") if h["active"] else "creature.to_field"), lambda: run("creature_toggle_active", cid=now), tr("creature.switch_tip"))
+        on.setFixedWidth(max(1, round(SWITCH_W * scale)))
+        top.addWidget(on)
         go = self._button(kept, "open", tr("creature.open"), lambda: win.creatures.show_creature(now) if hasattr(win.creatures, "show_creature") else win.creatures.apart(now), look=lk.OPEN)
         go.setFixedWidth(max(1, round(OPEN_W * scale)))
         top.addWidget(go)
         lay.addLayout(top)
+        if not h["active"]:                    # let go: grey, one line, "to the field" brings it back
+            for w in box.findChildren(nk.Elided) + box.findChildren(nk.QLabel):
+                nk.paint(w, "ns", "word")
+            go.setEnabled(False)
+            go.setToolTip(tr("creature.let_go_tip"))
+            box.setProperty("let_go", True)
+            return box
         lay.addLayout(self._hp(kept, h, run, scale))
         if len(group) > 1:
             lay.addWidget(self._numbers(kept, key, now, group, scale))
@@ -243,4 +254,4 @@ class NewSummons(SummonsPage):
         return row
 
 
-PORTRAIT, OPEN_W = 30, 76              # px at 100 %
+PORTRAIT, OPEN_W, SWITCH_W = 30, 76, 104              # px at 100 %

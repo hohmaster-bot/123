@@ -16,6 +16,7 @@ from wp.ui import creature_dots as dots
 from wp.ui import creature_play as play
 from wp.ui import hover_card as hc
 from wp.ui import ns_look as lk
+from wp.ui import popups
 from wp.ui.ns_button import Word
 from wp.ui.flow_layout import FlowLayout, flow_policy
 from wp.ui.tube import FLAT, THIN, Tube
@@ -212,7 +213,7 @@ class CreatureCard(Sheet):
             a.triggered.connect(lambda _=False, f=do: f())
         if not self.win.quiet:
             b = self.buttons["status:" + s["id"]]
-            menu.popup(b.mapToGlobal(b.rect().bottomLeft()))
+            popups.menu(menu, b)
         return menu
 
     def _rounds(self, s):

@@ -4,11 +4,12 @@ A list of the notes of the active classic profile (place: text), a place chooser
 every tab), a text field and the buttons Add, Save text, Move here, Delete. Every change is a settings command
 (note_add / note_edit / note_move / note_remove); a refusal shows its text; nothing is saved from bad input.
 """
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QListWidget, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import popups
 
 CLASSIC = "classic"
 KEYS = ("add", "save", "move", "delete")
@@ -26,7 +27,7 @@ class NotesPanel(QWidget):
         self.list.currentRowChanged.connect(self._sync)
         lay.addWidget(self.list)
         row = QHBoxLayout()
-        self.place = QComboBox()
+        self.place = popups.Combo()
         self.text = QLineEdit()
         row.addWidget(self.place)
         row.addWidget(self.text, 1)

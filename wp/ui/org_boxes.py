@@ -1,7 +1,7 @@
 """Package 84 part A1: the lines of an own organisation in the creation window - the condition as text, effects and / or
 text, one reminder at the end of a fight or one button, the chance for the end of a mission. A box like the ones of
 group_boxes.py: value() -> {"lines": rows}."""
-from PySide6.QtWidgets import (QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QSpinBox,
+from PySide6.QtWidgets import (QDialog, QFormLayout, QLabel, QLineEdit, QSpinBox,
                                QVBoxLayout)
 
 from wp.app.org_data import BUTTONS
@@ -10,6 +10,7 @@ from wp.ui import create_boxes as cb
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.group_boxes import RowsBox, _text_edit
 from wp.ui import ok_box
+from wp.ui import popups
 
 AMOUNT_MAX = 9999                       # the widest number of the field (UI, not a rule)
 PERCENT = 100
@@ -34,7 +35,7 @@ class OrgLineForm(SizedDialog, QDialog):
         form.addRow(tr("create.row.text"), self.text)
         self.effects = cb.EffectsBox(win, "effects", self.row.get("effects", ()), tr("create.row.effects"))
         form.addRow(tr("create.row.effects"), self.effects)
-        self.button = QComboBox()
+        self.button = popups.Combo()
         for key in BUTTONS:
             self.button.addItem(tr("create.orgline.button." + (key or "none")), key)
         self.button.setCurrentIndex(max(0, self.button.findData(self.row.get("button", ""))))

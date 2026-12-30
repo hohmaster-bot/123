@@ -1,12 +1,12 @@
 """The button "Change weapon" (package 87B B-1.12): a small list by the mouse: the remembered sets on top, then every weapon
 and shield of the character with its picture; one click = in the hands, free of actions, one undo; what is in the way goes
 into the bag. A thing that is held is ticked: a click puts it away."""
-from PySide6.QtCore import QPoint, Qt
-from PySide6.QtGui import QCursor
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMenu
 
 from wp.app import hand_rows as hr
 from wp.ui import icons as ui_icons
+from wp.ui import popups
 from wp.ui import run_action as act
 
 
@@ -49,7 +49,7 @@ def fill(menu, win, run):
 
 
 def open_menu(win, run, at=None):
-    """At the mouse, or at the point `at`; -> {key: action} (the tests press them)."""
+    """Beside the widget or the point `at`, else beside the pressed button; -> {key: action} (the tests press them)."""
     if win is None or win.session.character is None:
         return {}
     menu = QMenu(win)
@@ -58,5 +58,5 @@ def open_menu(win, run, at=None):
     acts = fill(menu, win, run)
     win.arms_menu = menu
     if not win.quiet:
-        menu.popup(at if isinstance(at, QPoint) else QCursor.pos())
+        popups.menu(menu, at if at is not None else popups.pressed(win), win)
     return acts

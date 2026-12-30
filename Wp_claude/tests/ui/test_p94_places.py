@@ -115,7 +115,7 @@ PROBES = {
     "ability": lambda: card(lambda: block("identity").open_ability("str"), "damage", "drain", "restore", "undrain"),
     "quick_card": lambda: there(block("quick_access").gear), "quick": lambda: there(block("quick_access").panel.cells[0]),
     "reminders": lambda: there(block("resources").now) or not block("reminders").entries(), "other:add_counter": lambda: other("add_counter"), "counter": lambda: low("count") and card(
-        lambda: block("resources").low_card(next(k for k in block("resources").supply if k.startswith("count:"))), "type", "edit", "delete"),
+        lambda: block("resources").low_card(next(k for k in block("resources").supply if k.startswith("count:"))), "set", "edit", "delete"),
     "settings": lambda: "top.settings" in win()[1].actions, "notes": lambda: hasattr(win()[1], "note_marks"), "reroll": lambda: True,
     "damage_balance": lambda: res_card("balance", "damage_to_balance") and other("damage_to_balance"), "energy": lambda: res_card("balance", "more"),
     "comfort": lambda: there(block("identity").steps["comfort"]), "hp_card": lambda: res_card("hp", "less", "more", "set"),

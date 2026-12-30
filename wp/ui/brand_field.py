@@ -1,9 +1,10 @@
 """The brand line of a thing (package 84 A1): no brand, the character's organisations, the catalog ones, own text. Its
 value is one string: "", "org:<oid>", "catalog:<id>" or the plain word typed."""
 from PySide6.QtCore import Signal
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QWidget
 
 from wp.app import org_data
+from wp.ui import popups
 
 
 class BrandField(QWidget):
@@ -13,7 +14,7 @@ class BrandField(QWidget):
         super().__init__()
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
-        self.combo, self.own = QComboBox(), QLineEdit()
+        self.combo, self.own = popups.Combo(), QLineEdit()
         for key, text in org_data.brand_choices(session, tr):
             self.combo.addItem(text, key)
         lay.addWidget(self.combo, 1)

@@ -1,7 +1,7 @@
 """The window "Special attack" of a record of the character (package 83 C4): from the menu of an attack, from the list
 of maneuvers and from the creation window. A live line at the bottom shows how it will be copied."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QScrollArea,
+from PySide6.QtWidgets import (QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QScrollArea,
                                QVBoxLayout, QWidget)
 
 from wp.app import create as cr
@@ -18,6 +18,7 @@ from wp.ui.dialog_size import SizedDialog
 from wp.ui.ns_side import SideCard
 from wp.ui.special_fields import SpecialFields
 from wp.ui import ok_box
+from wp.ui import popups
 
 
 class SpecialDialog(SizedDialog, QDialog):
@@ -48,12 +49,12 @@ class SpecialDialog(SizedDialog, QDialog):
         lay.addLayout(self.form)
         self.name = QLineEdit(str(data.get("name", "")))
         self.form.addRow(tr("create.row.name"), self.name)
-        self.group = QComboBox()
+        self.group = popups.Combo()
         self.group.addItem(tr("special.form.no_group"), "")
         for gid, name in sf.groups(session):
             self.group.addItem(name, gid)
         self.group.setCurrentIndex(max(0, self.group.findData(data.get("required_group", ""))))
-        self.level = QComboBox()
+        self.level = popups.Combo()
         self.level.addItem(tr("create.maneuver.at_once"), 0)
         for n in range(1, cr.GROUP_LEVELS + 1):
             self.level.addItem(tr("mastery.level.%d" % n), n)

@@ -3,6 +3,7 @@ in "Class", all others in "Feats". What is taken and what can be chosen stand ap
 from PySide6.QtWidgets import QHBoxLayout
 
 from wp.app import choice_words
+from wp.app import feat_rows
 from wp.app import gear_data as cc
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
@@ -112,11 +113,15 @@ class NewFeats(AbilityRows, FeatsPage):
             on = s.character.manual_conditions
             self.kept["conditions"] = self.buttons_line([(t, t, lambda t=t: self.run("set_manual_condition", text=t, on=t not in on), {"checked": t in on}) for t in said])
         flat = [r for r in self.rows if r[0] in found and not of_race(found[r[0]]) and not of_class(found[r[0]]) and found[r[0]].source != cc.OWN]
+        apart = [r for r in flat if feat_rows.is_training(s, found[r[0]])]              # package 101, A11: groups and courses are no feats
+        flat = [r for r in flat if r not in apart]
         rows = tl.nested(flat, s.view("links"), lambda r: "feat:" + r[0])
         for (fid, _title, _charges, cooldown), depth in rows:
             self.ability(tr, s, found[fid], depth, tail=tr("ns.hero.cooldown", n=cooldown) if cooldown else "")
         if not rows:
             self.note(tr("tabs_page.feats.empty"))
+        if apart:
+            self.note(tr("ns.hero.in_training", names=", ".join(found[r[0]].title or r[0] for r in apart)))
 
 
 class NewRace(AbilityRows, RacePage):

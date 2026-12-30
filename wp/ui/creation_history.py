@@ -1,13 +1,14 @@
 """Step 5 of the creation window (package 82 B4): the drives ("left X of 12", a principle from level 2) and the
 player's quirks as free entries."""
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QCheckBox, QComboBox, QLineEdit, QSpinBox
+from PySide6.QtWidgets import QCheckBox, QLineEdit, QSpinBox
 
 from wp.app import creation_view as cv
 from wp.app import org_data
 from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
+from wp.ui import popups
 
 
 def type_name(entry, lang):
@@ -75,7 +76,7 @@ class HistoryPage(cw.Page):
                 field.setProperty(cw.FOCUS, "principle%d" % i)
                 field.editingFinished.connect(lambda f=field, k=i: self.set_drive(k, principle=f.text().strip()))
                 lay.addWidget(field)
-        combo = QComboBox()
+        combo = popups.Combo()
         taken = {d.get("dtype") for d in draft["drives"]}
         for tid, entry in types.items():
             if tid not in taken:
@@ -121,7 +122,7 @@ class HistoryPage(cw.Page):
                 tick.setProperty(cw.FOCUS, "org%d%s" % (i, line["lid"]))
                 tick.toggled.connect(lambda on, k=i, lid=line["lid"]: self.tick(k, lid, on))
                 lay.addWidget(tick)
-        combo = QComboBox()
+        combo = popups.Combo()
         taken = {o["id"] for o in rows}
         for eid, name in org_data.catalog(self.session):
             if eid not in taken:

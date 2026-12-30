@@ -11,9 +11,9 @@ spell_status timer), On myself (spell_status: the rounds of the spell formula), 
 catalog entry of the own source in the user catalog, app/status_window.save_as_source),
 Edit (the short form statuses_own), Delete (delete_status). Every change is a Session command (D25).
 """
-from PySide6.QtWidgets import QComboBox
 
 from wp.app import status_window as sw
+from wp.ui import popups
 from wp.ui.end_field import ask_end, params
 from wp.ui.tab_pages import Page
 
@@ -27,7 +27,7 @@ class StatusWindowPage(Page):
 
     def __init__(self, block):
         super().__init__(block)
-        self.source = QComboBox()
+        self.source = popups.Combo()
         self.source.currentIndexChanged.connect(lambda _i: self._show())
         self.extra.addWidget(self.source, 1)
         self.table.itemSelectionChanged.connect(self._enable)

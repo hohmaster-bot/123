@@ -24,8 +24,9 @@ def target(tr, ch, name):
         return _first(tr, [p + name for p in WHOLE]) or name
     if head in ("pool_max", "absorber") and ch is not None:
         shown = next((p.name for p in ch.pools if p.pid == tail.split(":")[-1]), None)
-    elif head == "skill" and ch is not None:
-        shown = next((_first(tr, ["skill." + s.name]) or s.name for s in ch.skills if s.name == tail), None)
+    elif head == "skill":
+        from wp.app import skill_rows
+        shown = skill_rows.named(tr, tail)
     else:
         shown = None
     shown = shown or _first(tr, [p + tail for p in TAIL.get(head, ())]) or tail

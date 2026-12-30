@@ -86,7 +86,7 @@ def grey(w, p, iid):
 
 # ---------------------------------------------------------------- A
 @S.case("slotless", "a ring without a slot: in the bag, no Equip; To base: 'stored', AC 10; Take from the base: the bag again",
-        (["r"], set(), True, 10, ["r"], []))
+        (["r"], {"to_pouch"}, True, 10, ["r"], []))        # package 101, A9: any thing may go to the unload
 def _():
     s, w = started(RING)
     p = pick(page(w, "inventory"), "r")

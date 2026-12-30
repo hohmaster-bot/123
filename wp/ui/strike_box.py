@@ -1,8 +1,9 @@
 """The fields of a switch of the damage (package 87A M6; model/strike.py) in the form of a status: what it does with the
 damage, its price, what it gives, which attacks it fits. An empty field says nothing; parts of a newer version stay."""
-from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QHBoxLayout, QLineEdit, QSpinBox, QWidget
+from PySide6.QtWidgets import QCheckBox, QFormLayout, QHBoxLayout, QLineEdit, QSpinBox, QWidget
 
 from wp.app import strikes as st
+from wp.ui import popups
 from wp.ui.condition_box import ConditionBox
 
 MANY = 1000                            # the range of a number field (UI, not a rule)
@@ -29,7 +30,7 @@ class StrikeBox(QWidget):
             box.setValue(int(self.old.get(k) or 0) if not isinstance(self.old.get(k), str) else 0)      # a formula stays as it is
         self.dice = QLineEdit(str(self.old.get("dice") or ""))
         self.dice.setPlaceholderText("1d8")
-        self.type = QComboBox()
+        self.type = popups.Combo()
         self.type.addItem(tr("special.form.no_type"), "")
         for t in st.damage_types():
             self.type.addItem(tr("damage_type." + t), t)
@@ -47,7 +48,7 @@ class StrikeBox(QWidget):
             form.addRow(tr("strike.form." + k), box)
         for k in NUMBERS[1:]:
             form.addRow(tr("strike.form." + k), self.numbers[k])
-        self.kind = QComboBox()
+        self.kind = popups.Combo()
         for k in ("",) + st.KINDS:
             self.kind.addItem(tr("strike.form.kind." + (k or "any")), k)
         kinds = self.old.get("kinds") or ()

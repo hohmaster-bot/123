@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (QGridLayout, QHBoxLayout, QLabel, QMenu, QPushBut
 from wp.app import gear_data as gd
 from wp.ui import components as cp
 from wp.ui import arms_menu
+from wp.ui import popups
 from wp.ui import quick_drag
 from wp.ui import run_action as act
 from wp.ui import gear_logic as gl
@@ -253,7 +254,7 @@ class DollPage(GearPage):
         return menu
 
     def popup(self, menu):
-        menu.popup(self.cursor().pos())
+        popups.menu(menu, popups.pressed(self.block.win), self.block.win)
 
     def _put_rows(self, entry, items):
         s = self.session

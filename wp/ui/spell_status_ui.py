@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QMenu
 
 from wp.app import spell_data as sd
 from wp.app import status_window as sw
+from wp.ui import popups
 
 NEWLINE = "\n"
 
@@ -65,8 +66,7 @@ def status_menu(page, spid):
         a.setToolTip(text)
         a.triggered.connect(lambda _=False, k=i, m=n: timer(page, spid, k, m))
     if not win.quiet:
-        from PySide6.QtGui import QCursor
-        menu.popup(QCursor.pos())
+        popups.menu(menu, popups.pressed(win), win)
     return menu
 
 

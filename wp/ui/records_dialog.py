@@ -3,13 +3,14 @@ maneuvers..." (editor mode only, owner decision 2). A list per kind with Add (ad
 then the generic form of the new record), Edit (the generic form, D40) and Remove (remove_pool / remove_attack /
 remove_maneuver): every change a command (journal, undo). Stances are feats (the Feats tab form: "stance").
 """
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QHBoxLayout, QLabel, QListWidget, QPushButton, QSpinBox,
+from PySide6.QtWidgets import (QCheckBox, QDialog, QHBoxLayout, QLabel, QListWidget, QPushButton, QSpinBox,
                                QVBoxLayout)
 
 from wp.app import attack_rows as ar
 from wp.app import mastery_data as md
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui.special_dialog import open_special
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.dialogs import _Base
@@ -27,12 +28,12 @@ class RecordsDialog(SizedDialog, QDialog):
         self.win, self.session = win, win.session
         tr = win.tr
         lay = QVBoxLayout(self)
-        self.kind = QComboBox()
+        self.kind = popups.Combo()
         for k in KINDS:
             self.kind.addItem(tr("records_dialog.kind." + k), k)
         self.kind.currentIndexChanged.connect(lambda _=0: self.reload())
         lay.addWidget(self.kind)
-        self.weapon = QComboBox()                 # package 77: the thing of a new attack record (shown for the attacks)
+        self.weapon = popups.Combo()                 # package 77: the thing of a new attack record (shown for the attacks)
         self.weapon.setToolTip(tr("records_dialog.weapon"))
         self.weapon.setAccessibleName(tr("records_dialog.weapon"))
         lay.addWidget(self.weapon)

@@ -11,13 +11,14 @@ minimum, all HP controls hidden, a block outside the window): warnings never for
 Package 38: the notes part (wp/ui/notes_panel.py) adds / edits / moves / deletes the "!" notes of the profile.
 """
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QHBoxLayout, QLabel, QPushButton, QSpinBox,
+from PySide6.QtWidgets import (QCheckBox, QDialog, QHBoxLayout, QLabel, QPushButton, QSpinBox,
                                QTableWidget, QTableWidgetItem, QVBoxLayout)
 
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import layout_logic as ll
+from wp.ui import popups
 from wp.ui import screen_pick as sp
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.notes_panel import NotesPanel
@@ -46,7 +47,7 @@ class LayoutEditor(SizedDialog, QDialog):
             b.clicked.connect(lambda _=False, k=key: self.act(k))
             self.buttons[key] = b
             bar.addWidget(b)
-        self.column = QComboBox()
+        self.column = popups.Combo()
         for c in ll.COLUMNS:
             self.column.addItem(c, c)
         self.column.activated.connect(lambda i: self.to_column(self.column.itemData(i)))

@@ -14,12 +14,14 @@ TABS (P3: All + one per kind; the type chooser stays hidden as the state), each 
 wp/catalog/data/catalog_filters.json; a choice or a from / to range); the module filter (P4: the module list).
 """
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QPushButton, QTabBar
+from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QPushButton, QTabBar
 
 from wp.app import gear_data, ui_data
 from wp.app import module_view as mv
+from wp.app import skill_rows
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui.catalog_list import CatalogList, OneLine
 from wp.ui.tab_pages import Page
 
@@ -47,10 +49,10 @@ class CatalogsPage(CatalogList, Page):
         self.search = QLineEdit()           # package 46 P2: the search by name (live, with every other filter)
         self.search.setClearButtonEnabled(True)
         self.search.textChanged.connect(lambda _="": self._show())
-        self.source = QComboBox()
+        self.source = popups.Combo()
         self.source.addItem("", ui_data.ALL)
         self.source.currentIndexChanged.connect(lambda _=0: self._show())
-        self.kind = QComboBox()             # the chosen type; package 46 P3: driven by the type tabs (hidden)
+        self.kind = popups.Combo()             # the chosen type; package 46 P3: driven by the type tabs (hidden)
         self.kind.addItem("", ui_data.ALL)
         for k in ui_data.catalog_kinds():
             self.kind.addItem(k, k)
@@ -174,7 +176,7 @@ class CatalogsPage(CatalogList, Page):
         self.field_boxes, self.range_boxes = {}, {}
 
     def _box(self):
-        box = QComboBox()
+        box = popups.Combo()
         box.currentIndexChanged.connect(lambda _=0: self._show())
         self.filter_row.insertWidget(self.filter_row.count() - 1, box)
         return box
@@ -348,6 +350,11 @@ class CatalogsPage(CatalogList, Page):
             self._show()
         return r
 
+    def _sample(self, sid):
+        """An example of the named skill of this family: a smith is a craft, never an acting (package 101, A10)."""
+        key = "skill.sample." + sid.rstrip("_123")
+        return self._tr(key) if self._tr(key) != key else "..."
+
     def edit(self, key):
         """Package 41 P3 (decision 1): the catalog entry editing of the editor mode; every change goes to the user
         files (D21), the shipped files never change."""
@@ -425,7 +432,7 @@ class CatalogsPage(CatalogList, Page):
             if ui_data.needs_sub(self.session, row.kind, row.id):   # package 44 P4: a family asks the sub-skill name
                 win = self.block.win
                 sub = win.ask_text(self._tr("tabs_page.catalogs.sub_title"),
-                                   self._tr("tabs_page.catalogs.sub_label")) if win is not None else ""
+                                   self._tr("tabs_page.catalogs.sub_label", name=skill_rows.named(self._tr, row.id + ":").rstrip(": "), sample=self._sample(row.id))) if win is not None else ""
                 p = dict(p, sub=sub.strip())       # no name -> the command refuses (skill_needs_sub)
             if open_:                              # package 93 5.6; before the question: it names what is taken
                 p = dict(p, unchecked=True)

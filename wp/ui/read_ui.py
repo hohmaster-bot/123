@@ -63,6 +63,12 @@ def arrived(win, what, press, result):
         return rc.say(win, tr("roll_read.undone", what=what))
     if press.kind == rr.GIVES:
         return _give(win, press, result.rolls)
+    waits = getattr(win, "roll_waits", {}).pop(press.key, None)               # a window that waits for this number (package 101, A7)
+    if waits is not None:
+        try:
+            waits(sum(n for n, _dice in result.rolls))
+        except RuntimeError:                                                 # the window was closed meanwhile
+            pass
     m, threats = rr.arrived(tr, session, press, result.rolls)
     said = tr("roll_read.said", name=press.name or what, sum=rr.text_of(tr, m))
     if press.lid:

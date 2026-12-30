@@ -1,7 +1,7 @@
 """Step 6 of the creation window (package 82 B4): the money as the second purse (bar, receipt), the things the
 character has and where they are, the catalog with what it can use first."""
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QComboBox, QLabel, QLineEdit, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QLabel, QLineEdit, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import creation_things as ct
 from wp.app import creation_gifts as gifts
@@ -15,6 +15,7 @@ from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
 from wp.ui import icons as ui_icons
+from wp.ui import popups
 from wp.ui import weapon_ask
 from wp.ui.brand_field import BrandField
 from wp.ui.brand_strip import BrandStrip
@@ -137,7 +138,7 @@ class ThingsPage(cw.Page):
     def shop(self):
         tr = self.tr
         box, lay = cw.frame(tr("creation.catalog"))
-        kind = QComboBox()
+        kind = popups.Combo()
         for k in ct.KINDS:
             kind.addItem(tr("creation.kind." + k), k)
         kind.setCurrentIndex(kind.findData(self.kind))
@@ -148,7 +149,7 @@ class ThingsPage(cw.Page):
         search.setProperty(cw.FOCUS, "shop_search")
         self.found = ct.catalog(tr, self.session, self.kind)
         shops = ct.sellers(tr, self.session, self.found)
-        who = QComboBox()
+        who = popups.Combo()
         who.addItem(tr("creation.seller_all"), "")
         for sid, name in shops:
             who.addItem(name, sid)

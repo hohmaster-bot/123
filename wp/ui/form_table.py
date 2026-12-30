@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QTableWidget, QTa
 
 from wp.app import form_picks, form_tables, forms
 from wp.ui import components as cp
+from wp.ui import popups
 from wp.ui.ns_button import Word
 from wp.ui.form_picks import number_box
 
@@ -95,7 +96,7 @@ class TableField(QWidget):
                 w.currentIndexChanged.connect(lambda _i: self.changed.emit())
                 self.table.setCellWidget(r, c, w)
             elif col.choices is not None or col.kind == forms.BOOL:
-                w = QComboBox()
+                w = popups.Combo()
                 w.setEditable(col.kind == forms.TEXT)      # package 73: an open list takes a typed text too
                 if col.kind == forms.BOOL:
                     value = YES_NO[bool(value)][0]

@@ -5,7 +5,6 @@ In the play: the rows "source, number"; a button for each condition ("against pa
 "Throw". In the editor mode the same card at the same place with live fields: a manual row is changed or taken away, a number
 typed over a derived row becomes a correction beside it (source_correct), "+ Bonus" asks how much / when / from where, the rest under
 "More", "As the rules say" takes every manual row away."""
-from PySide6.QtWidgets import QComboBox
 
 from wp.app import main_facts as mf
 from wp.app import number_tips as nt
@@ -16,6 +15,7 @@ from wp.i18n import numbers as num
 from wp.ui import dialog_logic as dl
 from wp.ui import ns_card as nc
 from wp.ui import ns_kit as nk
+from wp.ui import popups
 from wp.ui import quick_drag
 from wp.ui import roll_copy as rc
 from wp.ui.sources_dialog import detail_lines, name_of
@@ -215,7 +215,7 @@ class NumberCard:
         card.head(tr("card.new_bonus"), self.title())
         amount = card.field("amount", self.typed.get("amount", ""), self.add, "+2")
         when = card.field("when", self.typed.get("when", ""), self.add, tr("card.when_hint"))
-        origin = card.fields["origin"] = QComboBox()
+        origin = card.fields["origin"] = popups.Combo()
         origin.setProperty("ns", "field")
         origin.setEditable(True)
         origin.addItems(self.origins())
@@ -226,7 +226,7 @@ class NumberCard:
             card.named(tr("card.field." + word), w)
         if self.more:
             formula = card.field("formula", self.typed.get("formula", ""), self.add, "level/2")
-            kind = card.fields["btype"] = QComboBox()
+            kind = card.fields["btype"] = popups.Combo()
             kind.setProperty("ns", "field")
             for b in mf.bonus_kinds(lambda b: tr("btype." + b)):
                 kind.addItem(tr("btype." + b), b)

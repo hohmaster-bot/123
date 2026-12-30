@@ -5,8 +5,9 @@ Every change is a settings command of the window; the result of a refused one is
 import os
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QCheckBox, QComboBox, QFileDialog, QLabel, QPushButton, QSlider, QWidget
+from PySide6.QtWidgets import QCheckBox, QFileDialog, QLabel, QPushButton, QSlider, QWidget
 
+from wp.ui import popups
 from wp.ui import theme_logic as tl
 from wp.ui.flow_layout import FlowLayout, flow_policy
 
@@ -19,7 +20,7 @@ class BackgroundBox(QWidget):
         self.win, self._busy, self._tr = win, False, None
         lay = FlowLayout(self)
         flow_policy(self)
-        self.image = QComboBox()
+        self.image = popups.Combo()
         self.image.activated.connect(lambda i: self.win.set_setting("background_image", self.image.itemData(i)))
         self.add_image = QPushButton()
         self.add_image.setObjectName("small")

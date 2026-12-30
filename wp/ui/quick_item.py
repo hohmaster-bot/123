@@ -6,9 +6,10 @@ later); "" = none: an ordinary thing of the bag. Package 70: "Raskhoduetsya" = t
 the unload); charges with the moment they come back at; "Nematerial'nyj" = a base buff: no weight, no slot, at the
 base. Non-blocking like wp/ui/dialogs.py: in tests (window.quiet) the dialog is built, not shown; the test fills the fields and calls accept().
 """
-from PySide6.QtWidgets import QCheckBox, QComboBox, QLabel, QLineEdit, QSpinBox
+from PySide6.QtWidgets import QCheckBox, QLabel, QLineEdit, QSpinBox
 
 from wp.app import gear_data as gd
+from wp.ui import popups
 from wp.ui.dialogs import _Base
 from wp.ui.weight_box import WeightBox
 
@@ -37,17 +38,17 @@ class QuickItemDialog(_Base):
         self.charges.setRange(0, WEIGHT_MAX)
         self.charges.setToolTip(tr("gear.quick.charges_hint"))
         self.form.addRow(tr("gear.quick.charges"), self.charges)
-        self.recharge = QComboBox()
+        self.recharge = popups.Combo()
         for r in gd.RECHARGES:
             self.recharge.addItem(tr("choice.usage.recharge." + r), r)
         self.recharge.setCurrentIndex(self.recharge.findData(gd.BY_HAND))
         self.form.addRow(tr("gear.quick.recharge"), self.recharge)
-        self.place = QComboBox()
+        self.place = popups.Combo()
         for p in PLACES:
             self.place.addItem(tr("gear.place." + p), p)
         self.place.setToolTip(tr("gear.quick.place_hint"))
         self.form.addRow(tr("gear.quick.place"), self.place)
-        self.slot = QComboBox()
+        self.slot = popups.Combo()
         self.slot.addItem(tr("gear.quick.no_slot"), "")
         for sid in slots:
             if sid:

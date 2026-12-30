@@ -5,12 +5,13 @@ qualifications (buy_item_qualification). Skills: name, tier, ranks, bonus; +1 ra
 character's feats with charges and cooldown; a star makes one a favourite (set_favorite). Catalogs: wp/ui/tab_catalogs.py
 (package 40).
 """
-from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout
+from PySide6.QtWidgets import QCheckBox, QHBoxLayout
 from shiboken6 import isValid
 
 from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import params_logic as pl
+from wp.ui import popups
 from wp.ui import roll_copy as rc
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import fill_width, fit_columns
@@ -114,7 +115,7 @@ class FeatsPage(Page):
     def __init__(self, block):
         super().__init__(block)
         self.condition_boxes, self.menu, self.dialog = {}, None, None
-        self.holder = QComboBox()          # package 37 (decision 5): the "held by" chooser of the selected feat
+        self.holder = popups.Combo()          # package 37 (decision 5): the "held by" chooser of the selected feat
         self.links_box = QHBoxLayout()
         self.links_box.addWidget(self.holder, 1)
         self.layout().addLayout(self.links_box)
@@ -169,7 +170,7 @@ class FeatsPage(Page):
                 self.block.message.setText(self._tr("tabs_page.feats.no_resource"))
                 return self.block.message.setVisible(True)
             if not self.block.win.quiet:
-                self.menu.popup(self.buttons[key].mapToGlobal(self.buttons[key].rect().bottomLeft()))
+                popups.menu(self.menu, self.buttons[key])
             return self.menu
         if key == "effects":               # package 38 P5: the effect editor of the ability
             return self.open_effects("feats", row[0])

@@ -39,7 +39,7 @@
   "cast_spell": {"mana_cost": "int?", "overload": "int?", "on_self": "list", "self_ticks": "int?"},
   "edit_experience_entry": {"amount": "int?", "note": "str?"},
   "learn_spell": {"discount": "bool?"},
-  "level_up": {"hp_roll": "int?"},
+  "level_up": {"hp_roll": "int?", "training": "bool?"},
   "set_active_stance": {"fid": "str?"},
   "set_bab_override": {"value": "int?"},
   "set_base_speed": {"feet": "int?"},

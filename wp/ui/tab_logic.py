@@ -74,9 +74,8 @@ def label(tr, key, fallback):
 def skill_name(tr, name):
     """Package 50 (GP63): a catalog skill by its locale name ("skill.<id>"); a family skill "<id>:<sub>" as
     "<family name>: <sub>"; an own skill (a typed name) as it is."""
-    family, _, sub = name.partition(":")
-    base = label(tr, "skill." + family, family)
-    return base + ": " + sub if sub else label(tr, "skill." + name, name)
+    from wp.app import skill_rows
+    return skill_rows.named(tr, name)
 
 
 def skill_rows(view):

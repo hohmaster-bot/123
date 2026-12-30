@@ -50,6 +50,22 @@ def _word(name):
     return name.strip(), sub.strip()
 
 
+def named(tr, sid):
+    """THE word of a skill from its id (package 101, A10): "craft_3:smith" -> "Craft: smith", never the id; a typed name stays as it is."""
+    family, _s, sub = str(sid).partition(":")
+    key = "skill." + (family if sub else str(sid))
+    word = tr(key)
+    if word == key:
+        return str(sid)
+    return "%s: %s" % (family_word(word), sub) if sub else word
+
+
+def family_word(word):
+    """The name of a family without its mark and its number: "Craft (x) III" -> "Craft", "Knowledge (culture) (x)" -> "Knowledge (culture)"."""
+    head, inner = _word(word)
+    return "%s (%s)" % (head, inner) if inner else head
+
+
 def shown(name, bare=False):
     head, sub = _word(name)
     return sub if bare and sub else "%s: %s" % (head, sub) if sub else head

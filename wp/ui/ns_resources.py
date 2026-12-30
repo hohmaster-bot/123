@@ -16,6 +16,7 @@ from wp.app import pool_texts as pt
 from wp.app import quick_cells as qc
 from wp.i18n import numbers as num
 from wp.ui import account_block as ab
+from wp.ui import ns_amount as na
 from wp.ui import ns_card as nc
 from wp.ui import hero_memory as hm
 from wp.ui import ns_kit as nk
@@ -33,6 +34,11 @@ LEAST_COLUMN = 330                     # px at 100 %: the bars, some counters an
 LEAST_LOW = 60                         # px at 100 % of the scrolling part that is always there
 
 
+def spend_words(tr, hp=False):
+    """The words of the three buttons of an amount."""
+    return dict(zip(na.HOWS, (tr("card." + w) for w in (("damage", "heal", "set") if hp else ("spend", "put_back", "set")))))
+
+
 class NewResources(ResourcesBlock):
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
@@ -45,7 +51,7 @@ class NewResources(ResourcesBlock):
         lay.setContentsMargins(0, 0, 0, 0)
         self.take, self.heal = nk.Button("", "b", "danger"), nk.Button("", "b")
         self.take.clicked.connect(lambda _=False: self.open_damage())
-        self.heal.clicked.connect(lambda _=False: self.open_card(HP, self.heal))
+        self.heal.clicked.connect(lambda _=False: self.open_card(HP, self.heal, want=na.MORE))
         lay.addWidget(self.take, 1)
         lay.addWidget(self.heal, 1)
         self.low = QWidget()
@@ -328,8 +334,8 @@ class NewResources(ResourcesBlock):
             card.head(it.name, now if most is None else num.of(now, most))
             if it.note:
                 card.note(it.note)
-            card.outer.addWidget(card.field("amount", "", lambda: card.answer(self._set_item(card, iid)), str(now)))
-            card.button("set", tr("card.set"), lambda: self._set_item(card, iid), keep=True)
+            na.put(card, spend_words(tr), lambda how, n: self.session.dispatch("set_item_charges", iid=iid, value=n) if how == na.SET
+                   else self.session.dispatch("change_item_charges", iid=iid, delta=n if how == na.MORE else -n), hint=str(now))
             card.rule()
             card.button("use", tr("items.use"), lambda: run_action.use_item(self.run, win.session.character.item(iid), win), kind="primary", enabled=now > 0)
             card.button("open", tr("card.open_thing"), lambda: self.open_thing(iid))
@@ -349,18 +355,6 @@ class NewResources(ResourcesBlock):
             page.select(at)
         return page
 
-    def _set_item(self, card, iid):
-        n = self._number(card)
-        return None if n is None else self.session.dispatch("set_item_charges", iid=iid, value=n)
-
-    def _number(self, card, sign=False):
-        text = card.fields["amount"].text().strip().replace("\u2212", "-")
-        try:
-            return int(text)
-        except ValueError:
-            card.say(self._tr("card.not_a_number", text=text))
-            return None
-
     def counter_card(self, oid, at):
         tr = self._tr
         rows = self.view["counters"]
@@ -368,13 +362,20 @@ class NewResources(ResourcesBlock):
         i = [r[0] for r in rows].index(cid)
         _c, name, value, most = rows[i]
         box = self.account
-        entries = [("type", tr("card.set"), lambda: box.type_number(cid, name, value, most)),
-                   ("edit", tr("account.edit"), lambda: box.edit_counter(cid, name, value, most))]
+        entries = [("edit", tr("account.edit"), lambda: box.edit_counter(cid, name, value, most))]
         entries += [("up", tr("account.up"), lambda: self.run("move_counter", cid=cid, by=-1))] * (i > 0)
         entries += [("down", tr("account.down"), lambda: self.run("move_counter", cid=cid, by=1))] * (i < len(rows) - 1)
         entries += [("delete", tr("account.delete"), lambda: self.run("remove_counter", cid=cid)),
                     ("new", tr("account.add"), box.new_counter)]
-        return nc.actions(self.win, at, name, entries)
+
+        def fill(card):
+            card.head(name, value if most is None else num.of(value, most))
+            na.put(card, spend_words(tr), lambda how, n: self.session.dispatch("edit_counter", cid=cid, value=n) if how == na.SET
+                   else self.session.dispatch("change_counter", cid=cid, delta=n if how == na.MORE else -n), hint=str(value))
+            card.rule()
+            for key, text, do in entries:
+                card.button(key, text, do)
+        return nc.show(self.win, fill, at)
 
     # ------------------------------------------------------------ the card of a resource
     def open_editor(self, rid):
@@ -383,24 +384,20 @@ class NewResources(ResourcesBlock):
     def press_value(self, rid):
         return self.open_card(rid)
 
-    def open_card(self, rid, at=None, more=None):
-        """more(card) = what stands under the rest (the way of a cell of the class row)."""
+    def open_card(self, rid, at=None, more=None, want=na.SET):
+        """more(card) = what stands under the rest (the way of a cell of the class row); want = what Enter does with a bare number."""
         if self.win is None or self.session is None or self.session.character is None or rid not in self.rows:
             return None
         at = at or (self.lines[rid].head if rid in self.lines else self.supply.get(rid, self))
-        return nc.show(self.win, lambda card: (self.fill_card(card, rid), more(card) if more is not None else None), at)
+        return nc.show(self.win, lambda card: (self.fill_card(card, rid, want), more(card) if more is not None else None), at)
 
-    def fill_card(self, card, rid):
+    def fill_card(self, card, rid, want=na.SET):
         tr, v = self._tr, self.session.view("resources")
         pid = rid[len(POOL) + 1:] if rid.startswith(POOL + ":") else ""
         data = next(d for p, _n, d in v["pools"] if p == pid) if pid else v[rid]
         name = self.rows[rid].label.text() if rid not in self.lines else self.lines[rid].name.full
         card.head(name, num.of(int(data["current"]), int(data["max"])))
-        card.outer.addWidget(card.field("amount", "", lambda: card.answer(self.do_amount(card, rid, "less")), "0"))
-        words = ("damage", "heal", "set") if rid == HP else ("spend", "put_back", "set")
-        card.line(*[(k, tr("card." + w), lambda k=k: self.do_amount(card, rid, k),
-                     {"keep": True, "kind": "primary" if k == "less" else ""})
-                    for k, w in zip(("less", "more", "set"), words)])
+        na.put(card, spend_words(tr, rid == HP), lambda how, n: self.do_amount(rid, how, n), want, str(int(data["current"])))
         if rid == HP:
             temp = card.field("temp", str(v.get("temp_hp", 0)), lambda: card.answer(self._temp(card)))
             card.named(tr("mark.temp_word"), temp)
@@ -421,8 +418,6 @@ class NewResources(ResourcesBlock):
         if self.sources_of(rid) is not None:
             card.rule()
             card.button("sources", tr("card.sources"), lambda: self.open_sources(rid))
-        if not self.win.quiet:
-            card.fields["amount"].setFocus()
 
     def _pool_buttons(self, card, pid, info):
         tr = self._tr
@@ -446,22 +441,17 @@ class NewResources(ResourcesBlock):
         text = card.fields["temp"].text().strip()
         return self.run("set_temp_hp", value=int(text)) if text.isdigit() else card.say(self._tr("card.not_a_number", text=text))
 
-    def do_amount(self, card, rid, how):
+    def do_amount(self, rid, how, n):
         """less = damage (HP) or spent, more = healed or given back, set."""
-        n = self._number(card)
-        if n is None:
-            return None
-        if how == "set":
+        if how == na.SET:
             command, params = tl.edit_command(rid, tl.SET, n, self.rows[rid].data["current"])
             r = self.session.dispatch(command, **params)
         elif rid == HP:
             r = self.lose_hp(abs(n)) if how == "less" else self.run("restore", resource=HP, amount=abs(n))
         else:
             r = self.session.dispatch("adjust_value", resource=rid, delta=(-abs(n) if how == "less" else abs(n)) * STEP)
-        if r.ok:
-            self._result(r) if rid != HP or how == "set" else None
-            card.close()
-            return None
+        if r.ok and (rid != HP or how == na.SET):
+            self._result(r)
         return r
 
     def open_damage(self, rows=(), where=""):
