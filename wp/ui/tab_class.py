@@ -15,6 +15,7 @@ from wp.app import gear_data as cc
 from wp.app import options_view as ov
 from wp.ui import account_block as ab
 from wp.ui import gear_logic as gl
+from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.options_dialog import open_options
 from wp.ui.own_ability_dialog import OwnAbilityDialog
@@ -84,7 +85,7 @@ def max_circle_line(tr, magic):
     return tr("class_tab.number", label=tr("class_tab.n.max_circle"), value=magic["max_circle"], source=source)
 
 
-class ClassMagicDialog(QDialog):
+class ClassMagicDialog(SizedDialog, QDialog):
     """Package 54 (owner: "bez kataloga nastroit' sebe togo zhe otstupnika (stavit', naprimer, manu vruchnuyu i vybrat'
     progressiyu krugov)"): the circle progression (the class tables / own: a level -> circle table the player fills)
     and the class mana (by the class table / typed by hand)."""
@@ -137,6 +138,7 @@ class ClassMagicDialog(QDialog):
         box.accepted.connect(self.accept)
         box.rejected.connect(self.reject)
         lay.addWidget(box)
+        self.setup_size(win, "class_magic")
 
     def _enable(self):
         own = self.progression.currentData() == self.magic["own"]

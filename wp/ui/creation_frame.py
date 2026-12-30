@@ -2,7 +2,7 @@
 column "The hero now" (was -> is) with "Not done yet" under it."""
 from PySide6.QtCore import QRect, QSize, Qt
 from PySide6.QtGui import QFont, QFontMetrics
-from PySide6.QtWidgets import QFrame, QGridLayout, QPushButton, QScrollArea, QStyle, QStyleOptionButton, QStylePainter, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QGridLayout, QPushButton, QStyle, QStyleOptionButton, QStylePainter, QVBoxLayout
 
 from wp.app import creation_facts as cf
 from wp.app import creation_view as cv
@@ -74,17 +74,13 @@ class NowColumn(Sheet):
         self.grid = QGridLayout()
         self.grid.setColumnStretch(0, 1)
         self.left = cw.label("", "block_title")
-        inner = QWidget()
-        self.list = QVBoxLayout(inner)
-        self.list.setContentsMargins(0, 0, 0, 0)
-        self.area = QScrollArea()
-        self.area.setFrameShape(QFrame.NoFrame)
-        self.area.setWidgetResizable(True)
-        self.area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        self.area.setWidget(inner)
+        self.area, inner = cw.tall()
+        self.list = QVBoxLayout()
         self.lay.addWidget(self.title)
-        self.lay.addLayout(self.grid)
-        self.lay.addWidget(self.left)
+        inner.addLayout(self.grid)
+        inner.addWidget(self.left)
+        inner.addLayout(self.list)
+        inner.addStretch(1)
         self.lay.addWidget(self.area, 1)
 
     def show_data(self, before, now):
@@ -104,4 +100,3 @@ class NowColumn(Sheet):
         cw.clear(self.list)
         for text in self.open:
             self.list.addWidget(cw.label(text))
-        self.list.addStretch(1)

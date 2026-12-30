@@ -2,7 +2,6 @@
 forms.json "views"): the main section is open, the others folded, every field the view does not name is in "All fields".
 A new entry may start from a pattern of the catalog; it is saved to the player's own catalog and, with the tick, taken
 at once. The same form edits an existing entry. Works in play and in the editor mode."""
-from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (QCheckBox, QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QVBoxLayout, QWidget)
 
@@ -15,6 +14,7 @@ from wp.ui import create_boxes as cb
 from wp.ui import ns_look as lk
 from wp.ui import popups
 from wp.ui.ns_button import Word
+from wp.ui import dialog_size
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.form_dialog import FormDialog, label_of
@@ -107,7 +107,7 @@ class ViewDialog(FormDialog):
         """The card at the right takes its part of the screen."""
         super().roomy()
         if self.kind in CARDS and room(self):
-            wide = (self.screen() or QGuiApplication.primaryScreen()).availableGeometry().width() * WIDE
+            wide = dialog_size.room(self).width() * WIDE
             self.scroll.setMinimumWidth(int(min(self.scroll.minimumWidth(), wide - side_width())))
 
     def entry_now(self):
@@ -225,12 +225,12 @@ class ViewDialog(FormDialog):
         """As high as its fields, as far as the screen allows (package 99): a scroll area by itself asks for a few lines only."""
         body = self.scroll.widget()
         body.ensurePolished()
-        room = int((self.screen() or QGuiApplication.primaryScreen()).availableGeometry().height() * HIGH)
+        room = int(dialog_size.room(self).height() * HIGH)
         others = self.sizeHint().height() - self.scroll.sizeHint().height()
         self.scroll.setMinimumHeight(0)
         size = super().fit()
         if self.saved_size() is None and self.kind in ABILITIES:          # package 101, B12: the window of an ability takes 80 % of the screen
-            area = (self.screen() or QGuiApplication.primaryScreen()).availableGeometry()
+            area = dialog_size.room(self)
             self.resize(int(area.width() * SHARE), int(area.height() * SHARE))
             self.fitted = (self.width(), self.height())
         elif self.saved_size() is None:

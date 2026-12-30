@@ -1,12 +1,11 @@
 """Package 80: the widgets of the chosen fields of a weapon (wp/app/form_picks.py): damage types as ticks with words, a
 number from a list."""
-from PySide6.QtWidgets import QCheckBox, QGridLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QWidget
 
 from wp.app import change_text
 from wp.app import form_picks as fp
 from wp.ui import popups
-
-COLUMNS = 3
+from wp.ui.flow_layout import FlowLayout, flow_policy
 
 
 class TypeTicks(QWidget):
@@ -16,12 +15,15 @@ class TypeTicks(QWidget):
         super().__init__()
         self.names = change_text.damage_types(tr)
         self.was = str(value or "")
-        lay = QGridLayout(self)
-        lay.setContentsMargins(0, 0, 0, 0)
+        lay = FlowLayout(self)             # package 102, A1: as many columns as fit, all of one width
+        flow_policy(self)
         self.boxes = {}
-        for i, (tid, name) in enumerate(self.names.items()):
+        for tid, name in self.names.items():
             box = self.boxes[tid] = QCheckBox(name)
-            lay.addWidget(box, i // COLUMNS, i % COLUMNS)
+            lay.addWidget(box)
+        wide = max((box.sizeHint().width() for box in self.boxes.values()), default=0)
+        for box in self.boxes.values():
+            box.setMinimumWidth(wide)
         self.set_value(self.was)
 
     def ticked(self):

@@ -19,6 +19,7 @@ from wp.ui import ns_kit as nk
 from wp.ui import ns_look as lk
 from wp.ui import ns_parts as np
 from wp.ui import theme_logic as thl
+from wp.ui.dialog_size import SizedDialog
 from wp.ui.ns_button import Word
 
 FOLDER = "example-tmp"                 # beside the settings, as the trial hero of the creation; removed on leaving
@@ -133,7 +134,7 @@ class Example:
         shutil.rmtree(self.folder, ignore_errors=True)
 
 
-class SetupWindow(QDialog):
+class SetupWindow(SizedDialog, QDialog):
     """Its size is not remembered: a stored size would be a setting, and "nobody has chosen anything yet" would be over."""
 
     def __init__(self, win, first=False):
@@ -145,8 +146,14 @@ class SetupWindow(QDialog):
         self.waiting.timeout.connect(self.show_example)
         self._build()
         self.retranslate(win.tr)
-        self.resize(WINDOW.boundedTo(self.screen().availableSize()))
+        self.setup_size(win, "setup")
         self.waiting.start(0)
+
+    def _least(self, _size):
+        return WINDOW.width(), WINDOW.height()
+
+    def remember(self):
+        return False
 
     # ------------------------------------------------------------ the parts
     def _build(self):

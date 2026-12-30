@@ -18,7 +18,7 @@ MIME = "application/x-wipefinder-roll"
 SCORE_MAX, LEVEL_MAX, DIE_MAX, TRAINING_MAX, MONEY_MAX = 99, 99, 100, 1000000, 1000000   # input limits (UI)
 NOTES_ROWS = 2
 SCORE_WIDTH = 92                       # px at scale 1: the field of a score (UI)
-TWO_FROM = 540                         # px at scale 1: two columns of blocks (UI)
+AIR = 12                               # px between the two columns (UI)
 
 
 class Chip(QPushButton):
@@ -86,6 +86,7 @@ class BasicsPage(cw.Page):
         super().__init__(window)
         self.picked = None             # the index of the picked up rolled number
         self.shape = None              # two columns at the last build?
+        self.need = 0                  # px the two columns take side by side (measured at every build)
 
     # ------------------------------------------------------------ changes
     def later(self, **values):
@@ -140,7 +141,8 @@ class BasicsPage(cw.Page):
 
     # ------------------------------------------------------------ the page
     def wide(self):
-        return self.width() >= TWO_FROM * asc.number(self.win.main.session)
+        """Two columns while the blocks really fit side by side (package 102, A1: measured, no fixed number)."""
+        return self.scroll.viewport().width() >= self.need
 
     def resized(self):
         if self.shape is not None and self.wide() != self.shape:
@@ -149,13 +151,19 @@ class BasicsPage(cw.Page):
     def build(self, lay):
         draft = self.win.draft
         per = cr.rule_data(draft["rules"])
-        self.shape = self.wide()
         left, right = QVBoxLayout(), QVBoxLayout()
         for box, side in ((self._head(draft, per), left), (self._scores(draft, per), right), (self._level(draft), left)):
             side.addWidget(box)
         block = template_block.basics(self)     # package 87C S2
         if block is not None:
             right.addWidget(block)
+        for side in (left, right):
+            for i in range(side.count()):
+                side.itemAt(i).widget().ensurePolished()
+        m = lay.contentsMargins()
+        self.need = sum(max(side.itemAt(i).widget().minimumSizeHint().width() for i in range(side.count())) for side in (left, right)) + (
+            AIR + m.left() + m.right())
+        self.shape = self.wide()
         for side in (left, right):
             side.addStretch(1)
         both = QBoxLayout(QBoxLayout.LeftToRight if self.shape else QBoxLayout.TopToBottom)      # package 95.7: no scrolling at 1100 x 700

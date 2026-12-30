@@ -25,11 +25,11 @@ from wp.ui.window import MainWindow
 
 COLUMN, NOW = 184, 230                 # px at scale 1: the column of the steps, "The hero now" (UI)
 NOW_FROM = 980                         # px at scale 1: a narrower window has no column "The hero now"
-LEAST = (1000, 640)                    # the first size of the window at scale 1 (UI)
+SHARE = 0.9                            # package 102, A1: the part of the screen the window opens at (UI)
 
 
 class CreationWindow(SizedDialog, QDialog):
-    LEAST = LEAST
+    SHARE = SHARE
 
     # the messages and questions of the program window, shown over this window
     tr = MainWindow.tr
@@ -88,13 +88,15 @@ class CreationWindow(SizedDialog, QDialog):
         self.column = Sheet()
         self.column.setObjectName("block")
         left = QVBoxLayout(self.column)
+        self.steps_area, steps = cw.tall()                 # package 102, A1: a low window scrolls the steps, it never grows past the screen
+        left.addWidget(self.steps_area, 1)
         self.buttons = []
         for i, sid in enumerate(cv.STEPS):
             b = StepButton()
             b.clicked.connect(lambda _=False, n=i: self.go(n))
-            left.addWidget(b)
+            steps.addWidget(b)
             self.buttons.append(b)
-        left.addStretch(1)
+        steps.addStretch(1)
         self.module_label = cw.label("", "muted")         # package 86 F4: whose things are offered
         self.module_box = popups.Combo()
         self.module_box.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)

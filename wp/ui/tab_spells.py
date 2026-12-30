@@ -32,6 +32,7 @@ from wp.ui import spell_damage_ui as spd
 from wp.ui import spell_picture
 from wp.ui import tab_logic as tl
 from wp.ui.cast_ticks import CastTicks
+from wp.ui.dialog_size import SizedDialog
 from wp.ui.tab_pages import Page
 from wp.ui.flow_layout import fill_width, fit_columns
 from wp.ui import ok_box
@@ -435,7 +436,7 @@ def status_word(tr, s, rec):
     return tr("tabs_page.spells.status_more" if more["n"] else "tabs_page.spells.status_named", name=names[0], **more)
 
 
-class CircleDialog(QDialog):
+class CircleDialog(SizedDialog, QDialog):
     """The circle a catalog spell is taken at (owner: "prosto vybiraj, kakim krugom ego zanesti"): the class levels of
     the spell, the circle picker, the price and the cast cost of the chosen circle."""
 
@@ -460,6 +461,7 @@ class CircleDialog(QDialog):
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         lay.addWidget(buttons)
+        self.setup_size(win, "spell_circle")
 
     def circle(self):
         return int(self.box.currentData())

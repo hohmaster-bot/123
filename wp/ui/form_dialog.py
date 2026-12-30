@@ -7,7 +7,6 @@ Save runs the commands of the changed fields (forms.apply: journal, undo); an in
 message is shown under the form and the dialog stays open. Opened only in the editor mode (owner decision 2).
 """
 from PySide6.QtGui import QIcon
-from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
                                QPlainTextEdit, QScrollArea, QVBoxLayout, QWidget)
 
@@ -20,6 +19,7 @@ from wp.ui import icons as ui_icons
 from wp.ui import components as cp
 from wp.ui import popups
 from wp.ui import tab_logic as tl
+from wp.ui import dialog_size
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.end_field import EndField
 from wp.ui.form_picks import TypeTicks, number_box
@@ -120,7 +120,7 @@ class FormDialog(SizedDialog, QDialog):
         m = body.layout().contentsMargins() if body.layout() is not None else body.contentsMargins()
         need = max([body.minimumSizeHint().width()] + [p.minimumSizeHint().width() + m.left() + m.right() for p in parts])
         bar = self.scroll.verticalScrollBar().sizeHint().width() + self.scroll.frameWidth() + self.scroll.frameWidth()
-        most = (self.screen() or QGuiApplication.primaryScreen()).availableGeometry().width() * ROOM
+        most = dialog_size.room(self).width() * ROOM
         self.scroll.setMinimumWidth(int(min(need + bar, most)))
 
     def showEvent(self, e):

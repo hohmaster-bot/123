@@ -15,6 +15,7 @@ from wp.ui import slot_icons as si
 from wp.ui.ns_button import Word
 from wp.ui.flow_layout import FlowLayout, flow_policy
 from wp.ui import ok_box
+from wp.ui.dialog_size import SizedDialog
 
 PICTURE, LINE = "gift", "1.6"
 POINTS_MAX = 10 ** 6                   # input limit of the points of a gift (UI)
@@ -160,7 +161,7 @@ def listing(page):
     return out
 
 
-class PointsDialog(QDialog):
+class PointsDialog(SizedDialog, QDialog):
     """Training or money from the GM: the number and what for; Enter = done."""
 
     def __init__(self, win, tr, what, name):
@@ -180,6 +181,7 @@ class PointsDialog(QDialog):
         box.accepted.connect(self.accept)
         box.rejected.connect(self.reject)
         lay.addWidget(box)
+        self.setup_size(win, "gift_points")
 
     def params(self):
         self.number.interpretText()

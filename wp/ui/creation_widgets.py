@@ -52,6 +52,18 @@ def frame(title=""):
     return box, lay
 
 
+def tall():
+    """(a part that scrolls only up and down, the layout inside it)."""
+    area, inner = QScrollArea(), QWidget()
+    lay = QVBoxLayout(inner)
+    lay.setContentsMargins(0, 0, 0, 0)
+    area.setFrameShape(QFrame.NoFrame)
+    area.setWidgetResizable(True)
+    area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+    area.setWidget(inner)
+    return area, lay
+
+
 def flow(*widgets):
     """A row that wraps: a word is never cut."""
     w = QWidget()
