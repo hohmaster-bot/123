@@ -4,7 +4,7 @@ and what is not done yet, "Try", "Create" (a small window: a line of numbers, th
 of a window (messages, questions, texts), the program window behind keeps its own character."""
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QKeySequence, QShortcut
-from PySide6.QtWidgets import (QComboBox, QDialog, QHBoxLayout, QPushButton, QStackedWidget, QVBoxLayout,
+from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QHBoxLayout, QPushButton, QStackedWidget, QVBoxLayout,
                                QWidget)
 
 from wp.app import creation as cr
@@ -73,8 +73,14 @@ class CreationWindow(SizedDialog, QDialog):
         for keys, way in (("Ctrl+Up", -1), ("Ctrl+Down", 1)):
             QShortcut(QKeySequence(keys), self, activated=lambda w=way: self.go(self.step + w))
         self.steps_back = list(undo_keys.bind(self, self.session).values())          # packages 87B, 92
+        QApplication.instance().focusChanged.connect(self._focus_moved)
         self.setup_size(main, "creation")
         self.go(0)
+
+    def _focus_moved(self, _old, _new):
+        page = self.pages[self.step]
+        if page.stale:
+            QTimer.singleShot(0, page, page.left)
 
     # ------------------------------------------------------------ the two parts
     def _editor(self):
@@ -315,6 +321,7 @@ class CreationWindow(SizedDialog, QDialog):
         self.keep()
         self.remember()
         names.unfollow(self.session)
+        QApplication.instance().focusChanged.disconnect(self._focus_moved)
         self.main.creation = None
         super().done(result)
         QTimer.singleShot(0, self, self.deleteLater)

@@ -12,7 +12,6 @@ from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui import popups
 from wp.ui import template_block
-from wp.ui.new_character import looks
 
 MIME = "application/x-wipefinder-roll"
 SCORE_MAX, LEVEL_MAX, DIE_MAX, TRAINING_MAX, MONEY_MAX = 99, 99, 100, 1000000, 1000000   # input limits (UI)
@@ -86,7 +85,15 @@ class BasicsPage(cw.Page):
         super().__init__(window)
         self.picked = None             # the index of the picked up rolled number
         self.shape = None              # two columns at the last build?
+        self.live = {}                 # {score: (the label of the score, of its modifier)}
         self.need = 0                  # px the two columns take side by side (measured at every build)
+
+    def soft(self):
+        """The scores with the race and their modifiers while a number is typed."""
+        view = self.session.view("sheet")["ability_table"]
+        for a, (current, mod) in self.live.items():
+            current.setText(str(view[a]["current"]))
+            mod.setText("%+d" % view[a]["mod"])
 
     # ------------------------------------------------------------ changes
     def later(self, **values):
@@ -193,17 +200,6 @@ class BasicsPage(cw.Page):
         grid.addWidget(name, 0, 1)
         grid.addWidget(cw.label(tr("creation.rules")), 1, 0)
         grid.addWidget(narrow(rules), 1, 1)
-        rows = looks(self.win)
-        if len(rows) > 1:
-            look = popups.Combo()
-            for text, did in rows:
-                look.addItem(text, did)
-            look.setCurrentIndex(max(0, look.findData(self.win.look)))
-            look.setProperty(cw.FOCUS, "look")
-            look.setToolTip(tr("designs.new_ask"))
-            look.activated.connect(lambda _=0: setattr(self.win, "look", look.currentData()))
-            grid.addWidget(cw.label(tr("creation.look")), 2, 0)
-            grid.addWidget(narrow(look), 2, 1)
         grid.setColumnStretch(1, 1)
         lay.addLayout(grid)
         extra = []
@@ -222,6 +218,7 @@ class BasicsPage(cw.Page):
             lay.addWidget(cw.label(tr(per["hint"]), "muted"))
             field = QLineEdit(draft["rolled"])
             field.setProperty(cw.FOCUS, "rolled")
+            field.setProperty(cw.STRUCTURE, True)
             field.setPlaceholderText(tr("creation.rolled_example"))
             field.editingFinished.connect(lambda: self.later(rolled=field.text(), assigned={}))
             lay.addWidget(field)
@@ -251,8 +248,9 @@ class BasicsPage(cw.Page):
             grid.addWidget(head, row, 0)
             spin.setMaximumWidth(int(SCORE_WIDTH * asc.number(self.win.main.session)))
             grid.addWidget(spin, row, 1)
-            grid.addWidget(cw.label(str(total["current"])), row, 2)
-            grid.addWidget(cw.label("%+d" % total["mod"]), row, 3)
+            self.live[a] = cw.label(str(total["current"])), cw.label("%+d" % total["mod"])
+            grid.addWidget(self.live[a][0], row, 2)
+            grid.addWidget(self.live[a][1], row, 3)
         grid.setColumnStretch(4, 1)
         lay.addLayout(grid)
         return box
@@ -271,7 +269,9 @@ class BasicsPage(cw.Page):
         box, lay = cw.frame(tr("creation.level_title"))
         grid = QGridLayout()
         grid.addWidget(cw.label(tr("creation.level")), 0, 0)
-        grid.addWidget(self._spin(1, LEVEL_MAX, draft["level"], self.set_level, "level"), 0, 1)
+        level = self._spin(1, LEVEL_MAX, draft["level"], self.set_level, "level")
+        level.setProperty(cw.STRUCTURE, True)             # a level more = a field for its roll more
+        grid.addWidget(level, 0, 1)
         row = 1
         for i in range(draft["level"] - 1):
             value = draft["hp_rolls"][i] if i < len(draft["hp_rolls"]) else 0

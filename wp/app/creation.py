@@ -29,6 +29,7 @@ from wp.rules_data import rules as rd
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "creation.json")
 NOTES_KIND = "story"
+STORY_NAME = 40                        # letters of the first line that name a story without a name
 THINGS = "things"
 OTHER_RACE, OTHER_CLASS = "creation_other_race", "creation_other_class"
 NOT_IN_CATALOG, NEEDS_STEP = "creation_not_in_catalog", "creation_needs_step"
@@ -69,7 +70,7 @@ def new_draft(rules="", name=""):
             "training": per["training"], "money": per["money"], "notes": "",
             "race": {"id": "", "own": ""}, "class": {"id": "", "own": {}}, "steps": [], "counter": 0,
             "templates": {}, "template_choices": {},          # package 87C: {group: {"id", "tier"}}, {id: {ask: {"value", "label"}}}
-            "drives": [], "quirks": [], "orgs": [], "food": {"count": 0, "weight_l": 0.0}}
+            "drives": [], "quirks": [], "stories": [], "orgs": [], "food": {"count": 0, "weight_l": 0.0}}
 
 
 def set_rules(draft, rules):
@@ -381,6 +382,9 @@ def _story(run, draft, session):
         run.do("add_drive", **d)
     for q in draft.get("quirks", ()):
         run.do("add_note", kind="quirk", name=q.get("name", ""), text=q.get("text", ""))
+    for q in draft.get("stories", ()):         # package 102, A10: as many as he likes
+        if q.get("name") or q.get("text"):
+            run.do("add_note", kind="story", name=q.get("name") or q["text"].split("\n")[0][:STORY_NAME], text=q.get("text", ""))
 
 
 def _start_cards(run, draft, session):

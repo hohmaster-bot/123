@@ -8221,5 +8221,11 @@
  "ns.doll.nothing": "Ничего не надето.",
  "ns.doll.more": "Прочее",
  "ns.things.brands": "Бренды: {list}",
- "ns.things.brands_two": "Работать может только один бренд, сейчас бонуса нет"
+ "ns.things.brands_two": "Работать может только один бренд, сейчас бонуса нет",
+ "creation.stories": "Истории",
+ "creation.story_name": "Название истории (можно пусто)",
+ "creation.story_text": "Что было с героем",
+ "creation.look_from": "Взять оформление от… Это стиль, масштаб и расположение блоков.",
+ "creation.look_now": "Как сейчас",
+ "creation.look_title": "Оформление героя"
 }

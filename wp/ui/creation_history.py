@@ -1,14 +1,15 @@
-"""Step 5 of the creation window (package 82 B4): the drives ("left X of 12", a principle from level 2) and the
-player's quirks as free entries."""
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QCheckBox, QLineEdit, QSpinBox
+"""Step 5 of the creation window (package 82 B4, 102 A10): the drives as strips 0..5 ("left X of 12", a principle from level 2), as many stories as
+he likes, the quirks. The brands are no part of it any more: they come with the things and stand under "Narrative"."""
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLineEdit, QPlainTextEdit
 
 from wp.app import creation_view as cv
-from wp.app import org_data
-from wp.app import ui_data
+from wp.ui import auto_scale as asc
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
-from wp.ui import popups
+from wp.ui import ns_parts as np
+
+DIGIT, STORY_LINES, TYPED = 26, 5, 400                     # px at scale 1 of a digit; the lines of a story; ms after the last letter
 
 
 def type_name(entry, lang):
@@ -40,51 +41,45 @@ class HistoryPage(cw.Page):
 
     def build(self, lay):
         lay.addWidget(self.drives())
+        lay.addWidget(self.stories())
         lay.addWidget(self.quirks())
-        if org_data.shown(self.session):       # package 84: the organisations, only with the brand line
-            lay.addWidget(self.orgs())
         lay.addStretch(1)
 
+    # ------------------------------------------------------------ the drives: the strip 0..5 of the page "Drives" (package 80), free here
     def drives(self):
         tr, draft = self.tr, self.win.draft
-        lang = self.win.lang()
+        lang, scale = self.win.lang(), asc.number(self.win.main.session)
         types = {e["id"]: e for e in cv.entries(self.session, "drive_types")}
+        most = self.session.view("notebook")["drive_summary"]["max"]
         box, lay = cw.frame(tr("creation.drives"))
         left = cv.drives_left(draft)
-        total = tr("creation.drives_left", left=left, total=cv.drive_points())
-        line = cw.label(total, "big")
+        self.total = cw.label(tr("creation.drives_left", left=left, total=cv.drive_points()), "big")
         if left < 0:
-            cp.state(line, cp.ERROR)
-        lay.addWidget(line)
-        for i, d in enumerate(draft["drives"]):
-            entry = types.get(d.get("dtype"))
-            title = cw.label(type_name(entry, lang) if entry else d.get("name", ""), "row_label", False)
-            if entry:
-                title.setToolTip(str(entry.get("description", "")))
-            level = QSpinBox()
-            level.setRange(1, cv.drive_points())
-            level.setKeyboardTracking(False)
-            level.setValue(int(d.get("level", 1)))
-            level.setProperty(cw.FOCUS, "drive%d" % i)
-            level.valueChanged.connect(lambda v, k=i: self.set_drive(k, level=v))
-            lay.addWidget(cw.flow(title, cw.label(tr("creation.drive_level"), "muted", False), level,
-                                  cw.button("\u2715", lambda k=i: self.drop("drives", k), focus="drive%dx" % i,
-                                            tip=tr("creation.remove"))))
-            if int(d.get("level", 1)) >= cv.principle_level():
-                field = QLineEdit(d.get("principle", ""))
+            cp.state(self.total, cp.ERROR)
+        lay.addWidget(self.total)
+        grid = QGridLayout()
+        grid.setColumnStretch(2, 1)
+        lay.addLayout(grid)
+        mine = {d["dtype"]: i for i, d in enumerate(draft["drives"]) if d.get("dtype")}
+        rows = [(tid, type_name(e, lang), str(e.get("description", "")), mine.get(tid)) for tid, e in types.items()]
+        rows += [("", d.get("name", ""), "", i) for i, d in enumerate(draft["drives"]) if not d.get("dtype")]
+        self.strips = {}
+        for n, (tid, name, about, at) in enumerate(rows):
+            level = 0 if at is None else int(draft["drives"][at].get("level", 0))
+            word = cw.label(name, "row_label", False)
+            word.setToolTip(about)
+            strip = self.strips[tid or name] = np.Levels(lambda v, t=tid, x=name, k=at: self.to_level(t, x, k, v))
+            strip.put([(v, str(v)) for v in range(most + 1)], level)
+            strip.set_scale(scale)
+            strip.setFixedWidth(round(DIGIT * scale) * (most + 1))
+            grid.addWidget(word, n, 0)
+            grid.addWidget(strip, n, 1)
+            if level >= cv.principle_level():
+                field = QLineEdit(draft["drives"][at].get("principle", ""))
                 field.setPlaceholderText(tr("creation.principle"))
-                field.setProperty(cw.FOCUS, "principle%d" % i)
-                field.editingFinished.connect(lambda f=field, k=i: self.set_drive(k, principle=f.text().strip()))
-                lay.addWidget(field)
-        combo = popups.Combo()
-        taken = {d.get("dtype") for d in draft["drives"]}
-        for tid, entry in types.items():
-            if tid not in taken:
-                combo.addItem(type_name(entry, lang), tid)
-                combo.setItemData(combo.count() - 1, str(entry.get("description", "")), Qt.ToolTipRole)
-        combo.setProperty(cw.FOCUS, "drive_type")
-        lay.addWidget(cw.flow(combo, cw.button(tr("creation.add_drive"), lambda: self.add_drive(combo.currentData() or ""),
-                                              focus="add_drive")))
+                field.setProperty(cw.FOCUS, "principle_" + (tid or name))
+                field.editingFinished.connect(lambda f=field, k=at: self.set_drive(k, principle=f.text().strip()))
+                grid.addWidget(field, n, 2)
         own = QLineEdit()
         own.setPlaceholderText(tr("creation.own_drive"))
         own.setProperty(cw.FOCUS, "own_drive")
@@ -92,44 +87,44 @@ class HistoryPage(cw.Page):
                                              focus="add_own_drive")))
         return box
 
-    def set_org(self, at, **values):
-        rows = [dict(o) for o in self.win.draft.get("orgs", ())]
-        rows[at].update(values)
-        self.change("orgs", rows)
+    def to_level(self, dtype, name, at, level):
+        """A press on a digit: free, 0 takes the drive away."""
+        if at is None:
+            return self.change("drives", self.win.draft["drives"] + [{"dtype": dtype, "name": "" if dtype else name, "level": level, "principle": ""}]) if level else None
+        return self.set_drive(at, level=level) if level else self.drop("drives", at)
 
-    def tick(self, at, lid, on):
-        have = [x for x in self.win.draft["orgs"][at].get("ticked", ()) if x != lid]
-        self.set_org(at, ticked=have + [lid] if on else have)
+    # ------------------------------------------------------------ the stories: as many as he likes
+    def set_story(self, at, **values):
+        rows = [dict(x) for x in self.win.draft.get("stories", ())]
+        if 0 <= at < len(rows) and dict(rows[at], **values) != rows[at]:
+            rows[at].update(values)
+            self.change("stories", rows)
 
-    def add_org(self, eid):
-        if eid:
-            self.change("orgs", list(self.win.draft.get("orgs", ())) + [{"id": eid, "ticked": []}])
-
-    def orgs(self):
+    def stories(self):
         tr = self.tr
-        box, lay = cw.frame(tr("org.block"))
-        rows = self.win.draft.get("orgs", ())
-        for i, o in enumerate(rows):
-            entry = ui_data.catalog_entry(self.session, org_data.KIND, o["id"]) or {"name": o["id"]}
-            lay.addWidget(cw.flow(cw.label(entry["name"], "row_label", False), cw.button(
-                "\u2715", lambda k=i: self.change("orgs", [x for j, x in enumerate(rows) if j != k]),
-                focus="org%dx" % i, tip=tr("creation.remove"))))
-            if entry.get("text"):
-                lay.addWidget(cw.label("%s: %s" % (tr("org.always"), entry["text"]), "muted"))
-            for line in entry.get("lines", ()):
-                tick = QCheckBox("%s - %s" % (line.get("condition", ""), line.get("text", "")))
-                tick.setChecked(line["lid"] in o.get("ticked", ()))
-                tick.setProperty(cw.FOCUS, "org%d%s" % (i, line["lid"]))
-                tick.toggled.connect(lambda on, k=i, lid=line["lid"]: self.tick(k, lid, on))
-                lay.addWidget(tick)
-        combo = popups.Combo()
-        taken = {o["id"] for o in rows}
-        for eid, name in org_data.catalog(self.session):
-            if eid not in taken:
-                combo.addItem(name, eid)
-        combo.setProperty(cw.FOCUS, "org_choice")
-        lay.addWidget(cw.flow(combo, cw.button(tr("org.add"), lambda: self.add_org(combo.currentData()), focus="add_org")))
+        box, lay = cw.frame(tr("creation.stories"))
+        for i, x in enumerate(self.win.draft.get("stories", ())):
+            name, text = QLineEdit(x.get("name", "")), QPlainTextEdit(x.get("text", ""))
+            name.setPlaceholderText(tr("creation.story_name"))
+            name.setProperty(cw.FOCUS, "story%d" % i)
+            name.editingFinished.connect(lambda f=name, k=i: self.set_story(k, name=f.text().strip()))
+            text.setPlaceholderText(tr("creation.story_text"))
+            text.setProperty(cw.FOCUS, "story_text%d" % i)
+            text.setTabChangesFocus(True)
+            text.setFixedHeight(text.fontMetrics().lineSpacing() * STORY_LINES)
+            text.textChanged.connect(lambda f=text, k=i: self.typed(f, k))
+            line = QHBoxLayout()
+            line.addWidget(name, 1)
+            line.addWidget(cw.button("\u2715", lambda k=i: self.drop("stories", k), focus="story%dx" % i, tip=tr("creation.remove")))
+            lay.addLayout(line)
+            lay.addWidget(text)
+        lay.addWidget(cw.flow(cw.button(tr("ns.story.add.story"), lambda: self.change(
+            "stories", list(self.win.draft.get("stories", ())) + [{"name": "", "text": ""}]), focus="add_story")))
         return box
+
+    def typed(self, field, at):
+        """The draft takes the text a moment after the last letter."""
+        QTimer.singleShot(TYPED, field, lambda now=field.toPlainText(): field.toPlainText() == now and self.set_story(at, text=now.strip()))
 
     def quirks(self):
         tr = self.tr

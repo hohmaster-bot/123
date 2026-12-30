@@ -23,6 +23,8 @@ ITEM_KINDS = ("weapons", "armor_shields", "items")
 
 
 class DraftSession(Session):
+    going_back = False
+
     def __init__(self, real, draft, notes_title=""):
         self.real = real
         self.draft = draft
@@ -220,7 +222,11 @@ class DraftSession(Session):
             self.kept = source.pop()
         self.draft.clear()
         self.draft.update(copy.deepcopy(self.kept))
-        self.rebuild()
+        self.going_back = True             # the fields themselves take their old values
+        try:
+            self.rebuild()
+        finally:
+            self.going_back = False
         return DispatchResult(True, topics=CHANGED_TOPICS)
 
     def run_quick(self, button):

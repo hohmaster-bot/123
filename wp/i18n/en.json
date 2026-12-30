@@ -8221,5 +8221,11 @@
  "ns.doll.nothing": "Nothing is worn.",
  "ns.doll.more": "Other",
  "ns.things.brands": "Brands: {list}",
- "ns.things.brands_two": "Only one brand can work: there is no bonus now"
+ "ns.things.brands_two": "Only one brand can work: there is no bonus now",
+ "creation.stories": "Stories",
+ "creation.story_name": "The name of the story (may be empty)",
+ "creation.story_text": "What happened to the hero",
+ "creation.look_from": "Take the look of... It is the style, the scale and the arrangement.",
+ "creation.look_now": "As now",
+ "creation.look_title": "The look of the hero"
 }

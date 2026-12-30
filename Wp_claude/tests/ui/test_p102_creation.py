@@ -228,5 +228,83 @@ def _():
     return ch.training, ch.ability("str").base, len(gifts.of_draft(d.session))
 
 
+@S.case("calm", "A2: while a field has the cursor nothing is made anew: the same field, the number beside it follows; it is made when the cursor leaves; "
+        "the page stays where it was scrolled to", (True, "18", True, True))
+def _():
+    from PySide6.QtWidgets import QApplication
+    d = window()
+    d.go(0)
+    nsk.settle(3)
+    d.activateWindow()
+    page, field = d.pages[0], by(d, "score_str")
+    field.setFocus()
+    nsk.settle(1)
+    assert QApplication.focusWidget() is field, "no focus in this window"
+    field.setValue(18)
+    nsk.settle(3)
+    same = by(d, "score_str") is field
+    words = page.live["str"][0].text()
+    waits = page.stale
+    d.next_button.setFocus()
+    nsk.settle(4)
+    return same, words, waits, not page.stale and by(d, "score_str") is not field
+
+
+@S.case("scrolled", "A2: a press low on a long page leaves the page where it is", True)
+def _():
+    d = window(size=(1366, 768), scale=1.0)
+    d.go(4)
+    nsk.settle(3)
+    page = d.pages[4]
+    bar = page.scroll.verticalScrollBar()
+    for _i in range(4):
+        press(d, "add_story")
+    bar.setValue(bar.maximum() // 2)
+    at = bar.value()
+    press(d, "add_story")
+    nsk.settle(3)
+    return at > 0 and abs(bar.value() - at) <= 2
+
+
+@S.case("story", "A10: the drives are strips 0..5, free, 12 points; '+ Story' as often as he likes, they are stories of the hero; no brands here",
+        (9, [("growth", 3)], 2, ["One", "Two"], False))
+def _():
+    d = window()
+    d.go(4)
+    nsk.settle(2)
+    page = d.pages[4]
+    page.to_level("growth", "", None, 3)
+    nsk.settle(2)
+    for i, name in enumerate(("One", "Two")):
+        press(d, "add_story")
+        page.set_story(i, name=name, text="was")
+        nsk.settle(2)
+    ch = d.session.character
+    return (cv.drives_left(d.draft), [(x.dtype, x.level) for x in ch.drives], len(ch.stories) - sum(1 for x in ch.stories if x.name not in ("One", "Two")),
+            [x.name for x in ch.stories if x.name in ("One", "Two")], by(d, "org_choice") is not None)
+
+
+@S.case("look", "A11: after 'Create' the heroes that have a look are offered; the new hero gets a copy of the chosen one, 'As now' the one of now",
+        (True, ["light", "dark"], True))
+def _():
+    from wp.ui import creation_finish
+    s, w = nsk.window("empty", (1920, 1080), 1.15)
+    s.new_player("Other")
+    s.settings("settings_set", key="theme", value="light")
+    s.open("hero")
+    s.settings("settings_set", key="theme", value="dark")
+    w.character_changed()
+    names, got, made = [n for n, _d in creation_finish.heroes(s)], [], True
+    for name, look in (("Fresh", "Other"), ("Next", "")):
+        s.open("hero")
+        d = creation_start.open_draft(w, None)
+        d.show()                       # a window that was seen ends when it closes
+        d.session.change(name=name)
+        d.answer_look, d.answer_choice = look, "create"
+        made = d.create() and made and s.name == name
+        got.append(s.setting("theme"))
+    return "Other" in names, got, made
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

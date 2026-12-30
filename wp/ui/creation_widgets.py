@@ -1,7 +1,8 @@
 """Small parts of the creation window (package 82): texts, buttons, framed blocks of the design system, a page that
 rebuilds itself without losing the focus and the scroll position."""
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QFrame, QHBoxLayout, QLabel, QLineEdit, QPlainTextEdit, QScrollArea, QVBoxLayout,
+                               QWidget)
 
 from wp.app import creation_gifts as gifts
 from wp.i18n import i18n
@@ -12,7 +13,10 @@ from wp.ui import link_text
 from wp.ui.ns_button import Word
 from wp.ui.flow_layout import FlowLayout
 
+LATER = 40                             # ms: the mouse is still down
 SIGNS = 2                              # a text this short is a sign, not a word (UI)
+TYPING = (QLineEdit, QAbstractSpinBox, QPlainTextEdit)
+STRUCTURE = "makes_parts"              # the property of a field whose value makes other fields (the level, the rolled numbers)
 FOCUS = "focus_key"                    # the property by which a rebuilt page finds the focused control again
 
 
@@ -121,7 +125,32 @@ class Page(QWidget):
     def tr(self, key, **params):
         return self.win.tr(key, **params)
 
+    stale = False                      # something changed while a field of this page has the cursor: made anew when it leaves
+
+    def typing(self):
+        """The field of this page the player types into, or None."""
+        w = QApplication.focusWidget()
+        return w if isinstance(w, TYPING) and self.body.isAncestorOf(w) else None
+
+    def soft(self):
+        """What may change while a field has the cursor: only the words of labels (package 102, A2)."""
+
+    def left(self):
+        """The cursor left the field: what waited is made now, never between a press of the mouse and its end."""
+        if not self.stale or self.typing() is not None:
+            return
+        if QApplication.mouseButtons() != Qt.NoButton:
+            QTimer.singleShot(LATER, self, self.left)
+            return
+        self.refresh()
+
     def refresh(self):
+        held = self.typing()
+        if held is not None and not held.property(STRUCTURE) and not getattr(self.session, "going_back", False):
+            self.stale = True
+            self.soft()
+            return
+        self.stale = False
         at = self.scroll.verticalScrollBar().value()
         held = self.win.focusWidget()
         key = held.property(FOCUS) if held is not None else None
@@ -134,6 +163,10 @@ class Page(QWidget):
         QTimer.singleShot(0, self, lambda: self._back(at, key))
 
     def _back(self, at, key):
+        self.body.layout().activate()          # the new page has its height now: before, the bar had no way to go and the page jumped up
+        self.body.adjustSize()
+        self.scroll.verticalScrollBar().setRange(0, max(0, self.body.sizeHint().height() - self.scroll.viewport().height(),
+                                                        self.scroll.verticalScrollBar().maximum()))
         self.scroll.verticalScrollBar().setValue(at)
         if key:
             found = next((w for w in self.body.findChildren(QWidget)
