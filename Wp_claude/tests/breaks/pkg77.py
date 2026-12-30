@@ -73,7 +73,7 @@ ENTRIES = [
     dict(id="p77-hide", file="wp/ui/status_list.py", old="value=not it.hidden)", new="value=False)", suites=CU, rule="D: a status can be hidden"),
     dict(id="p77-form-gone", file="wp/app/forms.py", old="    except CommandError as e:   ", new="    except KeyError as e:   ", suites=CU,
          rule="D: a form whose record is gone says so"),
-    dict(id="p77-brand", file="wp/ui/tab_gear.py", old='brand = [(t, "") for t', new='brand = [] and [(t, "") for t', suites=CU, rule="D: the brand is a line of the item card in Ranniag"),
+    dict(id="p77-brand", file="wp/ui/tab_gear.py", old='for t in org_data.item_tip(s, self._tr, it).split("\\n") if t]', new='for t in "?"]', suites=CU, rule="D: the brand is a line of the item card in Ranniag"),
     dict(id="p77-hidden-tab", file="wp/ui/work_tabs.py", old="if tab == self.tab or self.win is None or self.win.quiet:", new="if True:", suites=CU,
          rule="B: no slowdown, a hidden tab is not drawn again"),
     dict(id="p77-hidden-tab-late", file="wp/ui/work_tabs.py", old="            self.pages[tab].refresh(self.session)", new="            pass", suites=CU,

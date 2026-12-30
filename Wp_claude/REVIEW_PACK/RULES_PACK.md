@@ -1518,6 +1518,8 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
 - The app never removes comfort or edits injuries without a player action; no such button for now.
 
 - Active injury gives its persistent penalties while it exists (e.g. broken arm: -1 to attacks).
+- [OWNER 30 Dec 2026, package 101] One word on the screen: «Порог лечения». An injury has a description of the player (`Injury.text`), written
+  when it is taken or later. It can put a status on the hero while it is there: healed = the status goes (held_by "injury:<id>").
 
 #### Where the attention is spent [OWNER 2026-12-24, package 86]
 - The tab "Injuries" has the actions themselves: remove OT by attention (several at once) and by comfort, raise the
@@ -2817,6 +2819,8 @@ An entry with the field `shop` (`rn_common`) has no organisation: it neither giv
 - Training gained at level-up = 100 * new level. At creation (level 1) the player gets 1000 training [OWNER]. Spend on almost anything: e.g. raise HP (per level roll up to theoretical hit die max),
   weapon mastery, styles, etc. (list in old editor). Many training options already work.
 - Comfort can be exchanged for training.
+- [OWNER 30 Dec 2026, package 101] The window of a new level has the line «Записать N тренировок (новый уровень × 100)», ticked; level and
+  training are one undo. Unticked = no training (level_up training=False).
 
 #### Weapon mastery
 See weapons.md (full rules). Training cost = (30+5X)*difficulty*scale per grade.
@@ -4355,6 +4359,8 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - A card whose number of HP nobody named (the familiar) shows a dash and is no wounded one (Q614).
 - A creature as a gift of the GM: only in the creation of a character (owner, correction of 2026-12-25).
 - Tests: Wp_claude/tests/model/test_p89a_play.py, Wp_claude/tests/ui/test_p89a_ui.py.
+- [OWNER 30 Dec 2026, package 101] Every companion and called creature that is on stands in the strip above, in «Существа» and in «Лайт» with
+  HP and AC. A companion let go («Отпущен») is grey on its tab only. A machine that keeps its card (Альфа) goes when destroyed too.
 
 #### The AC of a creature [OWNER 2026-12-25 20:18, 20:21, package 91, Q626 closed]
 - The card: AC, touch, flat-footed and the tick "Loses Dexterity" (on by default; an old card has it on).

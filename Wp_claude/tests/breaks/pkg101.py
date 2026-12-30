@@ -14,7 +14,7 @@ ENTRIES = [
     dict(id="p101-esc", file="wp/ui/window.py", old="(self.big.escape() or self.creatures.leave())", new="self.big.escape()", suites=B, rule="B1: Esc leaves the page of a creature"),
     dict(id="p101-cross", file="wp/ui/ns_button.py", old="pos.x() >= self.width() - self.part()", new="False", suites=B, rule="B2: a press on the cross takes the status off"),
     dict(id="p101-held", file="wp/model/links.py", old="left = tuple(s for s in ch.statuses if not s.held_by.startswith(INJURY) or holder_present(ch, s.held_by))", new="left = ch.statuses", suites=B, rule="B9: healed = the status of the injury goes"),
-    dict(id="p101-most", file="wp/ui/ns_wide.py", old="        w.setMaximumWidth(round(MOST * scale))", new="        w.setMaximumWidth(round(9 * MOST * scale))", suites=B, rule="B8: no line longer than 700 px"),
+    dict(id="p101-most", file="wp/ui/ns_skills.py", old="self.table.setMaximumWidth(round(nw.MOST * self.scale()))", new="self.table.setMaximumWidth(round(9 * nw.MOST * self.scale())); self.view.hide()", suites=B, rule="B8: no line longer than 700 px"),
     dict(id="p101-rank", file="wp/ui/ns_number.py", old="**({\"source\": FREE} if free else {})", new="**{}", suites=B, rule="B11: a rank is free in the editor mode"),
     dict(id="p101-source", file="wp/app/source_words.py", old="    if held is not None:", new="    if False:", suites=B, rule="B10: what the ability hangs on is said first"),
     dict(id="p101-machine", file="wp/app/creature_view.py", old=' and not (b["head"]["down"] and b["head"]["keeps"])', new="", suites=B, rule="B13: a destroyed Alfa is gone"),

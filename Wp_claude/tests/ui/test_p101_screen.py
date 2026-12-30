@@ -145,6 +145,25 @@ def _():
     return bad, isinstance(p.points, QLabel) and p.points.text() == str(s.character.training), float(toks["font_heading"]) == float(toks["font_label"]) + 1
 
 
+@S.case("open-tab", "B6: in every plain style the word of the open tab and of a closed one can be read on its strip (4.5 : 1)", [])
+def _():
+    from wp.theme import contrast as ct
+    s, w = world()
+    out = []
+    for tid in ("dark", "light", "grey_blue"):
+        w.choose_theme(tid)
+        nsk.settle(3)
+        tabs = w.blocks["tabs"]
+        tabs.select("training")
+        for b in tabs.group_buttons.values():
+            strip = lk.ink("tab_open" if b.isChecked() else "tab").name()
+            if ct.contrast_ratio(b.ink().name(), strip) < 4.5:
+                out.append((tid, b.text(), b.ink().name(), strip))
+    w.choose_theme("dark")
+    KEPT.clear()
+    return out
+
+
 @S.case("time", "B7: 5 time points: '-1' -> 4; 3 'for a recipe' -> 1, the words stand in the journal; 9 are refused in the card", (4, 1, True, 1))
 def _():
     s, w = world()

@@ -178,6 +178,8 @@ class Button(QPushButton):
             return skins.now().q("#ffffff")
         if skins.now() is not None and self.objectName() in SQUARES:
             return skins.now().jewel_ink(SQUARES[self.objectName()][0])
+        if skins.now() is None and self.is_look(lk.TAB):                   # package 101: the word of the open tab has the colour of its strip
+            return lk.ink("tab_open_text" if self.isChecked() else "tab_text")
         if self.isChecked() and (self.is_look(lk.PICK, lk.LAMP) or skins.now() is not None and not self.is_look(lk.TAB)):
             return lk.ink("thumb_text")
         return self.palette().color(QPalette.Active, QPalette.ButtonText)

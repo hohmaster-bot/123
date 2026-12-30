@@ -6951,7 +6951,7 @@
   {
    "id": "tab:downtime/ActionRows.buttons.attention_str_heal",
    "area": "tab:downtime",
-   "label": "N внимание → рейтинг лечения N",
+   "label": "N внимание → порог лечения N",
    "kind": "button",
    "owner": "ActionRows",
    "file": "wp/ui/action_rows.py",
@@ -7359,7 +7359,7 @@
   {
    "id": "tab:injuries/ActionRows.buttons.attention_str_heal",
    "area": "tab:injuries",
-   "label": "N внимание → рейтинг лечения N",
+   "label": "N внимание → порог лечения N",
    "kind": "button",
    "owner": "ActionRows",
    "file": "wp/ui/action_rows.py",
@@ -7431,7 +7431,7 @@
   {
    "id": "tab:injuries/InjuriesPage.buttons.effects",
    "area": "tab:injuries",
-   "label": "Эффекты",
+   "label": "Активные эффекты",
    "kind": "button",
    "owner": "InjuriesPage",
    "file": "wp/ui/tab_pages.py",
@@ -13981,9 +13981,33 @@
    "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
+   "id": "window:ItemCard/ItemCard.buttons.to_bag",
+   "area": "window:ItemCard",
+   "label": "В вещмешок",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
+  },
+  {
    "id": "window:ItemCard/ItemCard.buttons.to_base",
    "area": "window:ItemCard",
    "label": "На базу",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.to_pouch",
+   "area": "window:ItemCard",
+   "label": "В разгрузку",
    "kind": "button",
    "owner": "ItemCard",
    "file": "wp/ui/item_dialogs.py",
@@ -18723,8 +18747,32 @@
   {
    "id": "window:RollDialog/RollDialog.roll",
    "area": "window:RollDialog",
-   "label": "Бросок кубика хитов",
+   "label": "Бросок кубика хитов, NdN",
    "kind": "number",
+   "owner": "RollDialog",
+   "file": "wp/ui/dialogs.py",
+   "frequency": "rare",
+   "target": "header",
+   "duplicate": "",
+   "note": "Открывается от полоски опыта"
+  },
+  {
+   "id": "window:RollDialog/RollDialog.throw",
+   "area": "window:RollDialog",
+   "label": "Бросить NdN",
+   "kind": "button",
+   "owner": "RollDialog",
+   "file": "wp/ui/dialogs.py",
+   "frequency": "rare",
+   "target": "header",
+   "duplicate": "",
+   "note": "Открывается от полоски опыта"
+  },
+  {
+   "id": "window:RollDialog/RollDialog.train",
+   "area": "window:RollDialog",
+   "label": "Записать N тренировок (новый уровень × N)",
+   "kind": "check",
    "owner": "RollDialog",
    "file": "wp/ui/dialogs.py",
    "frequency": "rare",
@@ -21129,6 +21177,7 @@
   {
    "id": "apply_status",
    "files": [
+    "wp/ui/ns_life.py",
     "wp/ui/run_action.py",
     "wp/ui/status_add.py",
     "wp/ui/status_window.py",
@@ -21788,6 +21837,7 @@
    "id": "creature_toggle_active",
    "files": [
     "wp/ui/creature_card.py",
+    "wp/ui/ns_beasts.py",
     "wp/ui/tab_summons.py"
    ],
    "frequency": "combat",
@@ -21868,8 +21918,8 @@
     "wp/ui/ns_life.py"
    ],
    "frequency": "rare",
-   "target": "",
-   "note": ""
+   "target": "more",
+   "note": "Драйвы"
   },
   {
    "id": "drop_hands",
@@ -21904,7 +21954,8 @@
   {
    "id": "edit_counter",
    "files": [
-    "wp/ui/account_block.py"
+    "wp/ui/account_block.py",
+    "wp/ui/ns_resources.py"
    ],
    "frequency": "rare",
    "target": "resources",
@@ -22289,6 +22340,7 @@
     "wp/ui/moving_menu.py",
     "wp/ui/notes_panel.py",
     "wp/ui/ns_combat.py",
+    "wp/ui/ns_things.py",
     "wp/app/creature_view.py",
     "wp/app/effect_text.py",
     "wp/app/moving_rows.py"
@@ -22907,7 +22959,8 @@
    "id": "set_creature_hp",
    "files": [
     "wp/ui/creature_play.py",
-    "wp/ui/creature_ref.py"
+    "wp/ui/creature_ref.py",
+    "wp/ui/ns_creature.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -23069,6 +23122,15 @@
    "frequency": "rare",
    "target": "tabs",
    "note": "Инвентарь и кукла"
+  },
+  {
+   "id": "set_injury_text",
+   "files": [
+    "wp/ui/ns_life.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": "Травмы"
   },
   {
    "id": "set_item_charges",
@@ -23552,7 +23614,9 @@
   },
   {
    "id": "spend_ov",
-   "files": [],
+   "files": [
+    "wp/ui/ns_downtime.py"
+   ],
    "frequency": "combat",
    "target": "resources",
    "note": "Ресурсы"
