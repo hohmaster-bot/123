@@ -208,11 +208,14 @@ def cast_spell(ch, circle=1, cast_actions=None, mana_cost=None, from_item=False,
         summary += ", metamagic %s +%d" % (metamagic, up)
     if left is not None:
         info["cantrips_left"] = left
-    new, names, warnings = cast_more.on_self(new, spid, on_self, self_ticks, self_end)
-    if names:
-        info["on_self"] = ", ".join(names)
-        summary += ", on self: %s" % info["on_self"]
     longer = cast_more.longer(ch, sp, stored, cast_actions, actions)       # "1 round": the creatures come when it is finished
+    waits, begun = {}, new
+    new, names, warnings = cast_more.on_self(new, spid, on_self, self_ticks, self_end)
+    if names and longer:                       # package 102, C1 (Q725): so does what the hero casts on himself
+        new, waits = begun, {"rows": list(on_self), "ticks": self_ticks, "end": self_end}
+    if names:
+        info["starts" if longer else "on_self"] = ", ".join(names)
+        summary += ", on self: %s" % ", ".join(names)
     if calls:
         new, names = cast_more.call(new, calls) if not longer else (new, cast_more.call(new, calls)[1])
         info["comes" if longer else "calls"] = ", ".join(names)
@@ -225,7 +228,7 @@ def cast_spell(ch, circle=1, cast_actions=None, mana_cost=None, from_item=False,
     warnings = tuple(warnings) + klass.low_stat(ch, circle)        # package 93
     if warnings:
         info["warnings"] = warnings
-    new, info = cast_more.pay_time(new, sp, info, stored, cast_actions, actions, calls)      # package 83 B, queue task 40
+    new, info = cast_more.pay_time(new, sp, info, stored, cast_actions, actions, calls, waits)      # package 83 B, queue task 40
     new = press_cmds.cast_ticks(new, ticks, circle, info)      # package 87A2: "for this spell" of the abilities
     new = cast_more.after(new, ticks, circle, sp, info, stored)
     if sp is not None:                         # package 87B: a spell with a roll to hit is an attack of the row

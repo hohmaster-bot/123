@@ -219,6 +219,8 @@ class GearPage(Page):
             return act.wear_item(self.session, self.run, it, key, self.block.win)
         if key == "use":
             return self.use(it)
+        if key == "use_other":
+            return self.use_other(it)
         if key == "set_charges":
             return idl.open_charges(self, it, gear)
         if key == "durability":
@@ -246,7 +248,7 @@ class GearPage(Page):
             return self.run("remove_item", iid=iid)
         return None
 
-    CARD_ORDER = ("unequip", "equip", "hands", "to_pouch", "to_bag", "to_base", "use", "minus", "plus", "set_charges",
+    CARD_ORDER = ("unequip", "equip", "hands", "to_pouch", "to_bag", "to_base", "use", "use_other", "minus", "plus", "set_charges",
                   "activate", "durability", "repair", "sell", "own_edit", "effects", "copy_code", "drop")
 
     def trade(self, key, it):
@@ -281,6 +283,17 @@ class GearPage(Page):
 
     def use(self, it):
         return act.use_item(self.run, it, self.block.win)
+
+    def use_other(self, it):
+        """"To another": no creatures = at once; else the list of the cast: another, then the own creatures."""
+        from wp.app import spell_reach as sr
+        from wp.ui import ns_card as nc
+        win, tr = self.block.win, self._tr
+        beasts = sr.creatures(self.session)
+        go = lambda who: act.use_item(lambda command, **p: self.run(command, **dict(p, **({"who": who} if command == "use_consumable" else {}))), it, win)      # noqa: E731
+        if not beasts:
+            return go("other")
+        return nc.actions(win, None, it.name, [("other", tr("cast.other"), lambda: go("other"))] + [(cid, name, lambda c=cid: go(c)) for cid, name, _h, _m in beasts])
 
     def activate(self, it):
         r, line = act.activate_item(self.block.win, self._tr, self.run, it)

@@ -1,7 +1,7 @@
 {
  "kind": "weapons",
  "format": 1,
- "app": "2026.12.30.2",
+ "app": "2026.12.30.3",
  "title": "Mine",
  "counter": 7,
  "retired": [
@@ -146,6 +146,7 @@
    "brand": "word_brand",
    "text": "word_text",
    "requirements": "word_requirements",
+   "for_others": true,
    "delete_when_empty": true
   }
  ]

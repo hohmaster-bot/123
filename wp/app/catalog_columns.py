@@ -9,6 +9,7 @@ arranged(ctx, kind, rows, sort) -> [(row or None, group id, group name)]: None =
 from collections import namedtuple
 
 from wp.app import dice_shown, does
+from wp.app import race_words
 from wp.app import ui_data
 from wp.catalog import store as cs
 from wp.commands import catalog_take_cmds as ct
@@ -127,8 +128,8 @@ def cell(ctx, row, col):
     if col == "name":
         race = e.get("race") if row.kind == "race_abilities" else None
         if race:
-            return cell_of(tr("tabs_page.catalogs.of_race", name=row.name,
-                              race=ui_data.race_labels(ctx.s).get(race, race)))
+            label = ui_data.race_labels(ctx.s).get(race, race)
+            return cell_of(tr("tabs_page.catalogs.of_race", name=race_words.short(row.name, label), race=label))
         return cell_of(row.name)
     if col == "type":
         return cell_of(tr("tabs_page.catalog_kind." + row.kind))

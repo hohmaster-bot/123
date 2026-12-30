@@ -235,7 +235,7 @@ class NewDrives(HeroRows, DrivesPage):
 class NewNarrative(HeroRows, NarrativePage):
     KEEP = ("cards",)
     ORDER = ("quest", "lens", "court", "quirk", "story")
-    FOLDED, CLOSED = "screen_narrative_folded", "closed"
+    FOLDED = "screen_narrative_folded"
     WIDTHS = {"add": 92, "act": 92, "count": 58, "level": 24}        # px at 100 %
 
     def __init__(self, block):
@@ -256,7 +256,7 @@ class NewNarrative(HeroRows, NarrativePage):
         ch = s.character
         self.quests = sr.quests(s, tr, self.block.win.lang())
         for kind in self.ORDER:
-            things = self.quests if kind == "quest" else getattr(ch, COLLECTION[kind])
+            things = [q for q in self.quests if not q.done] if kind == "quest" else getattr(ch, COLLECTION[kind])
             if self.head(tr, s, kind, tr("tabs_page.narrative.kind." + kind), len(things), tr("ns.story.add." + kind), lambda k=kind: self.add(k)):
                 getattr(self, "show_" + kind)(tr, things)
         if org_data.shown(s) and self.head(tr, s, ORGS, tr("ns.life.brands"), len(ch.organisations), tr("ns.story.open"), lambda: self.brands(True)):
@@ -303,24 +303,21 @@ class NewNarrative(HeroRows, NarrativePage):
 
     # ------------------------------------------------------------ the kinds
     def show_quest(self, tr, things):
-        for q in [q for q in things if not q.done]:
+        """Only what is still to do (package 102, C3, Q735): a closed quest leaves the list, undo brings it back; old closed ones stay in the file."""
+        for q in things:
             self.quest(tr, q)
-        closed = [q for q in things if q.done]
-        if closed:
-            is_open = self.CLOSED in self.unfolded
-            b = self.kept[self.CLOSED] = nk.Button(tr("ns.story.closed", n=len(closed)), "b", look=lk.OPEN)
-            b.sign = lk.DOWN if is_open else lk.RIGHT
-            nk.paint(b, "left", True)
-            b.clicked.connect(lambda _=False: self.turn(self.CLOSED))
-            self.lines.addWidget(b)
-            for q in closed if is_open else ():
-                self.quest(tr, q)
 
     def quest(self, tr, q):
-        close = self.act_button(tr("ns.life.quest." + ("done" if q.done else "open")), lambda: self.close_quest(q))
-        self.row(q.key, q.name, q.giver, q.text, lambda: self.offers(tr, "quest", q.oid, q.text) if not q.drive else [
+        close = self.act_button(tr("ns.life.quest.open"), lambda: self.close_quest(q))
+        self.row(q.key, q.name, q.giver, "", lambda: self.offers(tr, "quest", q.oid, q.text) if not q.drive else [
             ("write", tr("ns.story.edit"), lambda: self.write_drive(tr, q), {})], side=(close,))
         self.kept[q.key]["close"] = close
+        if not q.drive:                        # the quest of a drive IS its text: it stands as the name
+            self.under(q.key, q.text, lambda text: self.edit("quest", q.oid, **{TEXT_FIELD["quest"]: text}))
+
+    def under(self, key, text, keep):
+        """The description under the name, written right there."""
+        self.kept[key]["text"] = self.field(text, lambda now: keep(now) if now != (text or "") else None, self._tr("tabs_page.narrative.text"))
 
     def close_quest(self, q):
         if q.drive:
@@ -334,8 +331,9 @@ class NewNarrative(HeroRows, NarrativePage):
             tip = tr("tabs_page.narrative.tip." + end) if end else ""
             count = self.steps("lens:" + x.lid, num.of(x.value, x.max), lambda n, i=x.lid: self.run("change_lens", lid=i, delta=n), x.value <= 0, x.value >= x.max, "count", tone)
             bar = np.Thin(x.value / max(1, x.max), tone)
-            self.row(x.lid, x.name, "", "\n".join(t for t in (x.text, tip) if t), lambda x=x: self.offers(tr, "lens", x.lid, x.text), side=(count,), under=bar)
+            self.row(x.lid, x.name, "", tip, lambda x=x: self.offers(tr, "lens", x.lid, x.text), side=(count,), under=bar)
             self.kept[x.lid].update(count=count, bar=bar)
+            self.under(x.lid, x.text, lambda text, i=x.lid: self.edit("lens", i, **{TEXT_FIELD["lens"]: text}))
 
     def show_court(self, tr, things):
         for x in things:

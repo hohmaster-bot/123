@@ -3,6 +3,7 @@ in "Class", all others in "Feats". What is taken and what can be chosen stand ap
 from PySide6.QtWidgets import QHBoxLayout
 
 from wp.app import choice_words
+from wp.app import race_words
 from wp.app import feat_rows
 from wp.app import gear_data as cc
 from wp.app import source_words
@@ -36,8 +37,8 @@ def charges(f):
 class AbilityRows(HeroRows):
     """What every ability offers when it is unfolded: only what it really has."""
 
-    def ability(self, tr, s, f, depth=0, more=(), tail=""):
-        name = f.title or f.fid
+    def ability(self, tr, s, f, depth=0, more=(), tail="", race=""):
+        name = race_words.short(f.title or f.fid, race)          # package 102, A7: the page says whose race it is
         links = s.view("links")
         said = [f.text] + ([tr("ns.hero.chosen", value=choice_words.said(s, f))] if f.choice else []) + [t for t, _lost in tl.link_lines(links, "feat:" + f.fid, tr)]
         want = f.choice_kind and not f.choice
@@ -157,7 +158,7 @@ class NewRace(AbilityRows, RacePage):
             name = next(titles)
             self.title(name if many else tr("ns.hero.abilities"))
             for fid, _title, _text in abilities:
-                self.ability(tr, s, found[fid])
+                self.ability(tr, s, found[fid], race=name)
         if not v["groups"]:
             self.note(tr("tabs_page.race.empty"))
 

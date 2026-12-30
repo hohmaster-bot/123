@@ -199,7 +199,7 @@ class ThingRows(nw.WidePage):
         elif text:
             lay.addWidget(nk.label(text, "line"))
         key = self.main_key(it, gear, s)
-        moves = [k for k in PLACES if k in fit and not (k == "to_bag" and key == "take")]
+        moves = (["use_other"] if key == "use" and "use_other" in fit else []) + [k for k in PLACES if k in fit and not (k == "to_bag" and key == "take")]
         if self.width() >= round(ROOMY * scale):                       # package 101, B3: a press = the thing lies there
             for k in moves[:BUTTONS - bool(key)]:
                 b = kept[k] = nk.Button(tr("ns.things.do." + k), "b")

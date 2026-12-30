@@ -187,14 +187,27 @@ def _():
     return [r.key for r in p.drives.values() if r.did], s.character.drives == was
 
 
-@S.case("both", "a quest of a drive closed in Narrative is closed in Drives; it can be opened again", ("closed", True, "taken"))
+@S.case("both", "a quest of a drive closed in Narrative is closed in Drives and leaves the list, no 'Closed' row; undo brings it back (package 102, C3)", ("closed", True, True, "taken"))
 def _():
     s, _w, p = page("narrative", make=[("add_drive", {"dtype": "growth", "level": 3}), ("set_drive_quest", {"did": "growth", "quest": "find", "state": "taken"})])
     p.kept["drive:growth"]["close"].click()
     now, folded = s.character.drives[0].quest_state, "drive:growth" not in p.kept
-    p.kept["closed"].click()
-    p.kept["drive:growth"]["close"].click()
-    return now, folded, s.character.drives[0].quest_state
+    none = "closed" not in p.kept
+    s.undo()
+    return now, folded, none, s.character.drives[0].quest_state
+
+
+@S.case("under", "package 102, C3: the description of a quest and of a lens stands under its name and is written there", ("was", "new", "far"))
+def _():
+    s, _w, p = page("narrative", make=[("add_note", {"kind": "quest", "name": "Q", "text": "was"}), ("add_note", {"kind": "lens", "name": "L", "max": 3})])
+    q, x = s.character.quests[0], s.character.lenses[0]
+    first = p.kept[q.qid]["text"].text()
+    for key, words in ((q.qid, "new"), (x.lid, "far")):
+        f = p.kept[key]["text"]
+        f.setText(words)
+        f.returnPressed.emit()
+        nsk.settle(2)
+    return first, s.character.quests[0].text, s.character.lenses[0].text
 
 
 @S.case("lens", "a lens stops at 0 and at X: that arrow is grey", ((3, True, False), (0, False, True)))

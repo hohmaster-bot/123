@@ -16,6 +16,8 @@ from wp.model import doll
 from wp.model import items as itm
 from wp.model import usage as us
 
+OTHER = "other"                        # somebody at the table, no creature of the hero
+
 
 def _put(ch, item):
     return replace(ch, items=tuple(item if it.iid == item.iid else it for it in ch.items))
@@ -122,11 +124,12 @@ def without_item(ch, iid):
 
 
 @command
-def use_consumable(ch, iid="", n=1):
+def use_consumable(ch, iid="", n=1, who=""):
     """Use n of a consumable (gear.md "Consumables", package 13 D): quantity -n, refused below 0 and while its cooldown
     runs; package 70: a thing with charges (a wand) spends a charge the same way (spend_charge). At quantity 0 the
     thing stays (spent, grey, weight 0) unless it is marked to be deleted. on_use_status: that status is activated; if it cannot be activated, the whole use is refused (assumption Q87); a
-    status that is not on the sheet only warns (package 87B)."""
+    status that is not on the sheet only warns (package 87B). who (package 102, C2): "" = the hero, "other" = somebody at the table (the charge
+    is spent, nothing comes to the hero), else the id of a creature of the hero: the status goes on it."""
     from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
     it = ch.item(iid)
     n = int(n)
@@ -134,6 +137,8 @@ def use_consumable(ch, iid="", n=1):
         it = replace(it, consumable=True)
         ch = _put(ch, it)
     warnings = cc.use_warnings(ch, it)
+    if who and not it.for_others:
+        raise CommandError("%s is only for the hero" % it.name, "not_for_others", values=(it.name,))
     if itm.counter_of(it) is None:
         raise CommandError("%s is not a consumable" % it.name, "not_consumable", values=(it.name,))
     if n < 1:
@@ -155,6 +160,9 @@ def use_consumable(ch, iid="", n=1):
     st = next((s for s in new.statuses if s.sid == it.on_use_status), None) if it.on_use_status else None
     if it.on_use_status and st is None:    # package 87B B-1.11: the player used it; the effect is told at the table
         warnings = list(warnings) + ["use_status_missing"]
+    if who:
+        new, name = _for_another(new, st, who)
+        return commit(new, "use_consumable", "%s -%d (%d left) for %s" % (it.name, n, have - n, who), {"warnings": [], "for_whom": name})
     if st is not None:
         from wp.commands import combat_cmds
         new, started = combat_cmds._start(new, st)
@@ -175,6 +183,18 @@ def use_consumable(ch, iid="", n=1):
     return commit(new, "use_consumable", "%s -%d (%d left)" % (it.name, n, have - n),
                   dict({"warnings": warnings}, **dict({"aftermath": after} if after else {},
                                                                      **({"changes": changed} if changed else {}))))
+
+
+def _for_another(ch, st, who):
+    """(the hero, the name of the creature, "" for somebody else): the status of the use begins on the creature."""
+    if who == OTHER:
+        return ch, ""
+    from wp.commands.base import REGISTRY
+    from wp.commands.summon_cmds import _find
+    name = _find(ch, who).name
+    if st is not None:
+        ch = REGISTRY["creature_add_status"](ch, cid=who, status=replace(st, active=True), ticks=int(st.remaining or 0) or None).state
+    return ch, name
 
 
 def _effects(effects):

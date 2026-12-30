@@ -1,7 +1,7 @@
 {
  "kind": "items",
  "format": 1,
- "app": "2026.12.30.2",
+ "app": "2026.12.30.3",
  "title": "Mine",
  "counter": 7,
  "retired": [
@@ -136,6 +136,7 @@
    ],
    "maneuvers_on": true,
    "brand": "word_brand",
+   "for_others": true,
    "delete_when_empty": true
   }
  ]

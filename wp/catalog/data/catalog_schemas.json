@@ -87,6 +87,7 @@
   {"name": "brand", "type": "str"},
   {"name": "text", "type": "str"},
   {"name": "requirements", "type": "str"},
+  {"name": "for_others", "type": "bool"},
   {"name": "delete_when_empty", "type": "bool"}
  ],
  "item_kinds": {"items": [], "weapons": [], "armor_shields": ["kind", "skill_penalty", "armor", "shield", "shield_type", "armor_type", "weight_l"]},

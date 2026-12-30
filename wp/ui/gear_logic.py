@@ -76,6 +76,8 @@ def applicable(it, gear, view):
         out |= {"to_bag", "take"} if place in (gd.POUCH, gd.BASE) else set()
     if usable(it):
         out.add("use")
+        if it.for_others:                  # package 102, C2
+            out.add("use_other")
     if gear["charges"].get(it.iid) is not None:
         out |= {"minus", "plus", "set_charges"}
     if it.activated or it.activation_day > 0 or it.activation_decade > 0:

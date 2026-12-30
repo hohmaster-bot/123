@@ -28,14 +28,14 @@ def longer(ch, sp, stored="", cast_actions=None, actions=None):
     return bool(ch.in_combat and not stored and cast_actions is None and actions is None and cast_time.spell(sp).now)
 
 
-def begin(ch, sp, info, price, calls):
+def begin(ch, sp, info, price, calls, waits=None):
     """The first part of a cast of one round; what is left stands in Character.casting until the next round begins."""
     from wp.commands.action_cmds import actions_current, pay_press
     if ch.casting:
         info = dict(info, warnings=tuple(info.get("warnings", ())) + ((BROKEN, ch.casting["name"]),))
     now = min(price.now, actions_current(ch))
     ch, info = pay_press(ch, now, info)
-    casting = {"spid": sp.spid, "name": sp.name, "left": price.actions - now, "calls": json.dumps(calls) if calls else ""}
+    casting = {"spid": sp.spid, "name": sp.name, "left": price.actions - now, "calls": json.dumps(calls) if calls else "", "mine": json.dumps(waits, default=dict) if waits else ""}
     return go_on(replace(ch, casting=casting), info) if casting["left"] <= 0 else (replace(ch, casting=casting), info)
 
 
@@ -56,6 +56,10 @@ def go_on(ch, info=None):
     if done["calls"]:
         ch, names = call(ch, json.loads(done["calls"]))
         info["cast_calls"] = ", ".join(names)
+    if done.get("mine"):                       # what the hero cast on himself begins now (package 102, C1)
+        mine = json.loads(done["mine"])
+        ch, names, _warnings = on_self(ch, done["spid"], mine["rows"], mine["ticks"], mine["end"])
+        info["cast_self"] = ", ".join(names)
     return ch, info
 
 
@@ -67,7 +71,7 @@ def stop_cast(ch):
     return commit(replace(ch, casting={}), "stop_cast", "cast of %s broken off" % ch.casting["name"], {"name": ch.casting["name"]})
 
 
-def pay_time(ch, sp, info, stored="", cast_actions=None, actions=None, calls=None):
+def pay_time(ch, sp, info, stored="", cast_actions=None, actions=None, calls=None, waits=None):
     """What a cast spends of the round (queue task 40; model/cast_time.py): its actions, or a reaction, or nothing and it is said."""
     from wp.commands.action_cmds import pay_press
     if stored:
@@ -76,7 +80,7 @@ def pay_time(ch, sp, info, stored="", cast_actions=None, actions=None, calls=Non
         return pay_press(ch, press.of(sp, cast_actions) if actions is None else int(actions), info)
     price = cast_time.spell(sp)
     if longer(ch, sp):
-        return begin(ch, sp, info, price, calls)
+        return begin(ch, sp, info, price, calls, waits)
     ch, info = pay_press(ch, price.actions, info)
     ch, info = press_cmds.pay_reactions(ch, price.reactions, info)
     if ch.in_combat and cast_time.said(price):

@@ -154,6 +154,7 @@ class Item:
     requirements: str = ""             # package 52 (owner): the requirements, free text (hover, form); never blocks
     requirements_met: bool = False     # package 52: the player's tick "the character meets the conditions"
     worn_slot: str = ""                # package 69: the doll slot it is worn in when that is not its own (slot stays)
+    for_others: bool = False           # package 102, C2 (Q731): its use may be for another: "To another" beside "Use"; off at the start
     delete_when_empty: bool = False    # package 69: removed by itself at quantity 0 (default: stays, grey)
     attack_stat: str = ""              # package 79b: the stat to hit of the weapon; "" = the rule of its kind
     damage_stat: Optional[str] = None  # package 79b: of its damage ("none" or a stat id) and the multiplier;
