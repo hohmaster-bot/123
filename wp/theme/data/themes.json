@@ -856,7 +856,7 @@
    "icon_style": "outline",
    "overlay_opacity": 86,
    "tube_gloss": 30,
-   "overlay": {
+   "overlay": {"heading": "#4a2030", "heading_line": "#c58d4c", "tab": "#4a2030", "tab_text": "#fbeed3", "tab_open": "#ffc068", "tab_open_text": "#2a1206", "tab_open_line": "#7a4a12", "number": "#0c0605", "number_frame": "#c58d4c", "number_text": "#fbeed3", 
     "background": "#170d10",
     "surface": "#24120c",
     "strip_background": "#1f100c",

@@ -110,7 +110,7 @@ class Button(QPushButton):
         if self.property("bare") is True:              # the name of a row: words from the very edge (package 97)
             return 0, 0
         if self.plated():
-            return lk.size(MOOD), lk.size(KEEP_AIR + CORNER) + (self.part() if self.sign == lk.CROSS else 0)
+            return lk.size(MOOD), lk.size(KEEP_AIR) + self.part() if self.sign == lk.CROSS else lk.size(KEEP_AIR + CORNER)
         before = after = lk.size(KEEP_AIR) if self.property("section") is True and skins.now() is None else 0 if self.property("ns") == "plain" else AIR // 2 if not self.left() else lk.size(AIR)
         if skins.now() is not None and not self.left() and not self.sign and self.property("ns") == "b":
             before = after = before + (2 if self.is_look(lk.TAB, lk.PICK) else lk.size(KEEP_AIR) + (2 if self.property("kind") == cp.DANGER else 0))      # the double frame, the slanted ends
@@ -135,7 +135,7 @@ class Button(QPushButton):
 
     def part(self):
         """The px of the part of the sign."""
-        return lk.size(lk.CROSS_PART if self.sign == lk.CROSS else lk.SIGN_PART)
+        return lk.size(lk.CROSS_PART if self.sign == lk.CROSS and skins.now() is None else lk.SIGN_PART)
 
     def on_cross(self, pos):
         return self.sign == lk.CROSS and self.isEnabled() and self.rect().contains(pos) and pos.x() >= self.width() - self.part()

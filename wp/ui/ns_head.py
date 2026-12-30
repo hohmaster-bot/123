@@ -27,6 +27,7 @@ from wp.ui import components as cp
 MORALE, PAIN, OT, VULNERABLE, COMFORT = "morale", "pain", "ot", "vulnerability", "comfort"
 STEPS = (MORALE, PAIN, OT, VULNERABLE, COMFORT)
 PCT = 100.0
+FRAME = 30                             # px at 100 %: the frame of the comfort
 MAX_XP = 9999
 
 
@@ -269,6 +270,8 @@ class NewIdentity(hb.IdentityBlock):
             c.setFixedHeight(high)
         for c in self.steps.values():
             c.stepper.set_scale(scale, least=20, near=self.tight)
+            if c.nid == COMFORT:
+                c.stepper.value.setFixedWidth(round(FRAME * scale))         # its frame is as wide in every style
             c.word.setFixedHeight(round(nk.WORD_LINE * scale))          # package 97: as high in every font
         self.steps[COMFORT].setVisible(not self.tight)
         fixed = {self.load: "load_w", self.round: "round_w"} if not self.tight else {}

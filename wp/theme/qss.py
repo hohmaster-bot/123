@@ -222,7 +222,7 @@ def _sizes(toks, shell, scale, density):
         end = min(float(shell["skin_end_px"]), side)
         out["skin_end" + name], out["skin_pad" + name] = _px(end), _px(side - end)
     if "line_label" in out:                       # a title of a skin is as high as that of the plain styles, whatever its letters are
-        out["title_line"] = _px(float(out["line_label"]) - 1)
+        out["title_line"] = _px(float(out["line_label"]))             # package 101: a heading is one px larger
     out["scroll_bar"] = _px(shell["scroll_bar_px"] * max(scale, 1.0))
     return out
 

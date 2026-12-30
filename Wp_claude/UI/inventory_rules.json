@@ -336,7 +336,7 @@
   ["^journal_note$", "rare", "tabs", "Журнал"],
   ["^(buy_|learn_spell|promote_skill|sprout_seed|make_language_native|attention_to_|attention_quests|share_attention_course|convert_attention|exchange_comfort|remove_ot_|raise_heal_rating|change_lens)", "rare", "more", "Тренировка и внимание"],
   ["^(add_drive|edit_drive|remove_drive|drive_buy_|drive_to_|set_drive_)", "rare", "more", "Драйвы"],
-  ["^(add_injury|remove_injury)$", "rare", "more", "Травмы"],
+  ["^(add_injury|remove_injury|set_injury_text)$", "rare", "more", "Травмы"],
   ["^(add_note|burn_quirk)$", "rare", "more", "Нарратив"],
   ["^mark_created$", "setup", "menu", "Кнопка «Создать» окна создания персонажа"],
   ["(creature|summon_from_template)", "rare", "tabs", "Кнопка «Призвать...» вкладки существ (пакет 89А)"]

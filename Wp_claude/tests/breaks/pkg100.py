@@ -5,7 +5,7 @@ ENTRIES = [
     dict(id="p100-free", file="wp/commands/drive_cmds.py", old="0 if free else price(", new="price(", suites=D, rule="the editor mode costs nothing"),
     dict(id="p100-types", file="wp/app/story_rows.py", old="enumerate(mine or [None])", new="enumerate(mine)", suites=L, rule="all types of the catalog are shown, with a record or without"),
     dict(id="p100-grey", file="wp/app/story_rows.py", old="session.character.comfort_current >= cost", new="True", suites=L, rule="not enough comfort: the digit is grey with the reason"),
-    dict(id="p100-hero", file="wp/ui/ns_life.py", old=" and self.session.name == hero:", new=":", suites=L, rule="words left in a field do not go to another hero"),
+    dict(id="p100-hero", file="wp/ui/ns_rows.py", old=" and self.session.name == hero:", new=":", suites=L, rule="words left in a field do not go to another hero"),
     dict(id="p100-both", file="wp/app/story_rows.py", old='if r.view["quest_state"] != NONE:', new="if False:", suites=L, rule="the taken quests of the drives stand in Narrative too"),
     dict(id="p100-fold", file="wp/settings/data/settings_schema.json", old='"screen_narrative_folded"', new='"screen_narrative_folde"', suites=L, rule="a folded heading is remembered"),
     dict(id="p100-keys", file="wp/ui/ns_parts.py", old="else -1)))]].setFocus()\n            return True\n        return False", new="else -1)))]].click()\n            return True\n        return False",

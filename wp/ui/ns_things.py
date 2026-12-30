@@ -24,7 +24,7 @@ from wp.ui.tab_pouch import PouchPage
 
 PURSE = 52                             # px at 100 %: the number of the money, of the food
 NAME, COUNT, MAIN, PICTURE = 124, 24, 96, 18      # px at 100 %
-ROW, CELL = 32, 27
+ROW, CELL, TITLE = 32, 27, 17
 PLACES, ROOMY, MOVE = ("to_pouch", "to_bag", "to_base"), 640, 99      # the places a thing goes to by one button; px at 100 %
 MAIN_KEYS = ("use", "take", "equip", "hands", "activate")
 BODY = (("head", ("head", "eyes", "modifier", "neck")), ("body", ("shoulders", "back", "armor", "chest", "body")),
@@ -364,6 +364,7 @@ class NewDoll(DollPage):
         self.col.setSpacing(max(1, round(3 * scale)))
         for part, _entries in BODY:
             self.titles[part].setText(tr("ns.doll." + part))
+            self.titles[part].setFixedHeight(round(TITLE * scale))            # package 101: every place is seen without scrolling at 1366x768
             g = self.titles[part + ":grid"]
             g.lay.setHorizontalSpacing(nk.px(scale, "between_x"))
             g.lay.setVerticalSpacing(max(1, round(3 * scale)))

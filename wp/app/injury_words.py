@@ -15,3 +15,10 @@ def shown(tr, name):
 
 def said(session, name):
     return shown(lambda key: i18n.t(key, session.setting("language") or i18n.BASE), name)
+
+
+def held(jid):
+    """How a status hangs on an injury: no end of its own, it goes with the injury (package 101, B9)."""
+    from wp.core.effects import INFINITE
+    from wp.model.links import INJURY
+    return {"end": INFINITE, "held_by": INJURY + jid}

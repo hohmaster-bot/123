@@ -6,7 +6,7 @@ ENTRIES = [
     dict(id="p97-unknown", file="wp/ui/skins/__init__.py", old="    if name not in PAINTERS:\n        return None\n", new="    if name not in PAINTERS:\n        name = \"gold\"\n", suites=K,
          rule="1.3: a style without a painter (an old one, one of a later version) is calm"),
     dict(id="p97-closer", file="wp/ui/ns_button.py", old="        return self.closer(f)\n", new="        return f\n", suites=K, rule="C1: a word of a button is not cut because the letters of a skin are wider"),
-    dict(id="p97-title-line", file="wp/theme/qss.py", old='_px(float(out["line_label"]) - 1)', new='_px(float(out["line_label"]) + 6)', suites=K, rule="6.2: no box moves with the style"),
+    dict(id="p97-title-line", file="wp/theme/qss.py", old='out["title_line"] = _px(float(out["line_label"]))', new='out["title_line"] = _px(float(out["line_label"]) + 6)', suites=K, rule="6.2: no box moves with the style"),
     dict(id="p97-key", file=BASE, old='        edge = min(KEY * self.scale, r.height() / 6) if key else 0\n', new="        edge = 0\n", suites=K, rule="ux5: a key has a thick lower edge, a flat one has none"),
     dict(id="p97-off", file=BASE, old="        elif st.off or st.dash:\n            self.empty(p, r, st)\n", new="", suites=K, rule="stage 2: what cannot be pressed is flat and hatched"),
     dict(id="p97-overlay", file="wp/theme/themes.py", old='**(out.get("overlay") or {}))', new="**{})", suites=K, rule="4.1: Lite of the parchment is light words on dark glass"),

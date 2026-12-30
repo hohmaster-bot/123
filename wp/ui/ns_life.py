@@ -6,9 +6,7 @@ from PySide6.QtWidgets import QSpinBox, QVBoxLayout
 
 from wp.app import injury_words, org_data, ui_data
 from wp.app import story_rows as sr
-from wp.core.effects import INFINITE
 from wp.i18n import numbers as num
-from wp.model.links import INJURY
 from wp.ui import components as cp
 from wp.ui import hero_memory as hm
 from wp.ui import ns_card as nc
@@ -82,7 +80,7 @@ class NewInjuries(HeroRows, InjuriesPage):
         found = [
             (name, eid) for eid, name, _layer in sorted(ui_data.catalog_rows(self.session, "statuses"), key=lambda r: r[1].lower())]
         return nc.actions(self.block.win, self.kept[jid]["status"], tr("ns.life.status"), [
-            (eid, name, lambda e=eid: self.run("apply_status", entry=ui_data.catalog_entry(self.session, "statuses", e), end=INFINITE, held_by=INJURY + jid)) for name, eid in found])
+            (eid, name, lambda e=eid: self.run("apply_status", entry=ui_data.catalog_entry(self.session, "statuses", e), **injury_words.held(jid))) for name, eid in found])
 
     def undrain(self, ability):
         from wp.app import ability_hits as ah

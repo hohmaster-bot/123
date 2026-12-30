@@ -72,7 +72,7 @@ def _editor():
 S.case("t-editor", "owner 16: a shipped theme is locked (copy first), 93 token rows (package 67: + 8, package 72: + 15, package 79b: + 3, package 84: + 9); copy -> an own theme made active; "
        "a colour changes LIVE (the window style has it); text #777777 on white warns (4.48 < 4.5, never refused); the "
        "shipped dark stays untouched; remove the own theme -> back to dark",
-       (("shipped_theme", 93 + 9 + 19), True, True, True, True, "dark"))(_editor)       # package 97: + the tokens a theme may leave out
+       (("shipped_theme", 93 + 9 + 19 + 10), True, True, True, True, "dark"))(_editor)       # package 97: + the tokens a theme may leave out; 101: + 10
 
 
 def _background():

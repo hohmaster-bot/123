@@ -29,7 +29,6 @@
   {"selector": "QLineEdit, QPlainTextEdit, QTextEdit, QComboBox, QAbstractSpinBox", "declarations": [["background-color", "{field_fill}"]]},
   {"selector": "QTabBar::tab:selected, QPushButton#tab:checked", "declarations": [["background-color", "{on_fill}"], ["color", "{on_text}"], ["border-bottom", "{tab_line}px solid {on_line}"]]},
   {"selector": "QLabel[ns=\"title\"][section=\"true\"], QPushButton[ns=\"plain\"][section=\"true\"]", "declarations": [["background-color", "transparent"], ["border", "none"], ["padding-left", "0px"]]},
-  {"selector": "QPushButton[ns=\"b\"][look=\"tab\"], QPushButton[ns=\"b\"][look=\"tab\"]:checked", "declarations": [["min-height", "{grid_button_in}px"], ["max-height", "{grid_button_in}px"]]},
   {"selector": "QLabel#block_title, QLabel[ns=\"title\"]", "declarations": [["font-family", "\"{font_title}\""], ["font-size", "{font_title_px}px"], ["color", "{title}"], ["min-height", "{title_line}px"], ["max-height", "{title_line}px"]]},
   {"selector": "QFrame[ns=\"cell\"] QLabel[ns=\"title\"]", "declarations": [["font-family", "\"{font_numbers}\""], ["font-size", "{font_label}px"], ["color", "{text}"]]},
   {"selector": "QFrame[ns=\"cell\"][you=\"true\"] QLabel", "declarations": [["color", "{on_text}"]]},

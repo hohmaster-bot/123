@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `after_attack`, `apply_status`, `arm`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `call_beast`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `change_options`, `change_state`, `choose_beast`, `choose_template`, `close_start_strip`, `copy_unarmed`, `creature_give`, `creature_press`, `creature_take`, `deactivate_item`, `drop_template`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `factory_choice`, `follow_entry`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_correct`, `source_edit`, `source_remove`, `source_reset`, `source_toggle`, `spell_status`, `start_card`, `start_combat`, `step_status`, `swap_slots`, `switch_one`, `take_hands`, `take_hit`, `take_org`, `take_template`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
+Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `after_attack`, `apply_status`, `arm`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `call_beast`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `change_options`, `change_state`, `choose_beast`, `choose_template`, `close_start_strip`, `copy_unarmed`, `creature_give`, `creature_press`, `creature_take`, `deactivate_item`, `drop_template`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `factory_choice`, `follow_entry`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_injury_text`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_correct`, `source_edit`, `source_remove`, `source_reset`, `source_toggle`, `spell_status`, `start_card`, `start_combat`, `step_status`, `swap_slots`, `switch_one`, `take_hands`, `take_hit`, `take_org`, `take_template`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
 
 ## attacks
 
@@ -667,7 +667,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_balance(n=0)` reasons: not_enough_balance_need
   - `spend_bp(n=1, restore_only='')` reasons: not_allowed, not_enough_bp
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
-  - `spend_ov(n=1)` reasons: not_enough_ov_need
+  - `spend_ov(n=1, note='')` reasons: not_enough_ov_need
   - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
   - `spend_reaction(n=1)`
   - `spend_reroll(ref='')` reasons: no_reroll_left
@@ -851,7 +851,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_drive_level_note(did='', level=0, text='')`
   - `set_drive_principle(did='', text='')`
   - `set_drive_quest(did='', quest=None, state=None, comfort_received=None)`
-  - `spend_ov(n=1)` reasons: not_enough_ov_need
+  - `spend_ov(n=1, note='')` reasons: not_enough_ov_need
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
 
 ## resources
@@ -1374,6 +1374,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `log`: tuple[]
   - `max_banked`: int
   - `next_level_at`: int
+  - `next_level_training`: int
   - `progress_pct`: int
   - `total`: int
 - `languages`: tuple[]

@@ -27,7 +27,7 @@ SHIPPED = {e["id"]: e for e in themes.shipped().entries}
 S.case("six", "owner 28 Dec: one list of six styles, the plain ones first; an own one stands below them",
        (("plain", ("light", "dark", "grey_blue")), ("special", ("gold", "neon", "parchment")), ("own", ("mine",))))(
     lambda: tuple((g, tuple(r[0] for r in rows)) for g, rows in themes.groups([("mine",)] + [(t,) for t in sorted(SHIPPED)])))
-S.case("blue", "A2.4: the blue style, colours of the task", ("#17233a", "#1e2f4c", "#24385a", "#3a5279", "#7f9cc8", "#101a2c", "#a9bbd6", "#8fbcf0", "#0c1526", "#3a5279", "#3f6198"))(
+S.case("blue", "the blue style, colours of the task (package 101, B6: ergo/plain_values.md)", ("#0e1728", "#203354", "#2e4670", "#5f7aa8", "#8aa6d0", "#101a2c", "#b4c4dc", "#8fbcf0", "#0c1526", "#3a5279", "#3f6198"))(
     lambda: tuple(SHIPPED["grey_blue"]["colors"][k] for k in ("background", "surface", "button_secondary", "border", "control_outline", "tube_empty", "muted", "accent",
                                                               "accent_text", "action_spent", "thumb")))
 S.case("light", "A2.3: the light style: the chosen part #fffdf7, the strip and the empty bar #cfc6b4", ("#fffdf7", "#cfc6b4", "#cfc6b4"))(
