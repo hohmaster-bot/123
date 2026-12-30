@@ -62,6 +62,9 @@ def catalog_index(session, source="", kind="", text="", fields=None):
         out["rows"] = tuple(r for r in out["rows"] if mv.shows(r.entry, mid, mv.HERE, r.kind))
     out["rows"] = tuple(r for r in out["rows"]           # package 86: tower bonuses are of the class, not things
                         if not (r.kind == "items" and "tower" in (r.entry.get("tags") or ())))
+    if kind in ("", "statuses"):           # package 102, B5: a status of a spell by its English name
+        from wp.app import status_names
+        out["rows"] = tuple(r._replace(name=status_names.shown(r.entry)) if r.kind == "statuses" else r for r in out["rows"])
     ch = session.character
     if ch is not None:                     # package 83 A11
         out["rows"] = tuple(r for r in out["rows"] if cr.offered(ch, r.kind, r.id))

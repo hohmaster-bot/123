@@ -10,6 +10,7 @@ from wp.app import catalog_columns as cc
 from wp.app import catalog_spells as cs
 from wp.app import catalog_words as cw
 from wp.app import module_view as mv
+from wp.app import status_names
 from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import ns_card as nc
@@ -26,7 +27,7 @@ ORDER = ("", "weapons", "armor_shields", "items", "spells", "feats", "skills", "
 LEFT_W, CARD_W, LEAST_H = 222, 336, 520      # px at 100 %
 STRIP_MOST = 12                        # a filter of more values is a button with a list
 GRID3, NINE = 3, 9
-SPELLS = "spells"
+SPELLS, STATUSES = "spells", "statuses"
 FIRST_VIEW = {"items": "thing", "armor_shields": "armor", "feats": "feat", "statuses": "buff", "weapon_groups": "group"}   # the others stand in the form
 WIDTHS = {"circle": 56, "dist": 72, "price": 76, "type": 130, "weight": 56, "hands": 48, "crit": 84, "damage": 96, "level": 124, "ac": 48, "max_dex": 72,
           "skill": 72, "penalty": 90, "category": 84, "slot": 110, "mark": 96, "scale": 72, "difficulty": 84, "mana": 56, "time": 110}
@@ -71,6 +72,7 @@ class NewCatalog(CatalogsPage):
     def __init__(self, block):
         super().__init__(block)
         self.chosen, self.kept, self.kind_buttons, self.shown_rows, self.said = {}, "", {}, [], ""
+        self.sought, self.sources_of, self.status_way = {}, {}, status_names.COMMON       # package 102, B1: every kind has its own search and source; B5
         self.cls, self.circle_now, self.school_now, self.class_set = "", None, "", False
         self.compare, self.stamps = None, {}
         self.old = QWidget(self)               # the former controls: alive (their methods work), never seen
@@ -111,7 +113,20 @@ class NewCatalog(CatalogsPage):
         self.table.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.table.setSelectionBehavior(QTableWidget.SelectRows)
         body.addWidget(self.left)
-        body.addWidget(self.table, 1)
+        middle = QVBoxLayout()
+        self.nothing = QWidget()               # no rows because of a filter: said, with the way out
+        self.nothing.setObjectName("list_inner")
+        out = QHBoxLayout(self.nothing)
+        out.setContentsMargins(0, 0, 0, 0)
+        self.nothing_text, self.reset_button = nk.label("", "line"), nk.Button("", "b", cp.PRIMARY)
+        self.nothing_text.setWordWrap(True)
+        self.reset_button.clicked.connect(lambda _=False: self.reset_filters())
+        out.addWidget(self.nothing_text, 1)
+        out.addWidget(self.reset_button)
+        self.nothing.hide()
+        middle.addWidget(self.nothing)
+        middle.addWidget(self.table, 1)
+        body.addLayout(middle, 1)
         body.addWidget(self.card)
         self.layout().insertWidget(0, top)
         self.layout().insertLayout(1, body, 1)
@@ -129,6 +144,10 @@ class NewCatalog(CatalogsPage):
     def open_kind(self, kind):
         """Another page of the window; each kind keeps its filters while the window is open."""
         self.said, self.compare = "", None
+        self.sought[self.kind_now()] = self.find.text()
+        self.find.blockSignals(True)
+        self.find.setText(self.sought.get(kind, ""))
+        self.find.blockSignals(False)
         if kind == ui_data.PACKS:
             self.show_packs(True)
         else:
@@ -245,25 +264,56 @@ class NewCatalog(CatalogsPage):
                 self._choice(field, [("", tr("ns.cat.all"))] + values, now, lambda v, x=field: self.choose_field(x, v))
             else:
                 self._open(field, tr("ns.cat.field_all", field=name), [("", tr("ns.cat.all"))] + values, now, lambda v, x=field: self.choose_field(x, v))
+        if kind == STATUSES:
+            self._title(tr("ns.cat.whose_status"))
+            self._choice("status_way", [(w, tr("ns.cat.status." + (w or "every"))) for w in (status_names.COMMON, status_names.SPELL, status_names.EVERY)],
+                         self.status_way, self.choose_status_way)
         if any(f["field"] == "module" for f in ix["filters"]):
             mid = mv.mid_of(s)
-            self.chosen.setdefault(kind, {}).setdefault("module", mv.choice(mid))
-            if self.chosen[kind]["module"] != mv.choice(mid):
-                self.chosen[kind]["module"] = mv.choice(mid)
-            self._open("module", tr("catalog.field.module"), list(mv.options(tr, mid)), mv.choice(mid), self.choose_module)
+            now = self.chosen.setdefault(kind, {}).setdefault("module", mv.HERE)            # of this kind alone
+            self._open("module", tr("catalog.field.module"), list(mv.options(tr, mid)), now, self.choose_module)
         sources = {r.source for r in ix["rows"]}
         if len(sources) > 1:
             self._open("source", tr("tabs_page.catalogs.all_sources"), [("", tr("tabs_page.catalogs.all_sources"))] + [(x, self.labels.get(x, x)) for x in sorted(sources)],
-                       self.source.currentData() or "", self.choose_source)
+                       self.sources_of.get(kind, ""), self.choose_source)
         self.filter_lay.addStretch(1)
 
     def choose_module(self, value):
-        mv.put(mv.mid_of(self.session), value)
+        self.chosen.setdefault(self.kind_now(), {})["module"] = value
         self.again()
 
     def choose_source(self, value):
-        self.source.setCurrentIndex(max(0, self.source.findData(value)))
+        self.sources_of[self.kind_now()] = value
         self.again()
+
+    def choose_status_way(self, way):
+        self.status_way = way
+        self.again()
+
+    def reset_filters(self):
+        """"Reset the filters": this kind as it was opened first, its filters show what is chosen."""
+        kind = self.kind_now()
+        self.chosen.pop(kind, None)
+        self.sources_of.pop(kind, None)
+        self.sought.pop(kind, None)
+        self.status_way = status_names.EVERY if kind == STATUSES else self.status_way
+        if kind == SPELLS:
+            self.cls, self.circle_now, self.school_now = "", None, ""
+        self.find.blockSignals(True)
+        self.find.setText("")
+        self.find.blockSignals(False)
+        self.again()
+
+    def in_the_way(self, tr):
+        """The words of the filters that are on: what a player has to take off when nothing is found."""
+        kind, out = self.kind_now(), []
+        for name, b in self.parts.items():
+            if isinstance(b, nk.Button) and b.property("shown") is True:
+                out.append(b.text())
+            elif isinstance(b, Choice) and b.now:
+                out.append(b.parts[b.now].text())
+        return ([tr("ns.cat.search_word", text=self.find.text().strip())] if self.find.text().strip() else []) + out + (
+            [tr("ns.cat.circle") + " " + str(self.circle_now)] if kind == SPELLS and self.circle_now is not None else [])
 
     def _spell_filters(self, tr, s, rows):
         """Whose spells, the circle as a square of three by three with "0" and "all" beside the word, the schools."""
@@ -334,6 +384,7 @@ class NewCatalog(CatalogsPage):
         self._left(tr, s)
         at = self.table.verticalScrollBar().value()
         self._list(tr, s)
+        self._none_words(tr)
         self._reselect()
         self.table.verticalScrollBar().setValue(at)
         self.show_card()
@@ -341,9 +392,21 @@ class NewCatalog(CatalogsPage):
     def rows_now(self, s):
         """The rows of the filters and the search, the best answer first."""
         kind = self.kind_now()
-        fields = {k: v for k, v in self.field_choice().items() if not (kind == SPELLS and k in ("circle", "classes"))}
-        ix = ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL, kind, fields=fields)
-        return cs.found(ix["rows"], self.find.text())
+        fields = {k: v for k, v in self.field_choice().items() if not (kind == SPELLS and k in ("circle", "classes")) and (k in self.parts or not self.parts)}
+        source = self.sources_of.get(kind, "") if "source" in self.parts else ""             # package 102, B1: no filter works whose button is not seen
+        rows = ui_data.catalog_index(s, source or ui_data.ALL, kind, fields=fields)["rows"]
+        if kind == STATUSES:
+            rows = tuple(r for r in rows if status_names.fits(r.entry, self.status_way))
+        return cs.found(rows, self.find.text())
+
+    def _none_words(self, tr):
+        ways = self.in_the_way(tr) if not any(self.rows) else []
+        self.nothing.setVisible(bool(ways))
+        if ways:
+            self.nothing_text.setText(tr("ns.cat.nothing", list=", ".join(ways)))
+            self.reset_button.setText(tr("ns.cat.reset"))
+            self.reset_button.ensurePolished()
+            self.reset_button.setFixedWidth(nw.natural(self.reset_button, 0))
 
     def _list(self, tr, s):
         """[(row or None, the cells)]: a None is the head of a group over the whole width."""

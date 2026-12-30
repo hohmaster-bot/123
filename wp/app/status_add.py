@@ -15,6 +15,7 @@ aftermaths(session) -> ((status id, name), ...): what can start when the new one
 from wp.app import spell_data as sd
 from wp.app import spell_self
 from wp.app import status_end as se
+from wp.app import status_names
 from wp.app import status_window as sw
 from wp.app import ui_data
 from wp.catalog import store as cs
@@ -57,6 +58,8 @@ def hover(tr, session, row):
     """The line under the list: the spell or the text of the status and what its effects do."""
     _key, _name, head, entry, _source = row
     parts = [head, ", ".join(effect_text(tr, session, d) for d in entry.get("effects") or ())]
+    if status_names.what(entry):                 # package 102, B5: what it changes, not "a status of the spell"
+        return status_names.what(entry)
     text = str(entry.get("text") or "")
     return ". ".join(p.rstrip(".") for p in parts + [text if text and text not in head else ""] if p)
 
@@ -124,7 +127,7 @@ def rows(session, page, text=""):
     out = []
     for e, _layer in cs.merged(session.catalog(sw.KIND)):
         if _page_of(e, aftermath.catalog_entry(e["id"]) is not None) == page and _fits(e, text):
-            out.append(("catalog:" + e["id"], e["name"], str(e.get("text") or e.get("description") or ""), e, ""))
+            out.append(("catalog:" + e["id"], status_names.shown(e), status_names.what(e) or str(e.get("text") or e.get("description") or ""), e, ""))
     return tuple(out[:LIMIT])
 
 

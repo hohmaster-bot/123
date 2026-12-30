@@ -8227,5 +8227,12 @@
  "creation.story_text": "What happened to the hero",
  "creation.look_from": "Take the look of... It is the style, the scale and the arrangement.",
  "creation.look_now": "As now",
- "creation.look_title": "The look of the hero"
+ "creation.look_title": "The look of the hero",
+ "ns.cat.whose_status": "Which statuses",
+ "ns.cat.status.common": "Common",
+ "ns.cat.status.spell": "Of spells",
+ "ns.cat.status.every": "All",
+ "ns.cat.nothing": "Nothing here: a filter is in the way: {list}",
+ "ns.cat.reset": "Reset the filters",
+ "ns.cat.search_word": "the search \"{text}\""
 }

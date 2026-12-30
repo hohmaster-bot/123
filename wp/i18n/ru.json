@@ -8227,5 +8227,12 @@
  "creation.story_text": "Что было с героем",
  "creation.look_from": "Взять оформление от… Это стиль, масштаб и расположение блоков.",
  "creation.look_now": "Как сейчас",
- "creation.look_title": "Оформление героя"
+ "creation.look_title": "Оформление героя",
+ "ns.cat.whose_status": "Какие статусы",
+ "ns.cat.status.common": "Обычные",
+ "ns.cat.status.spell": "От заклинаний",
+ "ns.cat.status.every": "Все",
+ "ns.cat.nothing": "Ничего нет: мешает фильтр {list}",
+ "ns.cat.reset": "Сбросить фильтры",
+ "ns.cat.search_word": "поиск «{text}»"
 }

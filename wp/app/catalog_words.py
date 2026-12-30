@@ -10,6 +10,7 @@ from wp.app import spell_data as sd
 from wp.app import spell_distance as sdi
 from wp.app import spell_throws as spt
 from wp.app import status_add as sa
+from wp.app import status_names
 from wp.app import ui_data
 from wp.i18n import i18n
 
@@ -101,6 +102,8 @@ def gives(ctx, row):
     if row.kind == SPELLS:
         said = spell_does(ctx, row.entry)
         return "" if said.tone == "muted" else said.text
+    if row.kind == "statuses":
+        return status_names.what(row.entry)
     if row.kind == "items":
         text = does.of_entry(ctx.tr, ctx.ch, row.entry, ctx.statuses())
         return "" if text == does.plain(row.entry) else text
@@ -109,6 +112,8 @@ def gives(ctx, row):
 
 def original(row):
     e = row.entry
+    if row.kind == "statuses" and status_names.spell(e) and status_names.what(e):
+        return ""                      # "a status of the spell Bless" says nothing (package 102, B5)
     return str(e.get("description") or e.get("desc") or e.get("text") or "").strip()
 
 
